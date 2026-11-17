@@ -1,7 +1,28 @@
-import { Client, RequestError, ServerStatus } from "exaroton";
+import { Client, Request, RequestError, Response, ServerStatus } from "exaroton";
 import { MinecraftServer, Notifications } from "mc-server-management";
 
 const client = new Client("my token");
+
+class MyResponse extends Response<string> {
+    myData = "";
+
+    override setBody(body: Record<string, unknown> | string) {
+        super.setBody(body);
+        this.myData = "1234";
+    }
+
+    override getData(): string {
+        return this.myData;
+    }
+}
+
+class MyRequest extends Request<MyResponse> {
+    override headers = { "X-MY-HEADER": "test" };
+}
+
+client.request(new MyRequest()).then(response => {
+    console.log(response.getData());
+});
 
 const startServer = async (name: string) => {
     try {
@@ -118,7 +139,7 @@ const startServer = async (name: string) => {
 
     let backupSettings = await server.getBackupSettings();
     console.log(backupSettings.enabled, backupSettings.limit, backupSettings.interval);
-    backupSettings = await server.setBackupSettings({ enabled: false, limit: 10, interval: 86400 });
+    await server.setBackupSettings({ enabled: false, limit: 10, interval: 86400 });
 
     // manage domains
     const domains = await server.getDomains();
@@ -140,6 +161,7 @@ const startServer = async (name: string) => {
     }
 
     const newAccess = await server.addAccess("username", ["server", "stop", "console"]);
+    console.log(newAccess.permissions);
 
     const access = server.getAccess("accessId");
     await access.get();
