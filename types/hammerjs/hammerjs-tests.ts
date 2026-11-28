@@ -173,3 +173,32 @@
     type HammerDirectionLiteralsCheck = KeysSameAsValues<typeof direction>;
     type HammerStateLiteralsCheck = KeysSameAsValues<typeof state>;
 })();
+
+(() => {
+    const myElement = document.getElementById("myElement");
+
+    // 2.1.0 additions: pointerTypes, Swipe maxVelocity, TouchAction.destroy, Input.reset, Hammer.on/off options, assign
+    const mc = new Hammer.Manager(myElement, {
+        pointerTypes: ["touch", "pen"],
+        recognizers: [
+            [Hammer.Swipe, { maxVelocity: 80 }],
+        ],
+    });
+    mc.set({ pointerTypes: null });
+    mc.set({ pointerTypes: ["mouse"] });
+    mc.get("swipe").set({ maxVelocity: 100 });
+
+    const defaultPointerTypes: string[] | null = Hammer.defaults.pointerTypes;
+    Hammer.assign({}, { a: 1 }, { b: 2 });
+
+    const listener = () => {};
+    Hammer.on(myElement, "touchstart", listener, { passive: false });
+    Hammer.off(myElement, "touchstart", listener, { capture: false });
+    Hammer.off(myElement, "touchstart", listener, false);
+
+    const ta = new TouchAction(mc, "pan-x pinch-zoom");
+    ta.destroy();
+
+    const input = new PointerEventInput(mc, () => {});
+    input.reset();
+})();

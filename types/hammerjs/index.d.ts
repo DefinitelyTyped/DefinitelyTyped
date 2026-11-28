@@ -52,11 +52,12 @@ interface HammerStatic {
     Rotate: RotateRecognizerStatic;
     Press: PressRecognizerStatic;
 
-    on(target: EventTarget, types: string, handler: Function): void;
-    off(target: EventTarget, types: string, handler: Function): void;
+    on(target: EventTarget, types: string, handler: Function, options?: boolean | AddEventListenerOptions): void;
+    off(target: EventTarget, types: string, handler: Function, options?: boolean | EventListenerOptions): void;
     each(obj: any, iterator: Function, context: any): void;
     merge(dest: any, src: any): any;
     extend(dest: any, src: any, merge: boolean): any;
+    assign(target: any, ...sources: any[]): any;
     inherit(child: Function, base: Function, properties: any): any;
     bindFn(fn: Function, context: any): Function;
     prefixed(obj: any, property: string): string;
@@ -71,6 +72,7 @@ type RecognizerTuple =
 interface HammerDefaults extends HammerOptions {
     domEvents: boolean;
     enable: boolean;
+    pointerTypes: string[] | null;
     preset: RecognizerTuple[];
     touchAction: string;
     cssProps: CssProps;
@@ -92,6 +94,7 @@ interface HammerOptions {
     cssProps?: CssProps | undefined;
     domEvents?: boolean | undefined;
     enable?: boolean | ((manager: HammerManager) => boolean) | undefined;
+    pointerTypes?: string[] | null | undefined;
     preset?: RecognizerTuple[] | undefined;
     touchAction?: string | undefined;
     recognizers?: RecognizerTuple[] | undefined;
@@ -132,6 +135,7 @@ declare class HammerInput {
     destroy(): void;
     handler(): void;
     init(): void;
+    reset(): void;
 
     /** Name of the event. Like panstart. */
     type: string;
@@ -247,6 +251,7 @@ interface RecognizerOptions {
     enable?: boolean | ((recognizer: Recognizer, inputData: HammerInput) => boolean) | undefined;
     event?: string | undefined;
     interval?: number | undefined;
+    maxVelocity?: number | undefined;
     pointers?: number | undefined;
     posThreshold?: number | undefined;
     taps?: number | undefined;
@@ -333,6 +338,7 @@ declare class TouchAction {
     constructor(manager: HammerManager, value: string);
 
     compute(): string;
+    destroy(): void;
     preventDefaults(input: HammerInput): void;
     preventSrc(srcEvent: any): void;
     set(value: string): void;
