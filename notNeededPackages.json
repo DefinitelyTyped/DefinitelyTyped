@@ -5401,6 +5401,10 @@
             "libraryName": "node-powershell",
             "asOfVersion": "5.0.0"
         },
+        "node-pushnotifications": {
+            "libraryName": "node-pushnotifications",
+            "asOfVersion": "8.0.0"
+        },
         "node-resque": {
             "libraryName": "node-resque",
             "asOfVersion": "6.0.1"
