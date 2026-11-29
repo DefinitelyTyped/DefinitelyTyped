@@ -201,4 +201,18 @@
 
     const input = new PointerEventInput(mc, () => {});
     input.reset();
+
+    // Non-breaking option & method refinements
+    mc.set({ inputTarget: null });
+    mc.on("tap", () => {}).off("tap");
+    mc.stop();
+    mc.stop(true);
+    const addedManager: HammerManager = mc.add([new Hammer.Pan(), new Hammer.Tap()]);
+
+    const docHammer = new Hammer(document, {
+        recognizers: false,
+        cssProps: false,
+    });
+    docHammer.set({ cssProps: { userSelect: "auto" } });
+    docHammer.destroy();
 })();

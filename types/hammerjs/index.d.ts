@@ -5,7 +5,7 @@ declare module "hammerjs" {
 }
 
 interface HammerStatic {
-    new(element: HTMLElement | SVGElement, options?: HammerOptions): HammerManager;
+    new(element: EventTarget, options?: HammerOptions): HammerManager;
 
     defaults: HammerDefaults;
 
@@ -91,16 +91,16 @@ interface CssProps {
 }
 
 interface HammerOptions {
-    cssProps?: CssProps | undefined;
+    cssProps?: Partial<CssProps> | false | undefined;
     domEvents?: boolean | undefined;
     enable?: boolean | ((manager: HammerManager) => boolean) | undefined;
     pointerTypes?: string[] | null | undefined;
     preset?: RecognizerTuple[] | undefined;
     touchAction?: string | undefined;
-    recognizers?: RecognizerTuple[] | undefined;
+    recognizers?: RecognizerTuple[] | false | undefined;
 
     inputClass?: HammerInput | undefined;
-    inputTarget?: EventTarget | undefined;
+    inputTarget?: EventTarget | null | undefined;
 }
 
 interface HammerManagerConstructor {
@@ -113,20 +113,18 @@ interface HammerListener {
 
 interface HammerManager {
     add(recogniser: Recognizer): Recognizer;
-    add(recogniser: Recognizer): HammerManager;
-    add(recogniser: Recognizer[]): Recognizer;
     add(recogniser: Recognizer[]): HammerManager;
     destroy(): void;
     emit(event: string, data: any): void;
     get(recogniser: Recognizer): Recognizer;
     get(recogniser: string): Recognizer;
-    off(events: string, handler?: HammerListener): void;
-    on(events: string, handler: HammerListener): void;
+    off(events: string, handler?: HammerListener): HammerManager;
+    on(events: string, handler: HammerListener): HammerManager;
     recognize(inputData: any): void;
     remove(recogniser: Recognizer): HammerManager;
     remove(recogniser: string): HammerManager;
     set(options: HammerOptions): HammerManager;
-    stop(force: boolean): void;
+    stop(force?: boolean): void;
 }
 
 declare class HammerInput {
