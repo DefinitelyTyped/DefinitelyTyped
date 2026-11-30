@@ -144,3 +144,26 @@ app.requestChat("req_id", (success) => {
 });
 
 app.initDataUnsafe.chat_join_request_query_id; // $ExpectType string | undefined
+
+const serverless = app.Serverless; // $ExpectType Serverless
+serverless.call("refresh"); // $ExpectType void
+
+const alerts = [true, null] as const;
+serverless.call("saveSettings", { alerts, labels: { language: "en" } });
+serverless.call("getProfile", (error, profile) => {
+    if (error) {
+        error.message; // $ExpectType string
+        error.status; // $ExpectType number
+        error.type; // $ExpectType string | undefined
+        profile; // $ExpectType null
+    } else {
+        profile; // $ExpectType unknown
+    }
+});
+serverless.call("getGreeting", { language: "en" }, (error, greeting) => {
+    if (!error && typeof greeting === "string") {
+        greeting; // $ExpectType string
+    }
+});
+// @ts-expect-error Endpoint input must be an object.
+serverless.call("saveSettings", ["en"]);
