@@ -165,7 +165,6 @@
 /types/amplitude-js/v5/                                 @danmana @HintikkaKimmo
 /types/amqp/                                            @seikho @jonnysparkplugs
 /types/amqp-rpc/                                        @wokim
-/types/amqplib/                                         @mnahkies @abreits @nfantone @nickzelei @XVincentX @seonggwonyoon
 /types/amzn__synthetics-playwright/                     @kovacsandor
 /types/analog-clock/                                    @ihatecsv
 /types/analytics-node/                                  @fongandrew @thomasthiebaud
@@ -346,7 +345,6 @@
 /types/async-alpine/                                    @bastienrobert
 /types/async-busboy/                                    @hirochachacha @bendingbender
 /types/async-cache/                                     @BendingBender
-/types/async-csv/                                       @Radiergummi
 /types/async-eventemitter/                              @patarapolw
 /types/async-exit-hook/                                 @SpeedyCraftah
 /types/async-iterable-stream/                           @DanielRose
@@ -401,7 +399,7 @@
 /types/awesome-notifications/                           @seebeen
 /types/awesomplete/                                     @webbiesdk @bmdixon @tbekolay @chrislopresto
 /types/aws-api-gateway-client/                          @jussikinnula
-/types/aws-cloudfront-function/                         @bukka
+/types/aws-cloudfront-function/                         @bukka @piotrekwitkowski
 /types/aws-greengrass-core-sdk/                         @ozxcorp @lummish
 /types/aws-iot-device-sdk/                              @niik @mlamp
 /types/aws-kcl/                                         @vshlos @foqal
@@ -427,7 +425,6 @@
 /types/b2a/                                             @PatPL @Merlinio
 /types/b64-lite/                                        @JasonHK @yoursunny
 /types/b_/                                              @outring
-/types/babar/                                           @Bachmann1234
 /types/babel-code-frame/                                @mohsen1
 /types/babel-core/                                      @yortus @marvinhagemeister
 /types/babel-generator/                                 @yortus
@@ -442,7 +439,6 @@
 /types/babel__code-frame/                               @mohsen1 @ForbesLindesay
 /types/babel__core/                                     @yortus @marvinhagemeister @mgroenhoff @Jessidhia @ifiokjr
 /types/babel__generator/                                @yortus @mgroenhoff @khell @Lyanbin
-/types/babel__helper-module-imports/                    @layershifter
 /types/babel__helper-plugin-utils/                      @ExE-Boss
 /types/babel__helper-validator-identifier/              @fnknzzz
 /types/babel__plugin-transform-runtime/                 @slavafomin
@@ -544,7 +540,6 @@
 /types/bin-pack/                                        @orentrutner
 /types/binary-file/                                     @Goldsmith42
 /types/binary-parse-stream/                             @ffflorian
-/types/binary-split/                                    @krisztianb
 /types/binary-xml/                                      @atlowChemi
 /types/bind-args/                                       @ChocolateLoverRaj
 /types/bind-ponyfill/                                   @skysteve
@@ -752,7 +747,6 @@
 /types/carbon-components/                               @metonym
 /types/carbon-components-react/                         @matchilling
 /types/carbon__colors/                                  @vpicone @szbihary
-/types/carbon__elements/                                @metonym
 /types/carbon__layout/                                  @vpicone
 /types/carbon__themes/                                  @vpicone
 /types/carbon__type/                                    @vpicone
@@ -955,7 +949,6 @@
 /types/colorguard/                                      @MysteryBlokHed
 /types/colormap/                                        @ruxpendp
 /types/colornames/                                      @blturner
-/types/colorthief/                                      @sillyangel
 /types/colresizable/                                    @gilleswaeber
 /types/columnify/                                       @garyking
 /types/com.wikitude.phonegap.wikitudeplugin/            @zbarbuto
@@ -1053,7 +1046,6 @@
 /types/conventional-changelog-writer/                   @JasonHK
 /types/conventional-commits-detector/                   @JamieMagee
 /types/conventional-commits-parser/                     @JasonHK
-/types/convert-array-to-csv/                            @Qiming-Liu
 /types/convert-excel-to-json/                           @UNIDY2002
 /types/convert-layout/                                  @xeningem
 /types/convert-source-map/                              @AndrewGaspar @mgroenhoff @TeamworkGuy2
@@ -1444,7 +1436,6 @@
 /types/dev-ip/                                          @mike-engel
 /types/devexpress-aspnetcore-bootstrap/                 @devexpress @skubarenko
 /types/devexpress-web/                                  @DevExpress
-/types/devicefarmer__stf-syrup/                         @irdkwmnsb
 /types/dexie-batch/                                     @ffflorian
 /types/df-visible/                                      @Litee
 /types/dhtmlxgantt/                                     @mkozhukh @chriscamicas
@@ -1572,8 +1563,6 @@
 /types/driftless/                                       @dandelany
 /types/dropbox-chooser/                                 @quas94
 /types/dropkickjs/                                      @VorobeY1326
-/types/dropzone/                                        @nvivo @outring @renuo @Hikariii @tedbcsgpro @PikachuEXE @arnederuwe @macklin-10x @falsyvalues
-/types/dropzone/v4/                                     @nvivo @outring @renuo @Hikariii
 /types/ds18b20/                                         @crycode-de
 /types/dts-generator/                                   @mtraynham
 /types/dtype/                                           @peterblazejewicz
@@ -1657,7 +1646,6 @@
 /types/elgamal/                                         @arbuztw
 /types/elizabot/                                        @elliottlawrence
 /types/elliemae__em-ssf-guest/                          @dex2dot0
-/types/ellipsize/                                       @natterstefan
 /types/elliptic/                                        @danwbyrne @Gilthoniel
 /types/elm/                                             @thSoft @renanpvaz @lishaduck
 /types/elo-rank/                                        @apavlinovic
@@ -1672,9 +1660,6 @@
 /types/ember/v2/                                        @gitKrystan @jamescdavis @wagenet
 /types/ember/v3/                                        @gitKrystan @jamescdavis @wagenet
 /types/ember-cli-fastboot/                              @hmajoros @gitKrystan @jamescdavis @wagenet
-/types/ember-data/                                      @runspired @gitKrystan @jamescdavis @wagenet
-/types/ember-data/v2/                                   @gitKrystan @jamescdavis @wagenet
-/types/ember-data/v3/                                   @gitKrystan @jamescdavis @wagenet
 /types/ember-data__adapter/                             @gitKrystan @jamescdavis @wagenet
 /types/ember-data__adapter/v3/                          @gitKrystan @jamescdavis @wagenet
 /types/ember-data__model/                               @gitKrystan @jamescdavis @wagenet
@@ -1803,7 +1788,6 @@
 /types/eslint-plugin-pii/                               @Simbiat
 /types/eslint-plugin-prettier/                          @ikatyang @JounQin
 /types/eslint-plugin-promise/                           @JoshuaKGoldberg
-/types/eslint-plugin-security/                          @rhysd @porada
 /types/eslint-plugin-tailwindcss/                       @eagerestwolf
 /types/eslint-plugin-xss/                               @Simbiat
 /types/eslint-utils/                                    @JoshuaKGoldberg
@@ -1960,7 +1944,7 @@
 /types/facebook-js-sdk/                                 @amritk @mahmoudzohdi @fluidsonic @bengry
 /types/facebook-locales/                                @CvX
 /types/facebook-nodejs-business-sdk/                    @aisel01 @rodinhatokay @liorf-wix
-/types/facebook-pixel/                                  @noctishsu @VictorHom @ninpeng
+/types/facebook-pixel/                                  @VictorHom @ninpeng
 /types/facepaint/                                       @DogPawHat @antonsamper @timswalling
 /types/factory-girl/                                    @stackbuilders @sestrella @elcuy @OlivierKamers @DMcNamara
 /types/factory-girl-objection-adapter/                  @mkwu
@@ -2086,6 +2070,7 @@
 /types/fleximap/                                        @DanielRose
 /types/flexslider/                                      @diullei @martin-badin
 /types/flickity/                                        @clmcgrath @wagich @aheber @PabloDiablo @rdennis
+/types/flickity/v2/                                     @clmcgrath @wagich @aheber @PabloDiablo @rdennis
 /types/flightplan/                                      @borislavjivkov
 /types/flipsnap/                                        @kubosho @gsino @mayuki
 /types/float-equal/                                     @dmurvihill
@@ -2815,11 +2800,10 @@
 /types/good-storage/                                    @wkl007
 /types/google-ads-scripts/                              @JJPell
 /types/google-adwords-scripts/                          @jafaircl
-/types/google-apps-script/                              @jpoehnelt @sqrrrl @PierrickVoulet @vinay-google
+/types/google-apps-script/                              @sqrrrl @PierrickVoulet @vinay-google
 /types/google-apps-script-oauth2/                       @dhayab @blacksmoke16
 /types/google-closure-compiler/                         @evmar @dmchurch
 /types/google-cloud__datastore/                         @beaulac @ogawa0071 @ThomasdenH
-/types/google-cloud__kms/                               @ben-tbotlabs @carboncollins
 /types/google-ddns/                                     @mickdekkers
 /types/google-earth/                                    @icholy
 /types/google-images/                                   @dolanmiu
@@ -2989,7 +2973,6 @@
 /types/gulp-strip-debug/                                @peterjuras
 /types/gulp-svg-sprite/                                 @tkqubo
 /types/gulp-svgmin/                                     @Aankhen
-/types/gulp-tar/                                        @cprecioso
 /types/gulp-task-listing/                               @joeskeen
 /types/gulp-template/                                   @pe8ter
 /types/gulp-terser/                                     @favna
@@ -3154,12 +3137,11 @@
 /types/html-tag/                                        @arnu515
 /types/html-to-docx/                                    @DefinitelyTyped
 /types/html-to-draftjs/                                 @1cheese
-/types/html-to-pdfmake/                                 @me @cwoebker
+/types/html-to-pdfmake/                                 @mzl-md @cwoebker
 /types/html-to-rtf/                                     @bricka
 /types/html-to-text/                                    @erykwarren @CarsonF @webstech
 /types/html-webpack-template/                           @bumbleblym
 /types/html2json/                                       @YEK-PLUS
-/types/html2pdf.js/                                     @Mutesa-Cedric
 /types/html4-id/                                        @peterblazejewicz
 /types/html5-history/                                   @akashishu777
 /types/html5-to-pdf/                                    @samalexander
@@ -3204,7 +3186,6 @@
 /types/hydra-box/                                       @tpluscode
 /types/hyggedyne__scrabbleify/                          @peterblazejewicz
 /types/hyper-aws4/                                      @bambutz
-/types/hyper-function-component/                        @terry-fei
 /types/hyperdeck-js-lib/                                @k-yle
 /types/hyperscript/                                     @spacejack @jmfirth
 /types/hypertext-application-language/                  @maks3w
@@ -3502,7 +3483,6 @@
 /types/jest-plugin-set/                                 @jonasheinrich
 /types/jest-sinon/                                      @seidelmartin
 /types/jest-specific-snapshot/                          @dawnmist
-/types/jest-when/                                       @aldentaylor @immanuel192 @gstamac @hipsterbrown @boginw
 /types/jexcel/                                          @arx-8
 /types/jexl/                                            @m-tomczyk
 /types/jfs/                                             @tlaziuk
@@ -3657,7 +3637,6 @@
 /types/js-captcha/                                      @pikachuexe
 /types/js-clipper/                                      @omni360
 /types/js-cookie/                                       @theodorejb @BendingBender @alepee @yutod @nreynis @peterblazejewicz
-/types/js-crc/                                          @and3k5
 /types/js-data-angular/                                 @reppners
 /types/js-fixtures/                                     @kazimanzurrashid
 /types/js-git/                                          @Bartvds
@@ -3682,7 +3661,6 @@
 /types/js-yaml/v3/                                      @Bartvds @sclausen @ExE-Boss
 /types/js.spec/                                         @mattbishop
 /types/jsan/                                            @Methuselah96
-/types/jsbarcode/                                       @domienbakker
 /types/jsbn/                                            @Evgenus
 /types/jsbox-app/                                       @Gandum2077
 /types/jsboxmuller/                                     @EthanRBrown
@@ -3890,8 +3868,6 @@
 /types/kavenegar/                                       @nimaebra
 /types/kbm-robot/                                       @usama8800
 /types/kcors/                                           @Xstoudi
-/types/kdbush/                                          @DenisCarriere @deminoth
-/types/kdbush/v1/                                       @DenisCarriere
 /types/kebabcase-keys/                                  @yutak23
 /types/keccak/                                          @odanado
 /types/keen-tracking/                                   @rui-ferreira @TudorTacal
@@ -3975,7 +3951,6 @@
 /types/koa-morgan/                                      @vesse
 /types/koa-mount/                                       @tlaziuk @polrk
 /types/koa-multer/                                      @benstevens48
-/types/koa-override/                                    @Ascor8522
 /types/koa-passport/                                    @horiuchi @tlaziuk @brendtumi
 /types/koa-pino-logger/                                 @khell @sourrust
 /types/koa-qs/                                          @RemyJeancolas
@@ -4607,7 +4582,7 @@
 /types/mapbox__tilebelt/                                @DenisCarriere
 /types/mapbox__whoots-js/                               @EvanHahn
 /types/mapboxgl-spiderifier/                            @bewithjonam @lancegliser
-/types/mapnik/                                          @ipv4sec @edgarjeremy
+/types/mapnik/                                          @ipv4sec
 /types/mapsjs/                                          @davismj
 /types/maptalks/                                        @yanyu510 @aheadweb
 /types/mariasql/                                        @bennett000
@@ -4952,7 +4927,7 @@
 /types/natural-sort/                                    @a-morales @fluggo
 /types/naughty-words/                                   @bendingbender
 /types/naver-whale/                                     @tbvjaos510
-/types/navermaps/                                       @ckboyjiy @DongKyuuuu @fclemonschool @suhwancha @hig4342 @kkokkojeong @gseok
+/types/navermaps/                                       @ckboyjiy @DongKyuuuu @fclemonschool @hig4342 @kkokkojeong @gseok
 /types/navigator-languages-parser/                      @mlc
 /types/nbayes/                                          @BendingBender
 /types/ncalayer-js-client/                              @kennyromanov
@@ -5066,7 +5041,6 @@
 /types/node-easy-cert/                                  @SomaticIT
 /types/node-expat/                                      @winston01
 /types/node-fetch/                                      @torstenwerner @nikcorg @vinaybedre @kyranet @AndrewLeedham @JasonLi914 @southpolesteve @ExE-Boss @alexandrusavin @OmgImAlexis @kbkk @glasser
-/types/node-fetch-cache/                                @fujikky
 /types/node-fibers/                                     @caryhaynie
 /types/node-forge/                                      @westy92 @flynetworks @a-k-g @rafal2228 @beenotung @joeflateau @timhwang21 @andersk @saschazar21 @rogierschouten @aseevia @wiktor-k @frangello @avezov @j-fuentes @darkade @BendingBender
 /types/node-gcm/                                        @horiuchi @yousky
@@ -5092,7 +5066,6 @@
 /types/node-loggly-bulk/                                @akazakou
 /types/node-media-server/                               @Tseberechts @princefishthrower
 /types/node-memwatch/                                   @Kroisse
-/types/node-microphone/                                 @Maanex
 /types/node-mongodb-fixtures/                           @shian15810
 /types/node-mysql-wrapper/                              @kataras
 /types/node-netstat/                                    @nickglazer
@@ -5138,7 +5111,6 @@
 /types/node-steam-openid/                               @joshuajeschek
 /types/node-summary/                                    @manuzcheruz
 /types/node-targz/                                      @junlarsen
-/types/node-telegram-bot-api/                           @ammuench @agadar @Dabolus @XC-Zhang @adityathebe @XieJiSS @konstantin24121
 /types/node-tlv/                                        @David-Tennant
 /types/node-turn/                                       @garzj
 /types/node-unifi/                                      @hkleungai
@@ -5331,7 +5303,6 @@
 /types/open-wc__webpack-import-meta-loader/             @peterblazejewicz
 /types/openapi-sampler/                                 @marcelltoth
 /types/openapi-to-postmanv2/                            @detachhead
-/types/opencc-js/                                       @g-plane
 /types/opener/                                          @tikurahul
 /types/openfin/                                         @chrisbarker @rdepena @whyn07m3 @licui3936 @tomer-openfin
 /types/openfin/v50/                                     @chrisbarker @rdepena @whyn07m3 @licui3936 @tomer-openfin
@@ -6379,7 +6350,6 @@
 /types/react-native-web/                                @fabioh8010 @blazejkustra
 /types/react-native-wheel-pick/                         @seongjoojin
 /types/react-native-wol/                                @KeanaDelmotte
-/types/react-native-zeroconf/                           @mattapet
 /types/react-native-zss-rich-text-editor/               @naveen-ithappu
 /types/react-native__assets/                            @ZihanChen-MSFT
 /types/react-native__assets-registry/                   @YevheniiKotyrlo
@@ -6970,7 +6940,6 @@
 /types/script-ext-html-webpack-plugin/                  @davecardwell
 /types/scriptable-ios/                                  @schl3ck @FuJuntao @FifiTheBulldog
 /types/scriptjs/                                        @ssttevee
-/types/scrivito/                                        @eric-the-viking
 /types/scroll/                                          @romic
 /types/scroll-into-view/                                @zivni @Thibaut-Fatus @goodCycle
 /types/scroll-lock/                                     @peterblazejewicz
@@ -7362,7 +7331,6 @@
 /types/square-connect/                                  @ddimitrioglo @mootrichard
 /types/squirejs/                                        @bradleyayers
 /types/srt-to-vtt/                                      @remcohaszing
-/types/srtparsejs/                                      @Qiming-Liu
 /types/ssb-keys/                                        @mjwwit
 /types/ssdeep/                                          @atd-schubert
 /types/ssdeep.js/                                       @JPBM135
@@ -7738,7 +7706,7 @@
 /types/tinycon/                                         @peterblazejewicz
 /types/tinycopy/                                        @vvatanabe
 /types/tippy.js/                                        @DonaldDuck313
-/types/titanium/                                        @tidev @janvennemann
+/types/titanium/                                        @tidev @janvennemann @cb1kenobi @ewanharris @m1ga
 /types/titlecase/                                       @MasterOdin
 /types/tizen-accessory/                                 @egorshulga
 /types/tizen-common-web/                                @SejoongDeJang @capscrom @pwsses @darangkim @prozanne @egorshulga
@@ -7825,7 +7793,6 @@
 /types/trust__keyto/                                    @BendingBender
 /types/trusted-types/                                   @vrana @engelsdamien @siegrift @bjarkler @eps1lon
 /types/try-catch/                                       @coderaiser
-/types/try-to-catch/                                    @coderaiser
 /types/tryer/                                           @bengry
 /types/tryghost__admin-api/                             @josejj10
 /types/tryghost__content-api/                           @knguyen0125 @antonve @maveric1977
@@ -8057,7 +8024,6 @@
 /types/vector2js/                                       @Leo-Nicolle
 /types/vegas/                                           @peterblazejewicz
 /types/venn/                                            @marcwjj
-/types/verovio/                                         @bbloomf
 /types/verror/                                          @max4t
 /types/vertx3-eventbus-client/                          @oddeirik
 /types/vertx__eventbus-bridge-client.js/                @Phong6698
@@ -8348,7 +8314,6 @@
 /types/wordfilter/                                      @mlc
 /types/wordpress-hash-node/                             @glennreyes
 /types/wordpress__admin/                                @oblakstudio
-/types/wordpress__block-editor/                         @dsifford @sirreal @dmsnell @joshualip-plaudit
 /types/wordpress__block-library/                        @dsifford
 /types/wordpress__block-serialization-spec-parser/      @dsifford
 /types/wordpress__customize-browser/                    @marekdedic
