@@ -1888,6 +1888,13 @@ const claims = new provider.Claims(
 claims.scope("openid").result().then(JSON.stringify);
 
 provider.ReplayDetection.unique("issuer", "jti", Date.now()).then(Boolean);
+// $ExpectType Adapter
+provider.Client.adapter;
+provider.Client.adapter.upsert("temp-client", {
+    client_id: "temp-client",
+    client_secret: "test-secret",
+    redirect_uris: ["https://client.example.com/cb"],
+});
 const errorCause = new Error("validation failed");
 const errorOptions: oidc.errors.OIDCProviderErrorOptions = {
     cause: errorCause,
