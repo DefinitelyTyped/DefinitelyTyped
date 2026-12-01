@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Datum } from ".";
+import { Datum } from "./index.js";
 
-import LatLonEllipsoidal, { Dms } from "./latlon-ellipsoidal-datum";
+import LatLonEllipsoidal, { Dms } from "./latlon-ellipsoidal-datum.js";
 
 declare class OsGridRef {
     easting: number;
@@ -17,6 +17,7 @@ declare class OsGridRef {
 
 declare class LatLon_OsGridRef extends LatLonEllipsoidal {
     toOsGrid(): OsGridRef;
+    convertDatum(toDatum: Datum): LatLon_OsGridRef;
 }
 
 export { Dms, LatLon_OsGridRef as LatLon, OsGridRef as default };

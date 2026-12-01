@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Datum, Datums, Dp, Ellipsoid, Ellipsoids } from ".";
-import Dms from "./dms";
-import Vector3d from "./vector3d";
+import Dms from "./dms.js";
+import { Datum, Datums, Dp, Ellipsoid, Ellipsoids } from "./index.js";
+import Vector3d from "./vector3d.js";
 
 declare class LatLonEllipsoidal {
     _lat: number;
