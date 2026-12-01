@@ -909,28 +909,130 @@ function testClassroom() {
     // $ExpectType Classroom
     const classroom = Classroom;
 
+    // $ExpectType AddOnAttachment
+    const newAddOnAttachment = classroom.newAddOnAttachment();
+    // $ExpectType AddOnAttachmentStudentSubmission
+    const newAddOnAttachmentStudentSubmission = classroom.newAddOnAttachmentStudentSubmission();
+    // $ExpectType Announcement
+    const newAnnouncement = classroom.newAnnouncement();
+    // $ExpectType Assignment
+    const newAssignment = classroom.newAssignment();
+    // $ExpectType AssignmentSubmission
+    const newAssignmentSubmission = classroom.newAssignmentSubmission();
+    // $ExpectType Attachment
+    const newAttachment = classroom.newAttachment();
+    // $ExpectType CloudPubsubTopic
+    const newCloudPubsubTopic = classroom.newCloudPubsubTopic();
+    // $ExpectType CopyHistory
+    const newCopyHistory = classroom.newCopyHistory();
     // $ExpectType Course
     const newCourse = classroom.newCourse();
     // $ExpectType CourseAlias
     const newCourseAlias = classroom.newCourseAlias();
-    // $ExpectType Announcement
-    const newAnnouncement = classroom.newAnnouncement();
+    // $ExpectType CourseMaterial
+    const newCourseMaterial = classroom.newCourseMaterial();
+    // $ExpectType CourseMaterialSet
+    const newCourseMaterialSet = classroom.newCourseMaterialSet();
+    // $ExpectType CourseRosterChangesInfo
+    const newCourseRosterChangesInfo = classroom.newCourseRosterChangesInfo();
     // $ExpectType CourseWork
     const newCourseWork = classroom.newCourseWork();
+    // $ExpectType CourseWorkChangesInfo
+    const newCourseWorkChangesInfo = classroom.newCourseWorkChangesInfo();
     // $ExpectType CourseWorkMaterial
     const newCourseWorkMaterial = classroom.newCourseWorkMaterial();
-    // $ExpectType Student
-    const newStudent = classroom.newStudent();
-    // $ExpectType Teacher
-    const newTeacher = classroom.newTeacher();
-    // $ExpectType Topic
-    const newTopic = classroom.newTopic();
-    // $ExpectType Invitation
-    const newInvitation = classroom.newInvitation();
+    // $ExpectType Criterion
+    const newCriterion = classroom.newCriterion();
+    // $ExpectType Date
+    const newDate = classroom.newDate();
+    // $ExpectType DriveFile
+    const newDriveFile = classroom.newDriveFile();
+    // $ExpectType DriveFolder
+    const newDriveFolder = classroom.newDriveFolder();
+    // $ExpectType EmbedUri
+    const newEmbedUri = classroom.newEmbedUri();
+    // $ExpectType Feed
+    const newFeed = classroom.newFeed();
+    // $ExpectType Form
+    const newForm = classroom.newForm();
+    // $ExpectType GeminiGem
+    const newGeminiGem = classroom.newGeminiGem();
+    // $ExpectType GlobalPermission
+    const newGlobalPermission = classroom.newGlobalPermission();
+    // $ExpectType GradeCategory
+    const newGradeCategory = classroom.newGradeCategory();
+    // $ExpectType GradeHistory
+    const newGradeHistory = classroom.newGradeHistory();
+    // $ExpectType GradebookSettings
+    const newGradebookSettings = classroom.newGradebookSettings();
+    // $ExpectType GradingPeriod
+    const newGradingPeriod = classroom.newGradingPeriod();
+    // $ExpectType GradingPeriodSettings
+    const newGradingPeriodSettings = classroom.newGradingPeriodSettings();
     // $ExpectType GuardianInvitation
     const newGuardianInvitation = classroom.newGuardianInvitation();
+    // $ExpectType IndividualStudentsOptions
+    const newIndividualStudentsOptions = classroom.newIndividualStudentsOptions();
+    // $ExpectType Invitation
+    const newInvitation = classroom.newInvitation();
+    // $ExpectType Level
+    const newLevel = classroom.newLevel();
+    // $ExpectType Link
+    const newLink = classroom.newLink();
+    // $ExpectType Material
+    const newMaterial = classroom.newMaterial();
+    // $ExpectType ModifyAnnouncementAssigneesRequest
+    const newModifyAnnouncementAssigneesRequest = classroom.newModifyAnnouncementAssigneesRequest();
+    // $ExpectType ModifyAttachmentsRequest
+    const newModifyAttachmentsRequest = classroom.newModifyAttachmentsRequest();
+    // $ExpectType ModifyCourseWorkAssigneesRequest
+    const newModifyCourseWorkAssigneesRequest = classroom.newModifyCourseWorkAssigneesRequest();
+    // $ExpectType ModifyIndividualStudentsOptions
+    const newModifyIndividualStudentsOptions = classroom.newModifyIndividualStudentsOptions();
+    // $ExpectType MultipleChoiceQuestion
+    const newMultipleChoiceQuestion = classroom.newMultipleChoiceQuestion();
+    // $ExpectType MultipleChoiceSubmission
+    const newMultipleChoiceSubmission = classroom.newMultipleChoiceSubmission();
+    // $ExpectType Name
+    const newName = classroom.newName();
+    // $ExpectType NotebookLmNotebook
+    const newNotebookLmNotebook = classroom.newNotebookLmNotebook();
+    // $ExpectType ReclaimStudentSubmissionRequest
+    const newReclaimStudentSubmissionRequest = classroom.newReclaimStudentSubmissionRequest();
+    // $ExpectType Registration
+    const newRegistration = classroom.newRegistration();
+    // $ExpectType ReturnStudentSubmissionRequest
+    const newReturnStudentSubmissionRequest = classroom.newReturnStudentSubmissionRequest();
+    // $ExpectType Rubric
+    const newRubric = classroom.newRubric();
+    // $ExpectType SharedDriveFile
+    const newSharedDriveFile = classroom.newSharedDriveFile();
+    // $ExpectType ShortAnswerSubmission
+    const newShortAnswerSubmission = classroom.newShortAnswerSubmission();
+    // $ExpectType StateHistory
+    const newStateHistory = classroom.newStateHistory();
+    // $ExpectType Student
+    const newStudent = classroom.newStudent();
+    // $ExpectType StudentGroup
+    const newStudentGroup = classroom.newStudentGroup();
+    // $ExpectType StudentGroupMember
+    const newStudentGroupMember = classroom.newStudentGroupMember();
     // $ExpectType StudentSubmission
     const newStudentSubmission = classroom.newStudentSubmission();
+    // $ExpectType SubmissionHistory
+    const newSubmissionHistory = classroom.newSubmissionHistory();
+    // $ExpectType Teacher
+    const newTeacher = classroom.newTeacher();
+    // $ExpectType TimeOfDay
+    const newTimeOfDay = classroom.newTimeOfDay();
+    // $ExpectType Topic
+    const newTopic = classroom.newTopic();
+    // $ExpectType TurnInStudentSubmissionRequest
+    const newTurnInStudentSubmissionRequest = classroom.newTurnInStudentSubmissionRequest();
+    // $ExpectType UserProfile
+    const newUserProfile = classroom.newUserProfile();
+    // $ExpectType YouTubeVideo
+    const newYouTubeVideo = classroom.newYouTubeVideo();
 
     const course: GoogleAppsScript.Classroom.Schema.Course = {
         alternateLink: "https://classroom.google.com/c/course-id",
@@ -1000,10 +1102,30 @@ function testClassroom() {
     const patchCourse = courses.patch({ name: "Renamed" }, "course-id");
     // $ExpectType Course
     const patchCourseWithArgs = courses.patch({ name: "Renamed" }, "course-id", { updateMask: "name" });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeCourse = courses.remove("course-id");
     // $ExpectType Course
     const updateCourse = courses.update(course, "course-id");
+    // $ExpectType GradingPeriodSettings
+    const getGradingPeriodSettings = courses.getGradingPeriodSettings("course-id");
+    // $ExpectType GradingPeriodSettings
+    const updateGradingPeriodSettings = courses.updateGradingPeriodSettings({
+        applyToExistingCoursework: true,
+        gradingPeriods: [{
+            endDate: { day: 31, month: 12, year: 2024 },
+            id: "grading-period-id",
+            startDate: { day: 1, month: 1, year: 2024 },
+            title: "Fall",
+        }],
+    }, "course-id");
+    // $ExpectType GradingPeriodSettings
+    const updateGradingPeriodSettingsWithArgs = courses.updateGradingPeriodSettings(
+        {
+            applyToExistingCoursework: false,
+        },
+        "course-id",
+        { updateMask: "applyToExistingCoursework" },
+    );
 
     // $ExpectType AliasesCollection
     const aliases = courses.Aliases;
@@ -1013,7 +1135,7 @@ function testClassroom() {
     const listAliases = aliases.list("course-id");
     // $ExpectType ListCourseAliasesResponse
     const listAliasesWithArgs = aliases.list("course-id", { pageSize: 100, pageToken: "page-token" });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeAlias = aliases.remove("course-id", "d:test-alias");
 
     // $ExpectType AnnouncementsCollection
@@ -1046,8 +1168,44 @@ function testClassroom() {
     const patchAnnouncementWithArgs = announcements.patch({ text: "Updated" }, "course-id", "announcement-id", {
         updateMask: "text",
     });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeAnnouncement = announcements.remove("course-id", "announcement-id");
+    // $ExpectType AddOnContext
+    const getAnnouncementAddOnContext = announcements.getAddOnContext("course-id", "item-id", {
+        addOnToken: "token",
+        attachmentId: "attachment-id",
+        postId: "post-id",
+    });
+    // $ExpectType AddOnAttachmentsCollection
+    const announcementAddOnAttachments = announcements.AddOnAttachments;
+    // $ExpectType AddOnAttachment
+    const createAnnouncementAddOnAttachment = announcementAddOnAttachments.create(
+        {
+            title: "Attachment",
+            itemId: "item-id",
+        },
+        "course-id",
+        "item-id",
+    );
+    // $ExpectType AddOnAttachment
+    const getAnnouncementAddOnAttachment = announcementAddOnAttachments.get("course-id", "item-id", "attachment-id");
+    // $ExpectType ListAddOnAttachmentsResponse
+    const listAnnouncementAddOnAttachments = announcementAddOnAttachments.list("course-id", "item-id");
+    // $ExpectType AddOnAttachment
+    const patchAnnouncementAddOnAttachment = announcementAddOnAttachments.patch(
+        {
+            title: "Updated",
+        },
+        "course-id",
+        "item-id",
+        "attachment-id",
+    );
+    // $ExpectType Empty
+    const removeAnnouncementAddOnAttachment = announcementAddOnAttachments.remove(
+        "course-id",
+        "item-id",
+        "attachment-id",
+    );
 
     // $ExpectType CourseWorkCollection
     const courseWorkCollection = courses.CourseWork;
@@ -1079,8 +1237,58 @@ function testClassroom() {
     const patchCourseWorkWithArgs = courseWorkCollection.patch({ title: "Updated" }, "course-id", "course-work-id", {
         updateMask: "title",
     });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeCourseWork = courseWorkCollection.remove("course-id", "course-work-id");
+    // $ExpectType AddOnContext
+    const getCourseWorkAddOnContext = courseWorkCollection.getAddOnContext("course-id", "course-work-id");
+    // $ExpectType Rubric
+    const updateCourseWorkRubric = courseWorkCollection.updateRubric(
+        {
+            courseId: "course-id",
+            courseWorkId: "course-work-id",
+            criteria: [{
+                description: "Criterion",
+                id: "criterion-id",
+                levels: [{ description: "Excellent", id: "level-id", points: 10, title: "Excellent" }],
+                title: "Quality",
+            }],
+        },
+        "course-id",
+        "course-work-id",
+    );
+    // $ExpectType RubricsCollection
+    const rubrics = courseWorkCollection.Rubrics;
+    // $ExpectType Rubric
+    const createRubric = rubrics.create(
+        {
+            courseId: "course-id",
+            courseWorkId: "course-work-id",
+            criteria: [],
+        },
+        "course-id",
+        "course-work-id",
+    );
+    // $ExpectType Rubric
+    const getRubric = rubrics.get("course-id", "course-work-id", "rubric-id");
+    // $ExpectType ListRubricsResponse
+    const listRubrics = rubrics.list("course-id", "course-work-id");
+    // $ExpectType ListRubricsResponse
+    const listRubricsWithArgs = rubrics.list("course-id", "course-work-id", {
+        pageSize: 100,
+        pageToken: "page-token",
+    });
+    // $ExpectType Rubric
+    const patchRubric = rubrics.patch({ criteria: [] }, "course-id", "course-work-id", "rubric-id");
+    // $ExpectType Rubric
+    const patchRubricWithArgs = rubrics.patch(
+        { criteria: [] },
+        "course-id",
+        "course-work-id",
+        "rubric-id",
+        { updateMask: "criteria" },
+    );
+    // $ExpectType Empty
+    const removeRubric = rubrics.remove("course-id", "course-work-id", "rubric-id");
 
     // $ExpectType StudentSubmissionsCollection
     const studentSubmissions = courseWorkCollection.StudentSubmissions!;
@@ -1090,10 +1298,11 @@ function testClassroom() {
     const listStudentSubmissions = studentSubmissions.list("course-id", "course-work-id");
     // $ExpectType ListStudentSubmissionsResponse
     const listStudentSubmissionsWithArgs = studentSubmissions.list("course-id", "course-work-id", {
-        late: "LATE",
+        late: "LATE_ONLY",
         pageSize: 100,
         pageToken: "page-token",
         states: ["TURNED_IN"],
+        userId: "student@example.com",
     });
     // $ExpectType StudentSubmission
     const modifySubmissionAttachments = studentSubmissions.modifyAttachments(
@@ -1119,12 +1328,12 @@ function testClassroom() {
         "submission-id",
         { updateMask: "assignedGrade" },
     );
-    // $ExpectType void
-    const reclaimStudentSubmission = studentSubmissions.reclaim("course-id", "course-work-id", "submission-id");
-    // $ExpectType void
-    const returnStudentSubmission = studentSubmissions.return("course-id", "course-work-id", "submission-id");
-    // $ExpectType void
-    const turnInStudentSubmission = studentSubmissions.turnIn("course-id", "course-work-id", "submission-id");
+    // $ExpectType Empty
+    const reclaimStudentSubmission = studentSubmissions.reclaim({}, "course-id", "course-work-id", "submission-id");
+    // $ExpectType Empty
+    const returnStudentSubmission = studentSubmissions.return({}, "course-id", "course-work-id", "submission-id");
+    // $ExpectType Empty
+    const turnInStudentSubmission = studentSubmissions.turnIn({}, "course-id", "course-work-id", "submission-id");
 
     // $ExpectType CourseWorkMaterialsCollection
     const courseWorkMaterials = courses.CourseWorkMaterials;
@@ -1137,6 +1346,8 @@ function testClassroom() {
     // $ExpectType ListCourseWorkMaterialResponse
     const listCourseWorkMaterialsWithArgs = courseWorkMaterials.list("course-id", {
         courseWorkMaterialStates: ["PUBLISHED"],
+        materialDriveId: "drive-id",
+        materialLink: "https://example.com",
         orderBy: "updateTime desc",
         pageSize: 100,
         pageToken: "page-token",
@@ -1154,8 +1365,13 @@ function testClassroom() {
         "course-work-material-id",
         { updateMask: "title" },
     );
-    // $ExpectType void
+    // $ExpectType Empty
     const removeCourseWorkMaterial = courseWorkMaterials.remove("course-id", "course-work-material-id");
+    // $ExpectType AddOnContext
+    const getCourseWorkMaterialAddOnContext = courseWorkMaterials.getAddOnContext(
+        "course-id",
+        "course-work-material-id",
+    );
 
     // $ExpectType StudentsCollection
     const students = courses.Students;
@@ -1169,7 +1385,7 @@ function testClassroom() {
     const listStudents = students.list("course-id");
     // $ExpectType ListStudentsResponse
     const listStudentsWithArgs = students.list("course-id", { pageSize: 100, pageToken: "page-token" });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeStudent = students.remove("course-id", "student@example.com");
 
     // $ExpectType TeachersCollection
@@ -1182,7 +1398,7 @@ function testClassroom() {
     const listTeachers = teachers.list("course-id");
     // $ExpectType ListTeachersResponse
     const listTeachersWithArgs = teachers.list("course-id", { pageSize: 100, pageToken: "page-token" });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeTeacher = teachers.remove("course-id", "teacher@example.com");
 
     // $ExpectType TopicsCollection
@@ -1199,12 +1415,12 @@ function testClassroom() {
     const patchTopic = topics.patch({ name: "Updated" }, "course-id", "topic-id");
     // $ExpectType Topic
     const patchTopicWithArgs = topics.patch({ name: "Updated" }, "course-id", "topic-id", { updateMask: "name" });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeTopic = topics.remove("course-id", "topic-id");
 
     // $ExpectType InvitationsCollection
     const invitations = classroom.Invitations;
-    // $ExpectType void
+    // $ExpectType Empty
     const acceptInvitation = invitations.accept("invitation-id");
     // $ExpectType Invitation
     const createInvitation = invitations.create({
@@ -1224,7 +1440,7 @@ function testClassroom() {
         pageToken: "page-token",
         userId: "student@example.com",
     });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeInvitation = invitations.remove("invitation-id");
 
     // $ExpectType RegistrationsCollection
@@ -1234,7 +1450,7 @@ function testClassroom() {
         cloudPubsubTopic: { topicName: "projects/project/topics/classroom" },
         feed: { feedType: "COURSE_ROSTER_CHANGES", courseRosterChangesInfo: { courseId: "course-id" } },
     });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeRegistration = registrations.remove("registration-id");
 
     // $ExpectType UserProfilesCollection
@@ -1257,7 +1473,8 @@ function testClassroom() {
     const listGuardianInvitationsWithArgs = guardianInvitations.list("student@example.com", {
         pageSize: 100,
         pageToken: "page-token",
-        state: "PENDING",
+        invitedEmailAddress: "guardian@example.com",
+        states: ["PENDING"],
     });
     // $ExpectType GuardianInvitation
     const patchGuardianInvitation = guardianInvitations.patch(
@@ -1285,7 +1502,7 @@ function testClassroom() {
         pageSize: 100,
         pageToken: "page-token",
     });
-    // $ExpectType void
+    // $ExpectType Empty
     const removeGuardian = guardians.remove("student@example.com", "guardian-id");
 }
 
