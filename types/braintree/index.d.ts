@@ -187,8 +187,20 @@ declare namespace braintree {
         webhookTesting: WebhookTestingGateway;
     }
 
-    interface ValidatedResponse<T> {
-        success: boolean;
+    type ValidatedResponse<T> = SuccessfulResponse<T> | ErrorResponse<T>;
+
+    interface ErrorResponse<T> {
+        success: false;
+        errors: ValidationErrorsCollection;
+        message: string;
+        params: Record<string, any>;
+        verification?: CreditCardVerification | undefined;
+        /** Set when Braintree created a transaction (e.g. a processor decline), absent otherwise (e.g. an invalid nonce). */
+        transaction?: (T extends Transaction ? Transaction : never) | undefined;
+    }
+
+    interface SuccessfulResponse<T> {
+        success: true;
         errors: ValidationErrorsCollection;
         message: string;
         params: Record<string, any>;
