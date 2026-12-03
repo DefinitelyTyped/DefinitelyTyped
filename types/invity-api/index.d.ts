@@ -548,7 +548,7 @@ export interface ExchangeTradeQuoteRequest {
 }
 
 /** 'fast' settles in seconds for a protocol fee, 'standard' waits for source chain finality with no protocol fee */
-export type ExchangeBridgeSpeed = 'standard' | 'fast';
+export type ExchangeBridgeSpeed = "standard" | "fast";
 
 export interface ExchangeBridgeSpeedOption {
     speed: ExchangeBridgeSpeed;
