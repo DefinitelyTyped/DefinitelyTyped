@@ -5,7 +5,7 @@ declare module "hammerjs" {
 }
 
 interface HammerStatic {
-    new(element: HTMLElement | SVGElement, options?: HammerOptions): HammerManager;
+    new(element: EventTarget, options?: HammerOptions): HammerManager;
 
     defaults: HammerDefaults;
 
@@ -52,11 +52,12 @@ interface HammerStatic {
     Rotate: RotateRecognizerStatic;
     Press: PressRecognizerStatic;
 
-    on(target: EventTarget, types: string, handler: Function): void;
-    off(target: EventTarget, types: string, handler: Function): void;
+    on(target: EventTarget, types: string, handler: Function, options?: boolean | AddEventListenerOptions): void;
+    off(target: EventTarget, types: string, handler: Function, options?: boolean | EventListenerOptions): void;
     each(obj: any, iterator: Function, context: any): void;
     merge(dest: any, src: any): any;
     extend(dest: any, src: any, merge: boolean): any;
+    assign(target: any, ...sources: any[]): any;
     inherit(child: Function, base: Function, properties: any): any;
     bindFn(fn: Function, context: any): Function;
     prefixed(obj: any, property: string): string;
@@ -71,6 +72,7 @@ type RecognizerTuple =
 interface HammerDefaults extends HammerOptions {
     domEvents: boolean;
     enable: boolean;
+    pointerTypes: string[] | null;
     preset: RecognizerTuple[];
     touchAction: string;
     cssProps: CssProps;
@@ -89,15 +91,16 @@ interface CssProps {
 }
 
 interface HammerOptions {
-    cssProps?: CssProps | undefined;
+    cssProps?: Partial<CssProps> | false | undefined;
     domEvents?: boolean | undefined;
     enable?: boolean | ((manager: HammerManager) => boolean) | undefined;
+    pointerTypes?: string[] | null | undefined;
     preset?: RecognizerTuple[] | undefined;
     touchAction?: string | undefined;
-    recognizers?: RecognizerTuple[] | undefined;
+    recognizers?: RecognizerTuple[] | false | undefined;
 
     inputClass?: HammerInput | undefined;
-    inputTarget?: EventTarget | undefined;
+    inputTarget?: EventTarget | null | undefined;
 }
 
 interface HammerManagerConstructor {
@@ -110,20 +113,18 @@ interface HammerListener {
 
 interface HammerManager {
     add(recogniser: Recognizer): Recognizer;
-    add(recogniser: Recognizer): HammerManager;
-    add(recogniser: Recognizer[]): Recognizer;
     add(recogniser: Recognizer[]): HammerManager;
     destroy(): void;
     emit(event: string, data: any): void;
     get(recogniser: Recognizer): Recognizer;
     get(recogniser: string): Recognizer;
-    off(events: string, handler?: HammerListener): void;
-    on(events: string, handler: HammerListener): void;
+    off(events: string, handler?: HammerListener): HammerManager;
+    on(events: string, handler: HammerListener): HammerManager;
     recognize(inputData: any): void;
     remove(recogniser: Recognizer): HammerManager;
     remove(recogniser: string): HammerManager;
     set(options: HammerOptions): HammerManager;
-    stop(force: boolean): void;
+    stop(force?: boolean): void;
 }
 
 declare class HammerInput {
@@ -132,6 +133,7 @@ declare class HammerInput {
     destroy(): void;
     handler(): void;
     init(): void;
+    reset(): void;
 
     /** Name of the event. Like panstart. */
     type: string;
@@ -247,6 +249,7 @@ interface RecognizerOptions {
     enable?: boolean | ((recognizer: Recognizer, inputData: HammerInput) => boolean) | undefined;
     event?: string | undefined;
     interval?: number | undefined;
+    maxVelocity?: number | undefined;
     pointers?: number | undefined;
     posThreshold?: number | undefined;
     taps?: number | undefined;
@@ -333,6 +336,7 @@ declare class TouchAction {
     constructor(manager: HammerManager, value: string);
 
     compute(): string;
+    destroy(): void;
     preventDefaults(input: HammerInput): void;
     preventSrc(srcEvent: any): void;
     set(value: string): void;
