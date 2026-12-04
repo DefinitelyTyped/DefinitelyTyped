@@ -1,8 +1,7 @@
-import { AgentOptions as SAgentOptions } from "superagent";
-import methods = require("methods");
 import { IncomingMessage, RequestListener, ServerResponse } from "http";
 import { Http2ServerRequest, Http2ServerResponse } from "http2";
 import { Server } from "net";
+import { AgentOptions as SAgentOptions } from "superagent";
 
 export type App =
     | Server
@@ -14,4 +13,40 @@ export interface AgentOptions extends SAgentOptions {
     http2?: boolean;
 }
 
-export type AllMethods = typeof methods[number] | "del";
+export type AllMethods = LowercaseHttpMethod | Uppercase<LowercaseHttpMethod> | "del";
+
+export type LowercaseHttpMethod =
+    | "acl"
+    | "bind"
+    | "checkout"
+    | "connect"
+    | "copy"
+    | "delete"
+    | "get"
+    | "head"
+    | "link"
+    | "lock"
+    | "m-search"
+    | "merge"
+    | "mkactivity"
+    | "mkcalendar"
+    | "mkcol"
+    | "move"
+    | "notify"
+    | "options"
+    | "patch"
+    | "post"
+    | "propfind"
+    | "proppatch"
+    | "purge"
+    | "put"
+    | "rebind"
+    | "report"
+    | "search"
+    | "source"
+    | "subscribe"
+    | "trace"
+    | "unbind"
+    | "unlink"
+    | "unlock"
+    | "unsubscribe";

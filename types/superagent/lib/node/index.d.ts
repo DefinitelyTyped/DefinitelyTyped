@@ -6,9 +6,8 @@ import * as http2 from "http2";
 import * as https from "https";
 import { LookupFunction } from "net";
 import { Stream } from "stream";
-import { AgentOptions as SAgentOptions, CBHandler, URLType } from "../../types";
+import { AgentOptions as SAgentOptions, CBHandler, HttpMethodName, URLType } from "../../types";
 import { Request as Http2Request } from "./http2wrapper";
-import methods = require("methods");
 
 import SAgent = require("./agent");
 import RequestBase = require("../request-base");
@@ -23,7 +22,7 @@ type HttpMethod<Req extends request.Request> =
     | ((url: URLType, data?: string | Record<string, any>, callback?: CBHandler) => Req);
 
 type RequestMethods<Req extends request.Request> = {
-    [key in (typeof methods[number]) | "del"]: HttpMethod<Req>;
+    [key in HttpMethodName | "del"]: HttpMethod<Req>;
 };
 
 declare class SARequest extends Stream implements RequestBase {

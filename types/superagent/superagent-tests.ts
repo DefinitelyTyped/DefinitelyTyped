@@ -385,3 +385,10 @@ request.post("/").send("generic");
 request.post("/").send<string>("generic");
 request.post("/").send({ a: true, b: 42 });
 request.post("/").send<RequestBody>({ a: true, b: 42 });
+
+// HTTP method names, including the non-standard ones from the `methods` list
+request["m-search"]("/search");
+request.del("/resource");
+request.agent().unsubscribe("/feed");
+// @ts-expect-error
+request.fetch("/not-a-method");

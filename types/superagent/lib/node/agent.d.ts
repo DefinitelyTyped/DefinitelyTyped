@@ -1,15 +1,14 @@
 import { CookieJar } from "cookiejar";
-import methods = require("methods");
 import AgentBase = require("../agent-base");
 import request = require("../..");
-import { AgentOptions, CBHandler } from "../../types";
+import { AgentOptions, CBHandler, HttpMethodName } from "../../types";
 
 type Request = InstanceType<typeof request.Request>;
 
 type HttpMethod = (url: string, callback?: CBHandler) => Request;
 
 type AgentMethods = {
-    [key in typeof methods[number]]: HttpMethod;
+    [key in HttpMethodName]: HttpMethod;
 };
 
 declare class Agent<Req extends Request = Request> extends AgentBase implements AgentMethods {

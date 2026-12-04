@@ -3,6 +3,7 @@
 import supertest = require("supertest");
 import express = require("express");
 import "./supertest-cookie-tests";
+import type { AllMethods } from "supertest/types";
 
 import { Server as HttpServer } from "http";
 import type { Http2SecureServer, Http2Server, Http2ServerRequest, Http2ServerResponse } from "http2";
@@ -111,3 +112,10 @@ request.get("/")
     .expect<ResponseBody>({ a: true, b: 42 })
     .expect(200, { a: true, b: 42 })
     .expect<ResponseBody>(200, { a: true, b: 42 });
+
+// `AllMethods` covers lower- and upper-case method names plus `del`
+const upperMethod: AllMethods = "M-SEARCH";
+const delMethod: AllMethods = "del";
+// @ts-expect-error
+const notAMethod: AllMethods = "fetch";
+request[upperMethod.toLowerCase() as "m-search"]("/");

@@ -6,7 +6,6 @@
         "https://github.com/visionmedia/supertest"
     ],
     "dependencies": {
-        "@types/methods": "^1.1.4",
         "@types/superagent": "^8.1.0"
     },
     "devDependencies": {
