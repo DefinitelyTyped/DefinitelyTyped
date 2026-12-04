@@ -98,6 +98,21 @@ Module.register<TestConfig>("test2", {
     },
 });
 
+interface TestModule {
+    alerts: string[];
+    loadData(): void;
+}
+
+Module.register<TestConfig, TestModule>("test3", {
+    alerts: [],
+    loadData() {
+        this.alerts.push("alert");
+        // @ts-expect-error alerts contains strings
+        this.alerts.push(123);
+        this.loadData();
+    },
+});
+
 const ModuleClass = NodeHelper.create({
     start() {
         Log.debug("Starting module: " + this.name);

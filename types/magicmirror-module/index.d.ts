@@ -1,8 +1,11 @@
 declare namespace Module {
     /* tslint:disable:no-unnecessary-generics */
-    function register<T>(
+    function register<T, TModule extends object = Record<never, never>>(
         moduleName: string,
-        moduleProperties: ThisType<NonNullable<ModuleProperties<T>>> & Partial<ModuleProperties<T>>,
+        moduleProperties:
+            & ThisType<NonNullable<ModuleProperties<T>> & TModule>
+            & Partial<ModuleProperties<T>>
+            & TModule,
     ): void;
 
     interface ModuleProperties<T> {
