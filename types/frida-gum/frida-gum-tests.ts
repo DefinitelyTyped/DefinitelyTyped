@@ -467,9 +467,30 @@ Stalker.follow(Process.getCurrentThreadId(), {
             if (startAddress == ptr(0)) {
                 iterator.putChainingReturn();
             }
+            if (instruction.mnemonic === "jz") {
+                // $ExpectType void
+                iterator.putChainingJump(instruction.next);
+                // @ts-expect-error
+                iterator.putChainingJump();
+                continue;
+            }
+            // $ExpectType void
+            iterator.releaseUserDataReg();
             iterator.keep();
         } while ((instruction = iterator.next()) !== null);
     },
+});
+
+const excludedModule = Process.getModuleByName("libc.so");
+Stalker.follow(Process.getCurrentThreadId(), {
+    exclude: excludedModule,
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    exclude: [excludedModule, { base: ptr("0x1000"), size: 4096 }],
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    // @ts-expect-error
+    exclude: ptr("0x1000"),
 });
 
 const basicBlockStartAddress = ptr("0x400000");
