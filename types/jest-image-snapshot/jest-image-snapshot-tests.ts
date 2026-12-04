@@ -159,3 +159,12 @@ it("should be able to use configureToMatchImageSnapshot without expect", async (
     );
     expect(result.pass).toEqual(true);
 });
+
+// pixelmatch options must stay checked whichever pixelmatch version is hoisted
+const pixelmatchConfig: MatchImageSnapshotOptions = {
+    customDiffConfig: { threshold: 0.1, includeAA: true, diffColor: [255, 0, 0], diffMask: false },
+};
+const badPixelmatchConfig: MatchImageSnapshotOptions = {
+    // @ts-expect-error
+    customDiffConfig: { threshold: "high" },
+};

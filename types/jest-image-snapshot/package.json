@@ -7,7 +7,6 @@
     ],
     "dependencies": {
         "@types/jest": "*",
-        "@types/pixelmatch": "<7",
         "ssim.js": "^3.1.1"
     },
     "devDependencies": {
