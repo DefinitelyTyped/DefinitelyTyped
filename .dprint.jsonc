@@ -43,15 +43,18 @@
         "quotes": "preferSingle"
     },
     // NOTE: if extending this list, also update settings.template.json.
+    // The plugin versions are the devDependencies in package.json; dprint loads them from node_modules.
     "plugins": [
-        "npm:@dprint/typescript@0.96.1",
-        "npm:@dprint/json@0.23.0",
-        "npm:@dprint/markdown@0.22.1",
-        "npm:dprint-plugin-yaml@0.6.0"
+        "npm:@dprint/typescript",
+        "npm:@dprint/json",
+        "npm:@dprint/markdown",
+        "npm:dprint-plugin-yaml"
     ],
     "indentWidth": 4,
     "lineWidth": 120,
     "json": {
-        "trailingCommas": "never" // Our tsconfig files must be parsable by JSON.parse.
+        "trailingCommas": "never", // Our tsconfig files must be parsable by JSON.parse.
+        // Keep the existing field order of package.json files instead of sorting them.
+        "packageJson.applyConventions": false
     }
 }
