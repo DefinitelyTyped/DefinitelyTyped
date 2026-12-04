@@ -1,4 +1,4 @@
-// oidc-provider types artifact "9.15.1"; schema 4; sha256 e35fd92e18f1b310aa649036a718f5d737487a5476ace301d30d1287b53a15a0
+// oidc-provider types artifact "9.16.0"; schema 4; sha256 b8fea0026abb9667c13d666098da65ae3404e173447026ba427371bed58f46c5
 import * as crypto from "node:crypto";
 import * as dns from "node:dns";
 import * as http from "node:http";
@@ -2217,6 +2217,20 @@ interface IntrospectionFeatureBase {
             client: Client,
             token: AccessToken | ClientCredentials | RefreshToken,
         ) => CanBePromise<boolean>)
+        | undefined;
+    /**
+     * Optional callback to identify the original resource indicator of a resource-bound opaque Access Token when its
+     * scopes overlap a grant's rejected resource scopes. The callback receives the introspection context, the Access
+     * Token, and the client that received it. It must return the original resource indicator as a non-empty string, or
+     * `undefined` when that indicator is unknown. An unknown indicator results in an inactive response. When the
+     * callback is omitted, introspection reports the issued scopes for resource tokens.
+     */
+    resolveResourceIndicator?:
+        | ((
+            ctx: KoaContextWithOIDC,
+            token: AccessToken,
+            client: Client,
+        ) => CanBePromise<string | undefined>)
         | undefined;
 }
 
