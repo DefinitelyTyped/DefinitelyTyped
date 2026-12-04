@@ -35,7 +35,7 @@
         "@definitelytyped/utils": "latest",
         "@dprint/json": "0.27.0",
         "@dprint/markdown": "0.30.0",
-        "@dprint/typescript": "0.103.2",
+        "@dprint/typescript": "0.103.3",
         "dprint": "^0.66.1",
         "dprint-plugin-yaml": "0.6.0",
         "husky": "^9.1.7",
