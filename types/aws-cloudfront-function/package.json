@@ -1,13 +1,15 @@
 {
     "private": true,
     "name": "@types/aws-cloudfront-function",
-    "version": "1.0.9999",
+    "version": "2.0.9999",
     "nonNpm": true,
     "nonNpmDescription": "AWS CloudFront Functions",
     "projects": [
         "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/functions-event-structure.html",
         "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/functions-custom-methods.html",
-        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/helper-functions-origin-modification.html"
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/helper-functions-origin-modification.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/general-helper-methods.html",
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/saas-specific-logic-function-code.html"
     ],
     "devDependencies": {
         "@types/aws-cloudfront-function": "workspace:."
