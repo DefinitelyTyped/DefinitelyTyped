@@ -80,7 +80,7 @@ declare enum Status {
     S7CpuStatusStop = 0x04,
 }
 
-interface MultiVarRead {
+export interface MultiVarRead {
     Area: Area;
     WordLen: WordLen;
     DBNumber?: number | undefined;
@@ -88,7 +88,7 @@ interface MultiVarRead {
     Amount: number;
 }
 
-interface MultiVarWrite {
+export interface MultiVarWrite {
     Area: Area;
     WordLen: WordLen;
     DBNumber?: number | undefined;
@@ -97,22 +97,22 @@ interface MultiVarWrite {
     Data: Buffer;
 }
 
-interface MultiVarsReadResult {
+export interface MultiVarsReadResult {
     Result: number; // Error Code
     Data: Buffer;
 }
 
-interface MultiVarsWriteResult {
+export interface MultiVarsWriteResult {
     Result: number; // Error Code
 }
 
-interface S7Client_Static {
+export interface S7Client_Static {
     new(): S7Client;
 
     // Static members here ...
 }
 
-interface S7Client {
+export interface S7Client {
     // Instance members here
 
     readonly CONNTYPE_PG: ConnectionType;
@@ -147,7 +147,6 @@ interface S7Client {
     readonly Block_SFB: BlockType;
 
     readonly SubBlk_OB: SubBlockType;
-    readonly SubBlk_DB: SubBlockType;
     readonly SubBlk_SDB: SubBlockType;
     readonly SubBlk_FC: SubBlockType;
     readonly SubBlk_SFC: SubBlockType;
@@ -742,3 +741,7 @@ interface S7Client {
 }
 
 export declare var S7Client: S7Client_Static;
+
+export type { Area, BlockType, ConnectionType, LangType, ParamNumber, Status, SubBlockType, WordLen };
+
+export {};

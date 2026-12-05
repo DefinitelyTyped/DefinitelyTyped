@@ -222,3 +222,43 @@ function test_asynchron(): void {
     // not asynchron: s7client.Connected();
     // not asynchron: s7client.ErrorText(0);
 }
+
+// Constants are exposed on client instances, not as module-level enums.
+// @ts-expect-error
+snap7.Area.S7AreaDB;
+// @ts-expect-error
+snap7.ConnectionType.CONNTYPE_PG;
+// @ts-expect-error
+snap7.WordLen.S7WLByte;
+// @ts-expect-error
+snap7.ParamNumber.RemotePort;
+// @ts-expect-error
+snap7.BlockType.Block_DB;
+// @ts-expect-error
+snap7.SubBlockType.SubBlk_DB;
+// @ts-expect-error
+snap7.LangType.BlockLangDB;
+// @ts-expect-error
+snap7.Status.S7CpuStatusRun;
+
+// Instance constants cannot be reassigned.
+// @ts-expect-error
+s7client.S7AreaDB = s7client.S7AreaDB;
+
+// The native addon does not expose a SubBlk_DB property.
+// @ts-expect-error
+s7client.SubBlk_DB;
+
+// Existing type-only imports remain available.
+const area: snap7.Area = s7client.S7AreaDB;
+const wordLen: snap7.WordLen = s7client.S7WLByte;
+const connectionType: snap7.ConnectionType = s7client.CONNTYPE_PG;
+const paramNumber: snap7.ParamNumber = s7client.RemotePort;
+const blockType: snap7.BlockType = s7client.Block_DB;
+const subBlockType: snap7.SubBlockType = s7client.SubBlk_OB;
+const langType: snap7.LangType = s7client.BlockLangDB;
+const status: snap7.Status = s7client.S7CpuStatusRun;
+s7client.ReadArea(area, 1, 0, 1, wordLen);
+s7client.SetConnectionType(connectionType);
+s7client.GetParam(paramNumber);
+s7client.ListBlocksOfType(blockType);
