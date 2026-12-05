@@ -357,3 +357,40 @@ app.on("mount", (app) => {
 
 // QUERY method presence depends on environment
 app.query?.("/foo/bar", (req) => req.method);
+
+// Middlewares
+app.use((req, res, next) => {
+    req.params; // $ExpectType ParamsDictionary
+    res.status(200); // $ExpectType Response<any, Record<string, any>, number>
+    next(); // $ExpectType void
+});
+
+app.use("/", (req, res, next) => {
+    req.params; // $ExpectType ParamsDictionary
+    res.status(200); // $ExpectType Response<any, Record<string, any>, number>
+    next(); // $ExpectType void
+});
+
+app.use("/users/:userId", (req, res, next) => {
+    req.params.userId; // $ExpectType string
+    // @ts-expect-error
+    req.params.other;
+    next(); // $ExpectType void
+});
+
+app.use(/^\/(?<id>.*)$/, (req, res, next) => {
+    req.params[0]; // $ExpectType string
+    next(); // $ExpectType void
+});
+
+app.use(["/", "/:userId"], (req, res, next) => {
+    req.params[0]; // $ExpectType string
+    next(); // $ExpectType void
+});
+
+app.use<{ userId: number }>("/users/:userId", (req, res, next) => {
+    req.params.userId; // $ExpectType number
+    // @ts-expect-error
+    req.params.other;
+    next(); // $ExpectType void
+});
