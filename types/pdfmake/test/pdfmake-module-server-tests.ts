@@ -39,3 +39,22 @@ pdfMake.createPdf(dd, options).write("fileName.pdf").then(() => {
 
 pdfMake.setUrlAccessPolicy(url => url.startsWith(""));
 pdfMake.setLocalAccessPolicy(path => path.startsWith(""));
+pdfMake.setUrlAccessPolicy(undefined);
+pdfMake.setLocalAccessPolicy(undefined);
+
+pdfMake.createPdf(dd, { unbreakableOverflow: "error" });
+// @ts-expect-error
+pdfMake.createPdf(dd, { unbreakableOverflow: "invalid" });
+
+pdfMake.setUrlResourceCaching(true);
+pdfMake.clearUrlResourceCache();
+pdfMake.setUrlResourceConcurrency(2);
+
+pdfMake.registerUrlProtocol("blob");
+pdfMake.registerUrlProtocol("asset", async (url, headers, validateUrlAccessPolicy) => {
+    validateUrlAccessPolicy(url);
+    return { buffer: new Uint8Array(), url };
+});
+// @ts-expect-error
+pdfMake.registerUrlProtocol("asset", async () => ({ buffer: "invalid", url: "" }));
+pdfMake.unregisterUrlProtocol("asset");

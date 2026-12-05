@@ -12,6 +12,7 @@ import {
     Table,
     TableCell,
     TDocumentDefinitions,
+    TFontDictionary,
 } from "pdfmake/interfaces";
 
 const createContent: () => Content = () => "allo";
@@ -427,5 +428,59 @@ const styleExtends: StyleDictionary = {
     },
     small: {
         fontSize: 8,
+    },
+};
+
+const lineHeightModes: Content = [
+    { text: "font height", lineHeight: 1.5, lineHeightMode: "fontHeight" },
+    { text: "css", lineHeight: 1.5, lineHeightMode: "css" },
+    // @ts-expect-error
+    { text: "invalid", lineHeightMode: "invalid" },
+];
+
+const imageSizeConstraints: Content = [
+    { image: "foo", minWidth: 10, maxWidth: 100, minHeight: 10, maxHeight: 100 },
+    { svg: "<svg></svg>", width: 50, minWidth: 10, maxWidth: 100, minHeight: 10, maxHeight: 100 },
+];
+
+const canvasElements: Content = {
+    canvas: [
+        { type: "rect", x: 0, y: 0, w: 10, h: 10, lineCap: "round", dash: { length: 2, space: 1, phase: 1 } },
+        { type: "ellipse", x: 0, y: 0, r1: 10, lineCap: "square" },
+        { type: "line", x1: 0, y1: 0, x2: 10, y2: 10, lineCap: "round" },
+        { type: "path", d: "M 0 0 L 10 0 L 5 5 Z", color: "red", lineColor: "blue", lineCap: "round" },
+        { type: "path", d: "M 0 0 L 10 0", x: 5, y: 5, dash: { length: 2 } },
+        // @ts-expect-error
+        { type: "path", d: "M 0 0 L 10 0", linearGradient: ["red", "blue"] },
+    ],
+};
+
+const urlResources: TDocumentDefinitions = {
+    content: [
+        { attachment: "report", icon: "Paperclip" },
+        {
+            table: { body: [["a"]] },
+            layout: { hLineWhenBroken: false },
+        },
+    ],
+    images: {
+        cached: { url: "https://example.com/image.png", cache: true },
+        buffer: Buffer.from(""),
+        uint8Array: new Uint8Array(),
+        arrayBuffer: new ArrayBuffer(0),
+    },
+    attachments: {
+        report: { src: { url: "https://example.com/report.pdf", headers: { Authorization: "Bearer" }, cache: false } },
+        plain: { src: "https://example.com/plain.pdf" },
+    },
+    maxPagesNumber: 3,
+};
+
+const urlFonts: TFontDictionary = {
+    Url: {
+        normal: { url: "https://example.com/regular.ttf", headers: { Accept: "font/ttf" }, cache: true },
+        bold: [{ url: "https://example.com/collection.ttc" }, "PostScriptName"],
+        italics: ["fonts/collection.ttc", "PostScriptName"],
+        bolditalics: new Uint8Array(),
     },
 };
