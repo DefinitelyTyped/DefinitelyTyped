@@ -4,6 +4,7 @@
 import Dms from "geodesy/dms";
 import LatLonEllipsoidalDatum from "geodesy/latlon-ellipsoidal-datum";
 import LatLonEllipsoidalReferenceFrame from "geodesy/latlon-ellipsoidal-referenceframe";
+import LatLonEllipsoidalVincenty from "geodesy/latlon-ellipsoidal-vincenty";
 import LatLonNvectorSpherical from "geodesy/latlon-nvector-spherical";
 import LatLonSpherical from "geodesy/latlon-spherical";
 import Mgrs, { LatLon as Latlon_Utm_Mgrs } from "geodesy/mgrs";
@@ -114,8 +115,26 @@ latlon_osgridref.toOsGrid();
 osgrid.toLatLon();
 osgrid.toLatLon(LatLonEllipsoidalDatum.datums.OSGB36);
 
+// $ExpectType LatLon_OsGridRef
+latlon_osgridref.convertDatum(LatLonEllipsoidalDatum.datums.WGS84);
+
+// Inherited members are reachable through the subclass
+const parsedLatLon = OsGridRef.parse("SU493285").toLatLon();
+// $ExpectType number
+parsedLatLon.lat;
+// $ExpectType number
+parsedLatLon.lon;
+
 // Static Functions
 OsGridRef.parse("TG 51409 13177");
+
+/**
+ * LatLonEllipsoidalVincenty
+ */
+const vincenty1 = new LatLonEllipsoidalVincenty(50.06632, -5.71475);
+const vincenty2 = new LatLonEllipsoidalVincenty(58.64402, -3.07009);
+// $ExpectType LatLonEllipsoidal_Vincenty
+vincenty1.intermediatePointTo(vincenty2, 0.5);
 
 /**
  * LatLonSpherical
@@ -201,6 +220,10 @@ point3.toString("dms", 2); // 49°47′18.456″N, 097°26′35.016″W
 LatLonNvectorSpherical.intersection(point4, point5, point3, 1); // LatLon { lat: 49.7981787830497, lon: -97.44279718554108 }
 LatLonNvectorSpherical.areaOf(boundary, 6371e3); // 10768180.94129682 m^2
 LatLonNvectorSpherical.meanOf(boundary); // LatLon { lat: 49.783392242641824, lon: -97.43653998581752 }
+// $ExpectType LatLonNvectorSpherical
+LatLonNvectorSpherical.centreOf(boundary);
+// $ExpectType LatLonNvectorSpherical
+LatLonNvectorSpherical.centerOf(boundary);
 
 /**
  * LatLonEllipsoidalReferenceFrame
