@@ -6,12 +6,12 @@
         "https://github.com/koajs/koa-redis"
     ],
     "dependencies": {
-        "@types/koa-session": "*",
         "@types/redis": "^2.8.0"
     },
     "devDependencies": {
         "@types/koa": "*",
-        "@types/koa-redis": "workspace:."
+        "@types/koa-redis": "workspace:.",
+        "@types/koa-session": "*"
     },
     "owners": [
         {

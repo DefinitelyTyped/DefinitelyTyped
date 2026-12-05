@@ -17,3 +17,9 @@ app.use(session({
 }, app));
 
 app.listen(80);
+
+// The store keeps its own get/set/destroy, whichever koa-session typings are installed.
+const store = redisStore({ host: "redisHost" });
+store.client; // $ExpectType any
+store.destroy("key");
+store.get("key", "session", { rolling: false });
