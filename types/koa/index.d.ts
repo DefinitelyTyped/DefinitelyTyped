@@ -16,7 +16,6 @@ import { EventEmitter } from "events";
 import { IncomingHttpHeaders, IncomingMessage, OutgoingHttpHeaders, Server, ServerResponse } from "http";
 import { Http2ServerRequest, Http2ServerResponse } from "http2";
 import httpAssert = require("http-assert");
-import contentDisposition = require("content-disposition");
 import HttpErrors = require("http-errors");
 import Keygrip = require("keygrip");
 import compose = require("koa-compose");
@@ -355,7 +354,7 @@ declare interface ContextDelegatedResponse {
      * Set Content-Disposition to "attachment" to signal the client to prompt for download.
      * Optionally specify the filename of the download and some options.
      */
-    attachment(filename?: string, options?: contentDisposition.Options): void;
+    attachment(filename?: string, options?: Application.AttachmentOptions): void;
 
     /**
      * Return the response mime type void of
@@ -543,6 +542,27 @@ declare class Application<
 }
 
 declare namespace Application {
+    /**
+     * Options for `ctx.attachment()`, passed to `content-disposition`.
+     */
+    interface AttachmentOptions {
+        /**
+         * Specifies the disposition type.
+         * This can also be "inline", or any other value (all values except `inline` are treated like attachment,
+         * but can convey additional information if both parties agree to it).
+         * The `type` is normalized to lower-case.
+         * @default 'attachment'
+         */
+        type?: "attachment" | "inline" | string | undefined;
+        /**
+         * If the filename option is outside ISO-8859-1,
+         * then the file name is actually stored in a supplemental field for clients
+         * that support Unicode file names and a ISO-8859-1 version of the file name is automatically generated
+         * @default true
+         */
+        fallback?: string | boolean | undefined;
+    }
+
     interface DefaultContextDelegatedRequest extends ContextDelegatedRequest {}
     interface DefaultContextDelegatedResponse extends ContextDelegatedResponse {}
 
