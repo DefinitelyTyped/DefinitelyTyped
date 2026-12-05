@@ -38,20 +38,21 @@
 
         "./types/**/*.md"
     ],
+    "indentWidth": 4,
+    "lineWidth": 120,
+    "json": {
+        "trailingCommas": "never", // Our tsconfig files must be parsable by JSON.parse.
+        "packageJson.applyConventions": false
+    },
     "yaml": {
         "indentWidth": 2,
         "quotes": "preferSingle"
     },
     // NOTE: if extending this list, also update settings.template.json.
     "plugins": [
-        "npm:@dprint/typescript@0.96.1",
-        "npm:@dprint/json@0.23.0",
-        "npm:@dprint/markdown@0.22.1",
+        "npm:@dprint/typescript@0.103.3",
+        "npm:@dprint/json@0.27.0",
+        "npm:@dprint/markdown@0.30.0",
         "npm:dprint-plugin-yaml@0.6.0"
-    ],
-    "indentWidth": 4,
-    "lineWidth": 120,
-    "json": {
-        "trailingCommas": "never" // Our tsconfig files must be parsable by JSON.parse.
-    }
+    ]
 }
