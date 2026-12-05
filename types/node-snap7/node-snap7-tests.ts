@@ -4,6 +4,8 @@
 
 import snap7 = require("node-snap7");
 
+let s7client = new snap7.S7Client();
+
 // Playing Variables ...
 
 let l_TSAP = ["02", "00"];
@@ -15,21 +17,21 @@ let buffer = new Buffer(20);
 
 let multivarsRead: snap7.MultiVarRead[] = [
     {
-        "Area": snap7.Area.S7AreaDB,
-        "WordLen": snap7.WordLen.S7WLByte,
+        "Area": s7client.S7AreaDB,
+        "WordLen": s7client.S7WLByte,
         "DBNumber": 1,
         "Start": 0,
         "Amount": 1,
     },
     {
-        "Area": snap7.Area.S7AreaCT,
-        "WordLen": snap7.WordLen.S7WLCounter,
+        "Area": s7client.S7AreaCT,
+        "WordLen": s7client.S7WLCounter,
         "Start": 0,
         "Amount": 8,
     },
     {
-        "Area": snap7.Area.S7AreaPA,
-        "WordLen": snap7.WordLen.S7WLByte,
+        "Area": s7client.S7AreaPA,
+        "WordLen": s7client.S7WLByte,
         "Start": 0,
         "Amount": 16,
     },
@@ -37,23 +39,23 @@ let multivarsRead: snap7.MultiVarRead[] = [
 
 let multivarsWrite: snap7.MultiVarWrite[] = [
     {
-        "Area": snap7.Area.S7AreaDB,
-        "WordLen": snap7.WordLen.S7WLByte,
+        "Area": s7client.S7AreaDB,
+        "WordLen": s7client.S7WLByte,
         "DBNumber": 1,
         "Start": 0,
         "Amount": 1,
         "Data": new Buffer(10),
     },
     {
-        "Area": snap7.Area.S7AreaCT,
-        "WordLen": snap7.WordLen.S7WLCounter,
+        "Area": s7client.S7AreaCT,
+        "WordLen": s7client.S7WLCounter,
         "Start": 0,
         "Amount": 8,
         "Data": new Buffer(10),
     },
     {
-        "Area": snap7.Area.S7AreaPA,
-        "WordLen": snap7.WordLen.S7WLByte,
+        "Area": s7client.S7AreaPA,
+        "WordLen": s7client.S7WLByte,
         "Start": 0,
         "Amount": 16,
         "Data": new Buffer(10),
@@ -70,14 +72,14 @@ function test_synchron(): void {
     s7client.Connect();
     s7client.ConnectTo("172.20.30.96", 0, 2);
     s7client.SetConnectionParams("", localTSAP, remoteTSAP);
-    s7client.SetConnectionType(snap7.ConnectionType.CONNTYPE_BASIC);
+    s7client.SetConnectionType(s7client.CONNTYPE_BASIC);
     s7client.Disconnect();
-    s7client.GetParam(snap7.ParamNumber.DstRef);
-    s7client.SetParam(snap7.ParamNumber.PDURequest, 8);
+    s7client.GetParam(s7client.DstRef);
+    s7client.SetParam(s7client.PDURequest, 8);
 
     // API - Data I/O functions
-    s7client.ReadArea(snap7.Area.S7AreaDB, 100, 0, 10, snap7.WordLen.S7WLByte);
-    s7client.WriteArea(snap7.Area.S7AreaDB, 100, 0, 10, snap7.WordLen.S7WLDWord, buffer);
+    s7client.ReadArea(s7client.S7AreaDB, 100, 0, 10, s7client.S7WLByte);
+    s7client.WriteArea(s7client.S7AreaDB, 100, 0, 10, s7client.S7WLDWord, buffer);
     s7client.DBRead(100, 0, 10);
     s7client.DBWrite(100, 0, 10, buffer);
     s7client.ABRead(0, 10);
@@ -96,15 +98,15 @@ function test_synchron(): void {
 
     // API - Directory functions
     s7client.ListBlocks();
-    s7client.ListBlocksOfType(snap7.BlockType.Block_DB);
-    s7client.GetAgBlockInfo(snap7.BlockType.Block_DB, 100);
+    s7client.ListBlocksOfType(s7client.Block_DB);
+    s7client.GetAgBlockInfo(s7client.Block_DB, 100);
     s7client.GetPgBlockInfo(buffer);
 
     // API - Block oriented functions
-    s7client.FullUpload(snap7.BlockType.Block_DB, 100);
-    s7client.Upload(snap7.BlockType.Block_DB, 100);
+    s7client.FullUpload(s7client.Block_DB, 100);
+    s7client.Upload(s7client.Block_DB, 100);
     s7client.Download(100, buffer);
-    s7client.Delete(snap7.BlockType.Block_DB, 100);
+    s7client.Delete(s7client.Block_DB, 100);
     s7client.DBGet(100);
     s7client.DBFill(100, "a");
 
@@ -149,14 +151,14 @@ function test_asynchron(): void {
     s7client.Connect(function(err) {});
     s7client.ConnectTo("172.20.30.96", 0, 2, function(err) {});
     // not asynchron: s7client.SetConnectionParams("", localTSAP, remoteTSAP);
-    // not asynchron: s7client.SetConnectionType(snap7.ConnectionType.CONNTYPE_BASIC);
+    // not asynchron: s7client.SetConnectionType(s7client.CONNTYPE_BASIC);
     // not asynchron: s7client.Disconnect();
-    // not asynchron: s7client.GetParam(snap7.ParamNumber.DstRef);
-    // not asynchron: s7client.SetParam(snap7.ParamNumber.PDURequest, 8);
+    // not asynchron: s7client.GetParam(s7client.DstRef);
+    // not asynchron: s7client.SetParam(s7client.PDURequest, 8);
 
     // API - Data I/O functions
-    s7client.ReadArea(snap7.Area.S7AreaDB, 100, 0, 10, snap7.WordLen.S7WLByte, function(err, data) {});
-    s7client.WriteArea(snap7.Area.S7AreaDB, 100, 0, 10, snap7.WordLen.S7WLDWord, buffer, function(err) {});
+    s7client.ReadArea(s7client.S7AreaDB, 100, 0, 10, s7client.S7WLByte, function(err, data) {});
+    s7client.WriteArea(s7client.S7AreaDB, 100, 0, 10, s7client.S7WLDWord, buffer, function(err) {});
     s7client.DBRead(100, 0, 10, function(err, data) {});
     s7client.DBWrite(100, 0, 10, buffer, function(err) {});
     s7client.ABRead(0, 10, function(err, data) {});
@@ -175,15 +177,15 @@ function test_asynchron(): void {
 
     // API - Directory functions
     s7client.ListBlocks(function(err, data) {});
-    s7client.ListBlocksOfType(snap7.BlockType.Block_DB, function(err, data) {});
-    s7client.GetAgBlockInfo(snap7.BlockType.Block_DB, 100, function(err, data) {});
+    s7client.ListBlocksOfType(s7client.Block_DB, function(err, data) {});
+    s7client.GetAgBlockInfo(s7client.Block_DB, 100, function(err, data) {});
     // not asynchron: s7client.GetPgBlockInfo(buffer);
 
     // API - Block oriented functions
-    s7client.FullUpload(snap7.BlockType.Block_DB, 100, function(err, data) {});
-    s7client.Upload(snap7.BlockType.Block_DB, 100, function(err, data) {});
+    s7client.FullUpload(s7client.Block_DB, 100, function(err, data) {});
+    s7client.Upload(s7client.Block_DB, 100, function(err, data) {});
     s7client.Download(100, buffer, function(err) {});
-    s7client.Delete(snap7.BlockType.Block_DB, 100, function(err) {});
+    s7client.Delete(s7client.Block_DB, 100, function(err) {});
     s7client.DBGet(100, function(err, data) {});
     s7client.DBFill(100, "a", function(err) {});
 
