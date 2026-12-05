@@ -12,6 +12,7 @@ import {
     Table,
     TableCell,
     TDocumentDefinitions,
+    TFontDictionary,
 } from "pdfmake/interfaces";
 
 const createContent: () => Content = () => "allo";
@@ -452,4 +453,34 @@ const canvasElements: Content = {
         // @ts-expect-error
         { type: "path", d: "M 0 0 L 10 0", linearGradient: ["red", "blue"] },
     ],
+};
+
+const urlResources: TDocumentDefinitions = {
+    content: [
+        { attachment: "report", icon: "Paperclip" },
+        {
+            table: { body: [["a"]] },
+            layout: { hLineWhenBroken: false },
+        },
+    ],
+    images: {
+        cached: { url: "https://example.com/image.png", cache: true },
+        buffer: Buffer.from(""),
+        uint8Array: new Uint8Array(),
+        arrayBuffer: new ArrayBuffer(0),
+    },
+    attachments: {
+        report: { src: { url: "https://example.com/report.pdf", headers: { Authorization: "Bearer" }, cache: false } },
+        plain: { src: "https://example.com/plain.pdf" },
+    },
+    maxPagesNumber: 3,
+};
+
+const urlFonts: TFontDictionary = {
+    Url: {
+        normal: { url: "https://example.com/regular.ttf", headers: { Accept: "font/ttf" }, cache: true },
+        bold: [{ url: "https://example.com/collection.ttc" }, "PostScriptName"],
+        italics: ["fonts/collection.ttc", "PostScriptName"],
+        bolditalics: new Uint8Array(),
+    },
 };
