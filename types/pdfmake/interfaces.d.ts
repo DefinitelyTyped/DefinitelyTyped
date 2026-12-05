@@ -477,6 +477,13 @@ export interface Dash {
      * Defaults to the same value as {@link length}.
      */
     space?: number | undefined;
+
+    /**
+     * Offset in `pt` at which the dash pattern starts.
+     *
+     * Defaults to `0`.
+     */
+    phase?: number | undefined;
 }
 
 /**
@@ -686,6 +693,16 @@ export interface Style {
      * Defaults to `1`.
      */
     lineHeight?: number | undefined;
+
+    /**
+     * Controls how the {@link lineHeight} is applied:
+     * - `fontHeight`: the line height is the font's natural height multiplied by {@link lineHeight}
+     * - `css`: the line height is {@link fontSize} multiplied by {@link lineHeight},
+     *   and the text is vertically centered within the line (like in CSS)
+     *
+     * Defaults to `fontHeight`.
+     */
+    lineHeightMode?: "fontHeight" | "css" | undefined;
 
     /**
      * Controls whether the text is bold.
@@ -1175,7 +1192,9 @@ export interface ContentCanvas extends ContentBase, ForbidOtherElementProperties
  *
  * For images other than SVG, use a {@link ContentImage} instead.
  */
-export interface ContentSvg extends ContentBase, ContentLink, ForbidOtherElementProperties<"svg"> {
+export interface ContentSvg
+    extends ContentBase, ContentLink, ImageSizeConstraints, ForbidOtherElementProperties<"svg">
+{
     /**
      * Renders the given SVG element or content string as an image.
      *
@@ -1225,11 +1244,35 @@ export interface ContentSvg extends ContentBase, ContentLink, ForbidOtherElement
 }
 
 /**
+ * Size limits of an image, applied after its size was determined from
+ * its `width` and `height` properties or its native size.
+ *
+ * When a limit is applied, the image is scaled to its native aspect ratio.
+ *
+ * Ignored if `fit` or `cover` is set.
+ */
+export interface ImageSizeConstraints {
+    /** Minimum width in `pt`. */
+    minWidth?: number | undefined;
+
+    /** Maximum width in `pt`. */
+    maxWidth?: number | undefined;
+
+    /** Minimum height in `pt`. */
+    minHeight?: number | undefined;
+
+    /** Maximum height in `pt`. */
+    maxHeight?: number | undefined;
+}
+
+/**
  * Raster image element.
  *
  * For SVG images, use a {@link ContentSvg} element instead.
  */
-export interface ContentImage extends ContentLink, ContentBase, ForbidOtherElementProperties<"image"> {
+export interface ContentImage
+    extends ContentLink, ContentBase, ImageSizeConstraints, ForbidOtherElementProperties<"image">
+{
     /**
      * Renders the given value as image.
      *
@@ -1850,7 +1893,7 @@ export type UnorderedListElement = Content & UnorderedListElementProperties;
 /**
  * Child elements of a {@link ContentCanvas}.
  */
-export type CanvasElement = CanvasRect | CanvasPolyline | CanvasLine | CanvasEllipse;
+export type CanvasElement = CanvasRect | CanvasPolyline | CanvasLine | CanvasEllipse | CanvasPath;
 
 /**
  * Type to render the ends of lines in a canvas:
@@ -1922,13 +1965,6 @@ export interface CanvasPolyline extends CanvasLineElement, CanvasFilledElement {
      * Defaults to `false`.
      */
     closePath?: boolean | undefined;
-
-    /**
-     * Line end type.
-     *
-     * Defaults to `butt`.
-     */
-    lineCap?: CanvasLineCap | undefined;
 }
 
 /**
@@ -1948,13 +1984,6 @@ export interface CanvasLine extends CanvasLineElement {
 
     /** Vertical line end position from the top in `pt`. */
     y2: number;
-
-    /**
-     * Line end type.
-     *
-     * Defaults to `butt`.
-     */
-    lineCap?: CanvasLineCap | undefined;
 }
 
 /**
@@ -1978,6 +2007,32 @@ export interface CanvasEllipse extends CanvasLineElement, CanvasFilledElement {
      * Defaults to the same value as {@link r1}.
      */
     r2?: number | undefined;
+}
+
+/**
+ * An SVG path as part of a {@link ContentCanvas}.
+ */
+export interface CanvasPath extends CanvasLineElement, Omit<CanvasFilledElement, "linearGradient"> {
+    type: "path";
+
+    /**
+     * Path data in SVG path syntax, e.g. `M 0 0 L 100 0 L 50 50 Z`.
+     */
+    d: string;
+
+    /**
+     * Horizontal offset of the path from the left edge of the canvas element in `pt`.
+     *
+     * Defaults to `0`.
+     */
+    x?: number | undefined;
+
+    /**
+     * Vertical offset of the path from the top of the canvas element in `pt`.
+     *
+     * Defaults to `0`.
+     */
+    y?: number | undefined;
 }
 
 /**
@@ -2055,6 +2110,13 @@ export interface CanvasLineElement {
      * Defaults to `miter`.
      */
     lineJoin?: CanvasLineJoin | undefined;
+
+    /**
+     * Line end type.
+     *
+     * Defaults to `butt`.
+     */
+    lineCap?: CanvasLineCap | undefined;
 }
 
 /**
