@@ -33,7 +33,7 @@
         "@definitelytyped/dtslint-runner": "latest",
         "@definitelytyped/eslint-plugin": "latest",
         "@definitelytyped/utils": "latest",
-        "dprint": "^0.66.1",
+        "dprint": "^0.66.2",
         "husky": "^9.1.7",
         "lint-staged": "^15.2.0",
         "remark-cli": "^12.0.0",

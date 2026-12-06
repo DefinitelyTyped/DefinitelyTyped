@@ -50,9 +50,9 @@
     },
     // NOTE: if extending this list, also update settings.template.json.
     "plugins": [
-        "npm:@dprint/typescript@0.103.3",
-        "npm:@dprint/json@0.27.0",
-        "npm:@dprint/markdown@0.30.0",
+        "npm:@dprint/typescript@0.104.1",
+        "npm:@dprint/json@0.28.3",
+        "npm:@dprint/markdown@0.30.3",
         "npm:dprint-plugin-yaml@0.6.0"
     ]
 }
