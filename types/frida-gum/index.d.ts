@@ -3907,6 +3907,14 @@ interface StalkerOptions {
      * User data to be passed to `StalkerNativeEventCallback` and `StalkerNativeTransformCallback`.
      */
     data?: NativePointerValue | undefined;
+
+    /**
+     * Memory ranges to exclude while following this thread, in addition to
+     * the ones excluded for every thread through `Stalker.exclude()`. They
+     * are fixed when the thread is followed and last for as long as it is
+     * followed, so a later follow of the same thread may use different ones.
+     */
+    exclude?: MemoryRange | MemoryRange[] | undefined;
 }
 
 interface StalkerParseOptions {
@@ -4003,8 +4011,24 @@ interface StalkerX86Iterator extends X86Writer {
     next(): X86Instruction | null;
     keep(): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): X86Register;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
 }
 
 interface StalkerArmIterator extends ArmWriter {
@@ -4012,8 +4036,26 @@ interface StalkerArmIterator extends ArmWriter {
     next(): ArmInstruction | null;
     keep(): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     *
+     * Set bit 0 of `target` to continue in Thumb mode.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): ArmRegister;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
 }
 
 interface StalkerThumbIterator extends ThumbWriter {
@@ -4021,8 +4063,26 @@ interface StalkerThumbIterator extends ThumbWriter {
     next(): ArmInstruction | null;
     keep(): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     *
+     * Set bit 0 of `target` to continue in Thumb mode.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): ArmRegister;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
 }
 
 interface StalkerArm64Iterator extends Arm64Writer {
@@ -4030,8 +4090,24 @@ interface StalkerArm64Iterator extends Arm64Writer {
     next(): Arm64Instruction | null;
     keep(): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): Arm64Register;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
 }
 
 type StalkerCallout = StalkerScriptCallout | StalkerNativeCallout;
