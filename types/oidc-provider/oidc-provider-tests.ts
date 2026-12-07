@@ -1935,3 +1935,11 @@ new oidc.errors.AccessDenied(undefined, { cause: errorCause });
 new oidc.errors.InvalidRedirectUri();
 new oidc.errors.InvalidRedirectUri({ cause: errorCause });
 new oidc.errors.InvalidRedirectUri("legacy description", "legacy detail");
+
+// $ExpectType Adapter
+provider.Client.adapter;
+provider.Client.adapter.upsert("temp-client", {
+    client_id: "temp-client",
+    redirect_uris: ["https://client.example.com/cb"],
+});
+provider.Client.adapter.destroy("temp-client");
