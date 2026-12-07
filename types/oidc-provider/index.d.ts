@@ -1,4 +1,4 @@
-// oidc-provider types artifact "9.16.0"; schema 4; sha256 b8fea0026abb9667c13d666098da65ae3404e173447026ba427371bed58f46c5
+// oidc-provider types artifact "9.16.1"; schema 4; sha256 0c393ace6a7b0e5787d6230ae6deb2fb140e6801dfa00d9063610b3002ae06d0
 import * as crypto from "node:crypto";
 import * as dns from "node:dns";
 import * as http from "node:http";
@@ -805,6 +805,7 @@ declare class Client {
 
     [key: string]: unknown;
 
+    static readonly adapter: Adapter;
     static find(id: string): Promise<Client | undefined>;
     static validate(metadata: ClientMetadata): Promise<void>;
 }
