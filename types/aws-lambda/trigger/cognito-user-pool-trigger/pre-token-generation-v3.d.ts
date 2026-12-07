@@ -1,5 +1,5 @@
 import { Handler } from "../../handler";
-import { BaseTriggerEvent, StringMap } from "./_common";
+import { BaseTriggerEvent, ClaimsMap, StringMap } from "./_common";
 
 export interface GroupOverrideDetailsV3 {
     groupsToOverride?: string[];
@@ -8,12 +8,12 @@ export interface GroupOverrideDetailsV3 {
 }
 
 export interface IdTokenGenerationV3 {
-    claimsToAddOrOverride?: StringMap;
+    claimsToAddOrOverride?: ClaimsMap;
     claimsToSuppress?: string[];
 }
 
 export interface AccessTokenGenerationV3 {
-    claimsToAddOrOverride?: StringMap;
+    claimsToAddOrOverride?: ClaimsMap;
     claimsToSuppress?: string[];
     scopesToAdd?: string[];
     scopesToSuppress?: string[];

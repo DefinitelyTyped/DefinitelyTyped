@@ -2,6 +2,17 @@ export interface StringMap {
     [name: string]: string;
 }
 
+/**
+ * A claim value accepted by the V2_0/V3_0 pre token generation trigger response, which supports
+ * string, number, boolean, arrays of those, and nested JSON objects.
+ * @see https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html#user-pool-lambda-pre-token-generation-event-versions
+ */
+export type ClaimValue = string | number | boolean | ClaimValue[] | { [name: string]: ClaimValue };
+
+export interface ClaimsMap {
+    [name: string]: ClaimValue;
+}
+
 export type ChallengeName =
     | "PASSWORD_VERIFIER"
     | "SMS_MFA"
