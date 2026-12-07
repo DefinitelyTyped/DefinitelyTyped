@@ -75,7 +75,6 @@
 /types/adobe__es-modules-middleware/                    @peterblazejewicz
 /types/aes-js/                                          @federicobond
 /types/af-utils__react-virtual-headless/                @huner2
-/types/af-utils__react-virtual-list/                    @huner2
 /types/aframe/                                          @devpaul @bertoritger @twastvedt
 /types/africastalking/                                  @James-Kaguru
 /types/after-all-results/                               @BendingBender
@@ -1035,7 +1034,6 @@
 /types/consumable-stream/v2/                            @DanielRose @Methuselah96
 /types/consumer-data-standards/                         @tom-schier
 /types/contains-path/                                   @BendingBender
-/types/content-disposition/                             @bomret @peterblazejewicz @bjohansebas
 /types/contentful-resolve-response/                     @antonkarsten
 /types/contextjs/                                       @kernhanda
 /types/continuation-local-storage/                      @rath @heycalmdown @skwee357
@@ -1478,7 +1476,6 @@
 /types/dmx/                                             @BendingBender
 /types/dns-packet/                                      @jhurliman
 /types/dns-txt/                                         @BendingBender
-/types/dns2/                                            @pimterry
 /types/dnssd/                                           @angelmerino @Maxr1998
 /types/do-not-zip/                                      @alexandercerutti
 /types/doccookies/                                      @jonegerton
@@ -1728,7 +1725,6 @@
 /types/empty-dir/                                       @BendingBender @djcsdy
 /types/emscripten/                                      @zakki @periklis @kbumsik @lourd @ptprashanttripathi
 /types/enamdict/                                        @peterblazejewicz
-/types/encodeurl/                                       @BendingBender @bjohansebas
 /types/encoding-down/                                   @MeirionHughes @danwbyrne
 /types/end-of-stream/                                   @strax
 /types/engine-check/                                    @jgeth
@@ -1779,7 +1775,6 @@
 /types/escpos/                                          @rayosu
 /types/eseb__request-state/                             @inglec-arista
 /types/eslint-ast-utils/                                @marksmccann
-/types/eslint-config-prettier/                          @JoshuaKGoldberg
 /types/eslint-plugin-github/                            @Simbiat
 /types/eslint-plugin-jsx-a11y/                          @eagerestwolf @ljharb
 /types/eslint-plugin-markdown/                          @JounQin
@@ -1818,7 +1813,6 @@
 /types/eureka-js-client/                                @karl-run @tombarton @jpsullivan
 /types/evaluatex/                                       @forabi-cosuno
 /types/evaporate/                                       @kookster
-/types/event-calendar__core/                            @syncsynchalt @vkurko
 /types/event-calendar__day-grid/                        @syncsynchalt @vkurko
 /types/event-calendar__interaction/                     @syncsynchalt @vkurko
 /types/event-calendar__list/                            @syncsynchalt @vkurko
@@ -3082,7 +3076,6 @@
 /types/hexo-bunyan/                                     @segayuu
 /types/hh-mm-ss/                                        @TotomInc
 /types/hid/                                             @dandean
-/types/hidefile/                                        @nelsonni
 /types/hifo/                                            @BendingBender
 /types/hig__button/                                     @matthewbryant95
 /types/highcharts-ng/                                   @scatcher
@@ -3791,7 +3784,6 @@
 /types/jsum/                                            @daviduzumeri
 /types/jsuri/                                           @flqw
 /types/jsurl/                                           @bengry
-/types/jsurl2/                                          @bengry
 /types/jsvectormap/                                     @bt-23
 /types/jsx-ast-utils/                                   @marksmccann
 /types/jsx-chai/                                        @nupplaphil
@@ -4543,7 +4535,6 @@
 /types/mailchimp__mailchimp_transactional/              @PieterScheffers @BendingBender
 /types/maildev/                                         @cyrilschumacher @zbarbuto
 /types/mailgun-js/                                      @sampsonjoliver @andipaetzold @JiriBalcar @CodeLenny
-/types/mailparser/                                      @psnider @Avol-V @peterblazejewicz
 /types/mailparser-mit/                                  @atlowChemi
 /types/main-bower-files/                                @k-kagurazaka
 /types/make-arrow-function/                             @ljharb
@@ -4957,7 +4948,6 @@
 /types/netease-captcha/                                 @norubidium
 /types/netgear/                                         @k-yle
 /types/netlify-auth-providers/                          @drazisil
-/types/netmask/                                         @mhfrantz @JanST123 @yoursunny
 /types/netrc/                                           @nate-kean
 /types/network-interfaces/                              @anderswestberg
 /types/new-date/                                        @BendingBender
@@ -5032,8 +5022,6 @@
 /types/node-cleanup/                                    @agadar
 /types/node-cmd/                                        @e6nlaq
 /types/node-crate/                                      @gjednaszewski
-/types/node-cron/                                       @maximelkin @burtek @RMHonor @ataberkylmz @aseidma @ghostebony
-/types/node-cron/v2/                                    @maximelkin @burtek @RMHonor @ataberkylmz
 /types/node-dht-sensor/                                 @schaechinger
 /types/node-dijkstra/                                   @nokutu
 /types/node-dir/                                        @panuhorsmalahti @jlismore
