@@ -11,6 +11,7 @@ declare global {
     const echo: typeof shelljs.echo;
     const env: typeof shelljs.env;
     const error: typeof shelljs.error;
+    const errorCode: typeof shelljs.errorCode;
     const exec: typeof shelljs.exec;
     const exit: typeof shelljs.exit;
     const find: typeof shelljs.find;

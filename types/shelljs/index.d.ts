@@ -90,6 +90,7 @@ export interface CopyFunction {
      *        - `-r`, `-R`: recursive
      *        - `-L`: follow symlinks
      *        - `-P`: don't follow symlinks
+     *        - `-p`: preserve file mode, ownership, and timestamps
      * @param source The source.
      * @param dest   The destination.
      * @return       Object with shell exit code, stderr and stdout.
@@ -116,6 +117,7 @@ export interface CopyFunction {
  *        - `-r`, -R: recursive
  *        - `-L`: follow symlinks
  *        - `-P`: don't follow symlinks
+ *        - `-p`: preserve file mode, ownership, and timestamps
  * @param source The source.
  * @param dest   The destination.
  * @return       Object with shell exit code, stderr and stdout.
@@ -310,6 +312,23 @@ export interface SedFunction {
  */
 export const sed: SedFunction;
 
+export interface GrepOptions {
+    /** Inverse the sense of the regex and print the lines not matching the criteria. */
+    "-v"?: boolean | undefined;
+    /** Print only filenames of matching files. */
+    "-l"?: boolean | undefined;
+    /** Ignore case. */
+    "-i"?: boolean | undefined;
+    /** Print line numbers. */
+    "-n"?: boolean | undefined;
+    /** Show <num> lines before each result. */
+    "-B"?: number | undefined;
+    /** Show <num> lines after each result. */
+    "-A"?: number | undefined;
+    /** Show <num> lines before and after each result. `-B` and `-A` override this option. */
+    "-C"?: number | undefined;
+}
+
 export interface GrepFunction {
     /**
      * Reads input string from given files and returns a string containing all lines
@@ -319,12 +338,38 @@ export interface GrepFunction {
      *        - `-v`: Inverse the sense of the regex and print
      *                the lines not matching the criteria.
      *        - `-l`: Print only filenames of matching files
+     *        - `-i`: Ignore case
+     *        - `-n`: Print line numbers
+     *        - `-B <num>`: Show <num> lines before each result
+     *        - `-A <num>`: Show <num> lines after each result
+     *        - `-C <num>`: Show <num> lines before and after each result. `-B` and `-A` override this option.
      * @param regex_filter The regular expression to use.
      * @param files The files to process.
      * @return Returns a string containing all lines of the file that match the given regex_filter.
      */
-    (options: string, regex_filter: string | RegExp, files: string[]): ShellString;
-    (options: string, regex_filter: string | RegExp, ...files: string[]): ShellString;
+    (options: string | GrepOptions, regex_filter: string | RegExp, files: string[]): ShellString;
+    (options: string | GrepOptions, regex_filter: string | RegExp, ...files: string[]): ShellString;
+
+    /**
+     * Reads input string from given files and returns a string containing all lines
+     * of the file that match the given `regex_filter`. Wildcard `*` accepted.
+     *
+     * @param options Available options:
+     *        - `-v`: Inverse the sense of the regex and print
+     *                the lines not matching the criteria.
+     *        - `-l`: Print only filenames of matching files
+     *        - `-i`: Ignore case
+     *        - `-n`: Print line numbers
+     *        - `-B <num>`: Show <num> lines before each result
+     *        - `-A <num>`: Show <num> lines after each result
+     *        - `-C <num>`: Show <num> lines before and after each result. `-B` and `-A` override this option.
+     * @param num The number of context lines for `-B`, `-A` or `-C`.
+     * @param regex_filter The regular expression to use.
+     * @param files The files to process.
+     * @return Returns a string containing all lines of the file that match the given regex_filter.
+     */
+    (options: string, num: number, regex_filter: string | RegExp, files: string[]): ShellString;
+    (options: string, num: number, regex_filter: string | RegExp, ...files: string[]): ShellString;
 
     /**
      * Reads input string from given files and returns a string containing all lines
@@ -346,6 +391,11 @@ export interface GrepFunction {
  *        - `-v`: Inverse the sense of the regex and print
  *                the lines not matching the criteria.
  *        - `-l`: Print only filenames of matching files
+ *        - `-i`: Ignore case
+ *        - `-n`: Print line numbers
+ *        - `-B <num>`: Show <num> lines before each result
+ *        - `-A <num>`: Show <num> lines after each result
+ *        - `-C <num>`: Show <num> lines before and after each result. `-B` and `-A` override this option.
  * @param regex_filter The regular expression to use.
  * @param files        The files to process.
  * @return Returns a string containing all lines of the file that match the given `regex_filter`.
@@ -928,6 +978,11 @@ export interface ShellReturnValue extends ExecOutputReturnValue {
      *        - `-v`: Inverse the sense of the regex and print
      *                the lines not matching the criteria.
      *        - `-l`: Print only filenames of matching files
+     *        - `-i`: Ignore case
+     *        - `-n`: Print line numbers
+     *        - `-B <num>`: Show <num> lines before each result
+     *        - `-A <num>`: Show <num> lines after each result
+     *        - `-C <num>`: Show <num> lines before and after each result. `-B` and `-A` override this option.
      * @param regex_filter The regular expression to use.
      * @return Returns a string containing all lines of the file that match the given `regex_filter`.
      */
@@ -1094,6 +1149,13 @@ export function tempdir(): ShellString;
  */
 export function error(): ShellString;
 
+/**
+ * Returns the error code from the last command.
+ *
+ * @return The error code from the last command.
+ */
+export function errorCode(): number;
+
 export type TouchOptionsLiteral = "-a" | "-c" | "-m" | "-d" | "-r";
 
 export interface TouchOptionsArray {
@@ -1164,8 +1226,8 @@ export interface SortFunction {
 export const sort: SortFunction;
 
 export interface TailOptions {
-    /** Show the last <num> lines of files. */
-    "-n": number;
+    /** Show the last <num> lines of files. Use `+<num>` to start at line <num> instead. */
+    "-n": number | `+${number}`;
 }
 
 export interface TailFunction {
