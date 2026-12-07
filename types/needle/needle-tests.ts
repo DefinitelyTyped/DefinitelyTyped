@@ -69,6 +69,8 @@ function API_head() {
             console.log("Yup, still alive.");
         }
     });
+
+    needle.head("https://example.com", { query: { a: 1 } });
 }
 
 function API_get() {
@@ -86,6 +88,8 @@ function API_get() {
         // if no http:// is found, Needle will automagically prepend it.
         resp = _resp; // assign response
     });
+
+    needle.get("https://example.com", { query: { a: 1, b: "x" } }, (err, resp, body) => {});
 }
 
 function API_post() {

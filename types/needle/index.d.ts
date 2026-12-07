@@ -161,6 +161,11 @@ declare namespace core {
          * @default true
          */
         use_proxy_from_env_var?: boolean | undefined;
+        /**
+         * Data to send with the request. Only used by `needle.get` and `needle.head`.
+         * For GET requests, it is appended to the URI as a query string, unless `json` is true.
+         */
+        query?: KeyValue | undefined;
     }
 
     interface ResponseOptions {
