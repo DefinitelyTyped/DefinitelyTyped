@@ -1677,41 +1677,50 @@ function testTagManager() {
 
     const schemaAccount: GoogleAppsScript.TagManager.Schema.Account = {
         accountId: "value",
+        features: {},
         fingerprint: "value",
         name: "value",
         path: "value",
         shareData: true,
         tagManagerUrl: "value",
     };
-    const schemaAccountAccess: GoogleAppsScript.TagManager.Schema.AccountAccess = { permission: "value" };
+    const schemaAccountAccess: GoogleAppsScript.TagManager.Schema.AccountAccess = { permission: "admin" };
+    const schemaAccountFeatures: GoogleAppsScript.TagManager.Schema.AccountFeatures = {
+        supportMultipleContainers: true,
+        supportUserPermissions: true,
+    };
     const schemaBuiltInVariable: GoogleAppsScript.TagManager.Schema.BuiltInVariable = {
         accountId: "value",
         containerId: "value",
         name: "value",
         path: "value",
-        type: "value",
+        type: "pageUrl",
         workspaceId: "value",
     };
-    const schemaCondition: GoogleAppsScript.TagManager.Schema.Condition = { parameter: [{}], type: "value" };
+    const schemaCondition: GoogleAppsScript.TagManager.Schema.Condition = { parameter: [{}], type: "equals" };
     const schemaContainer: GoogleAppsScript.TagManager.Schema.Container = {
         accountId: "value",
         containerId: "value",
         domainName: ["value"],
+        features: {},
         fingerprint: "value",
         name: "value",
         notes: "value",
         path: "value",
         publicId: "value",
+        tagIds: ["value"],
         tagManagerUrl: "value",
-        usageContext: ["value"],
+        taggingServerUrls: ["value"],
+        usageContext: ["web"],
     };
     const schemaContainerAccess: GoogleAppsScript.TagManager.Schema.ContainerAccess = {
         containerId: "value",
-        permission: "value",
+        permission: "read",
     };
     const schemaContainerVersion: GoogleAppsScript.TagManager.Schema.ContainerVersion = {
         accountId: "value",
         builtInVariable: [{}],
+        client: [{}],
         container: {},
         containerId: "value",
         containerVersionId: "value",
@@ -1720,10 +1729,12 @@ function testTagManager() {
         description: "value",
         fingerprint: "value",
         folder: [{}],
+        gtagConfig: [{}],
         name: "value",
         path: "value",
         tag: [{}],
         tagManagerUrl: "value",
+        transformation: [{}],
         trigger: [{}],
         variable: [{}],
         zone: [{}],
@@ -1734,10 +1745,11 @@ function testTagManager() {
         containerVersionId: "value",
         deleted: true,
         name: "value",
+        numClients: "value",
         numCustomTemplates: "value",
-        numMacros: "value",
-        numRules: "value",
+        numGtagConfigs: "value",
         numTags: "value",
+        numTransformations: "value",
         numTriggers: "value",
         numVariables: "value",
         numZones: "value",
@@ -1761,6 +1773,7 @@ function testTagManager() {
         accountId: "value",
         containerId: "value",
         fingerprint: "value",
+        galleryReference: {},
         name: "value",
         path: "value",
         tagManagerUrl: "value",
@@ -1769,16 +1782,22 @@ function testTagManager() {
         workspaceId: "value",
     };
     const schemaEntity: GoogleAppsScript.TagManager.Schema.Entity = {
-        changeStatus: "value",
+        builtInVariable: {},
+        changeStatus: "added",
+        client: {},
+        customTemplate: {},
         folder: {},
+        gtagConfig: {},
         tag: {},
+        transformation: {},
         trigger: {},
         variable: {},
+        zone: {},
     };
     const schemaEnvironment: GoogleAppsScript.TagManager.Schema.Environment = {
         accountId: "value",
         authorizationCode: "value",
-        authorizationTimestamp: {},
+        authorizationTimestamp: "value",
         containerId: "value",
         containerVersionId: "value",
         description: "value",
@@ -1788,7 +1807,7 @@ function testTagManager() {
         name: "value",
         path: "value",
         tagManagerUrl: "value",
-        type: "value",
+        type: "user",
         url: "value",
         workspaceId: "value",
     };
@@ -1867,10 +1886,11 @@ function testTagManager() {
         entityInWorkspace: {},
     };
     const schemaParameter: GoogleAppsScript.TagManager.Schema.Parameter = {
+        isWeakReference: true,
         key: "value",
         list: [{}],
         map: [{}],
-        type: "value",
+        type: "template",
         value: "value",
     };
     const schemaPublishContainerVersionResponse: GoogleAppsScript.TagManager.Schema.PublishContainerVersionResponse = {
@@ -1898,14 +1918,15 @@ function testTagManager() {
     };
     const schemaTag: GoogleAppsScript.TagManager.Schema.Tag = {
         accountId: "value",
-        blockingRuleId: ["value"],
         blockingTriggerId: ["value"],
         containerId: "value",
+        consentSettings: {},
         fingerprint: "value",
-        firingRuleId: ["value"],
         firingTriggerId: ["value"],
         liveOnly: true,
         name: "value",
+        monitoringMetadata: {},
+        monitoringMetadataTagNameKey: "value",
         notes: "value",
         parameter: [{}],
         parentFolderId: "value",
@@ -1915,7 +1936,7 @@ function testTagManager() {
         scheduleEndMs: "value",
         scheduleStartMs: "value",
         setupTag: [{}],
-        tagFiringOption: "value",
+        tagFiringOption: "oncePerEvent",
         tagId: "value",
         tagManagerUrl: "value",
         teardownTag: [{}],
@@ -1926,7 +1947,6 @@ function testTagManager() {
         stopTeardownOnFailure: true,
         tagName: "value",
     };
-    const schemaTimestamp: GoogleAppsScript.TagManager.Schema.Timestamp = { nanos: 1, seconds: "value" };
     const schemaTrigger: GoogleAppsScript.TagManager.Schema.Trigger = {
         accountId: "value",
         autoEventFilter: [{}],
@@ -1951,7 +1971,7 @@ function testTagManager() {
         tagManagerUrl: "value",
         totalTimeMinMilliseconds: {},
         triggerId: "value",
-        type: "value",
+        type: "always",
         uniqueTriggerId: {},
         verticalScrollPercentageList: {},
         visibilitySelector: {},
@@ -1988,9 +2008,11 @@ function testTagManager() {
         workspaceId: "value",
     };
     const schemaVariableFormatValue: GoogleAppsScript.TagManager.Schema.VariableFormatValue = {
-        caseConversionType: "value",
+        caseConversionType: "lowercase",
+        convertToBoolean: true,
         convertFalseToValue: {},
         convertNullToValue: {},
+        convertToNumber: "decimalSeparatorTypeUnspecified",
         convertTrueToValue: {},
         convertUndefinedToValue: {},
     };
@@ -2030,6 +2052,119 @@ function testTagManager() {
         enable: true,
         whitelistedTypeId: ["value"],
     };
+    const schemaBulkUpdateWorkspaceResponse: GoogleAppsScript.TagManager.Schema.BulkUpdateWorkspaceResponse = {
+        changes: [{}],
+    };
+    const schemaClient: GoogleAppsScript.TagManager.Schema.Client = {
+        accountId: "value",
+        clientId: "value",
+        containerId: "value",
+        fingerprint: "value",
+        name: "value",
+        notes: "value",
+        parameter: [{}],
+        parentFolderId: "value",
+        path: "value",
+        priority: 1,
+        tagManagerUrl: "value",
+        type: "value",
+        workspaceId: "value",
+    };
+    const schemaContainerFeatures: GoogleAppsScript.TagManager.Schema.ContainerFeatures = {
+        supportBuiltInVariables: true,
+        supportClients: true,
+        supportEnvironments: true,
+        supportFolders: true,
+        supportGtagConfigs: true,
+        supportTags: true,
+        supportTemplates: true,
+        supportTransformations: true,
+        supportTriggers: true,
+        supportUserPermissions: true,
+        supportVariables: true,
+        supportVersions: true,
+        supportWorkspaces: true,
+        supportZones: true,
+    };
+    const schemaDestination: GoogleAppsScript.TagManager.Schema.Destination = {
+        accountId: "value",
+        containerId: "value",
+        destinationId: "value",
+        destinationLinkId: "value",
+        fingerprint: "value",
+        name: "value",
+        path: "value",
+        tagManagerUrl: "value",
+    };
+    const schemaGalleryReference: GoogleAppsScript.TagManager.Schema.GalleryReference = {
+        galleryTemplateId: "value",
+        host: "value",
+        isModified: true,
+        owner: "value",
+        repository: "value",
+        signature: "value",
+        templateDeveloperId: "value",
+        version: "value",
+    };
+    const schemaGetContainerSnippetResponse: GoogleAppsScript.TagManager.Schema.GetContainerSnippetResponse = {
+        containerConfig: "value",
+        snippet: "value",
+    };
+    const schemaGtagConfig: GoogleAppsScript.TagManager.Schema.GtagConfig = {
+        accountId: "value",
+        containerId: "value",
+        fingerprint: "value",
+        gtagConfigId: "value",
+        parameter: [{}],
+        path: "value",
+        tagManagerUrl: "value",
+        type: "value",
+        workspaceId: "value",
+    };
+    const schemaListClientsResponse: GoogleAppsScript.TagManager.Schema.ListClientsResponse = {
+        client: [{}],
+        nextPageToken: "value",
+    };
+    const schemaListDestinationsResponse: GoogleAppsScript.TagManager.Schema.ListDestinationsResponse = {
+        destination: [{}],
+        nextPageToken: "value",
+    };
+    const schemaListGtagConfigResponse: GoogleAppsScript.TagManager.Schema.ListGtagConfigResponse = {
+        gtagConfig: [{}],
+        nextPageToken: "value",
+    };
+    const schemaListTemplatesResponse: GoogleAppsScript.TagManager.Schema.ListTemplatesResponse = {
+        nextPageToken: "value",
+        template: [{}],
+    };
+    const schemaListTransformationsResponse: GoogleAppsScript.TagManager.Schema.ListTransformationsResponse = {
+        nextPageToken: "value",
+        transformation: [{}],
+    };
+    const schemaProposedChange: GoogleAppsScript.TagManager.Schema.ProposedChange = { changes: [{}] };
+    const schemaRevertClientResponse: GoogleAppsScript.TagManager.Schema.RevertClientResponse = { client: {} };
+    const schemaRevertTemplateResponse: GoogleAppsScript.TagManager.Schema.RevertTemplateResponse = { template: {} };
+    const schemaRevertTransformationResponse: GoogleAppsScript.TagManager.Schema.RevertTransformationResponse = {
+        transformation: {},
+    };
+    const schemaTagConsentSetting: GoogleAppsScript.TagManager.Schema.TagConsentSetting = {
+        consentStatus: "needed",
+        consentType: {},
+    };
+    const schemaTransformation: GoogleAppsScript.TagManager.Schema.Transformation = {
+        accountId: "value",
+        containerId: "value",
+        fingerprint: "value",
+        name: "value",
+        notes: "value",
+        parameter: [{}],
+        parentFolderId: "value",
+        path: "value",
+        tagManagerUrl: "value",
+        transformationId: "value",
+        type: "value",
+        workspaceId: "value",
+    };
 
     // $ExpectType ContainersCollection
     const containers = accounts.Containers;
@@ -2043,18 +2178,131 @@ function testTagManager() {
     const versions = containers.Versions;
     // $ExpectType WorkspacesCollection
     const workspaces = containers.Workspaces;
+    // $ExpectType DestinationsCollection
+    const destinations = containers.Destinations;
     // $ExpectType Built_in_variablesCollection
     const builtInVariables = workspaces.Built_in_variables!;
+    // $ExpectType ClientsCollection
+    const clients = workspaces.Clients;
     // $ExpectType FoldersCollection
     const folders = workspaces.Folders;
+    // $ExpectType Gtag_configCollection
+    const gtagConfig = workspaces.Gtag_config;
     // $ExpectType TagsCollection
     const tags = workspaces.Tags;
+    // $ExpectType TemplatesCollection
+    const templates = workspaces.Templates;
+    // $ExpectType TransformationsCollection
+    const transformations = workspaces.Transformations;
     // $ExpectType TriggersCollection
     const triggers = workspaces.Triggers;
     // $ExpectType VariablesCollection
     const variables = workspaces.Variables!;
     // $ExpectType ZonesCollection
     const zones = workspaces.Zones;
+
+    // $ExpectType Container
+    const containerscombine1 = containers.combine("path");
+    // $ExpectType Container
+    const containerscombine2 = containers.combine("path", {});
+    // $ExpectType Container
+    const containerslookup1 = containers.lookup();
+    // $ExpectType Container
+    const containerslookup2 = containers.lookup({});
+    // $ExpectType Container
+    const containersmove_tag_id1 = containers.move_tag_id("path");
+    // $ExpectType Container
+    const containersmove_tag_id2 = containers.move_tag_id("path", {});
+    // $ExpectType GetContainerSnippetResponse
+    const containerssnippet1 = containers.snippet("path");
+
+    // $ExpectType Destination
+    const destinationsget1 = destinations.get("path");
+    // $ExpectType Destination
+    const destinationslink1 = destinations.link("path");
+    // $ExpectType Destination
+    const destinationslink2 = destinations.link("path", {});
+    // $ExpectType ListDestinationsResponse
+    const destinationslist1 = destinations.list("path");
+
+    // $ExpectType BulkUpdateWorkspaceResponse
+    const workspacesbulk_update1 = workspaces.bulk_update(schemaProposedChange, "path");
+
+    // $ExpectType Client
+    const clientscreate1 = clients.create(schemaClient, "path");
+    // $ExpectType Client
+    const clientsget1 = clients.get("path");
+    // $ExpectType ListClientsResponse
+    const clientslist1 = clients.list("path");
+    // $ExpectType ListClientsResponse
+    const clientslist2 = clients.list("path", {});
+    // $ExpectType void
+    const clientsremove1 = clients.remove("path");
+    // $ExpectType RevertClientResponse
+    const clientsrevert1 = clients.revert("path");
+    // $ExpectType RevertClientResponse
+    const clientsrevert2 = clients.revert("path", {});
+    // $ExpectType Client
+    const clientsupdate1 = clients.update(schemaClient, "path");
+    // $ExpectType Client
+    const clientsupdate2 = clients.update(schemaClient, "path", {});
+
+    // $ExpectType GtagConfig
+    const gtagConfigcreate1 = gtagConfig.create(schemaGtagConfig, "path");
+    // $ExpectType GtagConfig
+    const gtagConfigget1 = gtagConfig.get("path");
+    // $ExpectType ListGtagConfigResponse
+    const gtagConfiglist1 = gtagConfig.list("path");
+    // $ExpectType ListGtagConfigResponse
+    const gtagConfiglist2 = gtagConfig.list("path", {});
+    // $ExpectType void
+    const gtagConfigremove1 = gtagConfig.remove("path");
+    // $ExpectType GtagConfig
+    const gtagConfigupdate1 = gtagConfig.update(schemaGtagConfig, "path");
+    // $ExpectType GtagConfig
+    const gtagConfigupdate2 = gtagConfig.update(schemaGtagConfig, "path", {});
+
+    // $ExpectType CustomTemplate
+    const templatescreate1 = templates.create(schemaCustomTemplate, "path");
+    // $ExpectType CustomTemplate
+    const templatesget1 = templates.get("path");
+    // $ExpectType CustomTemplate
+    const templatesimport_from_gallery1 = templates.import_from_gallery("path");
+    // $ExpectType CustomTemplate
+    const templatesimport_from_gallery2 = templates.import_from_gallery("path", {});
+    // $ExpectType ListTemplatesResponse
+    const templateslist1 = templates.list("path");
+    // $ExpectType ListTemplatesResponse
+    const templateslist2 = templates.list("path", {});
+    // $ExpectType void
+    const templatesremove1 = templates.remove("path");
+    // $ExpectType RevertTemplateResponse
+    const templatesrevert1 = templates.revert("path");
+    // $ExpectType RevertTemplateResponse
+    const templatesrevert2 = templates.revert("path", {});
+    // $ExpectType CustomTemplate
+    const templatesupdate1 = templates.update(schemaCustomTemplate, "path");
+    // $ExpectType CustomTemplate
+    const templatesupdate2 = templates.update(schemaCustomTemplate, "path", {});
+
+    // $ExpectType Transformation
+    const transformationscreate1 = transformations.create(schemaTransformation, "path");
+    // $ExpectType Transformation
+    const transformationsget1 = transformations.get("path");
+    // $ExpectType ListTransformationsResponse
+    const transformationslist1 = transformations.list("path");
+    // $ExpectType ListTransformationsResponse
+    const transformationslist2 = transformations.list("path", {});
+    // $ExpectType void
+    const transformationsremove1 = transformations.remove("path");
+    // $ExpectType RevertTransformationResponse
+    const transformationsrevert1 = transformations.revert("path");
+    // $ExpectType RevertTransformationResponse
+    const transformationsrevert2 = transformations.revert("path", {});
+    // $ExpectType Transformation
+    const transformationsupdate1 = transformations.update(schemaTransformation, "path");
+    // $ExpectType Transformation
+    const transformationsupdate2 = transformations.update(schemaTransformation, "path", {});
 
     // $ExpectType CreateBuiltInVariableResponse
     const builtInVariablescreate1 = builtInVariables.create("path");
@@ -2289,19 +2537,171 @@ function testTagManager() {
     const accountsupdate1 = accounts.update(schemaAccount, "path");
     // $ExpectType Account
     const accountsupdate2 = accounts.update(schemaAccount, "path", {});
+    // $ExpectType ListAccountsResponse
+    const accountslistWithArgs = accounts.list({ includeGoogleTags: true, pageToken: "value" });
+    // $ExpectType Account
+    const accountsupdateWithArgs = accounts.update(schemaAccount, "path", { fingerprint: "value" });
+
+    // $ExpectType CreateBuiltInVariableResponse
+    const builtInVariablescreateWithArgs = builtInVariables.create("path", { type: ["pageUrl" as const] });
+    // $ExpectType ListEnabledBuiltInVariablesResponse
+    const builtInVariableslistWithArgs = builtInVariables.list("path", { pageToken: "value" });
+    // $ExpectType void
+    const builtInVariablesremoveWithArgs = builtInVariables.remove("path", { type: ["pageUrl" as const] });
+    // $ExpectType RevertBuiltInVariableResponse
+    const builtInVariablesrevertWithArgs = builtInVariables.revert("path", { type: "pageUrl" });
+
+    // $ExpectType ListClientsResponse
+    const clientslistWithArgs = clients.list("path", { pageToken: "value" });
+    // $ExpectType RevertClientResponse
+    const clientsrevertWithArgs = clients.revert("path", { fingerprint: "value" });
+    // $ExpectType Client
+    const clientsupdateWithArgs = clients.update(schemaClient, "path", { fingerprint: "value" });
+
+    // $ExpectType FolderEntities
+    const foldersentitiesWithArgs = folders.entities("path", { pageToken: "value" });
+    // $ExpectType ListFoldersResponse
+    const folderslistWithArgs = folders.list("path", { pageToken: "value" });
+    // $ExpectType void
+    const foldersmove_entities_to_folderWithArgs = folders.move_entities_to_folder(schemaFolder, "path", {
+        tagId: ["value"],
+        triggerId: ["value"],
+        variableId: ["value"],
+    });
+    // $ExpectType RevertFolderResponse
+    const foldersrevertWithArgs = folders.revert("path", { fingerprint: "value" });
+    // $ExpectType Folder
+    const foldersupdateWithArgs = folders.update(schemaFolder, "path", { fingerprint: "value" });
+
+    // $ExpectType ListGtagConfigResponse
+    const gtagConfiglistWithArgs = gtagConfig.list("path", { pageToken: "value" });
+    // $ExpectType GtagConfig
+    const gtagConfigupdateWithArgs = gtagConfig.update(schemaGtagConfig, "path", { fingerprint: "value" });
+
+    // $ExpectType ListTagsResponse
+    const tagslistWithArgs = tags.list("path", { pageToken: "value" });
+    // $ExpectType RevertTagResponse
+    const tagsrevertWithArgs = tags.revert("path", { fingerprint: "value" });
+    // $ExpectType Tag
+    const tagsupdateWithArgs = tags.update(schemaTag, "path", { fingerprint: "value" });
+
+    // $ExpectType CustomTemplate
+    const templatesimport_from_galleryWithArgs = templates.import_from_gallery("path", {
+        acknowledgePermissions: true,
+        galleryOwner: "value",
+        galleryRepository: "value",
+        gallerySha: "value",
+    });
+    // $ExpectType ListTemplatesResponse
+    const templateslistWithArgs = templates.list("path", { pageToken: "value" });
+    // $ExpectType RevertTemplateResponse
+    const templatesrevertWithArgs = templates.revert("path", { fingerprint: "value" });
+    // $ExpectType CustomTemplate
+    const templatesupdateWithArgs = templates.update(schemaCustomTemplate, "path", { fingerprint: "value" });
+
+    // $ExpectType ListTransformationsResponse
+    const transformationslistWithArgs = transformations.list("path", { pageToken: "value" });
+    // $ExpectType RevertTransformationResponse
+    const transformationsrevertWithArgs = transformations.revert("path", { fingerprint: "value" });
+    // $ExpectType Transformation
+    const transformationsupdateWithArgs = transformations.update(schemaTransformation, "path", {
+        fingerprint: "value",
+    });
+
+    // $ExpectType ListTriggersResponse
+    const triggerslistWithArgs = triggers.list("path", { pageToken: "value" });
+    // $ExpectType RevertTriggerResponse
+    const triggersrevertWithArgs = triggers.revert("path", { fingerprint: "value" });
+    // $ExpectType Trigger
+    const triggersupdateWithArgs = triggers.update(schemaTrigger, "path", { fingerprint: "value" });
+
+    // $ExpectType ListVariablesResponse
+    const variableslistWithArgs = variables.list("path", { pageToken: "value" });
+    // $ExpectType RevertVariableResponse
+    const variablesrevertWithArgs = variables.revert("path", { fingerprint: "value" });
+    // $ExpectType Variable
+    const variablesupdateWithArgs = variables.update(schemaVariable, "path", { fingerprint: "value" });
+
+    // $ExpectType ListZonesResponse
+    const zoneslistWithArgs = zones.list("path", { pageToken: "value" });
+    // $ExpectType RevertZoneResponse
+    const zonesrevertWithArgs = zones.revert("path", { fingerprint: "value" });
+    // $ExpectType Zone
+    const zonesupdateWithArgs = zones.update(schemaZone, "path", { fingerprint: "value" });
+
+    // $ExpectType Destination
+    const destinationslinkWithArgs = destinations.link("path", {
+        allowUserPermissionFeatureUpdate: true,
+        destinationId: "value",
+    });
+
+    // $ExpectType ListEnvironmentsResponse
+    const environmentslistWithArgs = environments.list("path", { pageToken: "value" });
+    // $ExpectType Environment
+    const environmentsupdateWithArgs = environments.update(schemaEnvironment, "path", { fingerprint: "value" });
+
+    // $ExpectType ContainerVersion
+    const versionsgetWithArgs = versions.get("path", { containerVersionId: "value" });
+    // $ExpectType PublishContainerVersionResponse
+    const versionspublishWithArgs = versions.publish("path", { fingerprint: "value" });
+    // $ExpectType ContainerVersion
+    const versionsupdateWithArgs = versions.update(schemaContainerVersion, "path", { fingerprint: "value" });
+
+    // $ExpectType ListContainerVersionsResponse
+    const versionHeaderslistWithArgs = versionHeaders.list("path", { includeDeleted: true, pageToken: "value" });
+
+    // $ExpectType ListWorkspacesResponse
+    const workspaceslistWithArgs = workspaces.list("path", { pageToken: "value" });
+    // $ExpectType void
+    const workspacesresolve_conflictWithArgs = workspaces.resolve_conflict(schemaEntity, "path", {
+        fingerprint: "value",
+    });
+    // $ExpectType Workspace
+    const workspacesupdateWithArgs = workspaces.update(schemaWorkspace, "path", { fingerprint: "value" });
+
+    // $ExpectType Container
+    const containerscombineWithArgs = containers.combine("path", {
+        allowUserPermissionFeatureUpdate: true,
+        containerId: "value",
+        settingSource: "current",
+    });
+    // $ExpectType ListContainersResponse
+    const containerslistWithArgs = containers.list("path", { pageToken: "value" });
+    // $ExpectType Container
+    const containerslookupWithArgs = containers.lookup({ destinationId: "value", tagId: "value" });
+    // $ExpectType Container
+    const containersmove_tag_idWithArgs = containers.move_tag_id("path", {
+        allowUserPermissionFeatureUpdate: true,
+        copySettings: true,
+        copyTermsOfService: true,
+        copyUsers: true,
+        tagId: "value",
+        tagName: "value",
+    });
+    // $ExpectType Container
+    const containersupdateWithArgs = containers.update(schemaContainer, "path", { fingerprint: "value" });
+
+    // $ExpectType ListUserPermissionsResponse
+    const userPermissionslistWithArgs = userPermissions.list("path", { pageToken: "value" });
 
     // $ExpectType Account
     const newAccount = TagManager.newAccount();
     // $ExpectType AccountAccess
     const newAccountAccess = TagManager.newAccountAccess();
+    // $ExpectType AccountFeatures
+    const newAccountFeatures = TagManager.newAccountFeatures();
     // $ExpectType BuiltInVariable
     const newBuiltInVariable = TagManager.newBuiltInVariable();
+    // $ExpectType Client
+    const newClient = TagManager.newClient();
     // $ExpectType Condition
     const newCondition = TagManager.newCondition();
     // $ExpectType Container
     const newContainer = TagManager.newContainer();
     // $ExpectType ContainerAccess
     const newContainerAccess = TagManager.newContainerAccess();
+    // $ExpectType ContainerFeatures
+    const newContainerFeatures = TagManager.newContainerFeatures();
     // $ExpectType ContainerVersion
     const newContainerVersion = TagManager.newContainerVersion();
     // $ExpectType CreateContainerVersionRequestVersionOptions
@@ -2314,16 +2714,24 @@ function testTagManager() {
     const newEnvironment = TagManager.newEnvironment();
     // $ExpectType Folder
     const newFolder = TagManager.newFolder();
+    // $ExpectType GalleryReference
+    const newGalleryReference = TagManager.newGalleryReference();
+    // $ExpectType GtagConfig
+    const newGtagConfig = TagManager.newGtagConfig();
     // $ExpectType Parameter
     const newParameter = TagManager.newParameter();
+    // $ExpectType ProposedChange
+    const newProposedChange = TagManager.newProposedChange();
     // $ExpectType SetupTag
     const newSetupTag = TagManager.newSetupTag();
     // $ExpectType Tag
     const newTag = TagManager.newTag();
+    // $ExpectType TagConsentSetting
+    const newTagConsentSetting = TagManager.newTagConsentSetting();
     // $ExpectType TeardownTag
     const newTeardownTag = TagManager.newTeardownTag();
-    // $ExpectType Timestamp
-    const newTimestamp = TagManager.newTimestamp();
+    // $ExpectType Transformation
+    const newTransformation = TagManager.newTransformation();
     // $ExpectType Trigger
     const newTrigger = TagManager.newTrigger();
     // $ExpectType UserPermission
