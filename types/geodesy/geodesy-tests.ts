@@ -135,6 +135,8 @@ const vincenty1 = new LatLonEllipsoidalVincenty(50.06632, -5.71475);
 const vincenty2 = new LatLonEllipsoidalVincenty(58.64402, -3.07009);
 // $ExpectType LatLonEllipsoidal_Vincenty
 vincenty1.intermediatePointTo(vincenty2, 0.5);
+// $ExpectType LatLonEllipsoidal
+vincenty1.intermediatePointTo(LatLonEllipsoidalVincenty.parse(58.64402, -3.07009), 0.5);
 
 /**
  * LatLonSpherical
