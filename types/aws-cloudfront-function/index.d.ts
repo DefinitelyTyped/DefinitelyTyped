@@ -8,7 +8,14 @@ declare namespace AWSCloudFrontFunction {
     }
 
     interface Context {
-        distributionDomainName: string;
+        /**
+         * The CloudFront domain name of the distribution. Present only for standard distributions.
+         */
+        distributionDomainName?: string;
+        /**
+         * The CloudFront domain name of the connection group. Present only for multi-tenant distributions.
+         */
+        endpoint?: string;
         distributionId: string;
         eventType: "viewer-request" | "viewer-response";
         requestId: string;
@@ -120,12 +127,17 @@ declare module "cloudfront" {
 
     interface Timeouts {
         /**
-         * Max time (seconds) to wait for a response or next packet. (1–60)
+         * Max time (seconds) to wait for a response or next packet. (1–120)
          */
         readTimeout?: number;
 
         /**
-         * Max time (seconds) to keep the connection alive after response. (1–60)
+         * Max time (seconds) to wait for the complete response. Must be greater than or equal to `readTimeout`.
+         */
+        responseCompletionTimeout?: number;
+
+        /**
+         * Max time (seconds) to keep the connection alive after response. (1–120)
          */
         keepAliveTimeout?: number;
 
@@ -150,6 +162,11 @@ declare module "cloudfront" {
          * Minimum TLS/SSL version to use for HTTPS connections.
          */
         sslProtocols: Array<"SSLv3" | "TLSv1" | "TLSv1.1" | "TLSv1.2">;
+
+        /**
+         * IP address type used to connect to the origin. Can only be changed together with `domainName`.
+         */
+        ipAddressType?: "ipv4" | "ipv6" | "dualstack";
     }
 
     interface UpdateRequestOriginParams {
@@ -157,6 +174,11 @@ declare module "cloudfront" {
          * New origin's domain name. Optional if reusing existing origin's domain.
          */
         domainName?: string;
+
+        /**
+         * Host header to send to the origin. Non-S3 custom origins only.
+         */
+        hostHeader?: string;
 
         /**
          * Path prefix to append when forwarding request to origin.
@@ -192,6 +214,16 @@ declare module "cloudfront" {
          * Settings for non-S3 origins or S3 with static website hosting.
          */
         customOriginConfig?: CustomOriginConfig;
+
+        /**
+         * Server Name Indication (SNI) to use for the TLS connection. Non-S3 custom origins only.
+         */
+        sni?: string;
+
+        /**
+         * Certificate names (up to 20, wildcards allowed) the origin certificate is matched against. Non-S3 custom origins only.
+         */
+        allowedCertificateNames?: string[];
     }
 
     /**
@@ -259,12 +291,42 @@ declare module "cloudfront" {
         region: string;
     }
 
+    /**
+     * Use this method to log custom data to CloudFront access logs (real-time logs and standard logging v2),
+     * in the `viewer-request-log-data` or `viewer-response-log-data` field.
+     * The data is URL-encoded and truncated to 800 bytes. If called multiple times, only the last value is used.
+     * @see https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/general-helper-methods.html#log-custom-data-method
+     */
+    function logCustomData(data: string): void;
+
+    interface DistributionTenant {
+        /**
+         * The ID of the distribution tenant, e.g. `dt_1a2b3c4d5e6f7`.
+         */
+        readonly id: string;
+        readonly parameters: {
+            /**
+             * Retrieve the value of a distribution tenant parameter.
+             * Does not fall back to the parameter's default value on the distribution.
+             * @throws If the parameter is not set on the tenant.
+             */
+            get(key: string): string;
+        };
+    }
+
     const cf: {
         kvs: typeof kvs;
         updateRequestOrigin: typeof updateRequestOrigin;
         selectRequestOriginById: typeof selectRequestOriginById;
         createRequestOriginGroup: typeof createRequestOriginGroup;
         edgeLocation: EdgeLocation;
+        logCustomData: typeof logCustomData;
+        /**
+         * The distribution tenant that handled the request.
+         * @throws {TypeError} When read outside a multi-tenant distribution.
+         * @see https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/saas-specific-logic-function-code.html
+         */
+        distributionTenant: DistributionTenant;
     };
 
     export default cf;
