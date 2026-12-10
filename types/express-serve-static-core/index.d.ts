@@ -124,8 +124,12 @@ type ParseRouteParameters<Route extends string> = string extends Route ? ParamsD
 /* eslint-disable @definitelytyped/no-unnecessary-generics */
 export interface IRouterMatcher<
     T,
-    Method extends "all" | "get" | "post" | "put" | "delete" | "patch" | "options" | "head" | "query" = any,
+    Method extends "all" | "get" | "post" | "put" | "delete" | "patch" | "options" | "head" | "query" | "use" = any,
 > {
+    <Route extends string>(
+        path: Route,
+        ...handlers: Array<RequestHandler<RouteParameters<Route>>>
+    ): T;
     <
         Route extends string | RegExp,
         P = RouteParameters<Route>,
@@ -296,7 +300,7 @@ export interface IRouter extends RequestHandler {
     link: IRouterMatcher<this>;
     unlink: IRouterMatcher<this>;
 
-    use: IRouterHandler<this> & IRouterMatcher<this>;
+    use: IRouterHandler<this> & IRouterMatcher<this, "use">;
 
     route<T extends string | RegExp>(prefix: T): IRoute<T>;
     route(prefix: PathParams): IRoute;
@@ -1050,7 +1054,7 @@ export type RequestParamHandler = (req: Request, res: Response, next: NextFuncti
 
 export type ApplicationRequestHandler<T> =
     & IRouterHandler<T>
-    & IRouterMatcher<T>
+    & IRouterMatcher<T, "use">
     & ((...handlers: RequestHandlerParams[]) => T);
 
 export interface Application<
