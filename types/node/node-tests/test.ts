@@ -1207,6 +1207,25 @@ test(t => {
     t.assert.snapshot({ value3: "foo", value4: "bar" }, { serializers: [value => JSON.stringify(value)] });
 });
 
+// Test mock call assertions.
+test(t => {
+    const fn = t.mock.fn((a: number, b?: string) => {});
+    fn(1);
+    fn(2, "two");
+    // $ExpectType void
+    t.assert.called(fn);
+    // $ExpectType void
+    t.assert.callCount(fn, 2, "expected two calls");
+    // $ExpectType void
+    t.assert.nthCalledWith(fn, 1, 1);
+    // $ExpectType void
+    t.assert.lastCalledWith(fn, 2, "two");
+    // @ts-expect-error args must match fn's parameters
+    t.assert.lastCalledWith(fn, "two");
+    // @ts-expect-error fn must be a mock
+    t.assert.called(() => {});
+});
+
 // Snapshot configuration
 // @ts-expect-error
 snapshot.setDefaultSnapshotSerializers();
