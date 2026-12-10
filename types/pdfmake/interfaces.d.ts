@@ -191,8 +191,11 @@ export interface UrlResource {
     /**
      * URL of the resource.
      *
-     * Supports http:// and https:// URLs, as well as URLs using protocols registered via
-     * `registerUrlProtocol()`.
+     * http:// and https:// URLs, as well as URLs using protocols registered via
+     * `registerUrlProtocol()`, are downloaded before the document is created.
+     *
+     * Other values are used as-is, e.g. data URLs, file names in the virtual file system,
+     * or file paths (on the server).
      */
     url: string;
 
@@ -2001,7 +2004,7 @@ export interface Point {
 /**
  * A line or shape consisting of multiple points as part of a {@link ContentCanvas}.
  */
-export interface CanvasPolyline extends CanvasLineElement, CanvasFilledElement {
+export interface CanvasPolyline extends CanvasLineElement, Omit<CanvasFilledElement, "linearGradient"> {
     type: "polyline";
 
     /**

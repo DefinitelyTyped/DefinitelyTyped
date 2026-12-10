@@ -496,3 +496,11 @@ const urlFonts: TFontDictionary = {
         bolditalics: new Uint8Array(),
     },
 };
+
+const polylineWithoutGradient: Content = {
+    canvas: [
+        { type: "polyline", points: [{ x: 0, y: 0 }, { x: 10, y: 10 }], color: "red" },
+        // @ts-expect-error
+        { type: "polyline", points: [{ x: 0, y: 0 }, { x: 10, y: 10 }], linearGradient: ["red", "blue"] },
+    ],
+};
