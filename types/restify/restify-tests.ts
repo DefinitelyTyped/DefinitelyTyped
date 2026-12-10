@@ -263,6 +263,20 @@ const asyncHandler: restify.AsyncHandler = async (req, res) => {
 server.put("/async-typed", asyncHandler);
 server.get("/mixed", [asyncHandler, send], async (req, res) => {});
 
+// callback handlers may return non-thenables; Chain ignores them
+server.pre((req, res, next) => setImmediate(next));
+server.use((req, res, next) => setImmediate(next));
+
+// Router lookups return Chain#run, whose callback receives (err, req, res)
+declare const lookupReq: restify.Request;
+declare const lookupRes: restify.Response;
+const runner = server.router.lookup(lookupReq, lookupRes);
+runner?.(lookupReq, lookupRes, (err, req, res) => {
+    req; // $ExpectType Request
+    res; // $ExpectType Response
+});
+server.router.lookupByName("a-route-name", lookupReq, lookupRes)?.(lookupReq, lookupRes, (err, req, res) => {});
+
 // plugins.metrics()
 const metricsListener = restify.plugins.metrics({ server }, (err, metrics, req, res, route) => {
     metrics.statusCode; // $ExpectType number | undefined

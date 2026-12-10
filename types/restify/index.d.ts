@@ -238,7 +238,10 @@ export type ErrorHandler = (
  * Any handler accepted by `pre()`, `use()` and the route methods. Written as a
  * single signature (rather than `CallbackHandler | AsyncHandler`) so that
  * `req`/`res`/`next` are contextually typed in inline handlers. An
- * `AsyncHandler` is assignable to it.
+ * `AsyncHandler` is assignable to it. The return type is `void` (not
+ * `void | Promise<unknown>`) because `Chain` ignores non-thenable return
+ * values, so callback handlers like `(req, res, next) => setImmediate(next)`
+ * are valid.
  *
  * `ErrorHandler`s are accepted at runtime too; pass them with a cast.
  */
@@ -246,8 +249,7 @@ export type RequestHandler = (
     req: Request,
     res: Response,
     next: Next,
-    // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
-) => void | Promise<unknown>;
+) => void;
 
 /** Handlers may be passed individually or as (arbitrarily nested) arrays. */
 export type RequestHandlerType = RequestHandler | RequestHandlerType[];
@@ -405,7 +407,7 @@ export interface RouterRegistryRadix {
         | {
             route: Route;
             params: { [key: string]: string };
-            handler: (req: Request, res: Response, next: Next) => void;
+            handler: Chain["run"];
         }
         | undefined;
     /** All routes, keyed by route name. */
@@ -470,7 +472,7 @@ export interface Router extends NodeJS.EventEmitter {
     lookup(
         req: Request,
         res: Response,
-    ): ((req: Request, res: Response, next: Next) => void) | undefined;
+    ): Chain["run"] | undefined;
     /** Finds a route's chain runner by name, decorating `req.route`. */
     lookupByName(
         name: string,
