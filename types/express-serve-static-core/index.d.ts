@@ -128,13 +128,7 @@ export interface IRouterMatcher<
 > {
     <Route extends string>(
         path: Route,
-        ...handlers: Array<
-            RequestHandler<
-                Method extends "use"
-                    ? keyof RouteParameters<Route> extends never ? ParamsDictionary : RouteParameters<Route>
-                    : RouteParameters<Route>
-            >
-        >
+        ...handlers: Array<RequestHandler<RouteParameters<Route>>>
     ): T;
     <
         Route extends string | RegExp,
