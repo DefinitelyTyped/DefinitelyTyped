@@ -2350,11 +2350,12 @@ export interface Attachment {
      *
      * Available options:
      * - Data URLs
-     * - Remote URLs via http:// or https://
      * - File paths (on the server)
-     * - An object including a URL and additional options
+     *
+     * Remote URLs are only supported for attachments declared in
+     * {@link TDocumentDefinitions.attachments} or {@link TDocumentDefinitions.files}.
      */
-    src: string | UrlResource;
+    src: string;
 
     /**
      * File name of the attachment.
@@ -2365,6 +2366,23 @@ export interface Attachment {
      * Description of the attachment.
      */
     description?: string | undefined;
+}
+
+/**
+ * Document attachment declared in {@link TDocumentDefinitions.attachments}
+ * or {@link TDocumentDefinitions.files}.
+ */
+export interface AttachmentDefinition extends Omit<Attachment, "src"> {
+    /**
+     * Attachment source.
+     *
+     * Available options:
+     * - Data URLs
+     * - Remote URLs via http:// or https://
+     * - File paths (on the server)
+     * - An object including a URL and additional options
+     */
+    src: string | UrlResource;
 }
 
 /**
@@ -2576,12 +2594,12 @@ export interface TDocumentDefinitions {
      *
      * To embed attachment files, use {@link files} instead.
      */
-    attachments?: Record<string, Attachment> | undefined;
+    attachments?: Record<string, AttachmentDefinition> | undefined;
 
     /**
      * Document attachment files to embed into the document, that can be referenced by their key.
      */
-    files?: Record<string, Attachment> | undefined;
+    files?: Record<string, AttachmentDefinition> | undefined;
 
     /**
      * Maximum number of pages of the document.

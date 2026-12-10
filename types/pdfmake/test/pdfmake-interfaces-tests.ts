@@ -473,8 +473,20 @@ const urlResources: TDocumentDefinitions = {
         report: { src: { url: "https://example.com/report.pdf", headers: { Authorization: "Bearer" }, cache: false } },
         plain: { src: "https://example.com/plain.pdf" },
     },
+    files: {
+        guide: { src: { url: "https://example.com/guide.pdf", cache: true }, name: "guide.pdf" },
+    },
     maxPagesNumber: 3,
 };
+
+const inlineAttachments: Content = [
+    { attachment: { src: "data:text/plain;base64,dGVzdA==" } },
+    { image: "foo", linkToFile: { src: "files/report.pdf" } },
+    // @ts-expect-error
+    { attachment: { src: { url: "https://example.com/report.pdf" } } },
+    // @ts-expect-error
+    { image: "foo", linkToFile: { src: { url: "https://example.com/report.pdf" } } },
+];
 
 const urlFonts: TFontDictionary = {
     Url: {
