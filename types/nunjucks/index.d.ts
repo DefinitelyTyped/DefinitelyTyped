@@ -46,7 +46,7 @@ export interface ConfigureOptions {
         }
         | undefined;
     express?: object | undefined;
-    tags?: Partial<ConfigureOptionsTags> | undefined;
+    tags?: OptionalWithUndefined<ConfigureOptionsTags> | undefined;
 }
 
 export class Environment {
@@ -220,6 +220,9 @@ export interface ConfigureOptionsTags {
     commentStart: string;
     commentEnd: string;
 }
+
+type OptionalWithUndefined<T> = { [K in keyof T]?: T[K] | undefined };
+export {};
 
 export type ContextBlock = (
     env: Environment,
@@ -851,7 +854,7 @@ export type Token<T extends TokenType = TokenType> = T extends TOKEN_REGEX ? Tok
     : TokenString<Exclude<T, TOKEN_REGEX>>;
 
 export interface TokenizerOptions {
-    tags?: Partial<ConfigureOptionsTags>;
+    tags?: OptionalWithUndefined<ConfigureOptionsTags>;
     trimBlocks?: boolean;
     lstripBlocks?: boolean;
 }
