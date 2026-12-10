@@ -5,305 +5,942 @@ declare namespace GoogleAppsScript {
                 namespace Containers {
                     namespace Workspaces {
                         interface Built_in_variablesCollection {
-                            // Creates one or more GTM Built-In Variables.
-                            create(parent: string): TagManager.Schema.CreateBuiltInVariableResponse;
-                            // Creates one or more GTM Built-In Variables.
                             create(
                                 parent: string,
-                                optionalArgs: object,
+                                args?: {
+                                    type?:
+                                        | Array<
+                                            | "builtInVariableTypeUnspecified"
+                                            | "pageUrl"
+                                            | "pageHostname"
+                                            | "pagePath"
+                                            | "referrer"
+                                            | "event"
+                                            | "clickElement"
+                                            | "clickClasses"
+                                            | "clickId"
+                                            | "clickTarget"
+                                            | "clickUrl"
+                                            | "clickText"
+                                            | "firstPartyServingUrl"
+                                            | "formElement"
+                                            | "formClasses"
+                                            | "formId"
+                                            | "formTarget"
+                                            | "formUrl"
+                                            | "formText"
+                                            | "errorMessage"
+                                            | "errorUrl"
+                                            | "errorLine"
+                                            | "newHistoryUrl"
+                                            | "oldHistoryUrl"
+                                            | "newHistoryFragment"
+                                            | "oldHistoryFragment"
+                                            | "newHistoryState"
+                                            | "oldHistoryState"
+                                            | "historySource"
+                                            | "containerVersion"
+                                            | "debugMode"
+                                            | "randomNumber"
+                                            | "containerId"
+                                            | "appId"
+                                            | "appName"
+                                            | "appVersionCode"
+                                            | "appVersionName"
+                                            | "language"
+                                            | "osVersion"
+                                            | "platform"
+                                            | "sdkVersion"
+                                            | "deviceName"
+                                            | "resolution"
+                                            | "advertiserId"
+                                            | "advertisingTrackingEnabled"
+                                            | "htmlId"
+                                            | "environmentName"
+                                            | "ampBrowserLanguage"
+                                            | "ampCanonicalPath"
+                                            | "ampCanonicalUrl"
+                                            | "ampCanonicalHost"
+                                            | "ampReferrer"
+                                            | "ampTitle"
+                                            | "ampClientId"
+                                            | "ampClientTimezone"
+                                            | "ampClientTimestamp"
+                                            | "ampClientScreenWidth"
+                                            | "ampClientScreenHeight"
+                                            | "ampClientScrollX"
+                                            | "ampClientScrollY"
+                                            | "ampClientMaxScrollX"
+                                            | "ampClientMaxScrollY"
+                                            | "ampTotalEngagedTime"
+                                            | "ampPageViewId"
+                                            | "ampPageLoadTime"
+                                            | "ampPageDownloadTime"
+                                            | "ampGtmEvent"
+                                            | "eventName"
+                                            | "firebaseEventParameterCampaign"
+                                            | "firebaseEventParameterCampaignAclid"
+                                            | "firebaseEventParameterCampaignAnid"
+                                            | "firebaseEventParameterCampaignClickTimestamp"
+                                            | "firebaseEventParameterCampaignContent"
+                                            | "firebaseEventParameterCampaignCp1"
+                                            | "firebaseEventParameterCampaignGclid"
+                                            | "firebaseEventParameterCampaignSource"
+                                            | "firebaseEventParameterCampaignTerm"
+                                            | "firebaseEventParameterCurrency"
+                                            | "firebaseEventParameterDynamicLinkAcceptTime"
+                                            | "firebaseEventParameterDynamicLinkLinkid"
+                                            | "firebaseEventParameterNotificationMessageDeviceTime"
+                                            | "firebaseEventParameterNotificationMessageId"
+                                            | "firebaseEventParameterNotificationMessageName"
+                                            | "firebaseEventParameterNotificationMessageTime"
+                                            | "firebaseEventParameterNotificationTopic"
+                                            | "firebaseEventParameterPreviousAppVersion"
+                                            | "firebaseEventParameterPreviousOsVersion"
+                                            | "firebaseEventParameterPrice"
+                                            | "firebaseEventParameterProductId"
+                                            | "firebaseEventParameterQuantity"
+                                            | "firebaseEventParameterValue"
+                                            | "videoProvider"
+                                            | "videoUrl"
+                                            | "videoTitle"
+                                            | "videoDuration"
+                                            | "videoPercent"
+                                            | "videoVisible"
+                                            | "videoStatus"
+                                            | "videoCurrentTime"
+                                            | "scrollDepthThreshold"
+                                            | "scrollDepthUnits"
+                                            | "scrollDepthDirection"
+                                            | "elementVisibilityRatio"
+                                            | "elementVisibilityTime"
+                                            | "elementVisibilityFirstTime"
+                                            | "elementVisibilityRecentTime"
+                                            | "requestPath"
+                                            | "requestMethod"
+                                            | "clientName"
+                                            | "queryString"
+                                            | "serverPageLocationUrl"
+                                            | "serverPageLocationPath"
+                                            | "serverPageLocationHostname"
+                                            | "visitorRegion"
+                                            | "analyticsClientId"
+                                            | "analyticsSessionId"
+                                            | "analyticsSessionNumber"
+                                        >
+                                        | undefined;
+                                },
                             ): TagManager.Schema.CreateBuiltInVariableResponse;
-                            // Lists all the enabled Built-In Variables of a GTM Container.
-                            list(parent: string): TagManager.Schema.ListEnabledBuiltInVariablesResponse;
-                            // Lists all the enabled Built-In Variables of a GTM Container.
                             list(
                                 parent: string,
-                                optionalArgs: object,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
                             ): TagManager.Schema.ListEnabledBuiltInVariablesResponse;
-                            // Deletes one or more GTM Built-In Variables.
-                            remove(path: string): void;
-                            // Deletes one or more GTM Built-In Variables.
-                            remove(path: string, optionalArgs: object): void;
-                            // Reverts changes to a GTM Built-In Variables in a GTM Workspace.
-                            revert(path: string): TagManager.Schema.RevertBuiltInVariableResponse;
-                            // Reverts changes to a GTM Built-In Variables in a GTM Workspace.
-                            revert(path: string, optionalArgs: object): TagManager.Schema.RevertBuiltInVariableResponse;
+                            remove(
+                                path: string,
+                                args?: {
+                                    type?:
+                                        | Array<
+                                            | "builtInVariableTypeUnspecified"
+                                            | "pageUrl"
+                                            | "pageHostname"
+                                            | "pagePath"
+                                            | "referrer"
+                                            | "event"
+                                            | "clickElement"
+                                            | "clickClasses"
+                                            | "clickId"
+                                            | "clickTarget"
+                                            | "clickUrl"
+                                            | "clickText"
+                                            | "firstPartyServingUrl"
+                                            | "formElement"
+                                            | "formClasses"
+                                            | "formId"
+                                            | "formTarget"
+                                            | "formUrl"
+                                            | "formText"
+                                            | "errorMessage"
+                                            | "errorUrl"
+                                            | "errorLine"
+                                            | "newHistoryUrl"
+                                            | "oldHistoryUrl"
+                                            | "newHistoryFragment"
+                                            | "oldHistoryFragment"
+                                            | "newHistoryState"
+                                            | "oldHistoryState"
+                                            | "historySource"
+                                            | "containerVersion"
+                                            | "debugMode"
+                                            | "randomNumber"
+                                            | "containerId"
+                                            | "appId"
+                                            | "appName"
+                                            | "appVersionCode"
+                                            | "appVersionName"
+                                            | "language"
+                                            | "osVersion"
+                                            | "platform"
+                                            | "sdkVersion"
+                                            | "deviceName"
+                                            | "resolution"
+                                            | "advertiserId"
+                                            | "advertisingTrackingEnabled"
+                                            | "htmlId"
+                                            | "environmentName"
+                                            | "ampBrowserLanguage"
+                                            | "ampCanonicalPath"
+                                            | "ampCanonicalUrl"
+                                            | "ampCanonicalHost"
+                                            | "ampReferrer"
+                                            | "ampTitle"
+                                            | "ampClientId"
+                                            | "ampClientTimezone"
+                                            | "ampClientTimestamp"
+                                            | "ampClientScreenWidth"
+                                            | "ampClientScreenHeight"
+                                            | "ampClientScrollX"
+                                            | "ampClientScrollY"
+                                            | "ampClientMaxScrollX"
+                                            | "ampClientMaxScrollY"
+                                            | "ampTotalEngagedTime"
+                                            | "ampPageViewId"
+                                            | "ampPageLoadTime"
+                                            | "ampPageDownloadTime"
+                                            | "ampGtmEvent"
+                                            | "eventName"
+                                            | "firebaseEventParameterCampaign"
+                                            | "firebaseEventParameterCampaignAclid"
+                                            | "firebaseEventParameterCampaignAnid"
+                                            | "firebaseEventParameterCampaignClickTimestamp"
+                                            | "firebaseEventParameterCampaignContent"
+                                            | "firebaseEventParameterCampaignCp1"
+                                            | "firebaseEventParameterCampaignGclid"
+                                            | "firebaseEventParameterCampaignSource"
+                                            | "firebaseEventParameterCampaignTerm"
+                                            | "firebaseEventParameterCurrency"
+                                            | "firebaseEventParameterDynamicLinkAcceptTime"
+                                            | "firebaseEventParameterDynamicLinkLinkid"
+                                            | "firebaseEventParameterNotificationMessageDeviceTime"
+                                            | "firebaseEventParameterNotificationMessageId"
+                                            | "firebaseEventParameterNotificationMessageName"
+                                            | "firebaseEventParameterNotificationMessageTime"
+                                            | "firebaseEventParameterNotificationTopic"
+                                            | "firebaseEventParameterPreviousAppVersion"
+                                            | "firebaseEventParameterPreviousOsVersion"
+                                            | "firebaseEventParameterPrice"
+                                            | "firebaseEventParameterProductId"
+                                            | "firebaseEventParameterQuantity"
+                                            | "firebaseEventParameterValue"
+                                            | "videoProvider"
+                                            | "videoUrl"
+                                            | "videoTitle"
+                                            | "videoDuration"
+                                            | "videoPercent"
+                                            | "videoVisible"
+                                            | "videoStatus"
+                                            | "videoCurrentTime"
+                                            | "scrollDepthThreshold"
+                                            | "scrollDepthUnits"
+                                            | "scrollDepthDirection"
+                                            | "elementVisibilityRatio"
+                                            | "elementVisibilityTime"
+                                            | "elementVisibilityFirstTime"
+                                            | "elementVisibilityRecentTime"
+                                            | "requestPath"
+                                            | "requestMethod"
+                                            | "clientName"
+                                            | "queryString"
+                                            | "serverPageLocationUrl"
+                                            | "serverPageLocationPath"
+                                            | "serverPageLocationHostname"
+                                            | "visitorRegion"
+                                            | "analyticsClientId"
+                                            | "analyticsSessionId"
+                                            | "analyticsSessionNumber"
+                                        >
+                                        | undefined;
+                                },
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    type?:
+                                        | "builtInVariableTypeUnspecified"
+                                        | "pageUrl"
+                                        | "pageHostname"
+                                        | "pagePath"
+                                        | "referrer"
+                                        | "event"
+                                        | "clickElement"
+                                        | "clickClasses"
+                                        | "clickId"
+                                        | "clickTarget"
+                                        | "clickUrl"
+                                        | "clickText"
+                                        | "firstPartyServingUrl"
+                                        | "formElement"
+                                        | "formClasses"
+                                        | "formId"
+                                        | "formTarget"
+                                        | "formUrl"
+                                        | "formText"
+                                        | "errorMessage"
+                                        | "errorUrl"
+                                        | "errorLine"
+                                        | "newHistoryUrl"
+                                        | "oldHistoryUrl"
+                                        | "newHistoryFragment"
+                                        | "oldHistoryFragment"
+                                        | "newHistoryState"
+                                        | "oldHistoryState"
+                                        | "historySource"
+                                        | "containerVersion"
+                                        | "debugMode"
+                                        | "randomNumber"
+                                        | "containerId"
+                                        | "appId"
+                                        | "appName"
+                                        | "appVersionCode"
+                                        | "appVersionName"
+                                        | "language"
+                                        | "osVersion"
+                                        | "platform"
+                                        | "sdkVersion"
+                                        | "deviceName"
+                                        | "resolution"
+                                        | "advertiserId"
+                                        | "advertisingTrackingEnabled"
+                                        | "htmlId"
+                                        | "environmentName"
+                                        | "ampBrowserLanguage"
+                                        | "ampCanonicalPath"
+                                        | "ampCanonicalUrl"
+                                        | "ampCanonicalHost"
+                                        | "ampReferrer"
+                                        | "ampTitle"
+                                        | "ampClientId"
+                                        | "ampClientTimezone"
+                                        | "ampClientTimestamp"
+                                        | "ampClientScreenWidth"
+                                        | "ampClientScreenHeight"
+                                        | "ampClientScrollX"
+                                        | "ampClientScrollY"
+                                        | "ampClientMaxScrollX"
+                                        | "ampClientMaxScrollY"
+                                        | "ampTotalEngagedTime"
+                                        | "ampPageViewId"
+                                        | "ampPageLoadTime"
+                                        | "ampPageDownloadTime"
+                                        | "ampGtmEvent"
+                                        | "eventName"
+                                        | "firebaseEventParameterCampaign"
+                                        | "firebaseEventParameterCampaignAclid"
+                                        | "firebaseEventParameterCampaignAnid"
+                                        | "firebaseEventParameterCampaignClickTimestamp"
+                                        | "firebaseEventParameterCampaignContent"
+                                        | "firebaseEventParameterCampaignCp1"
+                                        | "firebaseEventParameterCampaignGclid"
+                                        | "firebaseEventParameterCampaignSource"
+                                        | "firebaseEventParameterCampaignTerm"
+                                        | "firebaseEventParameterCurrency"
+                                        | "firebaseEventParameterDynamicLinkAcceptTime"
+                                        | "firebaseEventParameterDynamicLinkLinkid"
+                                        | "firebaseEventParameterNotificationMessageDeviceTime"
+                                        | "firebaseEventParameterNotificationMessageId"
+                                        | "firebaseEventParameterNotificationMessageName"
+                                        | "firebaseEventParameterNotificationMessageTime"
+                                        | "firebaseEventParameterNotificationTopic"
+                                        | "firebaseEventParameterPreviousAppVersion"
+                                        | "firebaseEventParameterPreviousOsVersion"
+                                        | "firebaseEventParameterPrice"
+                                        | "firebaseEventParameterProductId"
+                                        | "firebaseEventParameterQuantity"
+                                        | "firebaseEventParameterValue"
+                                        | "videoProvider"
+                                        | "videoUrl"
+                                        | "videoTitle"
+                                        | "videoDuration"
+                                        | "videoPercent"
+                                        | "videoVisible"
+                                        | "videoStatus"
+                                        | "videoCurrentTime"
+                                        | "scrollDepthThreshold"
+                                        | "scrollDepthUnits"
+                                        | "scrollDepthDirection"
+                                        | "elementVisibilityRatio"
+                                        | "elementVisibilityTime"
+                                        | "elementVisibilityFirstTime"
+                                        | "elementVisibilityRecentTime"
+                                        | "requestPath"
+                                        | "requestMethod"
+                                        | "clientName"
+                                        | "queryString"
+                                        | "serverPageLocationUrl"
+                                        | "serverPageLocationPath"
+                                        | "serverPageLocationHostname"
+                                        | "visitorRegion"
+                                        | "analyticsClientId"
+                                        | "analyticsSessionId"
+                                        | "analyticsSessionNumber"
+                                        | undefined;
+                                },
+                            ): TagManager.Schema.RevertBuiltInVariableResponse;
+                        }
+                        interface ClientsCollection {
+                            create(
+                                $resource: TagManager.Schema.Client,
+                                parent: string,
+                            ): TagManager.Schema.Client;
+                            get(
+                                path: string,
+                            ): TagManager.Schema.Client;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListClientsResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertClientResponse;
+                            update(
+                                $resource: TagManager.Schema.Client,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.Client;
                         }
                         interface FoldersCollection {
-                            // Creates a GTM Folder.
-                            create(resource: Schema.Folder, parent: string): TagManager.Schema.Folder;
-                            // List all entities in a GTM Folder.
-                            entities(path: string): TagManager.Schema.FolderEntities;
-                            // List all entities in a GTM Folder.
-                            entities(path: string, optionalArgs: object): TagManager.Schema.FolderEntities;
-                            // Gets a GTM Folder.
-                            get(path: string): TagManager.Schema.Folder;
-                            // Lists all GTM Folders of a Container.
-                            list(parent: string): TagManager.Schema.ListFoldersResponse;
-                            // Lists all GTM Folders of a Container.
-                            list(parent: string, optionalArgs: object): TagManager.Schema.ListFoldersResponse;
-                            // Moves entities to a GTM Folder.
-                            move_entities_to_folder(resource: Schema.Folder, path: string): void;
-                            // Moves entities to a GTM Folder.
-                            move_entities_to_folder(resource: Schema.Folder, path: string, optionalArgs: object): void;
-                            // Deletes a GTM Folder.
-                            remove(path: string): void;
-                            // Reverts changes to a GTM Folder in a GTM Workspace.
-                            revert(path: string): TagManager.Schema.RevertFolderResponse;
-                            // Reverts changes to a GTM Folder in a GTM Workspace.
-                            revert(path: string, optionalArgs: object): TagManager.Schema.RevertFolderResponse;
-                            // Updates a GTM Folder.
-                            update(resource: Schema.Folder, path: string): TagManager.Schema.Folder;
-                            // Updates a GTM Folder.
-                            update(
-                                resource: Schema.Folder,
+                            create(
+                                $resource: TagManager.Schema.Folder,
+                                parent: string,
+                            ): TagManager.Schema.Folder;
+                            entities(
                                 path: string,
-                                optionalArgs: object,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.FolderEntities;
+                            get(
+                                path: string,
+                            ): TagManager.Schema.Folder;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListFoldersResponse;
+                            move_entities_to_folder(
+                                $resource: TagManager.Schema.Folder,
+                                path: string,
+                                args?: {
+                                    tagId?: Array<string> | undefined;
+                                    triggerId?: Array<string> | undefined;
+                                    variableId?: Array<string> | undefined;
+                                },
+                            ): void;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertFolderResponse;
+                            update(
+                                $resource: TagManager.Schema.Folder,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
                             ): TagManager.Schema.Folder;
                         }
+                        interface Gtag_configCollection {
+                            create(
+                                $resource: TagManager.Schema.GtagConfig,
+                                parent: string,
+                            ): TagManager.Schema.GtagConfig;
+                            get(
+                                path: string,
+                            ): TagManager.Schema.GtagConfig;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListGtagConfigResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            update(
+                                $resource: TagManager.Schema.GtagConfig,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.GtagConfig;
+                        }
                         interface TagsCollection {
-                            // Creates a GTM Tag.
-                            create(resource: Schema.Tag, parent: string): TagManager.Schema.Tag;
-                            // Gets a GTM Tag.
-                            get(path: string): TagManager.Schema.Tag;
-                            // Lists all GTM Tags of a Container.
-                            list(parent: string): TagManager.Schema.ListTagsResponse;
-                            // Lists all GTM Tags of a Container.
-                            list(parent: string, optionalArgs: object): TagManager.Schema.ListTagsResponse;
-                            // Deletes a GTM Tag.
-                            remove(path: string): void;
-                            // Reverts changes to a GTM Tag in a GTM Workspace.
-                            revert(path: string): TagManager.Schema.RevertTagResponse;
-                            // Reverts changes to a GTM Tag in a GTM Workspace.
-                            revert(path: string, optionalArgs: object): TagManager.Schema.RevertTagResponse;
-                            // Updates a GTM Tag.
-                            update(resource: Schema.Tag, path: string): TagManager.Schema.Tag;
-                            // Updates a GTM Tag.
-                            update(resource: Schema.Tag, path: string, optionalArgs: object): TagManager.Schema.Tag;
+                            create(
+                                $resource: TagManager.Schema.Tag,
+                                parent: string,
+                            ): TagManager.Schema.Tag;
+                            get(
+                                path: string,
+                            ): TagManager.Schema.Tag;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListTagsResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertTagResponse;
+                            update(
+                                $resource: TagManager.Schema.Tag,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.Tag;
+                        }
+                        interface TemplatesCollection {
+                            create(
+                                $resource: TagManager.Schema.CustomTemplate,
+                                parent: string,
+                            ): TagManager.Schema.CustomTemplate;
+                            get(
+                                path: string,
+                            ): TagManager.Schema.CustomTemplate;
+                            import_from_gallery(
+                                parent: string,
+                                args?: {
+                                    acknowledgePermissions?: boolean | undefined;
+                                    galleryOwner?: string | undefined;
+                                    galleryRepository?: string | undefined;
+                                    gallerySha?: string | undefined;
+                                },
+                            ): TagManager.Schema.CustomTemplate;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListTemplatesResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertTemplateResponse;
+                            update(
+                                $resource: TagManager.Schema.CustomTemplate,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.CustomTemplate;
+                        }
+                        interface TransformationsCollection {
+                            create(
+                                $resource: TagManager.Schema.Transformation,
+                                parent: string,
+                            ): TagManager.Schema.Transformation;
+                            get(
+                                path: string,
+                            ): TagManager.Schema.Transformation;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListTransformationsResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertTransformationResponse;
+                            update(
+                                $resource: TagManager.Schema.Transformation,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.Transformation;
                         }
                         interface TriggersCollection {
-                            // Creates a GTM Trigger.
-                            create(resource: Schema.Trigger, parent: string): TagManager.Schema.Trigger;
-                            // Gets a GTM Trigger.
-                            get(path: string): TagManager.Schema.Trigger;
-                            // Lists all GTM Triggers of a Container.
-                            list(parent: string): TagManager.Schema.ListTriggersResponse;
-                            // Lists all GTM Triggers of a Container.
-                            list(parent: string, optionalArgs: object): TagManager.Schema.ListTriggersResponse;
-                            // Deletes a GTM Trigger.
-                            remove(path: string): void;
-                            // Reverts changes to a GTM Trigger in a GTM Workspace.
-                            revert(path: string): TagManager.Schema.RevertTriggerResponse;
-                            // Reverts changes to a GTM Trigger in a GTM Workspace.
-                            revert(path: string, optionalArgs: object): TagManager.Schema.RevertTriggerResponse;
-                            // Updates a GTM Trigger.
-                            update(resource: Schema.Trigger, path: string): TagManager.Schema.Trigger;
-                            // Updates a GTM Trigger.
-                            update(
-                                resource: Schema.Trigger,
+                            create(
+                                $resource: TagManager.Schema.Trigger,
+                                parent: string,
+                            ): TagManager.Schema.Trigger;
+                            get(
                                 path: string,
-                                optionalArgs: object,
+                            ): TagManager.Schema.Trigger;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListTriggersResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertTriggerResponse;
+                            update(
+                                $resource: TagManager.Schema.Trigger,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
                             ): TagManager.Schema.Trigger;
                         }
                         interface VariablesCollection {
-                            // Creates a GTM Variable.
-                            create(resource: Schema.Variable, parent: string): TagManager.Schema.Variable;
-                            // Gets a GTM Variable.
-                            get(path: string): TagManager.Schema.Variable;
-                            // Lists all GTM Variables of a Container.
-                            list(parent: string): TagManager.Schema.ListVariablesResponse;
-                            // Lists all GTM Variables of a Container.
-                            list(parent: string, optionalArgs: object): TagManager.Schema.ListVariablesResponse;
-                            // Deletes a GTM Variable.
-                            remove(path: string): void;
-                            // Reverts changes to a GTM Variable in a GTM Workspace.
-                            revert(path: string): TagManager.Schema.RevertVariableResponse;
-                            // Reverts changes to a GTM Variable in a GTM Workspace.
-                            revert(path: string, optionalArgs: object): TagManager.Schema.RevertVariableResponse;
-                            // Updates a GTM Variable.
-                            update(resource: Schema.Variable, path: string): TagManager.Schema.Variable;
-                            // Updates a GTM Variable.
-                            update(
-                                resource: Schema.Variable,
+                            create(
+                                $resource: TagManager.Schema.Variable,
+                                parent: string,
+                            ): TagManager.Schema.Variable;
+                            get(
                                 path: string,
-                                optionalArgs: object,
+                            ): TagManager.Schema.Variable;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListVariablesResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertVariableResponse;
+                            update(
+                                $resource: TagManager.Schema.Variable,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
                             ): TagManager.Schema.Variable;
                         }
                         interface ZonesCollection {
-                            // Creates a GTM Zone.
-                            create(resource: Schema.Zone, parent: string): TagManager.Schema.Zone;
-                            // Gets a GTM Zone.
-                            get(path: string): TagManager.Schema.Zone;
-                            // Lists all GTM Zones of a GTM container workspace.
-                            list(parent: string): TagManager.Schema.ListZonesResponse;
-                            // Lists all GTM Zones of a GTM container workspace.
-                            list(parent: string, optionalArgs: object): TagManager.Schema.ListZonesResponse;
-                            // Deletes a GTM Zone.
-                            remove(path: string): void;
-                            // Reverts changes to a GTM Zone in a GTM Workspace.
-                            revert(path: string): TagManager.Schema.RevertZoneResponse;
-                            // Reverts changes to a GTM Zone in a GTM Workspace.
-                            revert(path: string, optionalArgs: object): TagManager.Schema.RevertZoneResponse;
-                            // Updates a GTM Zone.
-                            update(resource: Schema.Zone, path: string): TagManager.Schema.Zone;
-                            // Updates a GTM Zone.
-                            update(resource: Schema.Zone, path: string, optionalArgs: object): TagManager.Schema.Zone;
+                            create(
+                                $resource: TagManager.Schema.Zone,
+                                parent: string,
+                            ): TagManager.Schema.Zone;
+                            get(
+                                path: string,
+                            ): TagManager.Schema.Zone;
+                            list(
+                                parent: string,
+                                args?: {
+                                    pageToken?: string | undefined;
+                                },
+                            ): TagManager.Schema.ListZonesResponse;
+                            remove(
+                                path: string,
+                            ): void;
+                            revert(
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.RevertZoneResponse;
+                            update(
+                                $resource: TagManager.Schema.Zone,
+                                path: string,
+                                args?: {
+                                    fingerprint?: string | undefined;
+                                },
+                            ): TagManager.Schema.Zone;
                         }
                     }
-                    interface EnvironmentsCollection {
-                        // Creates a GTM Environment.
-                        create(resource: Schema.Environment, parent: string): TagManager.Schema.Environment;
-                        // Gets a GTM Environment.
-                        get(path: string): TagManager.Schema.Environment;
-                        // Lists all GTM Environments of a GTM Container.
-                        list(parent: string): TagManager.Schema.ListEnvironmentsResponse;
-                        // Lists all GTM Environments of a GTM Container.
-                        list(parent: string, optionalArgs: object): TagManager.Schema.ListEnvironmentsResponse;
-                        // Re-generates the authorization code for a GTM Environment.
-                        reauthorize(resource: Schema.Environment, path: string): TagManager.Schema.Environment;
-                        // Deletes a GTM Environment.
-                        remove(path: string): void;
-                        // Updates a GTM Environment.
-                        update(resource: Schema.Environment, path: string): TagManager.Schema.Environment;
-                        // Updates a GTM Environment.
-                        update(
-                            resource: Schema.Environment,
+                    interface DestinationsCollection {
+                        get(
                             path: string,
-                            optionalArgs: object,
+                        ): TagManager.Schema.Destination;
+                        link(
+                            parent: string,
+                            args?: {
+                                allowUserPermissionFeatureUpdate?: boolean | undefined;
+                                destinationId?: string | undefined;
+                            },
+                        ): TagManager.Schema.Destination;
+                        list(
+                            parent: string,
+                        ): TagManager.Schema.ListDestinationsResponse;
+                    }
+                    interface EnvironmentsCollection {
+                        create(
+                            $resource: TagManager.Schema.Environment,
+                            parent: string,
+                        ): TagManager.Schema.Environment;
+                        get(
+                            path: string,
+                        ): TagManager.Schema.Environment;
+                        list(
+                            parent: string,
+                            args?: {
+                                pageToken?: string | undefined;
+                            },
+                        ): TagManager.Schema.ListEnvironmentsResponse;
+                        reauthorize(
+                            $resource: TagManager.Schema.Environment,
+                            path: string,
+                        ): TagManager.Schema.Environment;
+                        remove(
+                            path: string,
+                        ): void;
+                        update(
+                            $resource: TagManager.Schema.Environment,
+                            path: string,
+                            args?: {
+                                fingerprint?: string | undefined;
+                            },
                         ): TagManager.Schema.Environment;
                     }
-                    interface Version_headersCollection {
-                        // Gets the latest container version header
-                        latest(parent: string): TagManager.Schema.ContainerVersionHeader;
-                        // Lists all Container Versions of a GTM Container.
-                        list(parent: string): TagManager.Schema.ListContainerVersionsResponse;
-                        // Lists all Container Versions of a GTM Container.
-                        list(parent: string, optionalArgs: object): TagManager.Schema.ListContainerVersionsResponse;
-                    }
                     interface VersionsCollection {
-                        // Gets a Container Version.
-                        get(path: string): TagManager.Schema.ContainerVersion;
-                        // Gets a Container Version.
-                        get(path: string, optionalArgs: object): TagManager.Schema.ContainerVersion;
-                        // Gets the live (i.e. published) container version
-                        live(parent: string): TagManager.Schema.ContainerVersion;
-                        // Publishes a Container Version.
-                        publish(path: string): TagManager.Schema.PublishContainerVersionResponse;
-                        // Publishes a Container Version.
-                        publish(path: string, optionalArgs: object): TagManager.Schema.PublishContainerVersionResponse;
-                        // Deletes a Container Version.
-                        remove(path: string): void;
-                        // Sets the latest version used for synchronization of workspaces when detecting conflicts and errors.
-                        set_latest(path: string): TagManager.Schema.ContainerVersion;
-                        // Undeletes a Container Version.
-                        undelete(path: string): TagManager.Schema.ContainerVersion;
-                        // Updates a Container Version.
-                        update(resource: Schema.ContainerVersion, path: string): TagManager.Schema.ContainerVersion;
-                        // Updates a Container Version.
-                        update(
-                            resource: Schema.ContainerVersion,
+                        get(
                             path: string,
-                            optionalArgs: object,
+                            args?: {
+                                containerVersionId?: string | undefined;
+                            },
+                        ): TagManager.Schema.ContainerVersion;
+                        live(
+                            parent: string,
+                        ): TagManager.Schema.ContainerVersion;
+                        publish(
+                            path: string,
+                            args?: {
+                                fingerprint?: string | undefined;
+                            },
+                        ): TagManager.Schema.PublishContainerVersionResponse;
+                        remove(
+                            path: string,
+                        ): void;
+                        set_latest(
+                            path: string,
+                        ): TagManager.Schema.ContainerVersion;
+                        undelete(
+                            path: string,
+                        ): TagManager.Schema.ContainerVersion;
+                        update(
+                            $resource: TagManager.Schema.ContainerVersion,
+                            path: string,
+                            args?: {
+                                fingerprint?: string | undefined;
+                            },
                         ): TagManager.Schema.ContainerVersion;
                     }
+                    interface Version_headersCollection {
+                        latest(
+                            parent: string,
+                        ): TagManager.Schema.ContainerVersionHeader;
+                        list(
+                            parent: string,
+                            args?: {
+                                includeDeleted?: boolean | undefined;
+                                pageToken?: string | undefined;
+                            },
+                        ): TagManager.Schema.ListContainerVersionsResponse;
+                    }
                     interface WorkspacesCollection {
-                        Built_in_variables?:
-                            | TagManager.Collection.Accounts.Containers.Workspaces.Built_in_variablesCollection
-                            | undefined;
-                        Folders: TagManager.Collection.Accounts.Containers.Workspaces.FoldersCollection;
-                        Tags: TagManager.Collection.Accounts.Containers.Workspaces.TagsCollection;
-                        Triggers: TagManager.Collection.Accounts.Containers.Workspaces.TriggersCollection;
-                        Variables?:
-                            | TagManager.Collection.Accounts.Containers.Workspaces.VariablesCollection
-                            | undefined;
-                        Zones: TagManager.Collection.Accounts.Containers.Workspaces.ZonesCollection;
-                        // Creates a Workspace.
-                        create(resource: Schema.Workspace, parent: string): TagManager.Schema.Workspace;
-                        // Creates a Container Version from the entities present in the workspace, deletes the workspace, and sets the base container version to the newly created version.
+                        Built_in_variables: Workspaces.Built_in_variablesCollection;
+                        Clients: Workspaces.ClientsCollection;
+                        Folders: Workspaces.FoldersCollection;
+                        Gtag_config: Workspaces.Gtag_configCollection;
+                        Tags: Workspaces.TagsCollection;
+                        Templates: Workspaces.TemplatesCollection;
+                        Transformations: Workspaces.TransformationsCollection;
+                        Triggers: Workspaces.TriggersCollection;
+                        Variables: Workspaces.VariablesCollection;
+                        Zones: Workspaces.ZonesCollection;
+                        bulk_update(
+                            $resource: TagManager.Schema.ProposedChange,
+                            path: string,
+                        ): TagManager.Schema.BulkUpdateWorkspaceResponse;
+                        create(
+                            $resource: TagManager.Schema.Workspace,
+                            parent: string,
+                        ): TagManager.Schema.Workspace;
                         create_version(
-                            resource: Schema.CreateContainerVersionRequestVersionOptions,
+                            $resource: TagManager.Schema.CreateContainerVersionRequestVersionOptions,
                             path: string,
                         ): TagManager.Schema.CreateContainerVersionResponse;
-                        // Gets a Workspace.
-                        get(path: string): TagManager.Schema.Workspace;
-                        // Finds conflicting and modified entities in the workspace.
-                        getStatus(path: string): TagManager.Schema.GetWorkspaceStatusResponse;
-                        // Lists all Workspaces that belong to a GTM Container.
-                        list(parent: string): TagManager.Schema.ListWorkspacesResponse;
-                        // Lists all Workspaces that belong to a GTM Container.
-                        list(parent: string, optionalArgs: object): TagManager.Schema.ListWorkspacesResponse;
-                        // Quick previews a workspace by creating a fake container version from all entities in the provided workspace.
-                        quick_preview(path: string): TagManager.Schema.QuickPreviewResponse;
-                        // Deletes a Workspace.
-                        remove(path: string): void;
-                        // Resolves a merge conflict for a workspace entity by updating it to the resolved entity passed in the request.
-                        resolve_conflict(resource: Schema.Entity, path: string): void;
-                        // Resolves a merge conflict for a workspace entity by updating it to the resolved entity passed in the request.
-                        resolve_conflict(resource: Schema.Entity, path: string, optionalArgs: object): void;
-                        // Syncs a workspace to the latest container version by updating all unmodified workspace entities and displaying conflicts for modified entities.
-                        sync(path: string): TagManager.Schema.SyncWorkspaceResponse;
-                        // Updates a Workspace.
-                        update(resource: Schema.Workspace, path: string): TagManager.Schema.Workspace;
-                        // Updates a Workspace.
-                        update(
-                            resource: Schema.Workspace,
+                        get(
                             path: string,
-                            optionalArgs: object,
+                        ): TagManager.Schema.Workspace;
+                        getStatus(
+                            path: string,
+                        ): TagManager.Schema.GetWorkspaceStatusResponse;
+                        list(
+                            parent: string,
+                            args?: {
+                                pageToken?: string | undefined;
+                            },
+                        ): TagManager.Schema.ListWorkspacesResponse;
+                        quick_preview(
+                            path: string,
+                        ): TagManager.Schema.QuickPreviewResponse;
+                        remove(
+                            path: string,
+                        ): void;
+                        resolve_conflict(
+                            $resource: TagManager.Schema.Entity,
+                            path: string,
+                            args?: {
+                                fingerprint?: string | undefined;
+                            },
+                        ): void;
+                        sync(
+                            path: string,
+                        ): TagManager.Schema.SyncWorkspaceResponse;
+                        update(
+                            $resource: TagManager.Schema.Workspace,
+                            path: string,
+                            args?: {
+                                fingerprint?: string | undefined;
+                            },
                         ): TagManager.Schema.Workspace;
                     }
                 }
                 interface ContainersCollection {
-                    Environments: TagManager.Collection.Accounts.Containers.EnvironmentsCollection;
-                    Version_headers: TagManager.Collection.Accounts.Containers.Version_headersCollection;
-                    Versions: TagManager.Collection.Accounts.Containers.VersionsCollection;
-                    Workspaces: TagManager.Collection.Accounts.Containers.WorkspacesCollection;
-                    // Creates a Container.
-                    create(resource: Schema.Container, parent: string): TagManager.Schema.Container;
-                    // Gets a Container.
-                    get(path: string): TagManager.Schema.Container;
-                    // Lists all Containers that belongs to a GTM Account.
-                    list(parent: string): TagManager.Schema.ListContainersResponse;
-                    // Lists all Containers that belongs to a GTM Account.
-                    list(parent: string, optionalArgs: object): TagManager.Schema.ListContainersResponse;
-                    // Deletes a Container.
-                    remove(path: string): void;
-                    // Updates a Container.
-                    update(resource: Schema.Container, path: string): TagManager.Schema.Container;
-                    // Updates a Container.
-                    update(resource: Schema.Container, path: string, optionalArgs: object): TagManager.Schema.Container;
+                    Destinations: Containers.DestinationsCollection;
+                    Environments: Containers.EnvironmentsCollection;
+                    Versions: Containers.VersionsCollection;
+                    Version_headers: Containers.Version_headersCollection;
+                    Workspaces: Containers.WorkspacesCollection;
+                    combine(
+                        path: string,
+                        args?: {
+                            allowUserPermissionFeatureUpdate?: boolean | undefined;
+                            containerId?: string | undefined;
+                            settingSource?: "settingSourceUnspecified" | "current" | "other" | undefined;
+                        },
+                    ): TagManager.Schema.Container;
+                    create(
+                        $resource: TagManager.Schema.Container,
+                        parent: string,
+                    ): TagManager.Schema.Container;
+                    get(
+                        path: string,
+                    ): TagManager.Schema.Container;
+                    list(
+                        parent: string,
+                        args?: {
+                            pageToken?: string | undefined;
+                        },
+                    ): TagManager.Schema.ListContainersResponse;
+                    lookup(
+                        args?: {
+                            destinationId?: string | undefined;
+                            tagId?: string | undefined;
+                        },
+                    ): TagManager.Schema.Container;
+                    move_tag_id(
+                        path: string,
+                        args?: {
+                            allowUserPermissionFeatureUpdate?: boolean | undefined;
+                            copySettings?: boolean | undefined;
+                            copyTermsOfService?: boolean | undefined;
+                            copyUsers?: boolean | undefined;
+                            tagId?: string | undefined;
+                            tagName?: string | undefined;
+                        },
+                    ): TagManager.Schema.Container;
+                    remove(
+                        path: string,
+                    ): void;
+                    snippet(
+                        path: string,
+                    ): TagManager.Schema.GetContainerSnippetResponse;
+                    update(
+                        $resource: TagManager.Schema.Container,
+                        path: string,
+                        args?: {
+                            fingerprint?: string | undefined;
+                        },
+                    ): TagManager.Schema.Container;
                 }
                 interface User_permissionsCollection {
-                    // Creates a user's Account & Container access.
-                    create(resource: Schema.UserPermission, parent: string): TagManager.Schema.UserPermission;
-                    // Gets a user's Account & Container access.
-                    get(path: string): TagManager.Schema.UserPermission;
-                    // List all users that have access to the account along with Account and Container user access granted to each of them.
-                    list(parent: string): TagManager.Schema.ListUserPermissionsResponse;
-                    // List all users that have access to the account along with Account and Container user access granted to each of them.
-                    list(parent: string, optionalArgs: object): TagManager.Schema.ListUserPermissionsResponse;
-                    // Removes a user from the account, revoking access to it and all of its containers.
-                    remove(path: string): void;
-                    // Updates a user's Account & Container access.
-                    update(resource: Schema.UserPermission, path: string): TagManager.Schema.UserPermission;
+                    create(
+                        $resource: TagManager.Schema.UserPermission,
+                        parent: string,
+                    ): TagManager.Schema.UserPermission;
+                    get(
+                        path: string,
+                    ): TagManager.Schema.UserPermission;
+                    list(
+                        parent: string,
+                        args?: {
+                            pageToken?: string | undefined;
+                        },
+                    ): TagManager.Schema.ListUserPermissionsResponse;
+                    remove(
+                        path: string,
+                    ): void;
+                    update(
+                        $resource: TagManager.Schema.UserPermission,
+                        path: string,
+                    ): TagManager.Schema.UserPermission;
                 }
             }
             interface AccountsCollection {
-                Containers: TagManager.Collection.Accounts.ContainersCollection;
-                User_permissions: TagManager.Collection.Accounts.User_permissionsCollection;
-                // Gets a GTM Account.
-                get(path: string): TagManager.Schema.Account;
-                // Lists all GTM Accounts that a user has access to.
-                list(): TagManager.Schema.ListAccountsResponse;
-                // Lists all GTM Accounts that a user has access to.
-                list(optionalArgs: object): TagManager.Schema.ListAccountsResponse;
-                // Updates a GTM Account.
-                update(resource: Schema.Account, path: string): TagManager.Schema.Account;
-                // Updates a GTM Account.
-                update(resource: Schema.Account, path: string, optionalArgs: object): TagManager.Schema.Account;
+                Containers: Accounts.ContainersCollection;
+                User_permissions: Accounts.User_permissionsCollection;
+                get(
+                    path: string,
+                ): TagManager.Schema.Account;
+                list(
+                    args?: {
+                        includeGoogleTags?: boolean | undefined;
+                        pageToken?: string | undefined;
+                    },
+                ): TagManager.Schema.ListAccountsResponse;
+                update(
+                    $resource: TagManager.Schema.Account,
+                    path: string,
+                    args?: {
+                        fingerprint?: string | undefined;
+                    },
+                ): TagManager.Schema.Account;
             }
         }
         namespace Schema {
             interface Account {
                 accountId?: string | undefined;
+                features?: TagManager.Schema.AccountFeatures | undefined;
                 fingerprint?: string | undefined;
                 name?: string | undefined;
                 path?: string | undefined;
@@ -311,39 +948,230 @@ declare namespace GoogleAppsScript {
                 tagManagerUrl?: string | undefined;
             }
             interface AccountAccess {
-                permission?: string | undefined;
+                permission?: "accountPermissionUnspecified" | "noAccess" | "user" | "admin" | undefined;
+            }
+            interface AccountFeatures {
+                supportMultipleContainers?: boolean | undefined;
+                supportUserPermissions?: boolean | undefined;
             }
             interface BuiltInVariable {
                 accountId?: string | undefined;
                 containerId?: string | undefined;
                 name?: string | undefined;
                 path?: string | undefined;
+                type?:
+                    | "builtInVariableTypeUnspecified"
+                    | "pageUrl"
+                    | "pageHostname"
+                    | "pagePath"
+                    | "referrer"
+                    | "event"
+                    | "clickElement"
+                    | "clickClasses"
+                    | "clickId"
+                    | "clickTarget"
+                    | "clickUrl"
+                    | "clickText"
+                    | "firstPartyServingUrl"
+                    | "formElement"
+                    | "formClasses"
+                    | "formId"
+                    | "formTarget"
+                    | "formUrl"
+                    | "formText"
+                    | "errorMessage"
+                    | "errorUrl"
+                    | "errorLine"
+                    | "newHistoryUrl"
+                    | "oldHistoryUrl"
+                    | "newHistoryFragment"
+                    | "oldHistoryFragment"
+                    | "newHistoryState"
+                    | "oldHistoryState"
+                    | "historySource"
+                    | "containerVersion"
+                    | "debugMode"
+                    | "randomNumber"
+                    | "containerId"
+                    | "appId"
+                    | "appName"
+                    | "appVersionCode"
+                    | "appVersionName"
+                    | "language"
+                    | "osVersion"
+                    | "platform"
+                    | "sdkVersion"
+                    | "deviceName"
+                    | "resolution"
+                    | "advertiserId"
+                    | "advertisingTrackingEnabled"
+                    | "htmlId"
+                    | "environmentName"
+                    | "ampBrowserLanguage"
+                    | "ampCanonicalPath"
+                    | "ampCanonicalUrl"
+                    | "ampCanonicalHost"
+                    | "ampReferrer"
+                    | "ampTitle"
+                    | "ampClientId"
+                    | "ampClientTimezone"
+                    | "ampClientTimestamp"
+                    | "ampClientScreenWidth"
+                    | "ampClientScreenHeight"
+                    | "ampClientScrollX"
+                    | "ampClientScrollY"
+                    | "ampClientMaxScrollX"
+                    | "ampClientMaxScrollY"
+                    | "ampTotalEngagedTime"
+                    | "ampPageViewId"
+                    | "ampPageLoadTime"
+                    | "ampPageDownloadTime"
+                    | "ampGtmEvent"
+                    | "eventName"
+                    | "firebaseEventParameterCampaign"
+                    | "firebaseEventParameterCampaignAclid"
+                    | "firebaseEventParameterCampaignAnid"
+                    | "firebaseEventParameterCampaignClickTimestamp"
+                    | "firebaseEventParameterCampaignContent"
+                    | "firebaseEventParameterCampaignCp1"
+                    | "firebaseEventParameterCampaignGclid"
+                    | "firebaseEventParameterCampaignSource"
+                    | "firebaseEventParameterCampaignTerm"
+                    | "firebaseEventParameterCurrency"
+                    | "firebaseEventParameterDynamicLinkAcceptTime"
+                    | "firebaseEventParameterDynamicLinkLinkid"
+                    | "firebaseEventParameterNotificationMessageDeviceTime"
+                    | "firebaseEventParameterNotificationMessageId"
+                    | "firebaseEventParameterNotificationMessageName"
+                    | "firebaseEventParameterNotificationMessageTime"
+                    | "firebaseEventParameterNotificationTopic"
+                    | "firebaseEventParameterPreviousAppVersion"
+                    | "firebaseEventParameterPreviousOsVersion"
+                    | "firebaseEventParameterPrice"
+                    | "firebaseEventParameterProductId"
+                    | "firebaseEventParameterQuantity"
+                    | "firebaseEventParameterValue"
+                    | "videoProvider"
+                    | "videoUrl"
+                    | "videoTitle"
+                    | "videoDuration"
+                    | "videoPercent"
+                    | "videoVisible"
+                    | "videoStatus"
+                    | "videoCurrentTime"
+                    | "scrollDepthThreshold"
+                    | "scrollDepthUnits"
+                    | "scrollDepthDirection"
+                    | "elementVisibilityRatio"
+                    | "elementVisibilityTime"
+                    | "elementVisibilityFirstTime"
+                    | "elementVisibilityRecentTime"
+                    | "requestPath"
+                    | "requestMethod"
+                    | "clientName"
+                    | "queryString"
+                    | "serverPageLocationUrl"
+                    | "serverPageLocationPath"
+                    | "serverPageLocationHostname"
+                    | "visitorRegion"
+                    | "analyticsClientId"
+                    | "analyticsSessionId"
+                    | "analyticsSessionNumber"
+                    | undefined;
+                workspaceId?: string | undefined;
+            }
+            interface BulkUpdateWorkspaceResponse {
+                changes?: TagManager.Schema.Entity[] | undefined;
+            }
+            interface Client {
+                accountId?: string | undefined;
+                clientId?: string | undefined;
+                containerId?: string | undefined;
+                fingerprint?: string | undefined;
+                name?: string | undefined;
+                notes?: string | undefined;
+                parameter?: TagManager.Schema.Parameter[] | undefined;
+                parentFolderId?: string | undefined;
+                path?: string | undefined;
+                priority?: number | undefined;
+                tagManagerUrl?: string | undefined;
                 type?: string | undefined;
                 workspaceId?: string | undefined;
             }
             interface Condition {
                 parameter?: TagManager.Schema.Parameter[] | undefined;
-                type?: string | undefined;
+                type?:
+                    | "conditionTypeUnspecified"
+                    | "equals"
+                    | "contains"
+                    | "startsWith"
+                    | "endsWith"
+                    | "matchRegex"
+                    | "greater"
+                    | "greaterOrEquals"
+                    | "less"
+                    | "lessOrEquals"
+                    | "cssSelector"
+                    | "urlMatches"
+                    | undefined;
             }
             interface Container {
                 accountId?: string | undefined;
                 containerId?: string | undefined;
-                domainName?: string[] | undefined;
+                domainName?: Array<string> | undefined;
+                features?: TagManager.Schema.ContainerFeatures | undefined;
                 fingerprint?: string | undefined;
                 name?: string | undefined;
                 notes?: string | undefined;
                 path?: string | undefined;
                 publicId?: string | undefined;
+                taggingServerUrls?: Array<string> | undefined;
+                tagIds?: Array<string> | undefined;
                 tagManagerUrl?: string | undefined;
-                usageContext?: string[] | undefined;
+                usageContext?:
+                    | Array<
+                        | "usageContextUnspecified"
+                        | "web"
+                        | "android"
+                        | "ios"
+                        | "androidSdk5"
+                        | "iosSdk5"
+                        | "amp"
+                        | "server"
+                    >
+                    | undefined;
             }
             interface ContainerAccess {
                 containerId?: string | undefined;
-                permission?: string | undefined;
+                permission?:
+                    | "containerPermissionUnspecified"
+                    | "noAccess"
+                    | "read"
+                    | "edit"
+                    | "approve"
+                    | "publish"
+                    | undefined;
+            }
+            interface ContainerFeatures {
+                supportBuiltInVariables?: boolean | undefined;
+                supportClients?: boolean | undefined;
+                supportEnvironments?: boolean | undefined;
+                supportFolders?: boolean | undefined;
+                supportGtagConfigs?: boolean | undefined;
+                supportTags?: boolean | undefined;
+                supportTemplates?: boolean | undefined;
+                supportTransformations?: boolean | undefined;
+                supportTriggers?: boolean | undefined;
+                supportUserPermissions?: boolean | undefined;
+                supportVariables?: boolean | undefined;
+                supportVersions?: boolean | undefined;
+                supportWorkspaces?: boolean | undefined;
+                supportZones?: boolean | undefined;
             }
             interface ContainerVersion {
                 accountId?: string | undefined;
                 builtInVariable?: TagManager.Schema.BuiltInVariable[] | undefined;
+                client?: TagManager.Schema.Client[] | undefined;
                 container?: TagManager.Schema.Container | undefined;
                 containerId?: string | undefined;
                 containerVersionId?: string | undefined;
@@ -352,10 +1180,12 @@ declare namespace GoogleAppsScript {
                 description?: string | undefined;
                 fingerprint?: string | undefined;
                 folder?: TagManager.Schema.Folder[] | undefined;
+                gtagConfig?: TagManager.Schema.GtagConfig[] | undefined;
                 name?: string | undefined;
                 path?: string | undefined;
                 tag?: TagManager.Schema.Tag[] | undefined;
                 tagManagerUrl?: string | undefined;
+                transformation?: TagManager.Schema.Transformation[] | undefined;
                 trigger?: TagManager.Schema.Trigger[] | undefined;
                 variable?: TagManager.Schema.Variable[] | undefined;
                 zone?: TagManager.Schema.Zone[] | undefined;
@@ -366,10 +1196,11 @@ declare namespace GoogleAppsScript {
                 containerVersionId?: string | undefined;
                 deleted?: boolean | undefined;
                 name?: string | undefined;
+                numClients?: string | undefined;
                 numCustomTemplates?: string | undefined;
-                numMacros?: string | undefined;
-                numRules?: string | undefined;
+                numGtagConfigs?: string | undefined;
                 numTags?: string | undefined;
+                numTransformations?: string | undefined;
                 numTriggers?: string | undefined;
                 numVariables?: string | undefined;
                 numZones?: string | undefined;
@@ -392,6 +1223,7 @@ declare namespace GoogleAppsScript {
                 accountId?: string | undefined;
                 containerId?: string | undefined;
                 fingerprint?: string | undefined;
+                galleryReference?: TagManager.Schema.GalleryReference | undefined;
                 name?: string | undefined;
                 path?: string | undefined;
                 tagManagerUrl?: string | undefined;
@@ -399,17 +1231,33 @@ declare namespace GoogleAppsScript {
                 templateId?: string | undefined;
                 workspaceId?: string | undefined;
             }
+            interface Destination {
+                accountId?: string | undefined;
+                containerId?: string | undefined;
+                destinationId?: string | undefined;
+                destinationLinkId?: string | undefined;
+                fingerprint?: string | undefined;
+                name?: string | undefined;
+                path?: string | undefined;
+                tagManagerUrl?: string | undefined;
+            }
             interface Entity {
-                changeStatus?: string | undefined;
+                builtInVariable?: TagManager.Schema.BuiltInVariable | undefined;
+                changeStatus?: "changeStatusUnspecified" | "none" | "added" | "deleted" | "updated" | undefined;
+                client?: TagManager.Schema.Client | undefined;
+                customTemplate?: TagManager.Schema.CustomTemplate | undefined;
                 folder?: TagManager.Schema.Folder | undefined;
+                gtagConfig?: TagManager.Schema.GtagConfig | undefined;
                 tag?: TagManager.Schema.Tag | undefined;
+                transformation?: TagManager.Schema.Transformation | undefined;
                 trigger?: TagManager.Schema.Trigger | undefined;
                 variable?: TagManager.Schema.Variable | undefined;
+                zone?: TagManager.Schema.Zone | undefined;
             }
             interface Environment {
                 accountId?: string | undefined;
                 authorizationCode?: string | undefined;
-                authorizationTimestamp?: TagManager.Schema.Timestamp | undefined;
+                authorizationTimestamp?: string | undefined;
                 containerId?: string | undefined;
                 containerVersionId?: string | undefined;
                 description?: string | undefined;
@@ -419,7 +1267,7 @@ declare namespace GoogleAppsScript {
                 name?: string | undefined;
                 path?: string | undefined;
                 tagManagerUrl?: string | undefined;
-                type?: string | undefined;
+                type?: "user" | "live" | "latest" | "workspace" | undefined;
                 url?: string | undefined;
                 workspaceId?: string | undefined;
             }
@@ -440,20 +1288,53 @@ declare namespace GoogleAppsScript {
                 trigger?: TagManager.Schema.Trigger[] | undefined;
                 variable?: TagManager.Schema.Variable[] | undefined;
             }
+            interface GalleryReference {
+                galleryTemplateId?: string | undefined;
+                host?: string | undefined;
+                isModified?: boolean | undefined;
+                owner?: string | undefined;
+                repository?: string | undefined;
+                signature?: string | undefined;
+                templateDeveloperId?: string | undefined;
+                version?: string | undefined;
+            }
+            interface GetContainerSnippetResponse {
+                containerConfig?: string | undefined;
+                snippet?: string | undefined;
+            }
             interface GetWorkspaceStatusResponse {
                 mergeConflict?: TagManager.Schema.MergeConflict[] | undefined;
                 workspaceChange?: TagManager.Schema.Entity[] | undefined;
             }
+            interface GtagConfig {
+                accountId?: string | undefined;
+                containerId?: string | undefined;
+                fingerprint?: string | undefined;
+                gtagConfigId?: string | undefined;
+                parameter?: TagManager.Schema.Parameter[] | undefined;
+                path?: string | undefined;
+                tagManagerUrl?: string | undefined;
+                type?: string | undefined;
+                workspaceId?: string | undefined;
+            }
             interface ListAccountsResponse {
                 account?: TagManager.Schema.Account[] | undefined;
+                nextPageToken?: string | undefined;
+            }
+            interface ListClientsResponse {
+                client?: TagManager.Schema.Client[] | undefined;
+                nextPageToken?: string | undefined;
+            }
+            interface ListContainersResponse {
+                container?: TagManager.Schema.Container[] | undefined;
                 nextPageToken?: string | undefined;
             }
             interface ListContainerVersionsResponse {
                 containerVersionHeader?: TagManager.Schema.ContainerVersionHeader[] | undefined;
                 nextPageToken?: string | undefined;
             }
-            interface ListContainersResponse {
-                container?: TagManager.Schema.Container[] | undefined;
+            interface ListDestinationsResponse {
+                destination?: TagManager.Schema.Destination[] | undefined;
                 nextPageToken?: string | undefined;
             }
             interface ListEnabledBuiltInVariablesResponse {
@@ -468,9 +1349,21 @@ declare namespace GoogleAppsScript {
                 folder?: TagManager.Schema.Folder[] | undefined;
                 nextPageToken?: string | undefined;
             }
+            interface ListGtagConfigResponse {
+                gtagConfig?: TagManager.Schema.GtagConfig[] | undefined;
+                nextPageToken?: string | undefined;
+            }
             interface ListTagsResponse {
                 nextPageToken?: string | undefined;
                 tag?: TagManager.Schema.Tag[] | undefined;
+            }
+            interface ListTemplatesResponse {
+                nextPageToken?: string | undefined;
+                template?: TagManager.Schema.CustomTemplate[] | undefined;
+            }
+            interface ListTransformationsResponse {
+                nextPageToken?: string | undefined;
+                transformation?: TagManager.Schema.Transformation[] | undefined;
             }
             interface ListTriggersResponse {
                 nextPageToken?: string | undefined;
@@ -497,11 +1390,24 @@ declare namespace GoogleAppsScript {
                 entityInWorkspace?: TagManager.Schema.Entity | undefined;
             }
             interface Parameter {
+                isWeakReference?: boolean | undefined;
                 key?: string | undefined;
                 list?: TagManager.Schema.Parameter[] | undefined;
                 map?: TagManager.Schema.Parameter[] | undefined;
-                type?: string | undefined;
+                type?:
+                    | "typeUnspecified"
+                    | "template"
+                    | "integer"
+                    | "boolean"
+                    | "list"
+                    | "map"
+                    | "triggerReference"
+                    | "tagReference"
+                    | undefined;
                 value?: string | undefined;
+            }
+            interface ProposedChange {
+                changes?: TagManager.Schema.Entity[] | undefined;
             }
             interface PublishContainerVersionResponse {
                 compilerError?: boolean | undefined;
@@ -515,11 +1421,20 @@ declare namespace GoogleAppsScript {
             interface RevertBuiltInVariableResponse {
                 enabled?: boolean | undefined;
             }
+            interface RevertClientResponse {
+                client?: TagManager.Schema.Client | undefined;
+            }
             interface RevertFolderResponse {
                 folder?: TagManager.Schema.Folder | undefined;
             }
             interface RevertTagResponse {
                 tag?: TagManager.Schema.Tag | undefined;
+            }
+            interface RevertTemplateResponse {
+                template?: TagManager.Schema.CustomTemplate | undefined;
+            }
+            interface RevertTransformationResponse {
+                transformation?: TagManager.Schema.Transformation | undefined;
             }
             interface RevertTriggerResponse {
                 trigger?: TagManager.Schema.Trigger | undefined;
@@ -544,13 +1459,14 @@ declare namespace GoogleAppsScript {
             }
             interface Tag {
                 accountId?: string | undefined;
-                blockingRuleId?: string[] | undefined;
-                blockingTriggerId?: string[] | undefined;
+                blockingTriggerId?: Array<string> | undefined;
+                consentSettings?: TagManager.Schema.TagConsentSetting | undefined;
                 containerId?: string | undefined;
                 fingerprint?: string | undefined;
-                firingRuleId?: string[] | undefined;
-                firingTriggerId?: string[] | undefined;
+                firingTriggerId?: Array<string> | undefined;
                 liveOnly?: boolean | undefined;
+                monitoringMetadata?: TagManager.Schema.Parameter | undefined;
+                monitoringMetadataTagNameKey?: string | undefined;
                 name?: string | undefined;
                 notes?: string | undefined;
                 parameter?: TagManager.Schema.Parameter[] | undefined;
@@ -561,20 +1477,39 @@ declare namespace GoogleAppsScript {
                 scheduleEndMs?: string | undefined;
                 scheduleStartMs?: string | undefined;
                 setupTag?: TagManager.Schema.SetupTag[] | undefined;
-                tagFiringOption?: string | undefined;
+                tagFiringOption?:
+                    | "tagFiringOptionUnspecified"
+                    | "unlimited"
+                    | "oncePerEvent"
+                    | "oncePerLoad"
+                    | undefined;
                 tagId?: string | undefined;
                 tagManagerUrl?: string | undefined;
                 teardownTag?: TagManager.Schema.TeardownTag[] | undefined;
                 type?: string | undefined;
                 workspaceId?: string | undefined;
             }
+            interface TagConsentSetting {
+                consentStatus?: "notSet" | "notNeeded" | "needed" | undefined;
+                consentType?: TagManager.Schema.Parameter | undefined;
+            }
             interface TeardownTag {
                 stopTeardownOnFailure?: boolean | undefined;
                 tagName?: string | undefined;
             }
-            interface Timestamp {
-                nanos?: number | undefined;
-                seconds?: string | undefined;
+            interface Transformation {
+                accountId?: string | undefined;
+                containerId?: string | undefined;
+                fingerprint?: string | undefined;
+                name?: string | undefined;
+                notes?: string | undefined;
+                parameter?: TagManager.Schema.Parameter[] | undefined;
+                parentFolderId?: string | undefined;
+                path?: string | undefined;
+                tagManagerUrl?: string | undefined;
+                transformationId?: string | undefined;
+                type?: string | undefined;
+                workspaceId?: string | undefined;
             }
             interface Trigger {
                 accountId?: string | undefined;
@@ -600,7 +1535,43 @@ declare namespace GoogleAppsScript {
                 tagManagerUrl?: string | undefined;
                 totalTimeMinMilliseconds?: TagManager.Schema.Parameter | undefined;
                 triggerId?: string | undefined;
-                type?: string | undefined;
+                type?:
+                    | "eventTypeUnspecified"
+                    | "pageview"
+                    | "domReady"
+                    | "windowLoaded"
+                    | "customEvent"
+                    | "triggerGroup"
+                    | "init"
+                    | "consentInit"
+                    | "serverPageview"
+                    | "always"
+                    | "firebaseAppException"
+                    | "firebaseAppUpdate"
+                    | "firebaseCampaign"
+                    | "firebaseFirstOpen"
+                    | "firebaseInAppPurchase"
+                    | "firebaseNotificationDismiss"
+                    | "firebaseNotificationForeground"
+                    | "firebaseNotificationOpen"
+                    | "firebaseNotificationReceive"
+                    | "firebaseOsUpdate"
+                    | "firebaseSessionStart"
+                    | "firebaseUserEngagement"
+                    | "formSubmission"
+                    | "click"
+                    | "linkClick"
+                    | "jsError"
+                    | "historyChange"
+                    | "timer"
+                    | "ampClick"
+                    | "ampTimer"
+                    | "ampScroll"
+                    | "ampVisibility"
+                    | "youTubeVideo"
+                    | "scrollDepth"
+                    | "elementVisibility"
+                    | undefined;
                 uniqueTriggerId?: TagManager.Schema.Parameter | undefined;
                 verticalScrollPercentageList?: TagManager.Schema.Parameter | undefined;
                 visibilitySelector?: TagManager.Schema.Parameter | undefined;
@@ -620,8 +1591,8 @@ declare namespace GoogleAppsScript {
             interface Variable {
                 accountId?: string | undefined;
                 containerId?: string | undefined;
-                disablingTriggerId?: string[] | undefined;
-                enablingTriggerId?: string[] | undefined;
+                disablingTriggerId?: Array<string> | undefined;
+                enablingTriggerId?: Array<string> | undefined;
                 fingerprint?: string | undefined;
                 formatValue?: TagManager.Schema.VariableFormatValue | undefined;
                 name?: string | undefined;
@@ -637,9 +1608,11 @@ declare namespace GoogleAppsScript {
                 workspaceId?: string | undefined;
             }
             interface VariableFormatValue {
-                caseConversionType?: string | undefined;
+                caseConversionType?: "none" | "lowercase" | "uppercase" | undefined;
                 convertFalseToValue?: TagManager.Schema.Parameter | undefined;
                 convertNullToValue?: TagManager.Schema.Parameter | undefined;
+                convertToBoolean?: boolean | undefined;
+                convertToNumber?: "decimalSeparatorTypeUnspecified" | "period" | "comma" | "automatic" | undefined;
                 convertTrueToValue?: TagManager.Schema.Parameter | undefined;
                 convertUndefinedToValue?: TagManager.Schema.Parameter | undefined;
             }
@@ -669,7 +1642,7 @@ declare namespace GoogleAppsScript {
             }
             interface ZoneBoundary {
                 condition?: TagManager.Schema.Condition[] | undefined;
-                customEvaluationTriggerId?: string[] | undefined;
+                customEvaluationTriggerId?: Array<string> | undefined;
             }
             interface ZoneChildContainer {
                 nickname?: string | undefined;
@@ -677,7 +1650,7 @@ declare namespace GoogleAppsScript {
             }
             interface ZoneTypeRestriction {
                 enable?: boolean | undefined;
-                whitelistedTypeId?: string[] | undefined;
+                whitelistedTypeId?: Array<string> | undefined;
             }
         }
     }
@@ -687,14 +1660,20 @@ declare namespace GoogleAppsScript {
         newAccount(): TagManager.Schema.Account;
         // Create a new instance of AccountAccess
         newAccountAccess(): TagManager.Schema.AccountAccess;
+        // Create a new instance of AccountFeatures
+        newAccountFeatures(): TagManager.Schema.AccountFeatures;
         // Create a new instance of BuiltInVariable
         newBuiltInVariable(): TagManager.Schema.BuiltInVariable;
+        // Create a new instance of Client
+        newClient(): TagManager.Schema.Client;
         // Create a new instance of Condition
         newCondition(): TagManager.Schema.Condition;
         // Create a new instance of Container
         newContainer(): TagManager.Schema.Container;
         // Create a new instance of ContainerAccess
         newContainerAccess(): TagManager.Schema.ContainerAccess;
+        // Create a new instance of ContainerFeatures
+        newContainerFeatures(): TagManager.Schema.ContainerFeatures;
         // Create a new instance of ContainerVersion
         newContainerVersion(): TagManager.Schema.ContainerVersion;
         // Create a new instance of CreateContainerVersionRequestVersionOptions
@@ -707,16 +1686,24 @@ declare namespace GoogleAppsScript {
         newEnvironment(): TagManager.Schema.Environment;
         // Create a new instance of Folder
         newFolder(): TagManager.Schema.Folder;
+        // Create a new instance of GalleryReference
+        newGalleryReference(): TagManager.Schema.GalleryReference;
+        // Create a new instance of GtagConfig
+        newGtagConfig(): TagManager.Schema.GtagConfig;
         // Create a new instance of Parameter
         newParameter(): TagManager.Schema.Parameter;
+        // Create a new instance of ProposedChange
+        newProposedChange(): TagManager.Schema.ProposedChange;
         // Create a new instance of SetupTag
         newSetupTag(): TagManager.Schema.SetupTag;
         // Create a new instance of Tag
         newTag(): TagManager.Schema.Tag;
+        // Create a new instance of TagConsentSetting
+        newTagConsentSetting(): TagManager.Schema.TagConsentSetting;
         // Create a new instance of TeardownTag
         newTeardownTag(): TagManager.Schema.TeardownTag;
-        // Create a new instance of Timestamp
-        newTimestamp(): TagManager.Schema.Timestamp;
+        // Create a new instance of Transformation
+        newTransformation(): TagManager.Schema.Transformation;
         // Create a new instance of Trigger
         newTrigger(): TagManager.Schema.Trigger;
         // Create a new instance of UserPermission
