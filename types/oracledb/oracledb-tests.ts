@@ -1130,6 +1130,91 @@ export const version26SecurityTests = async (): Promise<void> => {
     azureConfig.scopes = [42];
 };
 
+export const version26point1Tests = async (lob: oracledb.Lob): Promise<void> => {
+    expectType<Promise<void>>(lob.setData("replacement"));
+    expectType<Promise<void>>(lob.setData(Buffer.from("replacement")));
+    lob.setData("", error => {
+        expectType<oracledb.DBError | null>(error);
+    });
+    lob.setData(Buffer.alloc(0), error => {
+        expectType<oracledb.DBError | null>(error);
+    });
+
+    expectType<Promise<void>>(lob.writeData("text"));
+    expectType<Promise<void>>(lob.writeData(Buffer.from("bytes")));
+    expectType<Promise<void>>(lob.writeData("text", 5));
+    expectType<Promise<void>>(lob.writeData(Buffer.from("bytes"), 5));
+    expectType<Promise<void>>(lob.writeData("text", undefined));
+    lob.writeData("text", error => {
+        expectType<oracledb.DBError | null>(error);
+    });
+    lob.writeData(Buffer.from("bytes"), error => {
+        expectType<oracledb.DBError | null>(error);
+    });
+    lob.writeData("text", 5, error => {
+        expectType<oracledb.DBError | null>(error);
+    });
+    lob.writeData(Buffer.from("bytes"), 5, error => {
+        expectType<oracledb.DBError | null>(error);
+    });
+    // @ts-expect-error data is required
+    lob.setData();
+    // @ts-expect-error LOB data must be a string or Buffer
+    lob.setData(new Uint8Array(4));
+    // @ts-expect-error setData does not accept an offset
+    lob.setData("text", 5);
+    // @ts-expect-error data is required
+    lob.writeData();
+    // @ts-expect-error LOB data must be a string or Buffer
+    lob.writeData(42);
+    // @ts-expect-error offset must be numeric
+    lob.writeData("text", "5");
+
+    const systemAssigned: oracledb.TokenAuthConfigAzure = {
+        authType: "azureManagedIdentity",
+        scopes: "https://database.example.com/.default",
+    };
+    const userAssigned: oracledb.TokenAuthConfigAzure = {
+        authType: "azureManagedIdentity",
+        clientId: "managed-identity-client-id",
+        scopes: ["https://database.example.com/.default"],
+        proxy: {},
+    };
+    await oracledb.getConnection({ externalAuth: true, tokenAuthConfigAzure: systemAssigned });
+    await oracledb.createPool({ externalAuth: true, tokenAuthConfigAzure: systemAssigned });
+    await oracledb.getConnection({ externalAuth: true, tokenAuthConfigAzure: userAssigned });
+    await oracledb.createPool({ externalAuth: true, tokenAuthConfigAzure: userAssigned });
+    // @ts-expect-error service principal credentials are still required
+    const missingCredentials: oracledb.TokenAuthConfigAzure = { authType: "azureServicePrincipal", scopes: "resource" };
+    // @ts-expect-error managed identity scopes are required
+    const missingScopes: oracledb.TokenAuthConfigAzure = { authType: "azureManagedIdentity" };
+    // @ts-expect-error managed identity accepts only a single scope
+    systemAssigned.scopes = ["https://database.example.com", "https://other.example.com"];
+    // @ts-expect-error client ID must be a string
+    userAssigned.clientId = 42;
+    // @ts-expect-error authority must not be supplied for managed identity
+    systemAssigned.authority = "https://login.microsoftonline.com/tenant/";
+    // @ts-expect-error client secret must not be supplied for managed identity
+    userAssigned.clientSecret = "secret";
+
+    const tokenAuthConnectString = "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCPS)(HOST=dbhost)(PORT=2484))"
+        + "(CONNECT_DATA=(SERVICE_NAME=orcl))(SECURITY=(TOKEN_AUTH=AZURE_MANAGED_IDENTITY)"
+        + "(AZURE_DB_APP_ID_URI=https://database.example.com)(TLS_SERVER_DN_MATCH=TRUE)))";
+    await oracledb.getConnection({ connectString: tokenAuthConnectString, tokenAuthConfigAzure: { proxy: {} } });
+    await oracledb.createPool({ connectString: tokenAuthConnectString, tokenAuthConfigAzure: { proxy: {} } });
+    // @ts-expect-error a proxy alone cannot be combined with incomplete credentials
+    const partialCredentials: oracledb.TokenAuthConfigAzure = { proxy: {}, clientId: "client-id" };
+
+    await oracledb.getConnection({ connectString: "localhost/orclpdb1", useEzTLS: true });
+    await oracledb.createPool({ connectString: "tcps://localhost:2484/orclpdb1", useEzTLS: false });
+    // @ts-expect-error useEzTLS must be boolean
+    await oracledb.getConnection({ useEzTLS: "true" });
+    // @ts-expect-error useEzTLS must be boolean
+    await oracledb.createPool({ useEzTLS: 1 });
+    // @ts-expect-error the runtime option is case-sensitive
+    await oracledb.getConnection({ useEzTls: true });
+};
+
 export const version26TransactionPriorityTests = async (): Promise<void> => {
     const connection = await oracledb.getConnection({ user: "test" });
     expectType<"HIGH">(oracledb.TXN_PRIORITY_HIGH);
