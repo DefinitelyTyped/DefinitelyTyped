@@ -59,6 +59,13 @@ p.parseSignature(true);
 p.parseSignature(true, true);
 // $ExpectType NodeList<"NodeList", NodeType>
 p.parseSignature(undefined, true);
+// $ExpectType NodeList<"NodeList", NodeType>
+p.parseSignature(null, true);
+// $ExpectType NodeList<"NodeList", NodeType>
+p.parseSignature(null);
+declare const tolerant: boolean | null;
+// $ExpectType NodeList<"NodeList", NodeType> | null
+p.parseSignature(tolerant);
 // $ExpectType ExpressionNode
 p.parseExpression();
 // $ExpectType Root

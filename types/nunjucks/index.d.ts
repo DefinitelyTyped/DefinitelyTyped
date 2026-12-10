@@ -763,9 +763,9 @@ export namespace parser {
         parseFilter<T extends NodeType>(node: T): T | nodes.Filter;
         parseFilterStatement(): nodes.Output<nodes.Filter>;
         parseAggregate(): nodes.Group | nodes.Array | nodes.Dict | null;
-        parseSignature(tolerant: boolean | undefined, noParens: true): nodes.NodeList;
-        parseSignature(tolerant?: false, noParens?: boolean): nodes.NodeList;
-        parseSignature(tolerant?: boolean, noParens?: boolean): nodes.NodeList | null;
+        parseSignature(tolerant: boolean | null | undefined, noParens: true): nodes.NodeList;
+        parseSignature(tolerant?: false | null, noParens?: boolean): nodes.NodeList;
+        parseSignature(tolerant?: boolean | null, noParens?: boolean): nodes.NodeList | null;
         parseUntilBlocks(...blockName: string[]): nodes.NodeList;
         parseNodes(): NodeType[];
         parse(): nodes.NodeList;
