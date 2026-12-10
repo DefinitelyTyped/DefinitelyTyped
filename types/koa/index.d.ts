@@ -751,11 +751,12 @@ declare namespace Application {
     type Next = () => Promise<any>;
 
     /**
-     * A re-export of `HttpError` from the `http-error` package.
-     *
-     * This is the error type that is thrown by `ctx.assert()` and `ctx.throw()`.
+     * Expose HTTP error utilities for consumers.
+     * This avoids requiring consumers to depend directly on `http-errors`.
      */
+    const createHttpError: typeof HttpErrors;
     const HttpError: typeof HttpErrors.HttpError;
+    const isHttpError: typeof HttpErrors.isHttpError;
 }
 
 export = Application;
