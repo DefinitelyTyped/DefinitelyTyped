@@ -68,6 +68,8 @@ shell.sed(/.*DELETE_THIS_LINE.*\n/, "", "source.js");
 
 shell.grep("-v", "GLOBAL_VARIABLE", "*.js");
 shell.grep("GLOBAL_VARIABLE", "*.js");
+shell.grep("-B", 3, "GLOBAL_VARIABLE", "*.js");
+shell.grep({ "-B": 3, "-C": 2 }, "GLOBAL_VARIABLE", "*.js");
 
 const nodeExec = shell.which("node");
 
@@ -174,6 +176,7 @@ shell.sort(["file.txt"]);
 shell.tail({ "-n": 1 }, "file*.txt");
 shell.tail("file1", "file2");
 shell.tail(["file1", "file2"]); // same as above
+shell.tail({ "-n": "+2" }, "file.txt");
 
 shell.uniq("foo.txt");
 shell.uniq("-i", "foo.txt");
@@ -182,6 +185,7 @@ shell.uniq("-cd", "foo.txt", "bar.txt");
 const tmp = shell.tempdir(); // "/tmp" for most *nix platforms
 
 const errorlol = shell.error();
+const code: number = shell.errorCode();
 
 shell.config.reset();
 shell.config.silent = true;
@@ -209,6 +213,7 @@ require("shelljs/make");
 
 // global works
 cp("some/path", "/tmp/dst/");
+errorCode();
 target.all = () => {
     ln("-sf", "some/path", "/tmp/dst");
 };
