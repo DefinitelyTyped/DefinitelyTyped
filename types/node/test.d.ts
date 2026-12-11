@@ -1409,6 +1409,38 @@ declare module "node:test" {
         }
         interface TestContextAssert extends Pick<typeof import("assert"), AssertMethodNames> {
             /**
+             * Asserts that the mock function `fn` has been called exactly `times` times.
+             *
+             * ```js
+             * test('mock was called twice', (t) => {
+             *   const fn = t.mock.fn();
+             *   fn();
+             *   fn();
+             *   t.assert.callCount(fn, 2);
+             * });
+             * ```
+             * @since v26.12.0
+             * @param fn A mock function created by the test runner's mocking API.
+             * @param times The expected number of calls.
+             * @param message Optional error message.
+             */
+            callCount(fn: Function & { mock: MockFunctionContext<any> }, times: number, message?: string): void;
+            /**
+             * Asserts that the mock function `fn` has been called at least once.
+             *
+             * ```js
+             * test('mock was called', (t) => {
+             *   const fn = t.mock.fn();
+             *   fn();
+             *   t.assert.called(fn);
+             * });
+             * ```
+             * @since v26.12.0
+             * @param fn A mock function created by the test runner's mocking API.
+             * @param message Optional error message.
+             */
+            called(fn: Function & { mock: MockFunctionContext<any> }, message?: string): void;
+            /**
              * This function serializes `value` and writes it to the file specified by `path`.
              *
              * ```js
@@ -1435,6 +1467,44 @@ declare module "node:test" {
              * @param options Optional configuration options.
              */
             fileSnapshot(value: any, path: string, options?: AssertSnapshotOptions): void;
+            /**
+             * Asserts that the most recent call to the mock function `fn` received arguments
+             * deeply and strictly equal to `args`, using the same comparison as
+             * [`assert.deepStrictEqual()`](https://nodejs.org/docs/latest-v26.x/api/assert.html#assertdeepstrictequalactual-expected-message).
+             *
+             * ```js
+             * test('mock was last called with arguments', (t) => {
+             *   const fn = t.mock.fn();
+             *   fn(1);
+             *   fn(2);
+             *   t.assert.lastCalledWith(fn, 2);
+             * });
+             * ```
+             * @since v26.12.0
+             * @param fn A mock function created by the test runner's mocking API.
+             * @param args The expected arguments.
+             */
+            lastCalledWith<F extends Function>(fn: Mock<F>, ...args: MockFunctionCall<F>["arguments"]): void;
+            /**
+             * Asserts that the `n`th call to the mock function `fn` received arguments
+             * deeply and strictly equal to `args`, using the same comparison as
+             * [`assert.deepStrictEqual()`](https://nodejs.org/docs/latest-v26.x/api/assert.html#assertdeepstrictequalactual-expected-message).
+             * `n` starts at `1`, so `t.assert.nthCalledWith(fn, 1)` checks `fn.mock.calls[0]`.
+             *
+             * ```js
+             * test('mock was called with arguments on the second call', (t) => {
+             *   const fn = t.mock.fn();
+             *   fn(1);
+             *   fn(2);
+             *   t.assert.nthCalledWith(fn, 2, 2);
+             * });
+             * ```
+             * @since v26.12.0
+             * @param fn A mock function created by the test runner's mocking API.
+             * @param n The 1-based index of the call to check.
+             * @param args The expected arguments.
+             */
+            nthCalledWith<F extends Function>(fn: Mock<F>, n: number, ...args: MockFunctionCall<F>["arguments"]): void;
             /**
              * This function implements assertions for snapshot testing.
              * ```js
