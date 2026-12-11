@@ -493,8 +493,8 @@ declare namespace chrome {
          *
          * Can return its result via Promise in Manifest V3 or later since Chrome 91.
          */
-        function clearAll(): Promise<boolean | undefined>;
-        function clearAll(callback: (wasCleared?: boolean) => void): void;
+        function clearAll(): Promise<void>;
+        function clearAll(callback: () => void): void;
 
         /**
          * Clears the alarm with the given name.
@@ -6184,7 +6184,10 @@ declare namespace chrome {
             data: { [key: string]: string };
         }
 
-        /** The maximum size (in bytes) of all key/value pairs in a message. */
+        /**
+         * The maximum size (in bytes) of all key/value pairs in a message.
+         * @deprecated Sending messages via {@link gcm.send} is no longer supported.
+         */
         const MAX_MESSAGE_SIZE: 4096;
 
         /**
@@ -6192,6 +6195,7 @@ declare namespace chrome {
          *
          * Can return its result via Promise in Manifest V3 or later since Chrome 116.
          * @param senderIds A list of server IDs that are allowed to send messages to the application. It should contain at least one and no more than 100 sender IDs.
+         * @deprecated Please use {@link instanceID.getToken}.
          */
         function register(senderIds: string[]): Promise<string>;
         function register(senderIds: string[], callback: (registrationId: string) => void): void;
@@ -6200,6 +6204,7 @@ declare namespace chrome {
          * Unregisters the application from FCM.
          *
          * Can return its result via Promise in Manifest V3 or later since Chrome 116.
+         * @deprecated Please use {@link instanceID.deleteToken} or {@link instanceID.deleteID}.
          */
         function unregister(): Promise<void>;
         function unregister(callback: () => void): void;
@@ -6209,6 +6214,7 @@ declare namespace chrome {
          *
          * Can return its result via Promise in Manifest V3 or later since Chrome 116.
          * @param message A message to send to the other party via FCM.
+         * @deprecated Sending messages is no longer supported.
          */
         function send(message: OutgoingMessage): Promise<string>;
         function send(message: OutgoingMessage, callback: (messageId: string) => void): void;
@@ -6228,7 +6234,10 @@ declare namespace chrome {
         /** Fired when a FCM server had to delete messages sent by an app server to the application. See Lifetime of a message for details on handling this event. */
         const onMessagesDeleted: events.Event<() => void>;
 
-        /** Fired when it was not possible to send a message to the FCM server. */
+        /**
+         * Fired when it was not possible to send a message to the FCM server.
+         * @deprecated Sending messages via {@link gcm.send} is no longer supported.
+         */
         const onSendError: events.Event<
             (error: {
                 /** Additional details related to the error, when available. */
@@ -7780,7 +7789,7 @@ declare namespace chrome {
              * **Note:** This value is required for the {@link notifications.create}() method.
              */
             message?: string | undefined;
-            /** Priority ranges from -2 to 2. -2 is lowest priority. 2 is highest. Zero is default. On platforms that don't support a notification center (Windows, Linux & Mac), -2 and -1 result in an error as notifications with those priorities will not be shown at all. */
+            /** Priority ranges from -2 to 2. -2 is lowest priority. 2 is highest. Zero is default. On platforms that don't support a notification center (Windows, Linux & Mac), -2 and -1 result in an error as notifications with those priorities will not be shown at all. On all platforms, values outside of -2 to 2 result in an error. The priority is otherwise ignored on Windows and Mac. */
             priority?: number | undefined;
             /** Current progress ranges from 0 to 100. */
             progress?: number | undefined;
@@ -12445,7 +12454,7 @@ declare namespace chrome {
             (tabId: number, detachInfo: OnDetachedInfo) => void
         >;
 
-        /** Fired when a tab is created. Note that the tab's URL and tab group membership may not be set at the time this event is fired, but you can listen to onUpdated events so as to be notified when a URL is set or the tab is added to a tab group. */
+        /** Fired when a tab is created. Note that the tab's URL, tab group membership, and split view membership may not be set at the time this event is fired, but you can listen to onUpdated events so as to be notified when a URL is set or the tab is added to a tab group or split view. */
         const onCreated: events.Event<(tab: Tab) => void>;
 
         /** Fires when the active tab in a window changes. Note that the tab's URL may not be set at the time this event fired, but you can listen to onUpdated events so as to be notified when a URL is set */
