@@ -6,8 +6,8 @@
         "https://github.com/niftylettuce/preview-email"
     ],
     "dependencies": {
-        "@types/mailparser": "*",
-        "@types/nodemailer": "*"
+        "@types/nodemailer": "*",
+        "mailparser": "^3.10.0"
     },
     "devDependencies": {
         "@types/preview-email": "workspace:."
