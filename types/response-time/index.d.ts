@@ -1,3 +1,10 @@
+/* =================== USAGE ===================
+
+    import responseTime = require('response-time');
+    app.use(responseTime());
+
+ =============================================== */
+
 /// <reference types="node" />
 
 import http = require("http");
