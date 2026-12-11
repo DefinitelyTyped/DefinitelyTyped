@@ -1104,7 +1104,8 @@ declare namespace OracleDB {
      * Configuration options used to create an EndUserSecurityContext object.
      *
      * Use an end-user token, a local end-user name with an optional key,
-     * or omit both identities for direct application logon.
+     * or omit both to let the database identify the user or application
+     * from the database-access token.
      *
      * @since 7.0
      */
@@ -1112,8 +1113,10 @@ declare namespace OracleDB {
         /**
          * A security token issued by an external Identity and Access Management (IAM)
          * system that authorizes an application to access Oracle Database.
-         * An OBO token requires endUserToken. A client-credentials token may be used
-         * with either end-user identity form, or by itself for direct application logon.
+         * A client-credentials token may be used with endUserToken or endUserName.
+         * On Oracle AI Database 23.26.4 or later, an OBO token may be used without
+         * endUserToken, and a client-credentials token may be used by itself for
+         * direct application logon.
          */
         databaseAccessToken: string;
         /**
@@ -1166,7 +1169,7 @@ declare namespace OracleDB {
             key?: string | undefined;
         })
         | (BaseEndUserSecurityContextOptions & {
-            /** Direct application logon uses the identity in `databaseAccessToken`. */
+            /** Uses only the identity represented by `databaseAccessToken`. */
             endUserToken?: never;
             endUserName?: never;
             key?: never;
@@ -2505,20 +2508,56 @@ declare namespace OracleDB {
      * @since 6.8
      * @see https://node-oracledb.readthedocs.io/en/latest/api_manual/oracledb.html#tokenauthconfigazureproperties
      */
-    interface TokenAuthConfigAzure {
-        /** Authentication method for Microsoft Entra ID service-principal tokens. */
-        authType: "azureServicePrincipal";
-        /** Identity-provider authority URL containing the tenant ID. */
-        authority: string;
-        /** Application client ID. */
-        clientId: string;
-        /** Application client secret. */
-        clientSecret: string;
-        /** Token scopes for a single resource. Arrays are also accepted in node-oracledb 26.0.0. */
-        scopes: string | string[];
-        /** Optional token-provider proxy/network-client configuration. */
-        proxy?: object | undefined;
-    }
+    type TokenAuthConfigAzure =
+        | (
+            & {
+                /** Optional token-provider proxy/network-client configuration. */
+                proxy?: object | undefined;
+            }
+            & (
+                | {
+                    /** Authentication using Microsoft Entra ID service-principal credentials. */
+                    authType: "azureServicePrincipal";
+                    /** Identity-provider authority URL containing the tenant ID. */
+                    authority: string;
+                    /** Application client ID. */
+                    clientId: string;
+                    /** Application client secret. */
+                    clientSecret: string;
+                    /** Token scopes for a single resource. Arrays are also accepted since node-oracledb 26.0.0. */
+                    scopes: string | string[];
+                }
+                | {
+                    /**
+                     * Authentication using a system-assigned or user-assigned Azure managed identity.
+                     * @since 26.1.0
+                     */
+                    authType: "azureManagedIdentity";
+                    /** Client ID of a user-assigned identity; omit for a system-assigned identity. */
+                    clientId?: string | undefined;
+                    /** Do not specify for managed identity authentication. */
+                    authority?: never;
+                    /** Do not specify for managed identity authentication. */
+                    clientSecret?: never;
+                    /** HTTPS resource URI, optionally ending in `/.default`, or a one-element array containing it. */
+                    // eslint-disable-next-line @definitelytyped/no-single-element-tuple-type -- Managed identity rejects arrays with more than one scope.
+                    scopes: string | [string];
+                }
+            )
+        )
+        | {
+            /**
+             * Proxy configuration when Azure authentication credentials are supplied
+             * by TOKEN_AUTH in the connection string.
+             * @since 26.1.0
+             */
+            proxy: object;
+            authType?: never;
+            authority?: never;
+            clientId?: never;
+            clientSecret?: never;
+            scopes?: never;
+        };
     /**
      * A key-value entry used by connection.appContext().
      * Each entry should represent one context attribute assignment.
@@ -2837,6 +2876,14 @@ declare namespace OracleDB {
          * The database user name. Can be a simple user name or a proxy of the form alison[fred]. See the Client Access Through a Proxy section in the Oracle Call Interface manual for more details about proxy authentication.
          */
         username?: string | undefined;
+        /**
+         * Requests encryption-only, zero-configuration TLS (ezTLS).
+         * Requires Oracle AI Database 23.26.4 or later configured to support ezTLS.
+         *
+         * @default false
+         * @since 26.1.0
+         */
+        useEzTLS?: boolean | undefined;
         /**
          * Enables the connection to use the TLS extension, Server Name Indication (SNI).
          * This property requires Oracle Database 23.7 (or later).
@@ -3527,6 +3574,29 @@ declare namespace OracleDB {
             amount: number,
             callback: ResultCallback<string | Buffer>,
         ): void;
+        /**
+         * Replaces all data in a non-BFILE LOB with a string or Buffer.
+         * An empty value truncates the LOB to zero length. Strings and Buffers are
+         * converted using UTF-8 as needed for the LOB type.
+         * This method does not change the current stream offset.
+         *
+         * @since 26.1.0
+         */
+        setData(data: string | Buffer): Promise<void>;
+        setData(data: string | Buffer, callback: (error: DBError | null) => void): void;
+        /**
+         * Writes a string or Buffer to a non-BFILE LOB at the specified offset,
+         * preserving existing data before and after the written portion.
+         * Strings and Buffers are converted using UTF-8 as needed for the LOB type.
+         * This method does not change the current stream offset.
+         *
+         * @param data The data to write.
+         * @param offset One-based position in bytes for BLOBs or UCS-2 code points for CLOBs and NCLOBs. Defaults to 1.
+         * @since 26.1.0
+         */
+        writeData(data: string | Buffer, offset?: number): Promise<void>;
+        writeData(data: string | Buffer, callback: (error: DBError | null) => void): void;
+        writeData(data: string | Buffer, offset: number, callback: (error: DBError | null) => void): void;
         /**
          * Trims the non-BFILE LOB to the specified size.
          *
@@ -4263,6 +4333,14 @@ declare namespace OracleDB {
          * Statistics can be output to the console by calling the pool.logStatistics() method.
          */
         enableStatistics?: boolean | undefined;
+        /**
+         * Requests encryption-only, zero-configuration TLS (ezTLS) for connections in the pool.
+         * Requires Oracle AI Database 23.26.4 or later configured to support ezTLS.
+         *
+         * @default false
+         * @since 26.1.0
+         */
+        useEzTLS?: boolean | undefined;
         /**
          * The privilege to use when establishing connection to the database.
          * This optional property should be one of the privileged connection constants.
