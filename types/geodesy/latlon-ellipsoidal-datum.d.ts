@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Datum, Datums, Ellipsoids } from ".";
+import { Datum, Datums, Ellipsoids } from "./index.js";
 
-import LatLonEllipsoidal, { Cartesian, Dms } from "./latlon-ellipsoidal";
+import LatLonEllipsoidal, { Cartesian, Dms } from "./latlon-ellipsoidal.js";
 
 declare const datums: Datums;
 

@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Dp, Format, GeoJSON, Polygon } from ".";
-import Dms from "./dms";
-import Vector3d from "./vector3d";
+import Dms from "./dms.js";
+import { Dp, Format, GeoJSON, Polygon } from "./index.js";
+import Vector3d from "./vector3d.js";
 
 type PathBrngEnd = LatLonNvectorSpherical | number;
 
@@ -58,6 +58,8 @@ declare class LatLonNvectorSpherical {
     ): LatLonNvectorSpherical;
     isEnclosedBy(polygon: Polygon<LatLonNvectorSpherical>): boolean;
     static areaOf(polygon: Polygon<LatLonNvectorSpherical>, radius?: number): number;
+    static centreOf(polygon: Polygon<LatLonNvectorSpherical>): LatLonNvectorSpherical;
+    static centerOf(polygon: Polygon<LatLonNvectorSpherical>): LatLonNvectorSpherical;
     static meanOf(points: Polygon<LatLonNvectorSpherical>): LatLonNvectorSpherical;
     equals(point: LatLonNvectorSpherical): boolean;
     toGeoJSON(): GeoJSON;
