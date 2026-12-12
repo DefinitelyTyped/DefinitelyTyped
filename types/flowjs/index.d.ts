@@ -32,7 +32,7 @@ declare namespace flowjs {
     }
 
     interface FlowOptions {
-        target?: string;
+        target?: string | ((file: FlowFile, chunk: FlowChunk, isTest: boolean) => string);
         singleFile?: boolean;
         chunkSize?: number;
         forceChunkSize?: boolean;
