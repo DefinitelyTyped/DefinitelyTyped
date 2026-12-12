@@ -2,8 +2,8 @@
  * @format
  */
 
-import { Dp, Format, GeoJSON, Polygon } from ".";
-import Dms from "./dms";
+import Dms from "./dms.js";
+import { Dp, Format, GeoJSON, Polygon } from "./index.js";
 
 declare class LatLonSpherical {
     constructor(lat: number, lon: number);
