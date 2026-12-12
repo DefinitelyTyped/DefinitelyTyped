@@ -104,6 +104,7 @@ declare namespace GoogleAppsScript {
                 insert(
                     $resource: BigQuery.Schema.Job,
                     projectId: string,
+                    $mediaUpload?: Blob,
                 ): BigQuery.Schema.Job;
                 list(
                     projectId: string,
@@ -939,6 +940,7 @@ declare namespace GoogleAppsScript {
                 maxBatchingRows?: string | undefined;
                 runtimeConnection?: string | undefined;
                 runtimeVersion?: string | undefined;
+                volumeMounts?: BigQuery.Schema.ExternalVolumeMount[] | undefined;
             }
             interface ExternalServiceCost {
                 billingMethod?: string | undefined;
@@ -947,6 +949,10 @@ declare namespace GoogleAppsScript {
                 externalService?: string | undefined;
                 reservedSlotCount?: string | undefined;
                 slotMs?: string | undefined;
+            }
+            interface ExternalVolumeMount {
+                mountPath?: string | undefined;
+                sourcePath?: string | undefined;
             }
             interface FeatureValue {
                 categoricalValue?: BigQuery.Schema.CategoricalValue | undefined;
@@ -1193,7 +1199,9 @@ declare namespace GoogleAppsScript {
                 destinationUris?: Array<string> | undefined;
                 fieldDelimiter?: string | undefined;
                 modelExtractOptions?: BigQuery.Schema.ModelExtractOptions | undefined;
+                nativeGeographyExportEnabled?: boolean | undefined;
                 printHeader?: boolean | undefined;
+                secureContext?: BigQuery.Schema.SecureContext | undefined;
                 sourceModel?: BigQuery.Schema.ModelReference | undefined;
                 sourceTable?: BigQuery.Schema.TableReference | undefined;
                 useAvroLogicalTypes?: boolean | undefined;
@@ -1271,6 +1279,7 @@ declare namespace GoogleAppsScript {
                 rangePartitioning?: BigQuery.Schema.RangePartitioning | undefined;
                 schemaUpdateOptions?: Array<string> | undefined;
                 scriptOptions?: BigQuery.Schema.ScriptOptions | undefined;
+                secureContext?: BigQuery.Schema.SecureContext | undefined;
                 systemVariables?: BigQuery.Schema.SystemVariables | undefined;
                 tableDefinitions?: Record<string, BigQuery.Schema.ExternalDataConfiguration> | undefined;
                 timePartitioning?: BigQuery.Schema.TimePartitioning | undefined;
@@ -1382,6 +1391,7 @@ declare namespace GoogleAppsScript {
                 performanceInsights?: BigQuery.Schema.PerformanceInsights | undefined;
                 queryInfo?: BigQuery.Schema.QueryInfo | undefined;
                 queryPlan?: BigQuery.Schema.ExplainQueryStage[] | undefined;
+                referencedLogicalViews?: BigQuery.Schema.TableReference[] | undefined;
                 referencedPropertyGraphs?: BigQuery.Schema.PropertyGraphReference[] | undefined;
                 referencedRoutines?: BigQuery.Schema.RoutineReference[] | undefined;
                 referencedTables?: BigQuery.Schema.TableReference[] | undefined;
@@ -1755,6 +1765,7 @@ declare namespace GoogleAppsScript {
                 queryResultsFormat?: "QUERY_RESULTS_FORMAT_UNSPECIFIED" | "STRUCT_ENCODING" | "ARROW" | undefined;
                 requestId?: string | undefined;
                 reservation?: string | undefined;
+                secureContext?: BigQuery.Schema.SecureContext | undefined;
                 timeoutMs?: number | undefined;
                 useLegacySql?: boolean | undefined;
                 useQueryCache?: boolean | undefined;
@@ -1933,6 +1944,9 @@ declare namespace GoogleAppsScript {
                     | "FULLY_USED"
                     | undefined;
             }
+            interface SecureContext {
+                secureParameterEntries?: Record<string, any> | undefined;
+            }
             interface SerDeInfo {
                 name?: string | undefined;
                 parameters?: Record<string, string> | undefined;
@@ -2014,6 +2028,7 @@ declare namespace GoogleAppsScript {
                     | "ARRAY"
                     | "STRUCT"
                     | "RANGE"
+                    | "UUID"
                     | undefined;
             }
             interface StandardSqlField {
@@ -2750,6 +2765,42 @@ declare namespace GoogleAppsScript {
         Projects: BigQuery.Collection.ProjectsCollection;
         Tabledata: BigQuery.Collection.TabledataCollection;
         Tables: BigQuery.Collection.TablesCollection;
+        // Create a new instance of AggregateClassificationMetrics
+        newAggregateClassificationMetrics(): BigQuery.Schema.AggregateClassificationMetrics;
+        // Create a new instance of AggregationThresholdPolicy
+        newAggregationThresholdPolicy(): BigQuery.Schema.AggregationThresholdPolicy;
+        // Create a new instance of Argument
+        newArgument(): BigQuery.Schema.Argument;
+        // Create a new instance of ArimaCoefficients
+        newArimaCoefficients(): BigQuery.Schema.ArimaCoefficients;
+        // Create a new instance of ArimaFittingMetrics
+        newArimaFittingMetrics(): BigQuery.Schema.ArimaFittingMetrics;
+        // Create a new instance of ArimaForecastingMetrics
+        newArimaForecastingMetrics(): BigQuery.Schema.ArimaForecastingMetrics;
+        // Create a new instance of ArimaModelInfo
+        newArimaModelInfo(): BigQuery.Schema.ArimaModelInfo;
+        // Create a new instance of ArimaOrder
+        newArimaOrder(): BigQuery.Schema.ArimaOrder;
+        // Create a new instance of ArimaResult
+        newArimaResult(): BigQuery.Schema.ArimaResult;
+        // Create a new instance of ArimaSingleModelForecastingMetrics
+        newArimaSingleModelForecastingMetrics(): BigQuery.Schema.ArimaSingleModelForecastingMetrics;
+        // Create a new instance of ArrowSerializationOptions
+        newArrowSerializationOptions(): BigQuery.Schema.ArrowSerializationOptions;
+        // Create a new instance of AuditConfig
+        newAuditConfig(): BigQuery.Schema.AuditConfig;
+        // Create a new instance of AuditLogConfig
+        newAuditLogConfig(): BigQuery.Schema.AuditLogConfig;
+        // Create a new instance of AvroOptions
+        newAvroOptions(): BigQuery.Schema.AvroOptions;
+        // Create a new instance of BatchDeleteRowAccessPoliciesRequest
+        newBatchDeleteRowAccessPoliciesRequest(): BigQuery.Schema.BatchDeleteRowAccessPoliciesRequest;
+        // Create a new instance of BiEngineReason
+        newBiEngineReason(): BigQuery.Schema.BiEngineReason;
+        // Create a new instance of BiEngineStatistics
+        newBiEngineStatistics(): BigQuery.Schema.BiEngineStatistics;
+        // Create a new instance of BigLakeConfiguration
+        newBigLakeConfiguration(): BigQuery.Schema.BigLakeConfiguration;
         // Create a new instance of BigQueryModelTraining
         newBigQueryModelTraining(): BigQuery.Schema.BigQueryModelTraining;
         // Create a new instance of BigtableColumn
@@ -2758,36 +2809,162 @@ declare namespace GoogleAppsScript {
         newBigtableColumnFamily(): BigQuery.Schema.BigtableColumnFamily;
         // Create a new instance of BigtableOptions
         newBigtableOptions(): BigQuery.Schema.BigtableOptions;
+        // Create a new instance of BigtableProtoConfig
+        newBigtableProtoConfig(): BigQuery.Schema.BigtableProtoConfig;
+        // Create a new instance of BinaryClassificationMetrics
+        newBinaryClassificationMetrics(): BigQuery.Schema.BinaryClassificationMetrics;
+        // Create a new instance of BinaryConfusionMatrix
+        newBinaryConfusionMatrix(): BigQuery.Schema.BinaryConfusionMatrix;
+        // Create a new instance of Binding
+        newBinding(): BigQuery.Schema.Binding;
         // Create a new instance of BqmlIterationResult
         newBqmlIterationResult(): BigQuery.Schema.BqmlIterationResult;
         // Create a new instance of BqmlTrainingRun
         newBqmlTrainingRun(): BigQuery.Schema.BqmlTrainingRun;
         // Create a new instance of BqmlTrainingRunTrainingOptions
         newBqmlTrainingRunTrainingOptions(): BigQuery.Schema.BqmlTrainingRunTrainingOptions;
+        // Create a new instance of CategoricalValue
+        newCategoricalValue(): BigQuery.Schema.CategoricalValue;
+        // Create a new instance of CategoryCount
+        newCategoryCount(): BigQuery.Schema.CategoryCount;
+        // Create a new instance of CloneDefinition
+        newCloneDefinition(): BigQuery.Schema.CloneDefinition;
+        // Create a new instance of Cluster
+        newCluster(): BigQuery.Schema.Cluster;
+        // Create a new instance of ClusterInfo
+        newClusterInfo(): BigQuery.Schema.ClusterInfo;
         // Create a new instance of Clustering
         newClustering(): BigQuery.Schema.Clustering;
+        // Create a new instance of ClusteringMetrics
+        newClusteringMetrics(): BigQuery.Schema.ClusteringMetrics;
+        // Create a new instance of ConfusionMatrix
+        newConfusionMatrix(): BigQuery.Schema.ConfusionMatrix;
+        // Create a new instance of ConnectionProperty
+        newConnectionProperty(): BigQuery.Schema.ConnectionProperty;
         // Create a new instance of CsvOptions
         newCsvOptions(): BigQuery.Schema.CsvOptions;
+        // Create a new instance of DataFormatOptions
+        newDataFormatOptions(): BigQuery.Schema.DataFormatOptions;
+        // Create a new instance of DataMaskingStatistics
+        newDataMaskingStatistics(): BigQuery.Schema.DataMaskingStatistics;
+        // Create a new instance of DataPolicyList
+        newDataPolicyList(): BigQuery.Schema.DataPolicyList;
+        // Create a new instance of DataPolicyOption
+        newDataPolicyOption(): BigQuery.Schema.DataPolicyOption;
+        // Create a new instance of DataSplitResult
+        newDataSplitResult(): BigQuery.Schema.DataSplitResult;
         // Create a new instance of Dataset
         newDataset(): BigQuery.Schema.Dataset;
         // Create a new instance of DatasetAccess
         newDatasetAccess(): BigQuery.Schema.DatasetAccess;
+        // Create a new instance of DatasetAccessEntry
+        newDatasetAccessEntry(): BigQuery.Schema.DatasetAccessEntry;
         // Create a new instance of DatasetReference
         newDatasetReference(): BigQuery.Schema.DatasetReference;
         // Create a new instance of DestinationTableProperties
         newDestinationTableProperties(): BigQuery.Schema.DestinationTableProperties;
+        // Create a new instance of DifferentialPrivacyPolicy
+        newDifferentialPrivacyPolicy(): BigQuery.Schema.DifferentialPrivacyPolicy;
+        // Create a new instance of DimensionalityReductionMetrics
+        newDimensionalityReductionMetrics(): BigQuery.Schema.DimensionalityReductionMetrics;
+        // Create a new instance of DmlStatistics
+        newDmlStatistics(): BigQuery.Schema.DmlStatistics;
+        // Create a new instance of DoubleCandidates
+        newDoubleCandidates(): BigQuery.Schema.DoubleCandidates;
+        // Create a new instance of DoubleHparamSearchSpace
+        newDoubleHparamSearchSpace(): BigQuery.Schema.DoubleHparamSearchSpace;
+        // Create a new instance of DoubleRange
+        newDoubleRange(): BigQuery.Schema.DoubleRange;
         // Create a new instance of EncryptionConfiguration
         newEncryptionConfiguration(): BigQuery.Schema.EncryptionConfiguration;
+        // Create a new instance of Entry
+        newEntry(): BigQuery.Schema.Entry;
         // Create a new instance of ErrorProto
         newErrorProto(): BigQuery.Schema.ErrorProto;
+        // Create a new instance of EvaluationMetrics
+        newEvaluationMetrics(): BigQuery.Schema.EvaluationMetrics;
         // Create a new instance of ExplainQueryStage
         newExplainQueryStage(): BigQuery.Schema.ExplainQueryStage;
         // Create a new instance of ExplainQueryStep
         newExplainQueryStep(): BigQuery.Schema.ExplainQueryStep;
+        // Create a new instance of Explanation
+        newExplanation(): BigQuery.Schema.Explanation;
+        // Create a new instance of ExportDataStatistics
+        newExportDataStatistics(): BigQuery.Schema.ExportDataStatistics;
+        // Create a new instance of Expr
+        newExpr(): BigQuery.Schema.Expr;
+        // Create a new instance of ExternalCatalogDatasetOptions
+        newExternalCatalogDatasetOptions(): BigQuery.Schema.ExternalCatalogDatasetOptions;
+        // Create a new instance of ExternalCatalogTableOptions
+        newExternalCatalogTableOptions(): BigQuery.Schema.ExternalCatalogTableOptions;
         // Create a new instance of ExternalDataConfiguration
         newExternalDataConfiguration(): BigQuery.Schema.ExternalDataConfiguration;
+        // Create a new instance of ExternalDatasetReference
+        newExternalDatasetReference(): BigQuery.Schema.ExternalDatasetReference;
+        // Create a new instance of ExternalRuntimeOptions
+        newExternalRuntimeOptions(): BigQuery.Schema.ExternalRuntimeOptions;
+        // Create a new instance of ExternalServiceCost
+        newExternalServiceCost(): BigQuery.Schema.ExternalServiceCost;
+        // Create a new instance of ExternalVolumeMount
+        newExternalVolumeMount(): BigQuery.Schema.ExternalVolumeMount;
+        // Create a new instance of FeatureValue
+        newFeatureValue(): BigQuery.Schema.FeatureValue;
+        // Create a new instance of ForeignTypeInfo
+        newForeignTypeInfo(): BigQuery.Schema.ForeignTypeInfo;
+        // Create a new instance of ForeignViewDefinition
+        newForeignViewDefinition(): BigQuery.Schema.ForeignViewDefinition;
+        // Create a new instance of GenAiErrorStats
+        newGenAiErrorStats(): BigQuery.Schema.GenAiErrorStats;
+        // Create a new instance of GenAiFunctionCacheStats
+        newGenAiFunctionCacheStats(): BigQuery.Schema.GenAiFunctionCacheStats;
+        // Create a new instance of GenAiFunctionCostOptimizationStats
+        newGenAiFunctionCostOptimizationStats(): BigQuery.Schema.GenAiFunctionCostOptimizationStats;
+        // Create a new instance of GenAiFunctionErrorStats
+        newGenAiFunctionErrorStats(): BigQuery.Schema.GenAiFunctionErrorStats;
+        // Create a new instance of GenAiFunctionStats
+        newGenAiFunctionStats(): BigQuery.Schema.GenAiFunctionStats;
+        // Create a new instance of GenAiStats
+        newGenAiStats(): BigQuery.Schema.GenAiStats;
+        // Create a new instance of GeneratedColumn
+        newGeneratedColumn(): BigQuery.Schema.GeneratedColumn;
+        // Create a new instance of GeneratedExpressionInfo
+        newGeneratedExpressionInfo(): BigQuery.Schema.GeneratedExpressionInfo;
+        // Create a new instance of GetIamPolicyRequest
+        newGetIamPolicyRequest(): BigQuery.Schema.GetIamPolicyRequest;
+        // Create a new instance of GetPolicyOptions
+        newGetPolicyOptions(): BigQuery.Schema.GetPolicyOptions;
+        // Create a new instance of GlobalExplanation
+        newGlobalExplanation(): BigQuery.Schema.GlobalExplanation;
         // Create a new instance of GoogleSheetsOptions
         newGoogleSheetsOptions(): BigQuery.Schema.GoogleSheetsOptions;
+        // Create a new instance of HighCardinalityJoin
+        newHighCardinalityJoin(): BigQuery.Schema.HighCardinalityJoin;
+        // Create a new instance of HivePartitioningOptions
+        newHivePartitioningOptions(): BigQuery.Schema.HivePartitioningOptions;
+        // Create a new instance of HparamSearchSpaces
+        newHparamSearchSpaces(): BigQuery.Schema.HparamSearchSpaces;
+        // Create a new instance of HparamTuningTrial
+        newHparamTuningTrial(): BigQuery.Schema.HparamTuningTrial;
+        // Create a new instance of IncrementalResultStats
+        newIncrementalResultStats(): BigQuery.Schema.IncrementalResultStats;
+        // Create a new instance of IndexPruningStats
+        newIndexPruningStats(): BigQuery.Schema.IndexPruningStats;
+        // Create a new instance of IndexUnusedReason
+        newIndexUnusedReason(): BigQuery.Schema.IndexUnusedReason;
+        // Create a new instance of InputDataChange
+        newInputDataChange(): BigQuery.Schema.InputDataChange;
+        // Create a new instance of IntArray
+        newIntArray(): BigQuery.Schema.IntArray;
+        // Create a new instance of IntArrayHparamSearchSpace
+        newIntArrayHparamSearchSpace(): BigQuery.Schema.IntArrayHparamSearchSpace;
+        // Create a new instance of IntCandidates
+        newIntCandidates(): BigQuery.Schema.IntCandidates;
+        // Create a new instance of IntHparamSearchSpace
+        newIntHparamSearchSpace(): BigQuery.Schema.IntHparamSearchSpace;
+        // Create a new instance of IntRange
+        newIntRange(): BigQuery.Schema.IntRange;
+        // Create a new instance of IterationResult
+        newIterationResult(): BigQuery.Schema.IterationResult;
         // Create a new instance of Job
         newJob(): BigQuery.Schema.Job;
         // Create a new instance of JobConfiguration
@@ -2800,6 +2977,8 @@ declare namespace GoogleAppsScript {
         newJobConfigurationQuery(): BigQuery.Schema.JobConfigurationQuery;
         // Create a new instance of JobConfigurationTableCopy
         newJobConfigurationTableCopy(): BigQuery.Schema.JobConfigurationTableCopy;
+        // Create a new instance of JobCreationReason
+        newJobCreationReason(): BigQuery.Schema.JobCreationReason;
         // Create a new instance of JobReference
         newJobReference(): BigQuery.Schema.JobReference;
         // Create a new instance of JobStatistics
@@ -2812,16 +2991,74 @@ declare namespace GoogleAppsScript {
         newJobStatistics3(): BigQuery.Schema.JobStatistics3;
         // Create a new instance of JobStatistics4
         newJobStatistics4(): BigQuery.Schema.JobStatistics4;
+        // Create a new instance of JobStatistics5
+        newJobStatistics5(): BigQuery.Schema.JobStatistics5;
         // Create a new instance of JobStatisticsReservationUsage
         newJobStatisticsReservationUsage(): BigQuery.Schema.JobStatisticsReservationUsage;
         // Create a new instance of JobStatus
         newJobStatus(): BigQuery.Schema.JobStatus;
+        // Create a new instance of JoinRestrictionPolicy
+        newJoinRestrictionPolicy(): BigQuery.Schema.JoinRestrictionPolicy;
+        // Create a new instance of JsonOptions
+        newJsonOptions(): BigQuery.Schema.JsonOptions;
+        // Create a new instance of LinkedDatasetMetadata
+        newLinkedDatasetMetadata(): BigQuery.Schema.LinkedDatasetMetadata;
+        // Create a new instance of LinkedDatasetSource
+        newLinkedDatasetSource(): BigQuery.Schema.LinkedDatasetSource;
+        // Create a new instance of LoadQueryStatistics
+        newLoadQueryStatistics(): BigQuery.Schema.LoadQueryStatistics;
+        // Create a new instance of MaterializedView
+        newMaterializedView(): BigQuery.Schema.MaterializedView;
         // Create a new instance of MaterializedViewDefinition
         newMaterializedViewDefinition(): BigQuery.Schema.MaterializedViewDefinition;
+        // Create a new instance of MaterializedViewStatistics
+        newMaterializedViewStatistics(): BigQuery.Schema.MaterializedViewStatistics;
+        // Create a new instance of MaterializedViewStatus
+        newMaterializedViewStatus(): BigQuery.Schema.MaterializedViewStatus;
+        // Create a new instance of MetadataCacheStalenessInsight
+        newMetadataCacheStalenessInsight(): BigQuery.Schema.MetadataCacheStalenessInsight;
+        // Create a new instance of MetadataCacheStatistics
+        newMetadataCacheStatistics(): BigQuery.Schema.MetadataCacheStatistics;
+        // Create a new instance of MlStatistics
+        newMlStatistics(): BigQuery.Schema.MlStatistics;
+        // Create a new instance of Model
+        newModel(): BigQuery.Schema.Model;
         // Create a new instance of ModelDefinition
         newModelDefinition(): BigQuery.Schema.ModelDefinition;
         // Create a new instance of ModelDefinitionModelOptions
         newModelDefinitionModelOptions(): BigQuery.Schema.ModelDefinitionModelOptions;
+        // Create a new instance of ModelExtractOptions
+        newModelExtractOptions(): BigQuery.Schema.ModelExtractOptions;
+        // Create a new instance of ModelReference
+        newModelReference(): BigQuery.Schema.ModelReference;
+        // Create a new instance of MultiClassClassificationMetrics
+        newMultiClassClassificationMetrics(): BigQuery.Schema.MultiClassClassificationMetrics;
+        // Create a new instance of ObjectStorageStats
+        newObjectStorageStats(): BigQuery.Schema.ObjectStorageStats;
+        // Create a new instance of ParquetOptions
+        newParquetOptions(): BigQuery.Schema.ParquetOptions;
+        // Create a new instance of PartitionSkew
+        newPartitionSkew(): BigQuery.Schema.PartitionSkew;
+        // Create a new instance of PartitionedColumn
+        newPartitionedColumn(): BigQuery.Schema.PartitionedColumn;
+        // Create a new instance of PartitioningDefinition
+        newPartitioningDefinition(): BigQuery.Schema.PartitioningDefinition;
+        // Create a new instance of PerformanceInsights
+        newPerformanceInsights(): BigQuery.Schema.PerformanceInsights;
+        // Create a new instance of Policy
+        newPolicy(): BigQuery.Schema.Policy;
+        // Create a new instance of PrincipalComponentInfo
+        newPrincipalComponentInfo(): BigQuery.Schema.PrincipalComponentInfo;
+        // Create a new instance of PrivacyPolicy
+        newPrivacyPolicy(): BigQuery.Schema.PrivacyPolicy;
+        // Create a new instance of PropertyGraphReference
+        newPropertyGraphReference(): BigQuery.Schema.PropertyGraphReference;
+        // Create a new instance of PruningStats
+        newPruningStats(): BigQuery.Schema.PruningStats;
+        // Create a new instance of PythonOptions
+        newPythonOptions(): BigQuery.Schema.PythonOptions;
+        // Create a new instance of QueryInfo
+        newQueryInfo(): BigQuery.Schema.QueryInfo;
         // Create a new instance of QueryParameter
         newQueryParameter(): BigQuery.Schema.QueryParameter;
         // Create a new instance of QueryParameterType
@@ -2838,12 +3075,102 @@ declare namespace GoogleAppsScript {
         newRangePartitioning(): BigQuery.Schema.RangePartitioning;
         // Create a new instance of RangePartitioningRange
         newRangePartitioningRange(): BigQuery.Schema.RangePartitioningRange;
+        // Create a new instance of RangeValue
+        newRangeValue(): BigQuery.Schema.RangeValue;
+        // Create a new instance of RankingMetrics
+        newRankingMetrics(): BigQuery.Schema.RankingMetrics;
+        // Create a new instance of RegressionMetrics
+        newRegressionMetrics(): BigQuery.Schema.RegressionMetrics;
+        // Create a new instance of RemoteFunctionOptions
+        newRemoteFunctionOptions(): BigQuery.Schema.RemoteFunctionOptions;
+        // Create a new instance of RemoteModelInfo
+        newRemoteModelInfo(): BigQuery.Schema.RemoteModelInfo;
+        // Create a new instance of RestrictionConfig
+        newRestrictionConfig(): BigQuery.Schema.RestrictionConfig;
+        // Create a new instance of Routine
+        newRoutine(): BigQuery.Schema.Routine;
+        // Create a new instance of RoutineBuildStatus
+        newRoutineBuildStatus(): BigQuery.Schema.RoutineBuildStatus;
         // Create a new instance of RoutineReference
         newRoutineReference(): BigQuery.Schema.RoutineReference;
+        // Create a new instance of Row
+        newRow(): BigQuery.Schema.Row;
+        // Create a new instance of RowAccessPolicy
+        newRowAccessPolicy(): BigQuery.Schema.RowAccessPolicy;
+        // Create a new instance of RowAccessPolicyReference
+        newRowAccessPolicyReference(): BigQuery.Schema.RowAccessPolicyReference;
+        // Create a new instance of RowLevelSecurityStatistics
+        newRowLevelSecurityStatistics(): BigQuery.Schema.RowLevelSecurityStatistics;
+        // Create a new instance of ScriptOptions
+        newScriptOptions(): BigQuery.Schema.ScriptOptions;
+        // Create a new instance of ScriptStackFrame
+        newScriptStackFrame(): BigQuery.Schema.ScriptStackFrame;
+        // Create a new instance of ScriptStatistics
+        newScriptStatistics(): BigQuery.Schema.ScriptStatistics;
+        // Create a new instance of SearchStatistics
+        newSearchStatistics(): BigQuery.Schema.SearchStatistics;
+        // Create a new instance of SecureContext
+        newSecureContext(): BigQuery.Schema.SecureContext;
+        // Create a new instance of SerDeInfo
+        newSerDeInfo(): BigQuery.Schema.SerDeInfo;
+        // Create a new instance of SessionInfo
+        newSessionInfo(): BigQuery.Schema.SessionInfo;
+        // Create a new instance of SetIamPolicyRequest
+        newSetIamPolicyRequest(): BigQuery.Schema.SetIamPolicyRequest;
+        // Create a new instance of SkewSource
+        newSkewSource(): BigQuery.Schema.SkewSource;
+        // Create a new instance of SnapshotDefinition
+        newSnapshotDefinition(): BigQuery.Schema.SnapshotDefinition;
+        // Create a new instance of SparkLoggingInfo
+        newSparkLoggingInfo(): BigQuery.Schema.SparkLoggingInfo;
+        // Create a new instance of SparkOptions
+        newSparkOptions(): BigQuery.Schema.SparkOptions;
+        // Create a new instance of SparkStatistics
+        newSparkStatistics(): BigQuery.Schema.SparkStatistics;
+        // Create a new instance of StagePerformanceChangeInsight
+        newStagePerformanceChangeInsight(): BigQuery.Schema.StagePerformanceChangeInsight;
+        // Create a new instance of StagePerformanceStandaloneInsight
+        newStagePerformanceStandaloneInsight(): BigQuery.Schema.StagePerformanceStandaloneInsight;
+        // Create a new instance of StandardSqlDataType
+        newStandardSqlDataType(): BigQuery.Schema.StandardSqlDataType;
+        // Create a new instance of StandardSqlField
+        newStandardSqlField(): BigQuery.Schema.StandardSqlField;
+        // Create a new instance of StandardSqlStructType
+        newStandardSqlStructType(): BigQuery.Schema.StandardSqlStructType;
+        // Create a new instance of StandardSqlTableType
+        newStandardSqlTableType(): BigQuery.Schema.StandardSqlTableType;
+        // Create a new instance of StorageDescriptor
+        newStorageDescriptor(): BigQuery.Schema.StorageDescriptor;
+        // Create a new instance of StoredColumnsUnusedReason
+        newStoredColumnsUnusedReason(): BigQuery.Schema.StoredColumnsUnusedReason;
+        // Create a new instance of StoredColumnsUsage
+        newStoredColumnsUsage(): BigQuery.Schema.StoredColumnsUsage;
         // Create a new instance of Streamingbuffer
         newStreamingbuffer(): BigQuery.Schema.Streamingbuffer;
+        // Create a new instance of StringHparamSearchSpace
+        newStringHparamSearchSpace(): BigQuery.Schema.StringHparamSearchSpace;
+        // Create a new instance of SystemVariables
+        newSystemVariables(): BigQuery.Schema.SystemVariables;
         // Create a new instance of Table
         newTable(): BigQuery.Schema.Table;
+        // Create a new instance of TableChangeInsight
+        newTableChangeInsight(): BigQuery.Schema.TableChangeInsight;
+        // Create a new instance of TableConstraints
+        newTableConstraints(): BigQuery.Schema.TableConstraints;
+        // Create a new instance of TableConstraintsForeignKeys
+        newTableConstraintsForeignKeys(): NonNullable<
+            NonNullable<BigQuery.Schema.TableConstraints["foreignKeys"]>[number]
+        >;
+        // Create a new instance of TableConstraintsForeignKeysColumnReferences
+        newTableConstraintsForeignKeysColumnReferences(): NonNullable<
+            NonNullable<BigQuery.Schema.TableConstraints["foreignKeys"]>[number]["columnReferences"]
+        >;
+        // Create a new instance of TableConstraintsForeignKeysReferencedTable
+        newTableConstraintsForeignKeysReferencedTable(): NonNullable<
+            NonNullable<BigQuery.Schema.TableConstraints["foreignKeys"]>[number]["referencedTable"]
+        >;
+        // Create a new instance of TableConstraintsPrimaryKey
+        newTableConstraintsPrimaryKey(): NonNullable<BigQuery.Schema.TableConstraints["primaryKey"]>;
         // Create a new instance of TableDataInsertAllRequest
         newTableDataInsertAllRequest(): BigQuery.Schema.TableDataInsertAllRequest;
         // Create a new instance of TableDataInsertAllRequestRows
@@ -2852,14 +3179,40 @@ declare namespace GoogleAppsScript {
         newTableFieldSchema(): BigQuery.Schema.TableFieldSchema;
         // Create a new instance of TableFieldSchemaCategories
         newTableFieldSchemaCategories(): BigQuery.Schema.TableFieldSchemaCategories;
+        // Create a new instance of TableFieldSchemaDataGovernanceTagsInfo
+        newTableFieldSchemaDataGovernanceTagsInfo(): NonNullable<
+            BigQuery.Schema.TableFieldSchema["dataGovernanceTagsInfo"]
+        >;
+        // Create a new instance of TableFieldSchemaPolicyTags
+        newTableFieldSchemaPolicyTags(): NonNullable<BigQuery.Schema.TableFieldSchema["policyTags"]>;
+        // Create a new instance of TableFieldSchemaRangeElementType
+        newTableFieldSchemaRangeElementType(): NonNullable<BigQuery.Schema.TableFieldSchema["rangeElementType"]>;
+        // Create a new instance of TableMetadataCacheUsage
+        newTableMetadataCacheUsage(): BigQuery.Schema.TableMetadataCacheUsage;
         // Create a new instance of TableReference
         newTableReference(): BigQuery.Schema.TableReference;
+        // Create a new instance of TableReplicationInfo
+        newTableReplicationInfo(): BigQuery.Schema.TableReplicationInfo;
         // Create a new instance of TableSchema
         newTableSchema(): BigQuery.Schema.TableSchema;
+        // Create a new instance of TestIamPermissionsRequest
+        newTestIamPermissionsRequest(): BigQuery.Schema.TestIamPermissionsRequest;
         // Create a new instance of TimePartitioning
         newTimePartitioning(): BigQuery.Schema.TimePartitioning;
+        // Create a new instance of TrainingOptions
+        newTrainingOptions(): BigQuery.Schema.TrainingOptions;
+        // Create a new instance of TrainingRun
+        newTrainingRun(): BigQuery.Schema.TrainingRun;
+        // Create a new instance of TransactionInfo
+        newTransactionInfo(): BigQuery.Schema.TransactionInfo;
+        // Create a new instance of TransformColumn
+        newTransformColumn(): BigQuery.Schema.TransformColumn;
+        // Create a new instance of UndeleteDatasetRequest
+        newUndeleteDatasetRequest(): BigQuery.Schema.UndeleteDatasetRequest;
         // Create a new instance of UserDefinedFunctionResource
         newUserDefinedFunctionResource(): BigQuery.Schema.UserDefinedFunctionResource;
+        // Create a new instance of VectorSearchStatistics
+        newVectorSearchStatistics(): BigQuery.Schema.VectorSearchStatistics;
         // Create a new instance of ViewDefinition
         newViewDefinition(): BigQuery.Schema.ViewDefinition;
     }

@@ -282,6 +282,28 @@ function testBigQuery() {
         name: "field",
         type: "STRING",
     };
+    const standardSqlDataType: GoogleAppsScript.BigQuery.Schema.StandardSqlDataType = {
+        typeKind: "UUID",
+    };
+    const secureContext: GoogleAppsScript.BigQuery.Schema.SecureContext = {
+        secureParameterEntries: { secret: { value: "secret-value" } },
+    };
+    const externalVolumeMount: GoogleAppsScript.BigQuery.Schema.ExternalVolumeMount = {
+        mountPath: "/mnt/data",
+        sourcePath: "gs://bucket/data",
+    };
+    const routine: GoogleAppsScript.BigQuery.Schema.Routine = {
+        externalRuntimeOptions: {
+            containerCpu: 1,
+            containerMemory: "512Mi",
+            containerRequestConcurrency: "2",
+            maxBatchingRows: "10",
+            runtimeConnection: "projects/project/locations/us/connections/connection",
+            runtimeVersion: "python-3.11",
+            volumeMounts: [externalVolumeMount],
+        },
+        returnType: standardSqlDataType,
+    };
     const queryParameter: GoogleAppsScript.BigQuery.Schema.QueryParameter = {
         name: "parameter",
         parameterType: {
@@ -318,6 +340,7 @@ function testBigQuery() {
         queryResultsFormat: "STRUCT_ENCODING",
         requestId: "request-id",
         reservation: "projects/project/locations/US/reservations/reservation",
+        secureContext,
         timeoutMs: 1000,
         useLegacySql: false,
         useQueryCache: true,
@@ -368,6 +391,7 @@ function testBigQuery() {
         queryParameters: [queryParameter],
         rangePartitioning: { field: "id", range: { end: "10", interval: "1", start: "0" } },
         schemaUpdateOptions: ["ALLOW_FIELD_ADDITION"],
+        secureContext,
         tableDefinitions: { table: { sourceUris: ["gs://bucket/file.csv"] } },
         timePartitioning: { expirationMs: "1000", field: "created", requirePartitionFilter: true, type: "DAY" },
         useLegacySql: false,
@@ -391,7 +415,9 @@ function testBigQuery() {
             destinationUri: "gs://bucket/file.csv",
             destinationUris: ["gs://bucket/file-*.csv"],
             fieldDelimiter: ",",
+            nativeGeographyExportEnabled: true,
             printHeader: true,
+            secureContext,
             sourceTable: tableReference,
         },
         jobTimeoutMs: "1000",
@@ -458,6 +484,7 @@ function testBigQuery() {
                 writeRatioAvg: 0.5,
                 writeRatioMax: 1,
             }],
+            referencedLogicalViews: [tableReference],
             referencedTables: [tableReference],
             reservationUsage: [{ name: "reservation", slotMs: "1" }],
             schema: { fields: [fieldSchema] },
@@ -692,120 +719,79 @@ function testBigQuery() {
         totalItems: 1,
     };
 
-    console.log(
-        dataset,
-        datasetList,
-        getQueryResults,
-        serviceAccount,
-        jobCancel,
-        jobList,
-        projectList,
-        response,
-        tableDataList,
-        insertAllResponse,
-        tableList,
-        table,
-    );
-
-    const factories = [
-        bigquery.newBigQueryModelTraining(),
-        bigquery.newBigtableColumn(),
-        bigquery.newBigtableColumnFamily(),
-        bigquery.newBigtableOptions(),
-        bigquery.newBqmlIterationResult(),
-        bigquery.newBqmlTrainingRun(),
-        bigquery.newBqmlTrainingRunTrainingOptions(),
-        bigquery.newClustering(),
-        bigquery.newCsvOptions(),
-        bigquery.newDataset(),
-        bigquery.newDatasetAccess(),
-        bigquery.newDatasetReference(),
-        bigquery.newDestinationTableProperties(),
-        bigquery.newEncryptionConfiguration(),
-        bigquery.newErrorProto(),
-        bigquery.newExplainQueryStage(),
-        bigquery.newExplainQueryStep(),
-        bigquery.newExternalDataConfiguration(),
-        bigquery.newGoogleSheetsOptions(),
-        bigquery.newJob(),
-        bigquery.newJobConfiguration(),
-        bigquery.newJobConfigurationExtract(),
-        bigquery.newJobConfigurationLoad(),
-        bigquery.newJobConfigurationQuery(),
-        bigquery.newJobConfigurationTableCopy(),
-        bigquery.newJobReference(),
-        bigquery.newJobStatistics(),
-        bigquery.newJobStatistics2(),
-        bigquery.newJobStatistics2ReservationUsage(),
-        bigquery.newJobStatistics3(),
-        bigquery.newJobStatistics4(),
-        bigquery.newJobStatisticsReservationUsage(),
-        bigquery.newJobStatus(),
-        bigquery.newMaterializedViewDefinition(),
-        bigquery.newModelDefinition(),
-        bigquery.newModelDefinitionModelOptions(),
-        bigquery.newQueryParameter(),
-        bigquery.newQueryParameterType(),
-        bigquery.newQueryParameterTypeStructTypes(),
-        bigquery.newQueryParameterValue(),
-        bigquery.newQueryRequest(),
-        bigquery.newQueryTimelineSample(),
-        bigquery.newRangePartitioning(),
-        bigquery.newRangePartitioningRange(),
-        bigquery.newRoutineReference(),
-        bigquery.newStreamingbuffer(),
-        bigquery.newTable(),
-        bigquery.newTableDataInsertAllRequest(),
-        bigquery.newTableDataInsertAllRequestRows(),
-        bigquery.newTableFieldSchema(),
-        bigquery.newTableFieldSchemaCategories(),
-        bigquery.newTableReference(),
-        bigquery.newTableSchema(),
-        bigquery.newTimePartitioning(),
-        bigquery.newUserDefinedFunctionResource(),
-        bigquery.newViewDefinition(),
-    ];
-    console.log(factories);
+    const mediaUpload = new Blob();
 
     const datasets = bigquery.Datasets;
+    // $ExpectType Dataset
     datasets.get("project-id", "dataset-id");
+    // $ExpectType Dataset
     datasets.get("project-id", "dataset-id", {});
+    // $ExpectType Dataset
     datasets.get("project-id", "dataset-id", { accessPolicyVersion: 3, datasetView: "FULL" });
+    // $ExpectType Dataset
     datasets.insert(dataset, "project-id");
+    // $ExpectType Dataset
     datasets.insert(dataset, "project-id", {});
+    // $ExpectType Dataset
     datasets.insert(dataset, "project-id", { accessPolicyVersion: 3 });
+    // $ExpectType DatasetList
     datasets.list("project-id");
+    // $ExpectType DatasetList
     datasets.list("project-id", {});
+    // $ExpectType DatasetList
     datasets.list("project-id", { all: true, filter: "labels.env:test", maxResults: 10, pageToken: "token" });
+    // $ExpectType Dataset
     datasets.patch(dataset, "project-id", "dataset-id");
+    // $ExpectType Dataset
     datasets.patch(dataset, "project-id", "dataset-id", {});
+    // $ExpectType Dataset
     datasets.patch(dataset, "project-id", "dataset-id", {
         accessPolicyVersion: 3,
         updateMode: "UPDATE_MODE_UNSPECIFIED",
     });
+    // $ExpectType void
     datasets.remove("project-id", "dataset-id");
+    // $ExpectType void
     datasets.remove("project-id", "dataset-id", {});
+    // $ExpectType void
     datasets.remove("project-id", "dataset-id", { deleteContents: true });
+    // $ExpectType Dataset
     datasets.undelete({}, "project-id", "dataset-id");
+    // $ExpectType Dataset
     datasets.undelete({ deletionTime: "deletionTime" }, "project-id", "dataset-id");
+    // $ExpectType Dataset
     datasets.update(dataset, "project-id", "dataset-id");
+    // $ExpectType Dataset
     datasets.update(dataset, "project-id", "dataset-id", {});
+    // $ExpectType Dataset
     datasets.update(dataset, "project-id", "dataset-id", {
         accessPolicyVersion: 3,
         updateMode: "UPDATE_MODE_UNSPECIFIED",
     });
 
+    // $ExpectType JobCancelResponse
     jobs.cancel("project-id", "job-id");
+    // $ExpectType JobCancelResponse
     jobs.cancel("project-id", "job-id", {});
+    // $ExpectType JobCancelResponse
     jobs.cancel("project-id", "job-id", { location: "US" });
+    // $ExpectType void
     jobs.remove("project-id", "job-id");
+    // $ExpectType void
     jobs.remove("project-id", "job-id", {});
+    // $ExpectType void
     jobs.remove("project-id", "job-id", { location: "US" });
+    // $ExpectType Job
     jobs.get("project-id", "job-id");
+    // $ExpectType Job
     jobs.get("project-id", "job-id", {});
+    // $ExpectType Job
     jobs.get("project-id", "job-id", { location: "US" });
+    // $ExpectType GetQueryResultsResponse
     jobs.getQueryResults("project-id", "job-id");
+    // $ExpectType GetQueryResultsResponse
     jobs.getQueryResults("project-id", "job-id", {});
+    // $ExpectType GetQueryResultsResponse
     jobs.getQueryResults("project-id", "job-id", {
         location: "US",
         maxResults: 10,
@@ -815,10 +801,15 @@ function testBigQuery() {
         "formatOptions.timestampOutputFormat": "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED",
         "formatOptions.useInt64Timestamp": true,
     });
+    // $ExpectType Job
     jobs.insert({}, "project-id");
-    jobs.insert(job, "project-id");
+    // $ExpectType Job
+    jobs.insert(job, "project-id", mediaUpload);
+    // $ExpectType JobList
     jobs.list("project-id");
+    // $ExpectType JobList
     jobs.list("project-id", {});
+    // $ExpectType JobList
     jobs.list("project-id", {
         allUsers: true,
         maxCreationTime: "2",
@@ -829,15 +820,21 @@ function testBigQuery() {
         projection: "minimal",
         stateFilter: "running",
     });
+    // $ExpectType QueryResponse
     jobs.query(queryRequest, "project-id");
 
     const projects = bigquery.Projects;
+    // $ExpectType GetServiceAccountResponse
     projects.getServiceAccount("project-id");
+    // $ExpectType ProjectList
     projects.list();
+    // $ExpectType ProjectList
     projects.list({});
+    // $ExpectType ProjectList
     projects.list({ maxResults: 10, pageToken: "token" });
 
     const tabledata = bigquery.Tabledata;
+    // $ExpectType TableDataInsertAllResponse
     tabledata.insertAll({}, "project-id", "dataset-id", "table-id");
     const insertAll: GoogleAppsScript.BigQuery.Schema.TableDataInsertAllRequest = {
         ignoreUnknownValues: true,
@@ -846,9 +843,13 @@ function testBigQuery() {
         skipInvalidRows: true,
         templateSuffix: "_suffix",
     };
+    // $ExpectType TableDataInsertAllResponse
     tabledata.insertAll(insertAll, "project-id", "dataset-id", "table-id");
+    // $ExpectType TableDataList
     tabledata.list("project-id", "dataset-id", "table-id");
+    // $ExpectType TableDataList
     tabledata.list("project-id", "dataset-id", "table-id", {});
+    // $ExpectType TableDataList
     tabledata.list("project-id", "dataset-id", "table-id", {
         "formatOptions.timestampOutputFormat": "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED",
         "formatOptions.useInt64Timestamp": true,
@@ -859,20 +860,35 @@ function testBigQuery() {
     });
 
     const tables = bigquery.Tables;
+    // $ExpectType Table
     tables.get("project-id", "dataset-id", "table-id");
+    // $ExpectType Table
     tables.get("project-id", "dataset-id", "table-id", {});
+    // $ExpectType Table
     tables.get("project-id", "dataset-id", "table-id", { selectedFields: "schema", view: "FULL" });
+    // $ExpectType Policy
     tables.getIamPolicy({}, "projects/project/datasets/dataset/tables/table");
+    // $ExpectType Table
     tables.insert(table, "project-id", "dataset-id");
+    // $ExpectType TableList
     tables.list("project-id", "dataset-id");
+    // $ExpectType TableList
     tables.list("project-id", "dataset-id", {});
+    // $ExpectType TableList
     tables.list("project-id", "dataset-id", { maxResults: 10, pageToken: "token" });
+    // $ExpectType Table
     tables.patch(table, "project-id", "dataset-id", "table-id");
+    // $ExpectType Table
     tables.patch(table, "project-id", "dataset-id", "table-id", {});
+    // $ExpectType Table
     tables.patch(table, "project-id", "dataset-id", "table-id", { autodetect_schema: true });
+    // $ExpectType void
     tables.remove("project-id", "dataset-id", "table-id");
+    // $ExpectType Policy
     tables.setIamPolicy({}, "projects/project/datasets/dataset/tables/table");
+    // $ExpectType Policy
     tables.setIamPolicy({ policy: {}, updateMask: "" }, "projects/project/datasets/dataset/tables/table");
+    // $ExpectType Policy
     tables.setIamPolicy({
         policy: {
             auditConfigs: [{
@@ -897,11 +913,339 @@ function testBigQuery() {
             version: -1,
         },
     }, "projects/project/datasets/dataset/tables/table");
+    // $ExpectType TestIamPermissionsResponse
     tables.testIamPermissions({}, "projects/project/datasets/dataset/tables/table");
+    // $ExpectType TestIamPermissionsResponse
     tables.testIamPermissions({ permissions: ["permissions"] }, "projects/project/datasets/dataset/tables/table");
+    // $ExpectType Table
     tables.update(table, "project-id", "dataset-id", "table-id");
+    // $ExpectType Table
     tables.update(table, "project-id", "dataset-id", "table-id", {});
+    // $ExpectType Table
     tables.update(table, "project-id", "dataset-id", "table-id", { autodetect_schema: false });
+    // $ExpectType AggregateClassificationMetrics
+    const newAggregateClassificationMetrics = BigQuery.newAggregateClassificationMetrics();
+    // $ExpectType AggregationThresholdPolicy
+    const newAggregationThresholdPolicy = BigQuery.newAggregationThresholdPolicy();
+    // $ExpectType Argument
+    const newArgument = BigQuery.newArgument();
+    // $ExpectType ArimaCoefficients
+    const newArimaCoefficients = BigQuery.newArimaCoefficients();
+    // $ExpectType ArimaFittingMetrics
+    const newArimaFittingMetrics = BigQuery.newArimaFittingMetrics();
+    // $ExpectType ArimaForecastingMetrics
+    const newArimaForecastingMetrics = BigQuery.newArimaForecastingMetrics();
+    // $ExpectType ArimaModelInfo
+    const newArimaModelInfo = BigQuery.newArimaModelInfo();
+    // $ExpectType ArimaOrder
+    const newArimaOrder = BigQuery.newArimaOrder();
+    // $ExpectType ArimaResult
+    const newArimaResult = BigQuery.newArimaResult();
+    // $ExpectType ArimaSingleModelForecastingMetrics
+    const newArimaSingleModelForecastingMetrics = BigQuery.newArimaSingleModelForecastingMetrics();
+    // $ExpectType ArrowSerializationOptions
+    const newArrowSerializationOptions = BigQuery.newArrowSerializationOptions();
+    // $ExpectType AuditConfig
+    const newAuditConfig = BigQuery.newAuditConfig();
+    // $ExpectType AuditLogConfig
+    const newAuditLogConfig = BigQuery.newAuditLogConfig();
+    // $ExpectType AvroOptions
+    const newAvroOptions = BigQuery.newAvroOptions();
+    // $ExpectType BatchDeleteRowAccessPoliciesRequest
+    const newBatchDeleteRowAccessPoliciesRequest = BigQuery.newBatchDeleteRowAccessPoliciesRequest();
+    // $ExpectType BiEngineReason
+    const newBiEngineReason = BigQuery.newBiEngineReason();
+    // $ExpectType BiEngineStatistics
+    const newBiEngineStatistics = BigQuery.newBiEngineStatistics();
+    // $ExpectType BigLakeConfiguration
+    const newBigLakeConfiguration = BigQuery.newBigLakeConfiguration();
+    // $ExpectType BigtableProtoConfig
+    const newBigtableProtoConfig = BigQuery.newBigtableProtoConfig();
+    // $ExpectType BinaryClassificationMetrics
+    const newBinaryClassificationMetrics = BigQuery.newBinaryClassificationMetrics();
+    // $ExpectType BinaryConfusionMatrix
+    const newBinaryConfusionMatrix = BigQuery.newBinaryConfusionMatrix();
+    // $ExpectType Binding
+    const newBinding = BigQuery.newBinding();
+    // $ExpectType CategoricalValue
+    const newCategoricalValue = BigQuery.newCategoricalValue();
+    // $ExpectType CategoryCount
+    const newCategoryCount = BigQuery.newCategoryCount();
+    // $ExpectType CloneDefinition
+    const newCloneDefinition = BigQuery.newCloneDefinition();
+    // $ExpectType Cluster
+    const newCluster = BigQuery.newCluster();
+    // $ExpectType ClusterInfo
+    const newClusterInfo = BigQuery.newClusterInfo();
+    // $ExpectType ClusteringMetrics
+    const newClusteringMetrics = BigQuery.newClusteringMetrics();
+    // $ExpectType ConfusionMatrix
+    const newConfusionMatrix = BigQuery.newConfusionMatrix();
+    // $ExpectType ConnectionProperty
+    const newConnectionProperty = BigQuery.newConnectionProperty();
+    // $ExpectType DataFormatOptions
+    const newDataFormatOptions = BigQuery.newDataFormatOptions();
+    // $ExpectType DataMaskingStatistics
+    const newDataMaskingStatistics = BigQuery.newDataMaskingStatistics();
+    // $ExpectType DataPolicyList
+    const newDataPolicyList = BigQuery.newDataPolicyList();
+    // $ExpectType DataPolicyOption
+    const newDataPolicyOption = BigQuery.newDataPolicyOption();
+    // $ExpectType DataSplitResult
+    const newDataSplitResult = BigQuery.newDataSplitResult();
+    // $ExpectType DatasetAccessEntry
+    const newDatasetAccessEntry = BigQuery.newDatasetAccessEntry();
+    // $ExpectType DifferentialPrivacyPolicy
+    const newDifferentialPrivacyPolicy = BigQuery.newDifferentialPrivacyPolicy();
+    // $ExpectType DimensionalityReductionMetrics
+    const newDimensionalityReductionMetrics = BigQuery.newDimensionalityReductionMetrics();
+    // $ExpectType DmlStatistics
+    const newDmlStatistics = BigQuery.newDmlStatistics();
+    // $ExpectType DoubleCandidates
+    const newDoubleCandidates = BigQuery.newDoubleCandidates();
+    // $ExpectType DoubleHparamSearchSpace
+    const newDoubleHparamSearchSpace = BigQuery.newDoubleHparamSearchSpace();
+    // $ExpectType DoubleRange
+    const newDoubleRange = BigQuery.newDoubleRange();
+    // $ExpectType Entry
+    const newEntry = BigQuery.newEntry();
+    // $ExpectType EvaluationMetrics
+    const newEvaluationMetrics = BigQuery.newEvaluationMetrics();
+    // $ExpectType Explanation
+    const newExplanation = BigQuery.newExplanation();
+    // $ExpectType ExportDataStatistics
+    const newExportDataStatistics = BigQuery.newExportDataStatistics();
+    // $ExpectType Expr
+    const newExpr = BigQuery.newExpr();
+    // $ExpectType ExternalCatalogDatasetOptions
+    const newExternalCatalogDatasetOptions = BigQuery.newExternalCatalogDatasetOptions();
+    // $ExpectType ExternalCatalogTableOptions
+    const newExternalCatalogTableOptions = BigQuery.newExternalCatalogTableOptions();
+    // $ExpectType ExternalDatasetReference
+    const newExternalDatasetReference = BigQuery.newExternalDatasetReference();
+    // $ExpectType ExternalRuntimeOptions
+    const newExternalRuntimeOptions = BigQuery.newExternalRuntimeOptions();
+    // $ExpectType ExternalServiceCost
+    const newExternalServiceCost = BigQuery.newExternalServiceCost();
+    // $ExpectType ExternalVolumeMount
+    const newExternalVolumeMount = BigQuery.newExternalVolumeMount();
+    // $ExpectType FeatureValue
+    const newFeatureValue = BigQuery.newFeatureValue();
+    // $ExpectType ForeignTypeInfo
+    const newForeignTypeInfo = BigQuery.newForeignTypeInfo();
+    // $ExpectType ForeignViewDefinition
+    const newForeignViewDefinition = BigQuery.newForeignViewDefinition();
+    // $ExpectType GenAiErrorStats
+    const newGenAiErrorStats = BigQuery.newGenAiErrorStats();
+    // $ExpectType GenAiFunctionCacheStats
+    const newGenAiFunctionCacheStats = BigQuery.newGenAiFunctionCacheStats();
+    // $ExpectType GenAiFunctionCostOptimizationStats
+    const newGenAiFunctionCostOptimizationStats = BigQuery.newGenAiFunctionCostOptimizationStats();
+    // $ExpectType GenAiFunctionErrorStats
+    const newGenAiFunctionErrorStats = BigQuery.newGenAiFunctionErrorStats();
+    // $ExpectType GenAiFunctionStats
+    const newGenAiFunctionStats = BigQuery.newGenAiFunctionStats();
+    // $ExpectType GenAiStats
+    const newGenAiStats = BigQuery.newGenAiStats();
+    // $ExpectType GeneratedColumn
+    const newGeneratedColumn = BigQuery.newGeneratedColumn();
+    // $ExpectType GeneratedExpressionInfo
+    const newGeneratedExpressionInfo = BigQuery.newGeneratedExpressionInfo();
+    // $ExpectType GetIamPolicyRequest
+    const newGetIamPolicyRequest = BigQuery.newGetIamPolicyRequest();
+    // $ExpectType GetPolicyOptions
+    const newGetPolicyOptions = BigQuery.newGetPolicyOptions();
+    // $ExpectType GlobalExplanation
+    const newGlobalExplanation = BigQuery.newGlobalExplanation();
+    // $ExpectType HighCardinalityJoin
+    const newHighCardinalityJoin = BigQuery.newHighCardinalityJoin();
+    // $ExpectType HivePartitioningOptions
+    const newHivePartitioningOptions = BigQuery.newHivePartitioningOptions();
+    // $ExpectType HparamSearchSpaces
+    const newHparamSearchSpaces = BigQuery.newHparamSearchSpaces();
+    // $ExpectType HparamTuningTrial
+    const newHparamTuningTrial = BigQuery.newHparamTuningTrial();
+    // $ExpectType IncrementalResultStats
+    const newIncrementalResultStats = BigQuery.newIncrementalResultStats();
+    // $ExpectType IndexPruningStats
+    const newIndexPruningStats = BigQuery.newIndexPruningStats();
+    // $ExpectType IndexUnusedReason
+    const newIndexUnusedReason = BigQuery.newIndexUnusedReason();
+    // $ExpectType InputDataChange
+    const newInputDataChange = BigQuery.newInputDataChange();
+    // $ExpectType IntArray
+    const newIntArray = BigQuery.newIntArray();
+    // $ExpectType IntArrayHparamSearchSpace
+    const newIntArrayHparamSearchSpace = BigQuery.newIntArrayHparamSearchSpace();
+    // $ExpectType IntCandidates
+    const newIntCandidates = BigQuery.newIntCandidates();
+    // $ExpectType IntHparamSearchSpace
+    const newIntHparamSearchSpace = BigQuery.newIntHparamSearchSpace();
+    // $ExpectType IntRange
+    const newIntRange = BigQuery.newIntRange();
+    // $ExpectType IterationResult
+    const newIterationResult = BigQuery.newIterationResult();
+    // $ExpectType JobCreationReason
+    const newJobCreationReason = BigQuery.newJobCreationReason();
+    // $ExpectType JobStatistics5
+    const newJobStatistics5 = BigQuery.newJobStatistics5();
+    // $ExpectType JoinRestrictionPolicy
+    const newJoinRestrictionPolicy = BigQuery.newJoinRestrictionPolicy();
+    // $ExpectType JsonOptions
+    const newJsonOptions = BigQuery.newJsonOptions();
+    // $ExpectType LinkedDatasetMetadata
+    const newLinkedDatasetMetadata = BigQuery.newLinkedDatasetMetadata();
+    // $ExpectType LinkedDatasetSource
+    const newLinkedDatasetSource = BigQuery.newLinkedDatasetSource();
+    // $ExpectType LoadQueryStatistics
+    const newLoadQueryStatistics = BigQuery.newLoadQueryStatistics();
+    // $ExpectType MaterializedView
+    const newMaterializedView = BigQuery.newMaterializedView();
+    // $ExpectType MaterializedViewStatistics
+    const newMaterializedViewStatistics = BigQuery.newMaterializedViewStatistics();
+    // $ExpectType MaterializedViewStatus
+    const newMaterializedViewStatus = BigQuery.newMaterializedViewStatus();
+    // $ExpectType MetadataCacheStalenessInsight
+    const newMetadataCacheStalenessInsight = BigQuery.newMetadataCacheStalenessInsight();
+    // $ExpectType MetadataCacheStatistics
+    const newMetadataCacheStatistics = BigQuery.newMetadataCacheStatistics();
+    // $ExpectType MlStatistics
+    const newMlStatistics = BigQuery.newMlStatistics();
+    // $ExpectType Model
+    const newModel = BigQuery.newModel();
+    // $ExpectType ModelExtractOptions
+    const newModelExtractOptions = BigQuery.newModelExtractOptions();
+    // $ExpectType ModelReference
+    const newModelReference = BigQuery.newModelReference();
+    // $ExpectType MultiClassClassificationMetrics
+    const newMultiClassClassificationMetrics = BigQuery.newMultiClassClassificationMetrics();
+    // $ExpectType ObjectStorageStats
+    const newObjectStorageStats = BigQuery.newObjectStorageStats();
+    // $ExpectType ParquetOptions
+    const newParquetOptions = BigQuery.newParquetOptions();
+    // $ExpectType PartitionSkew
+    const newPartitionSkew = BigQuery.newPartitionSkew();
+    // $ExpectType PartitionedColumn
+    const newPartitionedColumn = BigQuery.newPartitionedColumn();
+    // $ExpectType PartitioningDefinition
+    const newPartitioningDefinition = BigQuery.newPartitioningDefinition();
+    // $ExpectType PerformanceInsights
+    const newPerformanceInsights = BigQuery.newPerformanceInsights();
+    // $ExpectType Policy
+    const newPolicy = BigQuery.newPolicy();
+    // $ExpectType PrincipalComponentInfo
+    const newPrincipalComponentInfo = BigQuery.newPrincipalComponentInfo();
+    // $ExpectType PrivacyPolicy
+    const newPrivacyPolicy = BigQuery.newPrivacyPolicy();
+    // $ExpectType PropertyGraphReference
+    const newPropertyGraphReference = BigQuery.newPropertyGraphReference();
+    // $ExpectType PruningStats
+    const newPruningStats = BigQuery.newPruningStats();
+    // $ExpectType PythonOptions
+    const newPythonOptions = BigQuery.newPythonOptions();
+    // $ExpectType QueryInfo
+    const newQueryInfo = BigQuery.newQueryInfo();
+    // $ExpectType RangeValue
+    const newRangeValue = BigQuery.newRangeValue();
+    // $ExpectType RankingMetrics
+    const newRankingMetrics = BigQuery.newRankingMetrics();
+    // $ExpectType RegressionMetrics
+    const newRegressionMetrics = BigQuery.newRegressionMetrics();
+    // $ExpectType RemoteFunctionOptions
+    const newRemoteFunctionOptions = BigQuery.newRemoteFunctionOptions();
+    // $ExpectType RemoteModelInfo
+    const newRemoteModelInfo = BigQuery.newRemoteModelInfo();
+    // $ExpectType RestrictionConfig
+    const newRestrictionConfig = BigQuery.newRestrictionConfig();
+    // $ExpectType Routine
+    const newRoutine = BigQuery.newRoutine();
+    // $ExpectType RoutineBuildStatus
+    const newRoutineBuildStatus = BigQuery.newRoutineBuildStatus();
+    // $ExpectType Row
+    const newRow = BigQuery.newRow();
+    // $ExpectType RowAccessPolicy
+    const newRowAccessPolicy = BigQuery.newRowAccessPolicy();
+    // $ExpectType RowAccessPolicyReference
+    const newRowAccessPolicyReference = BigQuery.newRowAccessPolicyReference();
+    // $ExpectType RowLevelSecurityStatistics
+    const newRowLevelSecurityStatistics = BigQuery.newRowLevelSecurityStatistics();
+    // $ExpectType ScriptOptions
+    const newScriptOptions = BigQuery.newScriptOptions();
+    // $ExpectType ScriptStackFrame
+    const newScriptStackFrame = BigQuery.newScriptStackFrame();
+    // $ExpectType ScriptStatistics
+    const newScriptStatistics = BigQuery.newScriptStatistics();
+    // $ExpectType SearchStatistics
+    const newSearchStatistics = BigQuery.newSearchStatistics();
+    // $ExpectType SecureContext
+    const newSecureContext = BigQuery.newSecureContext();
+    // $ExpectType SerDeInfo
+    const newSerDeInfo = BigQuery.newSerDeInfo();
+    // $ExpectType SessionInfo
+    const newSessionInfo = BigQuery.newSessionInfo();
+    // $ExpectType SetIamPolicyRequest
+    const newSetIamPolicyRequest = BigQuery.newSetIamPolicyRequest();
+    // $ExpectType SkewSource
+    const newSkewSource = BigQuery.newSkewSource();
+    // $ExpectType SnapshotDefinition
+    const newSnapshotDefinition = BigQuery.newSnapshotDefinition();
+    // $ExpectType SparkLoggingInfo
+    const newSparkLoggingInfo = BigQuery.newSparkLoggingInfo();
+    // $ExpectType SparkOptions
+    const newSparkOptions = BigQuery.newSparkOptions();
+    // $ExpectType SparkStatistics
+    const newSparkStatistics = BigQuery.newSparkStatistics();
+    // $ExpectType StagePerformanceChangeInsight
+    const newStagePerformanceChangeInsight = BigQuery.newStagePerformanceChangeInsight();
+    // $ExpectType StagePerformanceStandaloneInsight
+    const newStagePerformanceStandaloneInsight = BigQuery.newStagePerformanceStandaloneInsight();
+    // $ExpectType StandardSqlDataType
+    const newStandardSqlDataType = BigQuery.newStandardSqlDataType();
+    // $ExpectType StandardSqlField
+    const newStandardSqlField = BigQuery.newStandardSqlField();
+    // $ExpectType StandardSqlStructType
+    const newStandardSqlStructType = BigQuery.newStandardSqlStructType();
+    // $ExpectType StandardSqlTableType
+    const newStandardSqlTableType = BigQuery.newStandardSqlTableType();
+    // $ExpectType StorageDescriptor
+    const newStorageDescriptor = BigQuery.newStorageDescriptor();
+    // $ExpectType StoredColumnsUnusedReason
+    const newStoredColumnsUnusedReason = BigQuery.newStoredColumnsUnusedReason();
+    // $ExpectType StoredColumnsUsage
+    const newStoredColumnsUsage = BigQuery.newStoredColumnsUsage();
+    // $ExpectType StringHparamSearchSpace
+    const newStringHparamSearchSpace = BigQuery.newStringHparamSearchSpace();
+    // $ExpectType SystemVariables
+    const newSystemVariables = BigQuery.newSystemVariables();
+    // $ExpectType TableChangeInsight
+    const newTableChangeInsight = BigQuery.newTableChangeInsight();
+    // $ExpectType TableConstraints
+    const newTableConstraints = BigQuery.newTableConstraints();
+    const newTableConstraintsForeignKeys = BigQuery.newTableConstraintsForeignKeys();
+    const newTableConstraintsForeignKeysColumnReferences = BigQuery.newTableConstraintsForeignKeysColumnReferences();
+    const newTableConstraintsForeignKeysReferencedTable = BigQuery.newTableConstraintsForeignKeysReferencedTable();
+    const newTableConstraintsPrimaryKey = BigQuery.newTableConstraintsPrimaryKey();
+    const newTableFieldSchemaDataGovernanceTagsInfo = BigQuery.newTableFieldSchemaDataGovernanceTagsInfo();
+    const newTableFieldSchemaPolicyTags = BigQuery.newTableFieldSchemaPolicyTags();
+    const newTableFieldSchemaRangeElementType = BigQuery.newTableFieldSchemaRangeElementType();
+    // $ExpectType TableMetadataCacheUsage
+    const newTableMetadataCacheUsage = BigQuery.newTableMetadataCacheUsage();
+    // $ExpectType TableReplicationInfo
+    const newTableReplicationInfo = BigQuery.newTableReplicationInfo();
+    // $ExpectType TestIamPermissionsRequest
+    const newTestIamPermissionsRequest = BigQuery.newTestIamPermissionsRequest();
+    // $ExpectType TrainingOptions
+    const newTrainingOptions = BigQuery.newTrainingOptions();
+    // $ExpectType TrainingRun
+    const newTrainingRun = BigQuery.newTrainingRun();
+    // $ExpectType TransactionInfo
+    const newTransactionInfo = BigQuery.newTransactionInfo();
+    // $ExpectType TransformColumn
+    const newTransformColumn = BigQuery.newTransformColumn();
+    // $ExpectType UndeleteDatasetRequest
+    const newUndeleteDatasetRequest = BigQuery.newUndeleteDatasetRequest();
+    // $ExpectType VectorSearchStatistics
+    const newVectorSearchStatistics = BigQuery.newVectorSearchStatistics();
 }
 
 function testClassroom() {
