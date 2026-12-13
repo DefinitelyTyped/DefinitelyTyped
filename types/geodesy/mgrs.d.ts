@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Datum } from ".";
+import { Datum } from "./index.js";
 
-import Utm, { Dms, LatLon as LatLonEllipsoidal } from "./utm";
+import Utm, { Dms, LatLon as LatLonEllipsoidal } from "./utm.js";
 
 declare class Mgrs {
     zone: number;
