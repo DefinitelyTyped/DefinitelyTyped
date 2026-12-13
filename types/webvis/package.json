@@ -1,9 +1,9 @@
 {
     "private": true,
     "nonNpm": true,
-    "nonNpmDescription": "Type definitions for non-npm package webvis 3.13",
+    "nonNpmDescription": "Type definitions for non-npm package webvis 3.14",
     "name": "@types/webvis",
-    "version": "3.13.9999",
+    "version": "3.14.9999",
     "projects": [
         "https://threedy.io"
     ],

@@ -3796,6 +3796,28 @@ declare namespace Stalker {
     let trustThreshold: number;
 
     /**
+     * Directory to keep the code cache in, or `null` to not use one.
+     *
+     * Stalker then keeps the code it compiles there, so that a later run, or
+     * another process, can load a block instead of compiling it again. The
+     * cache grows as new blocks are compiled, and may be shared by any number
+     * of processes. A cached block is only used when the code it was compiled
+     * from is unchanged. The directory is created if missing.
+     *
+     * Only threads followed with the default transformer, or with the `cache`
+     * option of `Stalker.follow()`, take part, and only blocks that belong to
+     * a loaded module are cached. Takes effect for threads followed after
+     * setting it.
+     *
+     * Setting it throws, leaving the current value in place, when the cache
+     * cannot work in this process, such as on platforms where Stalker does
+     * not support it.
+     *
+     * Defaults to `null`.
+     */
+    let cacheDir: string | null;
+
+    /**
      * Capacity of the event queue in number of events.
      *
      * Defaults to 16384 events.
@@ -3904,10 +3926,101 @@ interface StalkerOptions {
     transform?: StalkerTransformCallback | undefined;
 
     /**
-     * User data to be passed to `StalkerNativeEventCallback` and `StalkerNativeTransformCallback`.
+     * User data to be passed to `StalkerNativeEventCallback`, `StalkerNativeTransformCallback`
+     * and `StalkerNativeRestoreCallback`.
      */
     data?: NativePointerValue | undefined;
+
+    /**
+     * Memory ranges to exclude while following this thread, in addition to
+     * the ones excluded for every thread through `Stalker.exclude()`. They
+     * are fixed when the thread is followed and last for as long as it is
+     * followed, so a later follow of the same thread may use different ones.
+     */
+    exclude?: MemoryRange | MemoryRange[] | undefined;
+
+    /**
+     * Makes the code compiled for this thread cacheable, so that threads
+     * followed with an equal `key` share one copy of it, and so that it can
+     * be kept in `Stalker.cacheDir` and loaded by a later run instead of
+     * being compiled again.
+     *
+     * Throws if the cache cannot work in this process.
+     */
+    cache?: StalkerCacheOptions | undefined;
 }
+
+/**
+ * Tells Stalker what the code emitted by a transform depends on, so that it
+ * can be shared and cached.
+ */
+interface StalkerCacheOptions {
+    /**
+     * Names the transform and whatever configuration affects the code it
+     * emits. Follows with equal keys share code, both between threads and
+     * across runs, so the key must change whenever the transform would emit
+     * different code.
+     */
+    key: string;
+
+    /**
+     * Memory that emitted code may point into, such as functions it emits
+     * calls to, or a buffer from `Memory.alloc()`. These may be somewhere else
+     * the next time around, and a reference into a region is resolved against
+     * the region of the same name when a block is loaded, so a later follow
+     * must declare it for the block to be used.
+     *
+     * With a JavaScript transform, returning from it with a block whose
+     * emitted code points into memory outside every module and region throws,
+     * unless `markUncacheable()` was called for that block.
+     */
+    regions?: StalkerCacheRegion[] | undefined;
+
+    /**
+     * How the emitted code uses the `data` passed to `Stalker.follow()`.
+     *
+     * With `"embedded"` the code may contain its address, and threads then
+     * only share code when followed with the same `data`. With `"indirect"`
+     * the code only reaches it at run time, through `getUserDataReg()` or a
+     * callout given it as its data, and threads followed with different
+     * `data` share code.
+     *
+     * Defaults to `"embedded"`.
+     */
+    userData?: StalkerUserDataUse | undefined;
+
+    /**
+     * C callback that is handed the blocks found in the cache, so it can
+     * rebuild any state of its own that goes with them, or reject the ones it
+     * can't use.
+     */
+    restore?: StalkerNativeRestoreCallback | undefined;
+
+    /**
+     * The callouts that a JavaScript transform may pass to `putCallout()`,
+     * by name. The names are what ties a cached block to a function in the
+     * next run, and they are part of what identifies the cache, so adding,
+     * removing or renaming one starts a fresh cache. Passing `putCallout()` a
+     * function that isn't declared here throws, unless `markUncacheable()` was
+     * called for that block.
+     *
+     * Only valid with a `transform` written in JavaScript.
+     */
+    callouts?: { [name: string]: StalkerScriptCallout } | undefined;
+}
+
+/**
+ * Memory that code emitted by a cacheable transform may point into.
+ */
+interface StalkerCacheRegion extends MemoryRange {
+    /**
+     * Name to resolve references into this region by when a cached block is
+     * loaded.
+     */
+    name: string;
+}
+
+type StalkerUserDataUse = "embedded" | "indirect";
 
 interface StalkerParseOptions {
     /**
@@ -3998,45 +4111,215 @@ type StalkerArm64TransformCallback = (iterator: StalkerArm64Iterator) => void;
  */
 type StalkerNativeTransformCallback = NativePointer;
 
+/**
+ * Signature: `void restore (const GumStalkerCachedBlock * available_blocks, guint n_blocks,
+ * const GumStalkerCachedBlock * requested_block, GumStalkerRestoreResult * results, gpointer user_data)`
+ */
+type StalkerNativeRestoreCallback = NativePointer;
+
 interface StalkerX86Iterator extends X86Writer {
     memoryAccess: MemoryAccess;
     next(): X86Instruction | null;
     keep(): void;
+    /**
+     * Puts a call to `callout`, which receives `data` after the CPU context,
+     * or `undefined` if omitted. Without a `cache` the value is passed as is.
+     * With one, `callout` must be declared in its `callouts`, and the value is
+     * stored in the block: it must consist of JSON values and `NativePointer`
+     * values, each lying in a module or a declared region. Each call site
+     * then gets one object, the same on every call, so it may also hold state
+     * of its own. The values given to the callouts of one instruction may
+     * take up to 4096 bytes in all. After `markUncacheable()` any function
+     * and value may be passed.
+     */
+    putCallout<T>(callout: StalkerScriptCallout<T>, data?: T): void;
+    /**
+     * Puts a call to the C function `callout`, which receives `data` as its
+     * user data.
+     */
+    putCallout(callout: StalkerNativeCallout, data?: NativePointerValue): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): X86Register;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
+    /**
+     * Keeps the block being transformed out of the cache, and lifts the rules
+     * that the `cache` option of `Stalker.follow()` places on what it emits,
+     * so that it may depend on something transient. Call it before emitting
+     * such code.
+     */
+    markUncacheable(): void;
 }
 
 interface StalkerArmIterator extends ArmWriter {
     memoryAccess: MemoryAccess;
     next(): ArmInstruction | null;
     keep(): void;
+    /**
+     * Puts a call to `callout`, which receives `data` after the CPU context,
+     * or `undefined` if omitted. Without a `cache` the value is passed as is.
+     * With one, `callout` must be declared in its `callouts`, and the value is
+     * stored in the block: it must consist of JSON values and `NativePointer`
+     * values, each lying in a module or a declared region. Each call site
+     * then gets one object, the same on every call, so it may also hold state
+     * of its own. The values given to the callouts of one instruction may
+     * take up to 4096 bytes in all. After `markUncacheable()` any function
+     * and value may be passed.
+     */
+    putCallout<T>(callout: StalkerScriptCallout<T>, data?: T): void;
+    /**
+     * Puts a call to the C function `callout`, which receives `data` as its
+     * user data.
+     */
+    putCallout(callout: StalkerNativeCallout, data?: NativePointerValue): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     *
+     * Set bit 0 of `target` to continue in Thumb mode.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): ArmRegister;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
+    /**
+     * Keeps the block being transformed out of the cache, and lifts the rules
+     * that the `cache` option of `Stalker.follow()` places on what it emits,
+     * so that it may depend on something transient. Call it before emitting
+     * such code.
+     */
+    markUncacheable(): void;
 }
 
 interface StalkerThumbIterator extends ThumbWriter {
     memoryAccess: MemoryAccess;
     next(): ArmInstruction | null;
     keep(): void;
+    /**
+     * Puts a call to `callout`, which receives `data` after the CPU context,
+     * or `undefined` if omitted. Without a `cache` the value is passed as is.
+     * With one, `callout` must be declared in its `callouts`, and the value is
+     * stored in the block: it must consist of JSON values and `NativePointer`
+     * values, each lying in a module or a declared region. Each call site
+     * then gets one object, the same on every call, so it may also hold state
+     * of its own. The values given to the callouts of one instruction may
+     * take up to 4096 bytes in all. After `markUncacheable()` any function
+     * and value may be passed.
+     */
+    putCallout<T>(callout: StalkerScriptCallout<T>, data?: T): void;
+    /**
+     * Puts a call to the C function `callout`, which receives `data` as its
+     * user data.
+     */
+    putCallout(callout: StalkerNativeCallout, data?: NativePointerValue): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     *
+     * Set bit 0 of `target` to continue in Thumb mode.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): ArmRegister;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
+    /**
+     * Keeps the block being transformed out of the cache, and lifts the rules
+     * that the `cache` option of `Stalker.follow()` places on what it emits,
+     * so that it may depend on something transient. Call it before emitting
+     * such code.
+     */
+    markUncacheable(): void;
 }
 
 interface StalkerArm64Iterator extends Arm64Writer {
     memoryAccess: MemoryAccess;
     next(): Arm64Instruction | null;
     keep(): void;
+    /**
+     * Puts a call to `callout`, which receives `data` after the CPU context,
+     * or `undefined` if omitted. Without a `cache` the value is passed as is.
+     * With one, `callout` must be declared in its `callouts`, and the value is
+     * stored in the block: it must consist of JSON values and `NativePointer`
+     * values, each lying in a module or a declared region. Each call site
+     * then gets one object, the same on every call, so it may also hold state
+     * of its own. The values given to the callouts of one instruction may
+     * take up to 4096 bytes in all. After `markUncacheable()` any function
+     * and value may be passed.
+     */
+    putCallout<T>(callout: StalkerScriptCallout<T>, data?: T): void;
+    /**
+     * Puts a call to the C function `callout`, which receives `data` as its
+     * user data.
+     */
+    putCallout(callout: StalkerNativeCallout, data?: NativePointerValue): void;
     putCallout(callout: StalkerCallout, data?: NativePointerValue): void;
+    /**
+     * Replaces the current instruction with a jump to `target` that Stalker
+     * keeps following and chains like the application's own jumps, as
+     * `putChainingReturn()` does for a return. Use this instead of `keep()`
+     * to force a conditional branch either way, by passing its target or the
+     * address of the next instruction. This ends the block, so `next()`
+     * returns `null` afterwards.
+     */
+    putChainingJump(target: NativePointerValue): void;
     putChainingReturn(): void;
     getUserDataReg(): Arm64Register;
+    /**
+     * Puts the application's value back in the register returned by
+     * `getUserDataReg()`, if Stalker is holding it at this point in the
+     * output instruction stream. Every register then holds the application's
+     * value, until `getUserDataReg()` is called again.
+     */
+    releaseUserDataReg(): void;
+    /**
+     * Keeps the block being transformed out of the cache, and lifts the rules
+     * that the `cache` option of `Stalker.follow()` places on what it emits,
+     * so that it may depend on something transient. Call it before emitting
+     * such code.
+     */
+    markUncacheable(): void;
 }
 
 type StalkerCallout = StalkerScriptCallout | StalkerNativeCallout;
 
-type StalkerScriptCallout = (context: CpuContext) => void;
+type StalkerScriptCallout<T = any> = (context: CpuContext, data: T) => void;
 
 /**
  * Signature: `void onAesEnc (GumCpuContext * cpu_context, gpointer user_data)`
@@ -5467,6 +5750,11 @@ declare class X86Writer {
     putXorRegReg(dstReg: X86Register, srcReg: X86Register): void;
 
     /**
+     * Puts a BSWAP instruction.
+     */
+    putBswapReg(reg: X86Register): void;
+
+    /**
      * Puts a MOV instruction.
      */
     putMovRegReg(dstReg: X86Register, srcReg: X86Register): void;
@@ -6070,6 +6358,12 @@ declare class ArmWriter {
     skip(nBytes: number): void;
 
     /**
+     * Commits pending literals right here, behind a branch
+     * that skips over them. Does nothing if no literals are pending.
+     */
+    commitLiterals(): void;
+
+    /**
      * Puts a label at the current position, where `id` is an identifier
      * that may be referenced in past and future `put*Label()` calls.
      */
@@ -6200,6 +6494,16 @@ declare class ArmWriter {
     ): void;
 
     /**
+     * Puts an LDRH instruction.
+     */
+    putLdrhRegRegOffset(dstReg: ArmRegister, srcReg: ArmRegister, srcOffset: number | Int64 | UInt64): void;
+
+    /**
+     * Puts a VLDR instruction.
+     */
+    putVldrRegRegOffset(dstReg: ArmRegister, srcReg: ArmRegister, srcOffset: number | Int64 | UInt64): void;
+
+    /**
      * Puts an LDMIA MASK instruction.
      */
     putLdmiaRegMask(reg: ArmRegister, mask: number): void;
@@ -6248,6 +6552,16 @@ declare class ArmWriter {
      * Puts a MOV CPSR instruction.
      */
     putMovCpsrReg(reg: ArmRegister): void;
+
+    /**
+     * Puts a MRC instruction.
+     */
+    putMrc(coproc: number, opc1: number, dstReg: ArmRegister, crn: number, crm: number, opc2: number): void;
+
+    /**
+     * Puts a REV instruction.
+     */
+    putRevRegReg(dstReg: ArmRegister, srcReg: ArmRegister): void;
 
     /**
      * Puts an ADD U16 instruction.
@@ -6495,6 +6809,12 @@ declare class ThumbWriter {
     skip(nBytes: number): void;
 
     /**
+     * Commits pending literals right here, behind a branch
+     * that skips over them. Does nothing if no literals are pending.
+     */
+    commitLiterals(): void;
+
+    /**
      * Puts a label at the current position, where `id` is an identifier
      * that may be referenced in past and future `put*Label()` calls.
      */
@@ -6521,6 +6841,11 @@ declare class ThumbWriter {
      * Puts code needed for branching/jumping to the given address.
      */
     putBranchAddress(address: NativePointerValue): void;
+
+    /**
+     * Puts a BRANCH LINK instruction.
+     */
+    putBranchLinkAddress(address: NativePointerValue): void;
 
     /**
      * Determines whether a direct branch is possible between the two
@@ -6696,6 +7021,16 @@ declare class ThumbWriter {
     putMovCpsrReg(reg: ArmRegister): void;
 
     /**
+     * Puts a MRC instruction.
+     */
+    putMrc(coproc: number, opc1: number, dstReg: ArmRegister, crn: number, crm: number, opc2: number): void;
+
+    /**
+     * Puts a REV instruction.
+     */
+    putRevRegReg(dstReg: ArmRegister, srcReg: ArmRegister): void;
+
+    /**
      * Puts an ADD instruction.
      */
     putAddRegImm(dstReg: ArmRegister, immValue: number | Int64 | UInt64): void;
@@ -6716,6 +7051,11 @@ declare class ThumbWriter {
     putAddRegRegImm(dstReg: ArmRegister, leftReg: ArmRegister, rightValue: number | Int64 | UInt64): void;
 
     /**
+     * Puts an ADDW instruction.
+     */
+    putAddwRegRegImm(dstReg: ArmRegister, leftReg: ArmRegister, rightValue: number): void;
+
+    /**
      * Puts a SUB instruction.
      */
     putSubRegImm(dstReg: ArmRegister, immValue: number | Int64 | UInt64): void;
@@ -6734,6 +7074,11 @@ declare class ThumbWriter {
      * Puts a SUB instruction.
      */
     putSubRegRegImm(dstReg: ArmRegister, leftReg: ArmRegister, rightValue: number | Int64 | UInt64): void;
+
+    /**
+     * Puts a SUBW instruction.
+     */
+    putSubwRegRegImm(dstReg: ArmRegister, leftReg: ArmRegister, rightValue: number): void;
 
     /**
      * Puts an AND instruction.
@@ -6794,6 +7139,16 @@ declare class ThumbWriter {
      * Puts a raw Thumb-2 instruction.
      */
     putInstructionWide(upper: number, lower: number): void;
+
+    /**
+     * Puts an ARM VENEER ENTRY instruction.
+     */
+    putArmVeneerEntry(): void;
+
+    /**
+     * Puts a raw ARM instruction, for code entered in ARM state.
+     */
+    putArmInstruction(insn: number): void;
 
     /**
      * Puts raw data.
@@ -7328,6 +7683,11 @@ declare class Arm64Writer {
     ): void;
 
     /**
+     * Puts an LDUR instruction.
+     */
+    putLdurRegRegOffset(dstReg: Arm64Register, srcReg: Arm64Register, srcOffset: number | Int64 | UInt64): void;
+
+    /**
      * Puts an LDRSW instruction.
      */
     putLdrswRegRegOffset(dstReg: Arm64Register, srcReg: Arm64Register, srcOffset: number | Int64 | UInt64): void;
@@ -7433,6 +7793,11 @@ declare class Arm64Writer {
      * Puts an EOR instruction.
      */
     putEorRegRegReg(dstReg: Arm64Register, leftReg: Arm64Register, rightReg: Arm64Register): void;
+
+    /**
+     * Puts an EOR instruction.
+     */
+    putEorRegRegImm(dstReg: Arm64Register, leftReg: Arm64Register, rightValue: number | UInt64): void;
 
     /**
      * Puts an UBFM instruction.

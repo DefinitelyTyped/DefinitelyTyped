@@ -31,6 +31,28 @@ app.get("/:foo", req => {
     req.is(1);
 });
 
+declare const unionRoute: "/users/:userId" | "/posts/:postId";
+
+app.get(unionRoute, req => {
+    if ("userId" in req.params) {
+        req.params.userId; // $ExpectType string
+        // @ts-expect-error
+        req.params.postId;
+    } else {
+        req.params.postId; // $ExpectType string
+    }
+});
+
+app.use(unionRoute, req => {
+    if ("userId" in req.params) {
+        req.params.userId; // $ExpectType string
+        // @ts-expect-error
+        req.params.postId;
+    } else {
+        req.params.postId; // $ExpectType string
+    }
+});
+
 app.route("/:foo").get(req => {
     req.params.foo; // $ExpectType string
     // @ts-expect-error
@@ -357,3 +379,42 @@ app.on("mount", (app) => {
 
 // QUERY method presence depends on environment
 app.query?.("/foo/bar", (req) => req.method);
+
+// Middlewares
+app.use((req, res, next) => {
+    req.params; // $ExpectType ParamsDictionary
+    res.status(200); // $ExpectType Response<any, Record<string, any>, number>
+    next(); // $ExpectType void
+});
+
+app.use("/", (req, res, next) => {
+    req.params; // $ExpectType {}
+    // @ts-expect-error
+    req.params.userId;
+    res.status(200); // $ExpectType Response<any, Record<string, any>, number>
+    next(); // $ExpectType void
+});
+
+app.use("/users/:userId", (req, res, next) => {
+    req.params.userId; // $ExpectType string
+    // @ts-expect-error
+    req.params.other;
+    next(); // $ExpectType void
+});
+
+app.use(/^\/(?<id>.*)$/, (req, res, next) => {
+    req.params[0]; // $ExpectType string
+    next(); // $ExpectType void
+});
+
+app.use(["/", "/:userId"], (req, res, next) => {
+    req.params[0]; // $ExpectType string
+    next(); // $ExpectType void
+});
+
+app.use<{ userId: number }>("/users/:userId", (req, res, next) => {
+    req.params.userId; // $ExpectType number
+    // @ts-expect-error
+    req.params.other;
+    next(); // $ExpectType void
+});

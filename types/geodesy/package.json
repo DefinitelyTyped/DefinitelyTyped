@@ -1,7 +1,7 @@
 {
     "private": true,
     "name": "@types/geodesy",
-    "version": "2.2.9999",
+    "version": "2.4.9999",
     "projects": [
         "https://github.com/chrisveness/geodesy",
         "http://www.movable-type.co.uk/scripts/geodesy-library.html"
