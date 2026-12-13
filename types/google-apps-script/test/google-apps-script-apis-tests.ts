@@ -818,7 +818,7 @@ function testBigQuery() {
         pageToken: "token",
         parentJobId: "parent",
         projection: "minimal",
-        stateFilter: "running",
+        stateFilter: ["running"],
     });
     // $ExpectType QueryResponse
     jobs.query(queryRequest, "project-id");

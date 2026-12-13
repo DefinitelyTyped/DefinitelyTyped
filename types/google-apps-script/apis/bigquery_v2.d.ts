@@ -2931,102 +2931,102 @@ declare namespace GoogleAppsScript {
     namespace BigQuery {
         namespace Schema {
             interface BqmlTrainingRunTrainingOptions {
-                earlyStop?: boolean | undefined;
-                l1Reg?: number | undefined;
-                l2Reg?: number | undefined;
-                learnRate?: number | undefined;
-                learnRateStrategy?: string | undefined;
-                lineSearchInitLearnRate?: number | undefined;
-                maxIteration?: string | undefined;
-                minRelProgress?: number | undefined;
-                warmStart?: boolean | undefined;
+                earlyStop?: boolean | null | undefined;
+                l1Reg?: number | null | undefined;
+                l2Reg?: number | null | undefined;
+                learnRate?: number | null | undefined;
+                learnRateStrategy?: string | null | undefined;
+                lineSearchInitLearnRate?: number | null | undefined;
+                maxIteration?: string | null | undefined;
+                minRelProgress?: number | null | undefined;
+                warmStart?: boolean | null | undefined;
             }
             interface DatasetAccess {
-                domain?: string | undefined;
-                groupByEmail?: string | undefined;
-                iamMember?: string | undefined;
-                role?: string | undefined;
-                specialGroup?: string | undefined;
-                userByEmail?: string | undefined;
-                view?: BigQuery.Schema.TableReference | undefined;
+                domain?: string | null | undefined;
+                groupByEmail?: string | null | undefined;
+                iamMember?: string | null | undefined;
+                role?: string | null | undefined;
+                specialGroup?: string | null | undefined;
+                userByEmail?: string | null | undefined;
+                view?: BigQuery.Schema.TableReference | null | undefined;
             }
             interface JobStatistics2ReservationUsage {
-                name?: string | undefined;
-                slotMs?: string | undefined;
+                name?: string | null | undefined;
+                slotMs?: string | null | undefined;
             }
             interface JobStatisticsReservationUsage {
-                name?: string | undefined;
-                slotMs?: string | undefined;
+                name?: string | null | undefined;
+                slotMs?: string | null | undefined;
             }
             interface ModelDefinitionModelOptions {
-                labels?: string[] | undefined;
-                lossType?: string | undefined;
-                modelType?: string | undefined;
+                labels?: string[] | null | undefined;
+                lossType?: string | null | undefined;
+                modelType?: string | null | undefined;
             }
             interface QueryParameterTypeStructTypes {
-                description?: string | undefined;
-                name?: string | undefined;
-                type?: BigQuery.Schema.QueryParameterType | undefined;
+                description?: string | null | undefined;
+                name?: string | null | undefined;
+                type?: BigQuery.Schema.QueryParameterType | null | undefined;
             }
             interface RangePartitioningRange {
-                end?: string | undefined;
-                interval?: string | undefined;
-                start?: string | undefined;
+                end?: string | null | undefined;
+                interval?: string | null | undefined;
+                start?: string | null | undefined;
             }
             interface TableDataInsertAllRequestRows {
-                insertId?: string | undefined;
-                json?: object | undefined;
+                insertId?: string | null | undefined;
+                json?: object | null | undefined;
             }
             interface TableFieldSchemaCategories {
-                names?: string[] | undefined;
+                names?: string[] | null | undefined;
             }
             interface DatasetListDatasets {
-                catalogSource?: string | undefined;
-                datasetReference?: BigQuery.Schema.DatasetReference | undefined;
-                externalDatasetReference?: BigQuery.Schema.ExternalDatasetReference | undefined;
-                friendlyName?: string | undefined;
-                id?: string | undefined;
-                kind?: string | undefined;
-                labels?: Record<string, string> | undefined;
-                location?: string | undefined;
-                type?: string | undefined;
+                catalogSource?: string | null | undefined;
+                datasetReference?: BigQuery.Schema.DatasetReference | null | undefined;
+                externalDatasetReference?: BigQuery.Schema.ExternalDatasetReference | null | undefined;
+                friendlyName?: string | null | undefined;
+                id?: string | null | undefined;
+                kind?: string | null | undefined;
+                labels?: Record<string, string> | null | undefined;
+                location?: string | null | undefined;
+                type?: string | null | undefined;
             }
             interface JobListJobs {
-                configuration?: BigQuery.Schema.JobConfiguration | undefined;
-                errorResult?: BigQuery.Schema.ErrorProto | undefined;
-                id?: string | undefined;
-                jobReference?: BigQuery.Schema.JobReference | undefined;
-                kind?: string | undefined;
-                state?: string | undefined;
-                statistics?: BigQuery.Schema.JobStatistics | undefined;
-                status?: BigQuery.Schema.JobStatus | undefined;
-                user_email?: string | undefined;
+                configuration?: BigQuery.Schema.JobConfiguration | null | undefined;
+                errorResult?: BigQuery.Schema.ErrorProto | null | undefined;
+                id?: string | null | undefined;
+                jobReference?: BigQuery.Schema.JobReference | null | undefined;
+                kind?: string | null | undefined;
+                state?: string | null | undefined;
+                statistics?: BigQuery.Schema.JobStatistics | null | undefined;
+                status?: BigQuery.Schema.JobStatus | null | undefined;
+                user_email?: string | null | undefined;
             }
             interface ProjectListProjects {
-                friendlyName?: string | undefined;
-                id?: string | undefined;
-                kind?: string | undefined;
-                numericId?: string | undefined;
-                projectReference?: BigQuery.Schema.ProjectReference | undefined;
+                friendlyName?: string | null | undefined;
+                id?: string | null | undefined;
+                kind?: string | null | undefined;
+                numericId?: string | null | undefined;
+                projectReference?: BigQuery.Schema.ProjectReference | null | undefined;
             }
             interface TableListTables {
-                clustering?: BigQuery.Schema.Clustering | undefined;
-                creationTime?: string | undefined;
-                expirationTime?: string | undefined;
-                friendlyName?: string | undefined;
-                id?: string | undefined;
-                kind?: string | undefined;
-                labels?: Record<string, string> | undefined;
-                rangePartitioning?: BigQuery.Schema.RangePartitioning | undefined;
-                requirePartitionFilter?: boolean | undefined;
-                tableReference?: BigQuery.Schema.TableReference | undefined;
-                timePartitioning?: BigQuery.Schema.TimePartitioning | undefined;
-                type?: string | undefined;
-                view?: BigQuery.Schema.TableListTablesView | undefined;
+                clustering?: BigQuery.Schema.Clustering | null | undefined;
+                creationTime?: string | null | undefined;
+                expirationTime?: string | null | undefined;
+                friendlyName?: string | null | undefined;
+                id?: string | null | undefined;
+                kind?: string | null | undefined;
+                labels?: Record<string, string> | null | undefined;
+                rangePartitioning?: BigQuery.Schema.RangePartitioning | null | undefined;
+                requirePartitionFilter?: boolean | null | undefined;
+                tableReference?: BigQuery.Schema.TableReference | null | undefined;
+                timePartitioning?: BigQuery.Schema.TimePartitioning | null | undefined;
+                type?: string | null | undefined;
+                view?: BigQuery.Schema.TableListTablesView | null | undefined;
             }
             interface TableListTablesView {
-                privacyPolicy?: BigQuery.Schema.PrivacyPolicy | undefined;
-                useLegacySql?: boolean | undefined;
+                privacyPolicy?: BigQuery.Schema.PrivacyPolicy | null | undefined;
+                useLegacySql?: boolean | null | undefined;
             }
         }
     }
