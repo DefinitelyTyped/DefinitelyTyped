@@ -15,18 +15,18 @@ declare namespace GoogleAppsScript {
                 listForProduct(
                     productId: string,
                     customerId: string,
-                    args?: {
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): AdminLicenseManager.Schema.LicenseAssignmentList;
                 listForProductAndSku(
                     productId: string,
                     skuId: string,
                     customerId: string,
-                    args?: {
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): AdminLicenseManager.Schema.LicenseAssignmentList;
                 patch(
@@ -53,23 +53,23 @@ declare namespace GoogleAppsScript {
             interface Empty {
             }
             interface LicenseAssignment {
-                etags?: string | undefined;
-                kind?: string | undefined;
-                productId?: string | undefined;
-                productName?: string | undefined;
-                selfLink?: string | undefined;
-                skuId?: string | undefined;
-                skuName?: string | undefined;
-                userId?: string | undefined;
+                etags?: string | null | undefined;
+                kind?: string | null | undefined;
+                productId?: string | null | undefined;
+                productName?: string | null | undefined;
+                selfLink?: string | null | undefined;
+                skuId?: string | null | undefined;
+                skuName?: string | null | undefined;
+                userId?: string | null | undefined;
             }
             interface LicenseAssignmentInsert {
-                userId?: string | undefined;
+                userId?: string | null | undefined;
             }
             interface LicenseAssignmentList {
-                etag?: string | undefined;
-                items?: AdminLicenseManager.Schema.LicenseAssignment[] | undefined;
-                kind?: string | undefined;
-                nextPageToken?: string | undefined;
+                etag?: string | null | undefined;
+                items?: AdminLicenseManager.Schema.LicenseAssignment[] | null | undefined;
+                kind?: string | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
         }
     }
