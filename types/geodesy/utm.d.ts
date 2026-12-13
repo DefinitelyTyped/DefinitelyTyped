@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Datum } from ".";
+import { Datum } from "./index.js";
 
-import LatLonEllipsoidal, { Dms } from "./latlon-ellipsoidal-datum";
+import LatLonEllipsoidal, { Dms } from "./latlon-ellipsoidal-datum.js";
 
 type Hemisphere = "N" | "S";
 

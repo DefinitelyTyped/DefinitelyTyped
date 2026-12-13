@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Dp, Ellipsoid, Ellipsoids, Format, Plural } from ".";
+import { Dp, Ellipsoid, Ellipsoids, Format, Plural } from "./index.js";
 
-import LatLonEllipsoidal, { Cartesian, Dms } from "./latlon-ellipsoidal";
+import LatLonEllipsoidal, { Cartesian, Dms } from "./latlon-ellipsoidal.js";
 
 interface TxParam {
     epoch: string;

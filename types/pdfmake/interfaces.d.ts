@@ -151,10 +151,29 @@ export interface TFontDictionary {
 }
 
 /**
- * Dictionary of a virtual file system, mapping file paths to base64 file contents.
+ * Dictionary of a virtual file system, mapping file paths to file contents.
+ *
+ * A file's content is either a Base64-encoded string or a {@link TVirtualFile}.
  */
 export interface TVirtualFileSystem {
-    [filePath: string]: string;
+    [filePath: string]: string | TVirtualFile;
+}
+
+/**
+ * Content of a file in a virtual file system.
+ */
+export interface TVirtualFile {
+    /**
+     * Binary content, or content as a string in the given {@link encoding}.
+     */
+    data: string | Uint8Array;
+
+    /**
+     * Encoding of {@link data} if it is a string.
+     *
+     * Defaults to `base64`.
+     */
+    encoding?: BufferEncoding | undefined;
 }
 
 /**
@@ -166,20 +185,65 @@ export interface TFontContainer {
 }
 
 /**
+ * A resource that is downloaded from a URL.
+ */
+export interface UrlResource {
+    /**
+     * URL of the resource.
+     *
+     * http:// and https:// URLs, as well as URLs using protocols registered via
+     * `registerUrlProtocol()`, are downloaded before the document is created.
+     *
+     * Other values are used as-is, e.g. data URLs, file names in the virtual file system,
+     * or file paths (on the server).
+     */
+    url: string;
+
+    /**
+     * HTTP headers to include in the request.
+     */
+    headers?: Record<string, string> | undefined;
+
+    /**
+     * Controls whether a new download of the resource is stored in the cache that
+     * is shared across documents.
+     *
+     * Overrides the global setting of `setUrlResourceCaching()`.
+     */
+    cache?: boolean | undefined;
+}
+
+/**
+ * Source of a font file:
+ * - A file name in the virtual file system, a file path (on the server) or a URL
+ * - The binary font file content
+ * - A URL resource with additional options
+ */
+export type TFontSource = PDFKit.Mixins.PDFFontSource | UrlResource;
+
+/**
+ * Source of a font variant.
+ *
+ * For TrueType Collection (`.ttc`) files, a tuple of the source and the PostScript name
+ * of the font within the collection.
+ */
+export type TFontVariantSource = TFontSource | [TFontSource, string];
+
+/**
  * Definition of a font family.
  */
 export interface TFontFamilyTypes {
     /** Font variant that is neither bold nor italic. */
-    normal?: PDFKit.Mixins.PDFFontSource | undefined;
+    normal?: TFontVariantSource | undefined;
 
     /** Font variant that is bold. */
-    bold?: PDFKit.Mixins.PDFFontSource | undefined;
+    bold?: TFontVariantSource | undefined;
 
     /** Font variant that is italic. */
-    italics?: PDFKit.Mixins.PDFFontSource | undefined;
+    italics?: TFontVariantSource | undefined;
 
     /** Font variant that is bold and italic. */
-    bolditalics?: PDFKit.Mixins.PDFFontSource | undefined;
+    bolditalics?: TFontVariantSource | undefined;
 }
 
 /**
@@ -411,6 +475,14 @@ export interface CustomTableLayout {
      * Defaults to `true`.
      */
     defaultBorder?: boolean | undefined;
+
+    /**
+     * Controls whether horizontal lines are drawn where the table breaks across pages
+     * (at the bottom of the first page and at the top of the next one).
+     *
+     * Defaults to `true`.
+     */
+    hLineWhenBroken?: boolean | undefined;
 }
 
 /**
@@ -458,6 +530,13 @@ export interface Dash {
      * Defaults to the same value as {@link length}.
      */
     space?: number | undefined;
+
+    /**
+     * Offset in `pt` at which the dash pattern starts.
+     *
+     * Defaults to `0`.
+     */
+    phase?: number | undefined;
 }
 
 /**
@@ -627,6 +706,11 @@ export type PredefinedTableLayout = "noBorders" | "headerLineOnly" | "lightHoriz
 export type TableLayout = string | PredefinedTableLayout | CustomTableLayout;
 
 /**
+ * Horizontal alignment of a table.
+ */
+export type TableAlignment = "left" | "center" | "right";
+
+/**
  * Style definition.
  *
  * Most properties are passed down to an element's children.
@@ -662,6 +746,16 @@ export interface Style {
      * Defaults to `1`.
      */
     lineHeight?: number | undefined;
+
+    /**
+     * Controls how the {@link lineHeight} is applied:
+     * - `fontHeight`: the line height is the font's natural height multiplied by {@link lineHeight}
+     * - `css`: the line height is {@link fontSize} multiplied by {@link lineHeight},
+     *   and the text is vertically centered within the line (like in CSS)
+     *
+     * Defaults to `fontHeight`.
+     */
+    lineHeightMode?: "fontHeight" | "css" | undefined;
 
     /**
      * Controls whether the text is bold.
@@ -1151,7 +1245,9 @@ export interface ContentCanvas extends ContentBase, ForbidOtherElementProperties
  *
  * For images other than SVG, use a {@link ContentImage} instead.
  */
-export interface ContentSvg extends ContentBase, ContentLink, ForbidOtherElementProperties<"svg"> {
+export interface ContentSvg
+    extends ContentBase, ContentLink, ImageSizeConstraints, ForbidOtherElementProperties<"svg">
+{
     /**
      * Renders the given SVG element or content string as an image.
      *
@@ -1201,11 +1297,35 @@ export interface ContentSvg extends ContentBase, ContentLink, ForbidOtherElement
 }
 
 /**
+ * Size limits of an image, applied after its size was determined from
+ * its `width` and `height` properties or its native size.
+ *
+ * When a limit is applied, the image is scaled to its native aspect ratio.
+ *
+ * Ignored if `fit` or `cover` is set.
+ */
+export interface ImageSizeConstraints {
+    /** Minimum width in `pt`. */
+    minWidth?: number | undefined;
+
+    /** Maximum width in `pt`. */
+    maxWidth?: number | undefined;
+
+    /** Minimum height in `pt`. */
+    minHeight?: number | undefined;
+
+    /** Maximum height in `pt`. */
+    maxHeight?: number | undefined;
+}
+
+/**
  * Raster image element.
  *
  * For SVG images, use a {@link ContentSvg} element instead.
  */
-export interface ContentImage extends ContentLink, ContentBase, ForbidOtherElementProperties<"image"> {
+export interface ContentImage
+    extends ContentLink, ContentBase, ImageSizeConstraints, ForbidOtherElementProperties<"image">
+{
     /**
      * Renders the given value as image.
      *
@@ -1286,6 +1406,13 @@ export interface ContentTable extends ContentBase, ForbidOtherElementProperties<
      * Defaults to a layout with black borders.
      */
     layout?: TableLayout | undefined;
+
+    /**
+     * Horizontal alignment of the table.
+     *
+     * Defaults to `left`.
+     */
+    tableAlignment?: TableAlignment | undefined;
 }
 
 /**
@@ -1819,7 +1946,7 @@ export type UnorderedListElement = Content & UnorderedListElementProperties;
 /**
  * Child elements of a {@link ContentCanvas}.
  */
-export type CanvasElement = CanvasRect | CanvasPolyline | CanvasLine | CanvasEllipse;
+export type CanvasElement = CanvasRect | CanvasPolyline | CanvasLine | CanvasEllipse | CanvasPath;
 
 /**
  * Type to render the ends of lines in a canvas:
@@ -1877,7 +2004,7 @@ export interface Point {
 /**
  * A line or shape consisting of multiple points as part of a {@link ContentCanvas}.
  */
-export interface CanvasPolyline extends CanvasLineElement, CanvasFilledElement {
+export interface CanvasPolyline extends CanvasLineElement, Omit<CanvasFilledElement, "linearGradient"> {
     type: "polyline";
 
     /**
@@ -1891,13 +2018,6 @@ export interface CanvasPolyline extends CanvasLineElement, CanvasFilledElement {
      * Defaults to `false`.
      */
     closePath?: boolean | undefined;
-
-    /**
-     * Line end type.
-     *
-     * Defaults to `butt`.
-     */
-    lineCap?: CanvasLineCap | undefined;
 }
 
 /**
@@ -1917,13 +2037,6 @@ export interface CanvasLine extends CanvasLineElement {
 
     /** Vertical line end position from the top in `pt`. */
     y2: number;
-
-    /**
-     * Line end type.
-     *
-     * Defaults to `butt`.
-     */
-    lineCap?: CanvasLineCap | undefined;
 }
 
 /**
@@ -1947,6 +2060,32 @@ export interface CanvasEllipse extends CanvasLineElement, CanvasFilledElement {
      * Defaults to the same value as {@link r1}.
      */
     r2?: number | undefined;
+}
+
+/**
+ * An SVG path as part of a {@link ContentCanvas}.
+ */
+export interface CanvasPath extends CanvasLineElement, Omit<CanvasFilledElement, "linearGradient"> {
+    type: "path";
+
+    /**
+     * Path data in SVG path syntax, e.g. `M 0 0 L 100 0 L 50 50 Z`.
+     */
+    d: string;
+
+    /**
+     * Horizontal offset of the path from the left edge of the canvas element in `pt`.
+     *
+     * Defaults to `0`.
+     */
+    x?: number | undefined;
+
+    /**
+     * Vertical offset of the path from the top of the canvas element in `pt`.
+     *
+     * Defaults to `0`.
+     */
+    y?: number | undefined;
 }
 
 /**
@@ -2024,6 +2163,13 @@ export interface CanvasLineElement {
      * Defaults to `miter`.
      */
     lineJoin?: CanvasLineJoin | undefined;
+
+    /**
+     * Line end type.
+     *
+     * Defaults to `butt`.
+     */
+    lineCap?: CanvasLineCap | undefined;
 }
 
 /**
@@ -2182,24 +2328,20 @@ export interface Pattern {
 /**
  * Definition of an image to be embedded into the document.
  */
-export interface ImageDefinition {
+export interface ImageDefinition extends UrlResource {
     /**
      * Image URL.
      *
      * Available options:
      * - Data URLs
      * - Remote URLs via http:// or https://
+     * - URLs using protocols registered via `registerUrlProtocol()`
      *
      * Supported image formats: JPEG, PNG
      *
      * SVG images can only be used in the document content using the `svg` property.
      */
     url: string;
-
-    /**
-     * HTTP headers to include in the image request, if {@link url} is a remote URL.
-     */
-    headers?: Record<string, string>;
 }
 
 /**
@@ -2211,8 +2353,10 @@ export interface Attachment {
      *
      * Available options:
      * - Data URLs
-     * - Remote URLs via http:// or https://
      * - File paths (on the server)
+     *
+     * Remote URLs are only supported for attachments declared in
+     * {@link TDocumentDefinitions.attachments} or {@link TDocumentDefinitions.files}.
      */
     src: string;
 
@@ -2225,6 +2369,23 @@ export interface Attachment {
      * Description of the attachment.
      */
     description?: string | undefined;
+}
+
+/**
+ * Document attachment declared in {@link TDocumentDefinitions.attachments}
+ * or {@link TDocumentDefinitions.files}.
+ */
+export interface AttachmentDefinition extends Omit<Attachment, "src"> {
+    /**
+     * Attachment source.
+     *
+     * Available options:
+     * - Data URLs
+     * - Remote URLs via http:// or https://
+     * - File paths (on the server)
+     * - An object including a URL and additional options
+     */
+    src: string | UrlResource;
 }
 
 /**
@@ -2292,13 +2453,15 @@ export interface TDocumentDefinitions {
      * Available options:
      * - A data URL
      * - A remote URL via http:// or https://
-     * - An object including a URL and additional HTTP headers
+     * - A file path (on the server)
+     * - An object including a URL and additional options
+     * - The binary image file content
      *
      * Supported image formats: JPEG, PNG
      *
      * SVG images can only be used in the document content using the `svg` property.
      */
-    images?: Record<string, string | ImageDefinition> | undefined;
+    images?: Record<string, string | ImageDefinition | Buffer | Uint8Array | ArrayBuffer> | undefined;
 
     /**
      * Metadata to embed into the document.
@@ -2434,12 +2597,21 @@ export interface TDocumentDefinitions {
      *
      * To embed attachment files, use {@link files} instead.
      */
-    attachments?: Record<string, Attachment> | undefined;
+    attachments?: Record<string, AttachmentDefinition> | undefined;
 
     /**
      * Document attachment files to embed into the document, that can be referenced by their key.
      */
-    files?: Record<string, Attachment> | undefined;
+    files?: Record<string, AttachmentDefinition> | undefined;
+
+    /**
+     * Maximum number of pages of the document.
+     *
+     * Pages exceeding this number are not included in the document.
+     *
+     * Defaults to no limit.
+     */
+    maxPagesNumber?: number | undefined;
 }
 
 /**
@@ -2574,6 +2746,15 @@ export interface BufferOptions {
     fontLayoutCache?: boolean | undefined;
     bufferPages?: boolean | undefined;
     autoPrint?: boolean | undefined;
+
+    /**
+     * Controls what happens if an unbreakable block does not fit on a single page:
+     * - `allowBreak` breaks the block across pages
+     * - `error` throws an error
+     *
+     * Defaults to `allowBreak`.
+     */
+    unbreakableOverflow?: "allowBreak" | "error" | undefined;
 }
 
 export interface TCreatedPdf {

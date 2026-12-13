@@ -260,6 +260,12 @@ function test_promise_returns() {
     request.query`SELECT ${1}`.then((recordset) => {});
     request.query<Entity>`SELECT ${1}`.then((recordset) => {});
     request.execute("procedure_name").then((recordset) => {});
+
+    const strings = ["SELECT * FROM table WHERE id = ", ""];
+    connection.query(strings, 1).then(res => {});
+    connection.batch(strings, 1).then(res => {});
+    request.query(strings, 1).then(res => {});
+    request.batch(strings, 1).then(res => {});
 }
 
 function test_request_constructor() {
@@ -493,4 +499,10 @@ function test_set_request_options() {
 
     request.query("select 'asdf' as name, 'qwerty' as other_name, 'jkl' as name");
     request.on("recordset", recordset => console.log(recordset));
+}
+
+function test_value_handler() {
+    sql.valueHandler.set(sql.TYPES.Int, value => value + 1);
+    sql.valueHandler.set(sql.TYPES.Date, (value: Date | null) => value && value.toISOString().slice(0, 10));
+    sql.valueHandler; // $ExpectType Map<ISqlTypeFactory, (value: any) => unknown>
 }

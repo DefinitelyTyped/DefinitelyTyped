@@ -460,9 +460,7 @@ declare namespace chrome {
         /**
          * Creates an alarm. Near the time(s) specified by `alarmInfo`, the {@link onAlarm} event is fired. If there is another alarm with the same name (or no name if none is specified), it will be cancelled and replaced by this alarm.
          *
-         * In order to reduce the load on the user's machine, Chrome limits alarms to at most once every 30 seconds but may delay them an arbitrary amount more. That is, setting `delayInMinutes` or `periodInMinutes` to less than `0.5` will not be honored and will cause a warning. `when` can be set to less than 30 seconds after "now" without warning but won't actually cause the alarm to fire for at least 30 seconds.
-         *
-         * To help you debug your app or extension, when you've loaded it unpacked, there's no limit to how often the alarm can fire.
+         * In order to reduce the load on the user's machine, Chrome limits alarms to at most once every second but may delay them an arbitrary amount more. That is, setting `delayInMinutes` or `periodInMinutes` to less than 1 second will not be honored and will cause a warning. `when` can be set to less than 1 second after "now" without warning but won't actually cause the alarm to fire for at least 1 second.
          * @param name Optional name to identify this alarm. Defaults to the empty string.
          * @param alarmInfo Describes when the alarm should fire. The initial time must be specified by either `when` or `delayInMinutes` (but not both). If `periodInMinutes` is set, the alarm will repeat every `periodInMinutes` minutes after the initial event. If neither `when` or `delayInMinutes` is set for a repeating alarm, `periodInMinutes` is used as the default for `delayInMinutes`.
          *
@@ -554,9 +552,9 @@ declare namespace chrome {
 
         interface DeviceFilter {
             /** If set, only audio devices whose active state matches this value will satisfy the filter. */
-            isActive?: boolean;
+            isActive?: boolean | undefined;
             /** If set, only audio devices whose stream type is included in this list will satisfy the filter. */
-            streamTypes?: `${StreamType}`[];
+            streamTypes?: `${StreamType}`[] | undefined;
         }
 
         interface DeviceIdLists {
@@ -564,12 +562,12 @@ declare namespace chrome {
              * List of input devices specified by their ID.
              * To indicate input devices should be unaffected, leave this property unset.
              */
-            input?: string[];
+            input?: string[] | undefined;
             /**
              * List of output devices specified by their ID.
              * To indicate output devices should be unaffected, leave this property unset.
              */
-            output?: string[];
+            output?: string[] | undefined;
         }
 
         interface DeviceProperties {
@@ -578,7 +576,7 @@ declare namespace chrome {
              * If used with audio input device, represents audio device gain.
              * If used with audio output device, represents audio device volume.
              */
-            level?: number;
+            level?: number | undefined;
         }
 
         /** Available audio device types. */
@@ -742,11 +740,11 @@ declare namespace chrome {
 
         /** Object passed to the create() function. */
         interface CreateDetails {
-            index?: number;
+            index?: number | undefined;
             /** Defaults to the Other Bookmarks folder. */
-            parentId?: string;
-            title?: string;
-            url?: string;
+            parentId?: string | undefined;
+            title?: string | undefined;
+            url?: string | undefined;
         }
 
         /**
@@ -831,8 +829,8 @@ declare namespace chrome {
         function getTree(callback: (results: BookmarkTreeNode[]) => void): void;
 
         interface MoveDestination {
-            parentId?: string;
-            index?: number;
+            parentId?: string | undefined;
+            index?: number | undefined;
         }
 
         /**
@@ -865,11 +863,11 @@ declare namespace chrome {
 
         interface SearchQuery {
             /** A string of words and quoted phrases that are matched against bookmark URLs and titles. */
-            query?: string;
+            query?: string | undefined;
             /** The URL of the bookmark; matches verbatim. Note that folders have no URL. */
-            url?: string;
+            url?: string | undefined;
             /** The title of the bookmark; matches verbatim. */
-            title?: string;
+            title?: string | undefined;
         }
 
         /**
@@ -882,8 +880,8 @@ declare namespace chrome {
         function search(query: string | SearchQuery, callback: (results: BookmarkTreeNode[]) => void): void;
 
         interface UpdateChanges {
-            title?: string;
-            url?: string;
+            title?: string | undefined;
+            url?: string | undefined;
         }
 
         /**
@@ -968,6 +966,7 @@ declare namespace chrome {
             tabId?: number | null | undefined;
         }
 
+        /** @since Chrome 88 */
         interface TabDetails {
             /** The ID of the tab to query state for. If no tab is specified, the non-tab-specific state is returned. */
             tabId?: number | null | undefined;
@@ -1409,7 +1408,7 @@ declare namespace chrome {
         /** @since Chrome 57 */
         interface PinResponseDetails {
             /** The code provided by the user. Empty if user closed the dialog or some other error occurred. */
-            userInput?: string | undefined;
+            userInput?: string;
         }
 
         /** @since Chrome 86 */
@@ -1600,18 +1599,18 @@ declare namespace chrome {
 
         interface ContentSettingClearParams {
             /** Where to clear the setting (default: regular). */
-            scope?: `${Scope}`;
+            scope?: `${Scope}` | undefined;
         }
 
         interface ContentSettingGetParams {
             /** Whether to check the content settings for an incognito session. (default false) */
-            incognito?: boolean;
+            incognito?: boolean | undefined;
             /** The primary URL for which the content setting should be retrieved. Note that the meaning of a primary URL depends on the content type. */
             primaryUrl: string;
             /** The secondary URL for which the content setting should be retrieved. Defaults to the primary URL. Note that the meaning of a secondary URL depends on the content type, and not all content types use secondary URLs. */
-            secondaryUrl?: string;
+            secondaryUrl?: string | undefined;
             /** A more specific identifier of the type of content for which the settings should be retrieved. */
-            resourceIdentifier?: ResourceIdentifier;
+            resourceIdentifier?: ResourceIdentifier | undefined;
         }
 
         interface ContentSettingGetResult<T> {
@@ -1623,11 +1622,11 @@ declare namespace chrome {
             /** The pattern for the primary URL. For details on the format of a pattern, see Content Setting Patterns. */
             primaryPattern: string;
             /** The resource identifier for the content type. */
-            resourceIdentifier?: ResourceIdentifier;
+            resourceIdentifier?: ResourceIdentifier | undefined;
             /** Where to set the setting (default: regular). */
-            scope?: `${Scope}`;
+            scope?: `${Scope}` | undefined;
             /** The pattern for the secondary URL. Defaults to matching all URLs. For details on the format of a pattern, see Content Setting Patterns. */
-            secondaryPattern?: string;
+            secondaryPattern?: string | undefined;
             /** The setting applied by this rule. See the description of the individual ContentSetting objects for the possible values. */
             setting: T;
         }
@@ -1980,41 +1979,43 @@ declare namespace chrome {
         type CreateProperties =
             & ({
                 /** The initial state of a checkbox or radio button: `true` for selected, `false` for unselected. Only one radio button can be selected at a time in a given group. */
-                checked?: boolean;
+                checked?: boolean | undefined;
                 /** List of contexts this menu item will appear in. Defaults to `['page']`. */
-                contexts?: [`${ContextType}`, ...`${ContextType}`[]];
+                contexts?: [`${ContextType}`, ...`${ContextType}`[]] | undefined;
                 /** Restricts the item to apply only to documents or frames whose URL matches one of the given patterns. For details on pattern formats, see Match Patterns. */
-                documentUrlPatterns?: string[];
+                documentUrlPatterns?: string[] | undefined;
                 /** Whether this context menu item is enabled or disabled. Defaults to `true`. */
-                enabled?: boolean;
+                enabled?: boolean | undefined;
                 /** The unique ID to assign to this item. Mandatory for event pages. Cannot be the same as another ID for this extension. */
-                id?: string;
+                id?: string | undefined;
                 /** The ID of a parent menu item; this makes the item a child of a previously added item. */
-                parentId?: number | string;
+                parentId?: number | string | undefined;
                 /** Similar to `documentUrlPatterns`, filters based on the `src` attribute of `img`, `audio`, and `video` tags and the `href` attribute of `a` tags. */
-                targetUrlPatterns?: string[];
+                targetUrlPatterns?: string[] | undefined;
                 /** Whether the item is visible in the menu. */
-                visible?: boolean;
+                visible?: boolean | undefined;
                 /**
                  * A function that is called back when the menu item is clicked. This is not available inside of a service worker; instead, you should register a listener for {@link contextMenus.onClicked}.
                  * @param info Information about the item clicked and the context where the click happened.
                  * @param tab The details of the tab where the click took place. This parameter is not present for platform apps.
                  */
-                onclick?: (
-                    info: OnClickData,
-                    tab: tabs.Tab,
-                ) => void;
+                onclick?:
+                    | ((
+                        info: OnClickData,
+                        tab: tabs.Tab,
+                    ) => void)
+                    | undefined;
             })
             & (
                 | {
                     /** The type of menu item. Defaults to `normal`. */
                     type: `${ItemType.SEPARATOR}`;
                     /** The text to display in the item; this is _required_ unless `type` is `separator`. When the context is `selection`, use `%s` within the string to show the selected text. For example, if this parameter's value is "Translate '%s' to Pig Latin" and the user selects the word "cool", the context menu item for the selection is "Translate 'cool' to Pig Latin". */
-                    title?: string;
+                    title?: string | undefined;
                 }
                 | {
                     /** The type of menu item. Defaults to `normal`. */
-                    type?: `${Exclude<ItemType, ItemType.SEPARATOR>}`;
+                    type?: `${Exclude<ItemType, ItemType.SEPARATOR>}` | undefined;
                     /** The text to display in the item; this is _required_ unless `type` is `separator`. When the context is `selection`, use `%s` within the string to show the selected text. For example, if this parameter's value is "Translate '%s' to Pig Latin" and the user selects the word "cool", the context menu item for the selection is "Translate 'cool' to Pig Latin". */
                     title: string;
                 }
@@ -2055,11 +2056,11 @@ declare namespace chrome {
             /** The parent ID, if any, for the item clicked. */
             parentMenuItemId?: number | string;
             /** The text for the context selection, if any. */
-            selectionText?: string | undefined;
+            selectionText?: string;
             /** Will be present for elements with a 'src' URL. */
-            srcUrl?: string | undefined;
+            srcUrl?: string;
             /** A flag indicating the state of a checkbox or radio item before it was clicked. */
-            wasChecked?: boolean | undefined;
+            wasChecked?: boolean;
         }
 
         /** The maximum number of top level extension items that can be added to an extension action context menu. Any items beyond this limit will be ignored. */
@@ -3469,9 +3470,9 @@ declare namespace chrome {
         /** @since Chrome 125 */
         interface DeviceFilter {
             /** Only return scanners that are directly attached to the computer. */
-            local?: boolean;
+            local?: boolean | undefined;
             /** Only return scanners that use a secure transport, such as USB or TLS. */
-            secure?: boolean;
+            secure?: boolean | undefined;
         }
 
         /** @since Chrome 125 */
@@ -3680,9 +3681,9 @@ declare namespace chrome {
 
         interface ScanOptions {
             /** The number of scanned images allowed. The default is 1. */
-            maxImages?: number;
+            maxImages?: number | undefined;
             /** The MIME types that are accepted by the caller. */
-            mimeTypes?: string[];
+            mimeTypes?: string[] | undefined;
         }
 
         interface ScanResults {
@@ -3719,7 +3720,7 @@ declare namespace chrome {
             /** Specifies the MIME type to return scanned data in. */
             format: string;
             /** If a non-zero value is specified, limits the maximum scanned bytes returned in a single {@link readScanData} response to that value. The smallest allowed value is 32768 (32 KB). If this property is not specified, the size of a returned chunk may be as large as the entire scanned image. */
-            maxReadSize?: number;
+            maxReadSize?: number | undefined;
         }
 
         /** @since Chrome 125 */
@@ -3905,51 +3906,51 @@ declare namespace chrome {
             /** The id of the {@link DownloadItem} that changed. */
             id: number;
             /** The change in `danger`, if any. */
-            danger?: StringDelta | undefined;
+            danger?: StringDelta;
             /** The change in `url`, if any. */
-            url?: StringDelta | undefined;
+            url?: StringDelta;
             /**
              * The change in `finalUrl`, if any.
              * @since Chrome 54
              */
-            finalUrl?: StringDelta | undefined;
+            finalUrl?: StringDelta;
             /** The change in `totalBytes`, if any. */
-            totalBytes?: DoubleDelta | undefined;
+            totalBytes?: DoubleDelta;
             /** The change in `filename`, if any. */
-            filename?: StringDelta | undefined;
+            filename?: StringDelta;
             /** The change in `paused`, if any. */
-            paused?: BooleanDelta | undefined;
+            paused?: BooleanDelta;
             /** The change in `state`, if any. */
-            state?: StringDelta | undefined;
+            state?: StringDelta;
             /** The change in `mime`, if any. */
-            mime?: StringDelta | undefined;
+            mime?: StringDelta;
             /** The change in `fileSize`, if any. */
-            fileSize?: DoubleDelta | undefined;
+            fileSize?: DoubleDelta;
             /** The change in `startTime`, if any. */
-            startTime?: StringDelta | undefined;
+            startTime?: StringDelta;
             /** The change in `error`, if any. */
-            error?: StringDelta | undefined;
+            error?: StringDelta;
             /** The change in `endTime`, if any. */
-            endTime?: StringDelta | undefined;
+            endTime?: StringDelta;
             /** The change in `canResume`, if any. */
-            canResume?: BooleanDelta | undefined;
+            canResume?: BooleanDelta;
             /** The change in `exists`, if any. */
-            exists?: BooleanDelta | undefined;
+            exists?: BooleanDelta;
         }
 
         interface BooleanDelta {
-            current?: boolean | undefined;
-            previous?: boolean | undefined;
+            current?: boolean;
+            previous?: boolean;
         }
 
         interface DoubleDelta {
-            current?: number | undefined;
-            previous?: number | undefined;
+            current?: number;
+            previous?: number;
         }
 
         interface StringDelta {
-            current?: string | undefined;
-            previous?: string | undefined;
+            current?: string;
+            previous?: string;
         }
 
         enum InterruptReason {
@@ -4058,9 +4059,9 @@ declare namespace chrome {
             /** The time when the download began in ISO 8601 format. May be passed directly to the Date constructor: `chrome.downloads.search({}, function(items){items.forEach(function(item){console.log(new Date(item.startTime))})})` */
             startTime: string;
             /** Why the download was interrupted. Several kinds of HTTP errors may be grouped under one of the errors beginning with `SERVER_`. Errors relating to the network begin with `NETWORK_`, errors relating to the process of writing the file to the file system begin with `FILE_`, and interruptions initiated by the user begin with `USER_`. */
-            error?: `${InterruptReason}` | undefined;
+            error?: `${InterruptReason}`;
             /** The time when the download ended in ISO 8601 format. May be passed directly to the Date constructor: `chrome.downloads.search({}, function(items){items.forEach(function(item){if (item.endTime) console.log(new Date(item.endTime))})})` */
-            endTime?: string | undefined;
+            endTime?: string;
             /** An identifier that is persistent across browser sessions. */
             id: number;
             /** False if this download is recorded in the history, true if it is not recorded. */
@@ -4068,15 +4069,15 @@ declare namespace chrome {
             /** Absolute URL. */
             referrer: string;
             /** Estimated time when the download will complete in ISO 8601 format. May be passed directly to the Date constructor: `chrome.downloads.search({}, function(items){items.forEach(function(item){if (item.estimatedEndTime) console.log(new Date(item.estimatedEndTime))})})` */
-            estimatedEndTime?: string | undefined;
+            estimatedEndTime?: string;
             /** True if the download is in progress and paused, or else if it is interrupted and can be resumed starting from where it was interrupted. */
             canResume: boolean;
             /** Whether the downloaded file still exists. This information may be out of date because Chrome does not automatically watch for file removal. Call {@link search}() in order to trigger the check for file existence. When the existence check completes, if the file has been deleted, then an {@link onChanged} event will fire. Note that {@link search}() does not wait for the existence check to finish before returning, so results from {@link search}() may not accurately reflect the file system. Also, {@link search}() may be called as often as necessary, but will not check for file existence any more frequently than once every 10 seconds. */
             exists: boolean;
             /** The identifier for the extension that initiated this download if this download was initiated by an extension. Does not change once it is set. */
-            byExtensionId?: string | undefined;
+            byExtensionId?: string;
             /** The localized name of the extension that initiated this download if this download was initiated by an extension. May change if the extension changes its name or if the user changes their locale. */
-            byExtensionName?: string | undefined;
+            byExtensionName?: string;
         }
 
         interface GetFileIconOptions {
@@ -4618,9 +4619,9 @@ declare namespace chrome {
             /** The device's MAC address. */
             macAddress: string;
             /** The device's local IPv4 address (undefined if not configured). */
-            ipv4?: string | undefined;
+            ipv4?: string;
             /** The device's local IPv6 address (undefined if not configured). */
-            ipv6?: string | undefined;
+            ipv6?: string;
         }
 
         /**
@@ -5028,7 +5029,7 @@ declare namespace chrome {
             /** The identifier of the action. Any string or {@link CommonActionId} for common actions. */
             id: string;
             /** The title of the action. It may be ignored for common actions. */
-            title?: string;
+            title?: string | undefined;
         }
 
         interface AddWatcherRequestedOptions {
@@ -5049,7 +5050,7 @@ declare namespace chrome {
              * Information relating to the file if backed by a cloud file system.
              * @since Chrome 125
              */
-            cloudFileInfo?: CloudFileInfo;
+            cloudFileInfo?: CloudFileInfo | undefined;
             /** The path of the changed entry. */
             entryPath: string;
         }
@@ -5072,7 +5073,7 @@ declare namespace chrome {
         /** @since Chrome 125 */
         interface CloudFileInfo {
             /** A tag that represents the version of the file. */
-            versionTag?: string;
+            versionTag?: string | undefined;
         }
 
         /** @since Chrome 117 */
@@ -5148,24 +5149,24 @@ declare namespace chrome {
              * Information that identifies a specific file in the underlying cloud file system. Must be provided if requested in `options` and the file is backed by cloud storage.
              * @since Chrome 125
              */
-            cloudFileInfo?: CloudFileInfo;
+            cloudFileInfo?: CloudFileInfo | undefined;
             /**
              * Cloud storage representation of this entry. Must be provided if requested in `options` and the file is backed by cloud storage. For local files not backed by cloud storage, it should be undefined when requested.
              * @since Chrome 117
              */
-            cloudIdentifier?: CloudIdentifier;
+            cloudIdentifier?: CloudIdentifier | undefined;
             /** True if it is a directory. Must be provided if requested in `options`. */
-            isDirectory?: boolean;
+            isDirectory?: boolean | undefined;
             /** Mime type for the entry. Always optional, but should be provided if requested in `options`. */
-            mimeType?: string;
+            mimeType?: string | undefined;
             /** The last modified time of this entry. Must be provided if requested in `options`. */
-            modificationTime?: Date;
+            modificationTime?: Date | undefined;
             /** Name of this entry (not full path name). Must not contain '/'. For root it must be empty. Must be provided if requested in `options`. */
-            name?: string;
+            name?: string | undefined;
             /** File size in bytes. Must be provided if requested in `options`. */
-            size?: number;
+            size?: number | undefined;
             /** Thumbnail image as a data URI in either PNG, JPEG or WEBP format, at most 32 KB in size. Optional, but can be provided only when explicitly requested by the {@link onGetMetadataRequested} event. */
-            thumbnail?: string;
+            thumbnail?: string | undefined;
         }
 
         /** @since Chrome 45 */
@@ -5271,19 +5272,19 @@ declare namespace chrome {
             /** The string identifier of the file system. Must be unique per each extension. */
             fileSystemId: string;
             /** The maximum number of files that can be opened at once. If not specified, or 0, then not limited. */
-            openedFilesLimit?: number;
+            openedFilesLimit?: number | undefined;
             /**
              * Whether the framework should resume the file system at the next sign-in session. True by default.
              * @since Chrome 64
              */
-            persistent?: boolean;
+            persistent?: boolean | undefined;
             /**
              * Whether the file system supports the `tag` field for observed directories.
              * @since Chrome 45
              */
-            supportsNotifyTag?: boolean;
+            supportsNotifyTag?: boolean | undefined;
             /** Whether the file system supports operations which may change contents of the file system (such as creating, deleting or writing to files). */
-            writable?: boolean;
+            writable?: boolean | undefined;
         }
 
         interface MoveEntryRequestedOptions {
@@ -5301,7 +5302,7 @@ declare namespace chrome {
             /** The type of the change which happened to the observed entry. If it is DELETED, then the observed entry will be automatically removed from the list of observed entries. */
             changeType: `${ChangeType}`;
             /** List of changes to entries within the observed directory (including the entry itself) */
-            changes?: Change[];
+            changes?: Change[] | undefined;
             /** The identifier of the file system related to this change. */
             fileSystemId: string;
             /** The path of the observed entry. */
@@ -5309,7 +5310,7 @@ declare namespace chrome {
             /** Mode of the observed entry. */
             recursive: boolean;
             /** Tag for the notification. Required if the file system was mounted with the `supportsNotifyTag` option. Note, that this flag is necessary to provide notifications about changes which changed even when the system was shutdown. */
-            tag?: string;
+            tag?: string | undefined;
         }
 
         interface OpenedFile {
@@ -5810,6 +5811,7 @@ declare namespace chrome {
         enum ScriptCode {
             AFAK = "Afak",
             ARAB = "Arab",
+            ARAN = "Aran",
             ARMI = "Armi",
             ARMN = "Armn",
             AVST = "Avst",
@@ -6485,25 +6487,25 @@ declare namespace chrome {
         /** @since Chrome 84 */
         interface ProfileDetails {
             /** A status of the primary account signed into a profile whose `ProfileUserInfo` should be returned. Defaults to `SYNC` account status. */
-            accountStatus?: `${AccountStatus}`;
+            accountStatus?: `${AccountStatus}` | undefined;
         }
 
         interface TokenDetails {
             /** Fetching a token may require the user to sign-in to Chrome, or approve the application's requested scopes. If the interactive flag is `true`, `getAuthToken` will prompt the user as necessary. When the flag is `false` or omitted, `getAuthToken` will return failure any time a prompt would be required. */
-            interactive?: boolean;
+            interactive?: boolean | undefined;
             /** The account ID whose token should be returned. If not specified, the function will use an account from the Chrome profile: the Sync account if there is one, or otherwise the first Google web account. */
-            account?: AccountInfo;
+            account?: AccountInfo | undefined;
             /**
              * The `enableGranularPermissions` flag allows extensions to opt-in early to the granular permissions consent screen, in which requested permissions are granted or denied individually.
              * @since Chrome 87
              */
-            enableGranularPermissions?: boolean;
+            enableGranularPermissions?: boolean | undefined;
             /**
              * A list of OAuth2 scopes to request.
              *
              * When the `scopes` field is present, it overrides the list of scopes specified in manifest.json.
              */
-            scopes?: string[];
+            scopes?: string[] | undefined;
         }
 
         interface ProfileUserInfo {
@@ -6531,19 +6533,19 @@ declare namespace chrome {
              *
              * For flows that use JavaScript for redirection, `abortOnLoadForNonInteractive` can be set to `false` in combination with setting `timeoutMsForNonInteractive` to give the page a chance to perform any redirects.
              */
-            interactive?: boolean;
+            interactive?: boolean | undefined;
             /**
              * Whether to terminate `launchWebAuthFlow` for non-interactive requests after the page loads. This parameter does not affect interactive flows.
              *
              * When set to `true` (default) the flow will terminate immediately after the page loads. When set to `false`, the flow will only terminate after the `timeoutMsForNonInteractive` passes. This is useful for identity providers that use JavaScript to perform redirections after the page loads.
              * @since Chrome 113
              */
-            abortOnLoadForNonInteractive?: boolean;
+            abortOnLoadForNonInteractive?: boolean | undefined;
             /**
              * The maximum amount of time, in milliseconds, `launchWebAuthFlow` is allowed to run in non-interactive mode in total. Only has an effect if `interactive` is `false`.
              * @since Chrome 113
              */
-            timeoutMsForNonInteractive?: number;
+            timeoutMsForNonInteractive?: number | undefined;
         }
 
         /** @since Chrome 105 */
@@ -7303,7 +7305,7 @@ declare namespace chrome {
              * @since Chrome 46
              * @deprecated since Chrome 89. `options` are deprecated and will be ignored.
              */
-            options?: { [key: string]: string };
+            options?: { [key: string]: string } | undefined;
             /**
              * Identifies authorized actions that the authorized entity can take. E.g. for sending GCM messages, `GCM` scope should be used.
              * @since Chrome 46
@@ -7656,8 +7658,13 @@ declare namespace chrome {
      */
     export namespace mimeHandler {
         interface MimeHandlerOptions {
-            /** Whether this handler is active for the given MIME type. */
-            enabled: boolean;
+            /**
+             * Whether this handler may be used for embedded loads (iframe, embed, object). Defaults to the manifest entry's `can_embed` value. Has no effect while `enabled` is false.
+             * @since Chrome 157
+             */
+            canEmbed?: boolean | undefined;
+            /** Whether this handler is enabled. Defaults to the manifest entry's `enabled` value. */
+            enabled?: boolean | undefined;
         }
 
         interface StreamInfo {
@@ -7684,13 +7691,16 @@ declare namespace chrome {
         function abortAndFallbackToNativeHandler(callback: () => void): void;
 
         /**
-         * Reads the persisted options for a MIME type. Returns defaults (enabled=true) if none have been stored.
-         * @param mimeType The MIME type whose options to read.
+         * Reads the options for a MIME type. Each member is the value the extension set, or the manifest entry's value if the extension has not set it.
+         * @param mimeType The MIME type whose options to read. It must be a MIME type the extension handles through mime_types_handler.
          *
          * Can return its result via Promise.
          */
-        function getMimeHandlerOptions(mimeType: string): Promise<MimeHandlerOptions>;
-        function getMimeHandlerOptions(mimeType: string, callback: (options: MimeHandlerOptions) => void): void;
+        function getMimeHandlerOptions(mimeType: string): Promise<Required<MimeHandlerOptions>>;
+        function getMimeHandlerOptions(
+            mimeType: string,
+            callback: (options: Required<MimeHandlerOptions>) => void,
+        ): void;
 
         /**
          * Retrieves stream information for the current MIME handler context. Must be called from within a MIME handler extension page.
@@ -7701,9 +7711,9 @@ declare namespace chrome {
         function getStreamInfo(callback: (info: StreamInfo) => void): void;
 
         /**
-         * Sets the configuration options for a specified MIME type.
-         * @param mimeType The MIME type to configure.
-         * @param options The new options to use.
+         * Sets the configuration options for a specified MIME type. If the extension runs in split incognito mode, options set from incognito apply only to incognito and last until the incognito session ends. Options not set from incognito follow the values set outside incognito.
+         * @param mimeType The MIME type to configure. It must be a MIME type the extension handles through mime_types_handler.
+         * @param options The options to change.
          *
          * Can return its result via Promise.
          */
@@ -7722,7 +7732,7 @@ declare namespace chrome {
     export namespace notifications {
         interface NotificationButton {
             /** @deprecated since Chrome 59. Button icons not visible for Mac OS X users. */
-            iconUrl?: string;
+            iconUrl?: string | undefined;
             title: string;
         }
 
@@ -7740,13 +7750,13 @@ declare namespace chrome {
              * The app icon mask should be in alpha channel, as only the alpha channel of the image will be considered.
              * @deprecated since Chrome 59. The app icon mask is not visible for Mac OS X users.
              */
-            appIconMaskUrl?: string;
+            appIconMaskUrl?: string | undefined;
             /** Text and icons for up to two notification action buttons. */
-            buttons?: NotificationButton[];
+            buttons?: NotificationButton[] | undefined;
             /** Alternate notification content with a lower-weight font. */
-            contextMessage?: string;
+            contextMessage?: string | undefined;
             /** A timestamp associated with the notification, in milliseconds past the epoch (e.g. `Date.now() + n`). */
-            eventTime?: number;
+            eventTime?: number | undefined;
             /**
              * A URL to the sender's avatar, app icon, or a thumbnail for image notifications.
              *
@@ -7754,48 +7764,48 @@ declare namespace chrome {
              *
              * **Note:** This value is required for the {@link notifications.create}() method.
              */
-            iconUrl?: string;
+            iconUrl?: string | undefined;
             /**
              * A URL to the image thumbnail for image-type notifications. URLs have the same restrictions as {@link notifications.NotificationOptions.iconUrl iconUrl}.
              * @deprecated since Chrome 59. The image is not visible for Mac OS X users.
              */
-            imageUrl?: string;
+            imageUrl?: string | undefined;
             /** @deprecated since Chrome 67. This UI hint is ignored as of Chrome 67 */
-            isClickable?: boolean;
+            isClickable?: boolean | undefined;
             /** Items for multi-item notifications. Users on Mac OS X only see the first item. */
-            items?: NotificationItem[];
+            items?: NotificationItem[] | undefined;
             /**
              * Main notification content.
              *
              * **Note:** This value is required for the {@link notifications.create}() method.
              */
-            message?: string;
+            message?: string | undefined;
             /** Priority ranges from -2 to 2. -2 is lowest priority. 2 is highest. Zero is default. On platforms that don't support a notification center (Windows, Linux & Mac), -2 and -1 result in an error as notifications with those priorities will not be shown at all. */
-            priority?: number;
+            priority?: number | undefined;
             /** Current progress ranges from 0 to 100. */
-            progress?: number;
+            progress?: number | undefined;
             /**
              * Indicates that the notification should remain visible on screen until the user activates or dismisses the notification. This defaults to false.
              * @since Chrome 50
              */
-            requireInteraction?: boolean;
+            requireInteraction?: boolean | undefined;
             /**
              * Indicates that no sounds or vibrations should be made when the notification is being shown. This defaults to false.
              * @since Chrome 70
              */
-            silent?: boolean;
+            silent?: boolean | undefined;
             /**
              * Title of the notification (e.g. sender name for email).
              *
              * **Note:** This value is required for the {@link notifications.create}() method.
              */
-            title?: string;
+            title?: string | undefined;
             /**
              * Which type of notification to display.
              *
              * **Note:** This value is required for the {@link notifications.create}() method.
              */
-            type?: `${TemplateType}`;
+            type?: `${TemplateType}` | undefined;
         }
 
         type NotificationCreateOptions = SetRequired<NotificationOptions, "type" | "title" | "message" | "iconUrl">;
@@ -7836,10 +7846,10 @@ declare namespace chrome {
          *
          * Can return its result via Promise since Chrome 116.
          */
-        function create(notificationId: string, options: NotificationCreateOptions): Promise<string>;
+        function create(notificationId: string | undefined, options: NotificationCreateOptions): Promise<string>;
         function create(options: NotificationCreateOptions): Promise<string>;
         function create(
-            notificationId: string,
+            notificationId: string | undefined,
             options: NotificationCreateOptions,
             callback: (notificationId: string) => void,
         ): void;
@@ -8555,7 +8565,7 @@ declare namespace chrome {
              */
             recentlyUsedRank?: number;
             /** The source of the printer (user or policy configured). */
-            source: PrinterSource;
+            source: `${PrinterSource}`;
             /** The printer URI. This can be used by extensions to choose the printer for the user. */
             uri: string;
         }
@@ -9248,8 +9258,8 @@ declare namespace chrome {
          *
          * Can return its result via Promise in Manifest V3 or later since Chrome 96.
          */
-        function query(options: QueryInfo): Promise<void>;
-        function query(options: QueryInfo, callback: () => void): void;
+        function query(queryInfo: QueryInfo): Promise<void>;
+        function query(queryInfo: QueryInfo, callback: () => void): void;
     }
 
     ////////////////////
@@ -9362,6 +9372,25 @@ declare namespace chrome {
         }
 
         /**
+         * The reason that this event is being dispatched.
+         * @since Chrome 157
+         */
+        enum OnLoadedReason {
+            /** The extension was newly installed. */
+            INSTALL = "install",
+            /** The extension was reloaded after an update. */
+            UPDATE = "update",
+            /** The browser was updated to a new version. */
+            BROWSER_UPDATE = "browser_update",
+            /** The extension was re-enabled from a disabled state. */
+            ENABLE = "enable",
+            /** The extension is being loaded during browser startup. */
+            STARTUP = "startup",
+            /** The extension was reloaded (e.g. via {@link runtime.reload} or the user manually reloaded the extension). */
+            RELOAD = "reload",
+        }
+
+        /**
          * The reason that the event is being dispatched. 'app_update' is used when the restart is needed because the application is updated to a newer version. 'os_update' is used when the restart is needed because the browser/OS is updated to a newer version. 'periodic' is used when the system runs for more than the permitted uptime set in the enterprise policy.
          * @since Chrome 44
          */
@@ -9447,6 +9476,24 @@ declare namespace chrome {
             /** The ID of the window for this context, or `-1` if this context is not hosted in a window. */
             windowId: number;
         }
+
+        /**
+         * Details about the extension load event.
+         * @since Chrome 157
+         */
+        type ExtensionLoadDetails =
+            | {
+                /** The reason that this event is being dispatched. */
+                reason: `${OnLoadedReason.UPDATE | OnLoadedReason.ENABLE}`;
+                /** Indicates the previous version of the extension. This is present only if 'reason' is 'update' or 'enable'. If 'reason' is 'update', this is the version of the extension before it was updated. If 'reason' is 'enable', this is the current version of the extension. */
+                previousVersion: string;
+            }
+            | {
+                /** The reason that this event is being dispatched. */
+                reason: `${Exclude<OnLoadedReason, OnLoadedReason.UPDATE | OnLoadedReason.ENABLE>}`;
+                /** Indicates the previous version of the extension. This is present only if 'reason' is 'update' or 'enable'. If 'reason' is 'update', this is the version of the extension before it was updated. If 'reason' is 'enable', this is the current version of the extension. */
+                previousVersion?: undefined;
+            };
 
         interface MessageOptions {
             /** Whether the TLS channel ID will be passed into onMessageExternal for processes that are listening for the connection event. */
@@ -9555,7 +9602,7 @@ declare namespace chrome {
             default_title?: string | undefined;
             default_popup?: string | undefined;
             /** @default 'enabled' */
-            default_state?: "enabled" | "disabled";
+            default_state?: "enabled" | "disabled" | undefined;
         }
 
         /** Source: https://developer.chrome.com/docs/extensions/reference/permissions-list */
@@ -9617,6 +9664,7 @@ declare namespace chrome {
             | "privacy"
             | "processes"
             | "proxy"
+            | "publicSuffix"
             | "readingList"
             | "scripting"
             | "search"
@@ -9937,7 +9985,7 @@ declare namespace chrome {
             background?:
                 | {
                     service_worker: string;
-                    type?: "module";
+                    type?: "module" | undefined;
                 }
                 | undefined;
             /** Specifies JavaScript or CSS files to be used when the user opens certain web pages. */
@@ -9958,8 +10006,8 @@ declare namespace chrome {
                 | undefined;
             /** Defines restrictions on the scripts, styles, and other resources an extension can use. */
             content_security_policy?: {
-                extension_pages?: string;
-                sandbox?: string;
+                extension_pages?: string | undefined;
+                sandbox?: string | undefined;
             } | undefined;
             /** Specifies file types for ChromeOS extensions to handle. */
             file_handlers?:
@@ -9997,9 +10045,14 @@ declare namespace chrome {
                     /** The HTML file to display when a document of the corresponding MIME type is opened. This file must be located within your extension. */
                     handler_url: string;
                     /** Specifies whether to handle documents embedded in `<embed>`, `<object>`, or `<iframe>` elements. Defaults to `false`, meaning the handler only receives top-level navigations. */
-                    can_embed?: boolean;
+                    can_embed?: boolean | undefined;
+                    /**
+                     * Whether the handler starts out handling this MIME type. Defaults to `true` when absent. {@link mimeHandler.setMimeHandlerOptions} overrides this value.
+                     * @since Chrome 157
+                     */
+                    enabled?: boolean | undefined;
                 };
-            };
+            } | undefined;
             /** Declares optional permissions for your extension. */
             optional_permissions?: ManifestOptionalPermission[] | undefined;
             /** Declares optional host permissions for your extension. */
@@ -10053,7 +10106,7 @@ declare namespace chrome {
         /**
          * Fetches information about active contexts associated with this extension
          * @param filter A filter to find matching contexts. A context matches if it matches all specified fields in the filter. Any unspecified field in the filter matches all contexts.
-         * @since Chrome 116 MV3.
+         * @since Chrome 116, MV3
          */
         function getContexts(filter: ContextFilter): Promise<ExtensionContext[]>;
         function getContexts(filter: ContextFilter, callback: (contexts: ExtensionContext[]) => void): void;
@@ -10210,6 +10263,12 @@ declare namespace chrome {
          * @since Chrome 155
          */
         const onEnabled: events.Event<() => void>;
+
+        /**
+         * Fired when the extension is added to the set of active extensions. This can occur in multiple scenarios: when an extension is first installed, updated to a new version, re-enabled after being disabled, reloaded, loaded during browser startup, or loaded when the browser is updated to a new version.
+         * @since Chrome 157
+         */
+        const onExtensionLoaded: events.Event<(details: ExtensionLoadDetails) => void>;
 
         /** Sent to the event page just before it is unloaded. This gives the extension opportunity to do some clean up. Note that since the page is unloading, any asynchronous operations started while handling this event are not guaranteed to complete. If more activity for the event page occurs before it gets unloaded the onSuspendCanceled event will be sent and the page won't be unloaded. */
         const onSuspend: events.Event<() => void>;
@@ -10669,7 +10728,10 @@ declare namespace chrome {
             setAccessLevel(accessOptions: { accessLevel: `${AccessLevel}` }): Promise<void>;
             setAccessLevel(accessOptions: { accessLevel: `${AccessLevel}` }, callback: () => void): void;
 
-            /** Fired when one or more items change. */
+            /**
+             * Fired when one or more items change.
+             * @since Chrome 73
+             */
             onChanged: events.Event<(changes: { [key: string]: StorageChange }) => void>;
 
             /**
@@ -10926,7 +10988,7 @@ declare namespace chrome {
     export namespace system.display {
         /**
          * Layout position, i.e. edge of parent that the display is attached to.
-         * @since 53
+         * @since Chrome 53
          */
         enum LayoutPosition {
             TOP = "top",
@@ -11077,7 +11139,7 @@ declare namespace chrome {
             isPrimary?: boolean | undefined;
             /**
              * If set, sets the display's overscan insets to the provided values.
-             * Note that overscan values may not be negative or larger than a half of the screen's size.
+             * Note that each overscan inset may not be negative or larger than a quarter of the screen's size.
              * Overscan cannot be changed on the internal monitor.
              */
             overscan?: Insets | undefined;
@@ -12480,7 +12542,7 @@ declare namespace chrome {
             /** The position to move the group to. Use `-1` to place the group at the end of the window. */
             index: number;
             /** The window to move the group to. Defaults to the window the group is currently in. Note that groups can only be moved to and from windows with {@link windows.WindowType} type `"normal"`. */
-            windowId?: number;
+            windowId?: number | undefined;
         }
 
         interface QueryInfo {
@@ -12501,11 +12563,11 @@ declare namespace chrome {
 
         interface UpdateProperties {
             /** Whether the group should be collapsed. */
-            collapsed?: boolean;
+            collapsed?: boolean | undefined;
             /** The color of the group. */
-            color?: `${Color}`;
+            color?: `${Color}` | undefined;
             /** The title of the group. */
-            title?: string;
+            title?: string | undefined;
         }
 
         /**
@@ -12630,35 +12692,37 @@ declare namespace chrome {
          */
         interface TtsOptions {
             /** The TTS event types that you are interested in listening to. If missing, all event types may be sent. */
-            desiredEventTypes?: `${EventType}`[];
+            desiredEventTypes?: `${EventType}`[] | undefined;
             /** If true, enqueues this utterance if TTS is already in progress. If false (the default), interrupts any current speech and flushes the speech queue before speaking this new utterance. */
-            enqueue?: boolean;
+            enqueue?: boolean | undefined;
             /** The extension ID of the speech engine to use, if known. */
-            extensionId?: string;
+            extensionId?: string | undefined;
             /**
              * Gender of voice for synthesized speech.
              * @deprecated since Chrome 77. Gender is deprecated and will be ignored.
              */
-            gender?: `${VoiceGender}`;
+            gender?: `${VoiceGender}` | undefined;
             /** The language to be used for synthesis, in the form _language_\-_region_. Examples: 'en', 'en-US', 'en-GB', 'zh-CN'. */
-            lang?: string;
+            lang?: string | undefined;
             /** Speaking pitch between 0 and 2 inclusive, with 0 being lowest and 2 being highest. 1.0 corresponds to a voice's default pitch. */
-            pitch?: number;
+            pitch?: number | undefined;
             /** Speaking rate relative to the default rate for this voice. 1.0 is the default rate, normally around 180 to 220 words per minute. 2.0 is twice as fast, and 0.5 is half as fast. Values below 0.1 or above 10.0 are strictly disallowed, but many voices will constrain the minimum and maximum rates further—for example a particular voice may not actually speak faster than 3 times normal even if you specify a value larger than 3.0. */
-            rate?: number;
+            rate?: number | undefined;
             /** The TTS event types the voice must support. */
-            requiredEventTypes?: `${EventType}`[];
+            requiredEventTypes?: `${EventType}`[] | undefined;
             /** The name of the voice to use for synthesis. If empty, uses any available voice. */
-            voiceName?: string;
+            voiceName?: string | undefined;
             /** Speaking volume between 0 and 1 inclusive, with 0 being lowest and 1 being highest, with a default of 1.0. */
-            volume?: number;
+            volume?: number | undefined;
             /**
              * This function is called with events that occur in the process of speaking the utterance.
              * @param event The update event from the text-to-speech engine indicating the status of this utterance.
              */
-            onEvent?: (
-                event: TtsEvent,
-            ) => void;
+            onEvent?:
+                | ((
+                    event: TtsEvent,
+                ) => void)
+                | undefined;
         }
 
         /** A description of a voice available for speech synthesis. */
@@ -12749,9 +12813,9 @@ declare namespace chrome {
             /** The audio buffer from the text-to-speech engine. It should have length exactly audioStreamOptions.bufferSize and encoded as mono, at audioStreamOptions.sampleRate, and as linear pcm, 32-bit signed float i.e. the Float32Array type in javascript. */
             audioBuffer: ArrayBuffer;
             /** The character index associated with this audio buffer. */
-            charIndex?: number;
+            charIndex?: number | undefined;
             /** True if this audio buffer is the last for the text being spoken. */
-            isLastBuffer?: boolean;
+            isLastBuffer?: boolean | undefined;
         }
         /**
          * Contains the audio stream format expected to be produced by an engine.
@@ -12781,7 +12845,7 @@ declare namespace chrome {
          */
         interface LanguageStatus {
             /** Detail about installation failures. Optionally populated if the language failed to install. */
-            error?: string;
+            error?: string | undefined;
             /** Installation status. */
             installStatus: `${LanguageInstallStatus}`;
             /** Language string in the form of language code-region code, where the region may be omitted. Examples are en, en-AU, zh-CH. */
@@ -13170,6 +13234,7 @@ declare namespace chrome {
      * Permissions: "wallpaper"
      * @platform ChromeOS only
      * @since Chrome 43
+     * @deprecated since Chrome 156. This API is restricted to component extensions and is no longer available to other extensions.
      */
     export namespace wallpaper {
         /**
@@ -13406,7 +13471,7 @@ declare namespace chrome {
              * A UUID of the parent document owning this frame. This is not set if there is no parent.
              * @since Chrome 106
              */
-            parentDocumentId?: string | undefined;
+            parentDocumentId?: string;
             /** The ID of the parent frame, or `-1` if this is the main frame. */
             parentFrameId: number;
         }
@@ -14043,15 +14108,15 @@ declare namespace chrome {
 
         interface Window {
             /** Array of {@link tabs.Tab} objects representing the current tabs in the window. */
-            tabs?: chrome.tabs.Tab[] | undefined;
+            tabs?: chrome.tabs.Tab[];
             /** The offset of the window from the top edge of the screen in pixels. In some circumstances a window may not be assigned a `top` property; for example, when querying closed windows from the {@link sessions} API. */
-            top?: number | undefined;
+            top?: number;
             /** The height of the window, including the frame, in pixels. In some circumstances a window may not be assigned a `height` property; for example, when querying closed windows from the {@link sessions} API. */
-            height?: number | undefined;
+            height?: number;
             /** The width of the window, including the frame, in pixels. In some circumstances a window may not be assigned a `width` property; for example, when querying closed windows from the {@link sessions} API. */
-            width?: number | undefined;
+            width?: number;
             /** The state of this browser window. */
-            state?: `${WindowState}` | undefined;
+            state?: `${WindowState}`;
             /** Whether the window is currently the focused window. */
             focused: boolean;
             /** Whether the window is set to be always on top. */
@@ -14059,13 +14124,13 @@ declare namespace chrome {
             /** Whether the window is incognito. */
             incognito: boolean;
             /** The type of browser window this is. */
-            type?: `${WindowType}` | undefined;
+            type?: `${WindowType}`;
             /** The ID of the window. Window IDs are unique within a browser session. In some circumstances a window may not be assigned an `ID` property; for example, when querying windows using the {@link sessions} API, in which case a session ID may be present. */
-            id?: number | undefined;
+            id?: number;
             /** The offset of the window from the left edge of the screen in pixels. In some circumstances a window may not be assigned a `left` property; for example, when querying closed windows from the {@link sessions} API. */
-            left?: number | undefined;
+            left?: number;
             /** The session ID used to uniquely identify a window, obtained from the {@link sessions} API. */
-            sessionId?: string | undefined;
+            sessionId?: string;
         }
 
         /** @since Chrome 88 */
@@ -14433,28 +14498,28 @@ declare namespace chrome {
              * The unique identifier for the frame's document, if this request is for a frame.
              * @since Chrome 106
              */
-            documentId?: string | undefined;
+            documentId?: string;
             /**
              * The lifecycle of the frame's document, if this request is for a frame.
              * @since Chrome 106
              */
-            documentLifecycle?: extensionTypes.DocumentLifecycle | undefined;
+            documentLifecycle?: extensionTypes.DocumentLifecycle;
             /** The value 0 indicates that the request happens in the main frame; a positive value indicates the ID of a subframe in which the request happens. If the document of a (sub-)frame is loaded (`type` is `main_frame` or `sub_frame`), `frameId` indicates the ID of this frame, not the ID of the outer frame. Frame IDs are unique within a tab. */
             frameId: number;
             /**
              * The type of the frame, if this request is for a frame.
              * @since Chrome 106
              */
-            frameType?: extensionTypes.FrameType | undefined;
+            frameType?: extensionTypes.FrameType;
             /** The origin where the request was initiated. This does not change through redirects. If this is an opaque origin, the string 'null' will be used. */
-            initiator?: string | undefined;
+            initiator?: string;
             /** Standard HTTP method. */
             method: string;
             /**
              * The unique identifier for the frame's parent document, if this request is for a frame and has a parent.
              * @since Chrome 106
              */
-            parentDocumentId?: string | undefined;
+            parentDocumentId?: string;
             /** ID of frame that wraps the frame which sent the request. Set to -1 if no parent frame exists. */
             parentFrameId: number;
             /** The ID of the request. Request IDs are unique within a browser session. */
@@ -14888,9 +14953,9 @@ declare namespace chrome {
         /** @since Chrome 111 */
         interface UpdateStaticRulesOptions {
             /** Set of ids corresponding to rules in the {@link Ruleset} to disable. */
-            disableRuleIds?: number[];
+            disableRuleIds?: number[] | undefined;
             /** Set of ids corresponding to rules in the {@link Ruleset} to enable. */
-            enableRuleIds?: number[];
+            enableRuleIds?: number[] | undefined;
             /** The id corresponding to a static {@link Ruleset}. */
             rulesetId: string;
         }
@@ -14932,21 +14997,21 @@ declare namespace chrome {
         /** @since Chrome 103 */
         interface TestMatchRequestDetails {
             /** The initiator URL (if any) for the hypothetical request. */
-            initiator?: string;
+            initiator?: string | undefined;
             /** Standard HTTP method of the hypothetical request. Defaults to "get" for HTTP requests and is ignored for non-HTTP requests. */
-            method?: `${RequestMethod}`;
+            method?: `${RequestMethod}` | undefined;
             /**
              * The headers provided by a hypothetical response if the request does not get blocked or redirected before it is sent. Represented as an object which maps a header name to a list of string values. If not specified, the hypothetical response would return empty response headers, which can match rules which match on the non-existence of headers. E.g. `{"content-type": ["text/html; charset=utf-8", "multipart/form-data"]}`
              * @since Chrome 129
              */
-            responseHeaders?: { [name: string]: string[] };
+            responseHeaders?: { [name: string]: string[] } | undefined;
             /** The ID of the tab in which the hypothetical request takes place. Does not need to correspond to a real tab ID. Default is -1, meaning that the request isn't related to a tab. */
-            tabId?: number;
+            tabId?: number | undefined;
             /**
              * The associated top-level frame URL (if any) for the request.
              * @since Chrome 145
              */
-            topUrl?: string;
+            topUrl?: string | undefined;
             /** The resource type of the hypothetical request. */
             type: `${ResourceType}`;
             /** The URL of the hypothetical request. */

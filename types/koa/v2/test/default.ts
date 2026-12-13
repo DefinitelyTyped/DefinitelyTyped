@@ -62,6 +62,10 @@ app.use(ctx => {
     ctx.attachment("path/to/tobi.png", {
         type: "inline",
     });
+    const attachmentOptions: Koa.AttachmentOptions = { fallback: false };
+    ctx.attachment("résumé.pdf", attachmentOptions);
+    // @ts-expect-error
+    ctx.attachment("path/to/tobi.png", { fallback: 1 });
 });
 
 app.on("error", error => {
