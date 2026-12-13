@@ -13,17 +13,18 @@ declare namespace GoogleAppsScript {
                 interface ConnectionsCollection {
                     list(
                         resourceName: string,
-                        args?: {
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
-                            personFields?: string | undefined;
-                            "requestMask.includeField"?: string | undefined;
-                            requestSyncToken?: boolean | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
+                            personFields?: string | null | undefined;
+                            "requestMask.includeField"?: string | null | undefined;
+                            requestSyncToken?: boolean | null | undefined;
                             sortOrder?:
                                 | "LAST_MODIFIED_ASCENDING"
                                 | "LAST_MODIFIED_DESCENDING"
                                 | "FIRST_NAME_ASCENDING"
                                 | "LAST_NAME_ASCENDING"
+                                | null
                                 | undefined;
                             sources?:
                                 | Array<
@@ -33,8 +34,9 @@ declare namespace GoogleAppsScript {
                                     | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                     | "READ_SOURCE_TYPE_OTHER_CONTACT"
                                 >
+                                | null
                                 | undefined;
-                            syncToken?: string | undefined;
+                            syncToken?: string | null | undefined;
                         },
                     ): Schema.ListConnectionsResponse;
                 }
@@ -42,10 +44,10 @@ declare namespace GoogleAppsScript {
             interface ContactGroupsCollection {
                 Members: ContactGroups.MembersCollection;
                 batchGet(
-                    args?: {
-                        groupFields?: string | undefined;
-                        maxMembers?: number | undefined;
-                        resourceNames?: Array<string> | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        groupFields?: string | null | undefined;
+                        maxMembers?: number | null | undefined;
+                        resourceNames?: Array<string> | null | undefined;
                     },
                 ): Schema.BatchGetContactGroupsResponse;
                 create(
@@ -53,23 +55,23 @@ declare namespace GoogleAppsScript {
                 ): Schema.ContactGroup;
                 get(
                     resourceName: string,
-                    args?: {
-                        groupFields?: string | undefined;
-                        maxMembers?: number | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        groupFields?: string | null | undefined;
+                        maxMembers?: number | null | undefined;
                     },
                 ): Schema.ContactGroup;
                 list(
-                    args?: {
-                        groupFields?: string | undefined;
-                        pageSize?: number | undefined;
-                        pageToken?: string | undefined;
-                        syncToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        groupFields?: string | null | undefined;
+                        pageSize?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        syncToken?: string | null | undefined;
                     },
                 ): Schema.ListContactGroupsResponse;
                 remove(
                     resourceName: string,
-                    args?: {
-                        deleteContacts?: boolean | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        deleteContacts?: boolean | null | undefined;
                     },
                 ): Schema.Empty;
                 update(
@@ -83,11 +85,11 @@ declare namespace GoogleAppsScript {
                     resourceName: string,
                 ): Schema.Person;
                 list(
-                    args?: {
-                        pageSize?: number | undefined;
-                        pageToken?: string | undefined;
-                        readMask?: string | undefined;
-                        requestSyncToken?: boolean | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        pageSize?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        readMask?: string | null | undefined;
+                        requestSyncToken?: boolean | null | undefined;
                         sources?:
                             | Array<
                                 | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -96,15 +98,16 @@ declare namespace GoogleAppsScript {
                                 | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "READ_SOURCE_TYPE_OTHER_CONTACT"
                             >
+                            | null
                             | undefined;
-                        syncToken?: string | undefined;
+                        syncToken?: string | null | undefined;
                     },
                 ): Schema.ListOtherContactsResponse;
                 search(
-                    args?: {
-                        pageSize?: number | undefined;
-                        query?: string | undefined;
-                        readMask?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        pageSize?: number | null | undefined;
+                        query?: string | null | undefined;
+                        readMask?: string | null | undefined;
                     },
                 ): Schema.SearchResponse;
             }
@@ -121,8 +124,8 @@ declare namespace GoogleAppsScript {
                 ): Schema.BatchUpdateContactsResponse;
                 createContact(
                     $resource: Schema.Person,
-                    args?: {
-                        personFields?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        personFields?: string | null | undefined;
                         sources?:
                             | Array<
                                 | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -131,6 +134,7 @@ declare namespace GoogleAppsScript {
                                 | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "READ_SOURCE_TYPE_OTHER_CONTACT"
                             >
+                            | null
                             | undefined;
                     },
                 ): Schema.Person;
@@ -139,8 +143,8 @@ declare namespace GoogleAppsScript {
                 ): Schema.Empty;
                 deleteContactPhoto(
                     resourceName: string,
-                    args?: {
-                        personFields?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        personFields?: string | null | undefined;
                         sources?:
                             | Array<
                                 | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -149,14 +153,15 @@ declare namespace GoogleAppsScript {
                                 | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "READ_SOURCE_TYPE_OTHER_CONTACT"
                             >
+                            | null
                             | undefined;
                     },
                 ): Schema.DeleteContactPhotoResponse;
                 get(
                     resourceName: string,
-                    args?: {
-                        personFields?: string | undefined;
-                        "requestMask.includeField"?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        personFields?: string | null | undefined;
+                        "requestMask.includeField"?: string | null | undefined;
                         sources?:
                             | Array<
                                 | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -165,14 +170,15 @@ declare namespace GoogleAppsScript {
                                 | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "READ_SOURCE_TYPE_OTHER_CONTACT"
                             >
+                            | null
                             | undefined;
                     },
                 ): Schema.Person;
                 getBatchGet(
-                    args?: {
-                        personFields?: string | undefined;
-                        "requestMask.includeField"?: string | undefined;
-                        resourceNames?: Array<string> | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        personFields?: string | null | undefined;
+                        "requestMask.includeField"?: string | null | undefined;
+                        resourceNames?: Array<string> | null | undefined;
                         sources?:
                             | Array<
                                 | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -181,33 +187,36 @@ declare namespace GoogleAppsScript {
                                 | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "READ_SOURCE_TYPE_OTHER_CONTACT"
                             >
+                            | null
                             | undefined;
                     },
                 ): Schema.GetPeopleResponse;
                 listDirectoryPeople(
-                    args?: {
+                    args?: GoogleAppsScript.StandardParameters & {
                         mergeSources?:
                             | Array<"DIRECTORY_MERGE_SOURCE_TYPE_UNSPECIFIED" | "DIRECTORY_MERGE_SOURCE_TYPE_CONTACT">
+                            | null
                             | undefined;
-                        pageSize?: number | undefined;
-                        pageToken?: string | undefined;
-                        readMask?: string | undefined;
-                        requestSyncToken?: boolean | undefined;
+                        pageSize?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        readMask?: string | null | undefined;
+                        requestSyncToken?: boolean | null | undefined;
                         sources?:
                             | Array<
                                 | "DIRECTORY_SOURCE_TYPE_UNSPECIFIED"
                                 | "DIRECTORY_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "DIRECTORY_SOURCE_TYPE_DOMAIN_PROFILE"
                             >
+                            | null
                             | undefined;
-                        syncToken?: string | undefined;
+                        syncToken?: string | null | undefined;
                     },
                 ): Schema.ListDirectoryPeopleResponse;
                 searchContacts(
-                    args?: {
-                        pageSize?: number | undefined;
-                        query?: string | undefined;
-                        readMask?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        pageSize?: number | null | undefined;
+                        query?: string | null | undefined;
+                        readMask?: string | null | undefined;
                         sources?:
                             | Array<
                                 | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -216,32 +225,35 @@ declare namespace GoogleAppsScript {
                                 | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "READ_SOURCE_TYPE_OTHER_CONTACT"
                             >
+                            | null
                             | undefined;
                     },
                 ): Schema.SearchResponse;
                 searchDirectoryPeople(
-                    args?: {
+                    args?: GoogleAppsScript.StandardParameters & {
                         mergeSources?:
                             | Array<"DIRECTORY_MERGE_SOURCE_TYPE_UNSPECIFIED" | "DIRECTORY_MERGE_SOURCE_TYPE_CONTACT">
+                            | null
                             | undefined;
-                        pageSize?: number | undefined;
-                        pageToken?: string | undefined;
-                        query?: string | undefined;
-                        readMask?: string | undefined;
+                        pageSize?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        query?: string | null | undefined;
+                        readMask?: string | null | undefined;
                         sources?:
                             | Array<
                                 | "DIRECTORY_SOURCE_TYPE_UNSPECIFIED"
                                 | "DIRECTORY_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "DIRECTORY_SOURCE_TYPE_DOMAIN_PROFILE"
                             >
+                            | null
                             | undefined;
                     },
                 ): Schema.SearchDirectoryPeopleResponse;
                 updateContact(
                     $resource: Schema.Person,
                     resourceName: string,
-                    args?: {
-                        personFields?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        personFields?: string | null | undefined;
                         sources?:
                             | Array<
                                 | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -250,8 +262,9 @@ declare namespace GoogleAppsScript {
                                 | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                                 | "READ_SOURCE_TYPE_OTHER_CONTACT"
                             >
+                            | null
                             | undefined;
-                        updatePersonFields?: string | undefined;
+                        updatePersonFields?: string | null | undefined;
                     },
                 ): Schema.Person;
                 updateContactPhoto(
@@ -262,18 +275,18 @@ declare namespace GoogleAppsScript {
         }
         namespace Schema {
             interface Address {
-                city?: string | undefined;
-                country?: string | undefined;
-                countryCode?: string | undefined;
-                extendedAddress?: string | undefined;
-                formattedType?: string | undefined;
-                formattedValue?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                poBox?: string | undefined;
-                postalCode?: string | undefined;
-                region?: string | undefined;
-                streetAddress?: string | undefined;
-                type?: string | undefined;
+                city?: string | null | undefined;
+                country?: string | null | undefined;
+                countryCode?: string | null | undefined;
+                extendedAddress?: string | null | undefined;
+                formattedType?: string | null | undefined;
+                formattedValue?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                poBox?: string | null | undefined;
+                postalCode?: string | null | undefined;
+                region?: string | null | undefined;
+                streetAddress?: string | null | undefined;
+                type?: string | null | undefined;
             }
             interface AgeRangeType {
                 ageRange?:
@@ -281,12 +294,13 @@ declare namespace GoogleAppsScript {
                     | "LESS_THAN_EIGHTEEN"
                     | "EIGHTEEN_TO_TWENTY"
                     | "TWENTY_ONE_OR_OLDER"
+                    | null
                     | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
             }
             interface BatchCreateContactsRequest {
-                contacts?: People.Schema.ContactToCreate[] | undefined;
-                readMask?: string | undefined;
+                contacts?: Schema.ContactToCreate[] | null | undefined;
+                readMask?: string | null | undefined;
                 sources?:
                     | Array<
                         | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -295,20 +309,21 @@ declare namespace GoogleAppsScript {
                         | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                         | "READ_SOURCE_TYPE_OTHER_CONTACT"
                     >
+                    | null
                     | undefined;
             }
             interface BatchCreateContactsResponse {
-                createdPeople?: People.Schema.PersonResponse[] | undefined;
+                createdPeople?: Schema.PersonResponse[] | null | undefined;
             }
             interface BatchDeleteContactsRequest {
-                resourceNames?: Array<string> | undefined;
+                resourceNames?: Array<string> | null | undefined;
             }
             interface BatchGetContactGroupsResponse {
-                responses?: People.Schema.ContactGroupResponse[] | undefined;
+                responses?: Schema.ContactGroupResponse[] | null | undefined;
             }
             interface BatchUpdateContactsRequest {
-                contacts?: Record<string, People.Schema.Person> | undefined;
-                readMask?: string | undefined;
+                contacts?: Record<string, Schema.Person> | null | undefined;
+                readMask?: string | null | undefined;
                 sources?:
                     | Array<
                         | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -317,67 +332,68 @@ declare namespace GoogleAppsScript {
                         | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                         | "READ_SOURCE_TYPE_OTHER_CONTACT"
                     >
+                    | null
                     | undefined;
-                updateMask?: string | undefined;
+                updateMask?: string | null | undefined;
             }
             interface BatchUpdateContactsResponse {
-                updateResult?: Record<string, People.Schema.PersonResponse> | undefined;
+                updateResult?: Record<string, Schema.PersonResponse> | null | undefined;
             }
             interface Biography {
-                contentType?: "CONTENT_TYPE_UNSPECIFIED" | "TEXT_PLAIN" | "TEXT_HTML" | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                contentType?: "CONTENT_TYPE_UNSPECIFIED" | "TEXT_PLAIN" | "TEXT_HTML" | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface Birthday {
-                date?: People.Schema.Date | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                text?: string | undefined;
+                date?: Schema.Date | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                text?: string | null | undefined;
             }
             interface BraggingRights {
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface CalendarUrl {
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
-                url?: string | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
+                url?: string | null | undefined;
             }
             interface ClientData {
-                key?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                key?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface ContactGroup {
-                clientData?: People.Schema.GroupClientData[] | undefined;
-                etag?: string | undefined;
-                formattedName?: string | undefined;
-                groupType?: "GROUP_TYPE_UNSPECIFIED" | "USER_CONTACT_GROUP" | "SYSTEM_CONTACT_GROUP" | undefined;
-                memberCount?: number | undefined;
-                memberResourceNames?: Array<string> | undefined;
-                metadata?: People.Schema.ContactGroupMetadata | undefined;
-                name?: string | undefined;
-                resourceName?: string | undefined;
+                clientData?: Schema.GroupClientData[] | null | undefined;
+                etag?: string | null | undefined;
+                formattedName?: string | null | undefined;
+                groupType?: "GROUP_TYPE_UNSPECIFIED" | "USER_CONTACT_GROUP" | "SYSTEM_CONTACT_GROUP" | null | undefined;
+                memberCount?: number | null | undefined;
+                memberResourceNames?: Array<string> | null | undefined;
+                metadata?: Schema.ContactGroupMetadata | null | undefined;
+                name?: string | null | undefined;
+                resourceName?: string | null | undefined;
             }
             interface ContactGroupMembership {
-                contactGroupId?: string | undefined;
-                contactGroupResourceName?: string | undefined;
+                contactGroupId?: string | null | undefined;
+                contactGroupResourceName?: string | null | undefined;
             }
             interface ContactGroupMetadata {
-                deleted?: boolean | undefined;
-                updateTime?: string | undefined;
+                deleted?: boolean | null | undefined;
+                updateTime?: string | null | undefined;
             }
             interface ContactGroupResponse {
-                contactGroup?: People.Schema.ContactGroup | undefined;
-                requestedResourceName?: string | undefined;
-                status?: People.Schema.Status | undefined;
+                contactGroup?: Schema.ContactGroup | null | undefined;
+                requestedResourceName?: string | null | undefined;
+                status?: Schema.Status | null | undefined;
             }
             interface ContactToCreate {
-                contactPerson?: People.Schema.Person | undefined;
+                contactPerson?: Schema.Person | null | undefined;
             }
             interface CopyOtherContactToMyContactsGroupRequest {
-                copyMask?: string | undefined;
-                readMask?: string | undefined;
+                copyMask?: string | null | undefined;
+                readMask?: string | null | undefined;
                 sources?:
                     | Array<
                         | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -386,131 +402,132 @@ declare namespace GoogleAppsScript {
                         | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                         | "READ_SOURCE_TYPE_OTHER_CONTACT"
                     >
+                    | null
                     | undefined;
             }
             interface CoverPhoto {
-                default?: boolean | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                url?: string | undefined;
+                default?: boolean | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                url?: string | null | undefined;
             }
             interface CreateContactGroupRequest {
-                contactGroup?: People.Schema.ContactGroup | undefined;
-                readGroupFields?: string | undefined;
+                contactGroup?: Schema.ContactGroup | null | undefined;
+                readGroupFields?: string | null | undefined;
             }
             interface Date {
-                day?: number | undefined;
-                month?: number | undefined;
-                year?: number | undefined;
+                day?: number | null | undefined;
+                month?: number | null | undefined;
+                year?: number | null | undefined;
             }
             interface DeleteContactPhotoResponse {
-                person?: People.Schema.Person | undefined;
+                person?: Schema.Person | null | undefined;
             }
             interface DomainMembership {
-                inViewerDomain?: boolean | undefined;
+                inViewerDomain?: boolean | null | undefined;
             }
             interface EmailAddress {
-                displayName?: string | undefined;
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
-                value?: string | undefined;
+                displayName?: string | null | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
+                value?: string | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface Empty {
             }
             interface Event {
-                date?: People.Schema.Date | undefined;
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
+                date?: Schema.Date | null | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
             }
             interface ExternalId {
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
-                value?: string | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface FieldMetadata {
-                primary?: boolean | undefined;
-                source?: People.Schema.Source | undefined;
-                sourcePrimary?: boolean | undefined;
-                verified?: boolean | undefined;
+                primary?: boolean | null | undefined;
+                source?: Schema.Source | null | undefined;
+                sourcePrimary?: boolean | null | undefined;
+                verified?: boolean | null | undefined;
             }
             interface FileAs {
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface Gender {
-                addressMeAs?: string | undefined;
-                formattedValue?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                addressMeAs?: string | null | undefined;
+                formattedValue?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface GetPeopleResponse {
-                responses?: People.Schema.PersonResponse[] | undefined;
+                responses?: Schema.PersonResponse[] | null | undefined;
             }
             interface GroupClientData {
-                key?: string | undefined;
-                value?: string | undefined;
+                key?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface ImClient {
-                formattedProtocol?: string | undefined;
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                protocol?: string | undefined;
-                type?: string | undefined;
-                username?: string | undefined;
+                formattedProtocol?: string | null | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                protocol?: string | null | undefined;
+                type?: string | null | undefined;
+                username?: string | null | undefined;
             }
             interface Interest {
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface ListConnectionsResponse {
-                connections?: People.Schema.Person[] | undefined;
-                nextPageToken?: string | undefined;
-                nextSyncToken?: string | undefined;
-                totalItems?: number | undefined;
-                totalPeople?: number | undefined;
+                connections?: Schema.Person[] | null | undefined;
+                nextPageToken?: string | null | undefined;
+                nextSyncToken?: string | null | undefined;
+                totalItems?: number | null | undefined;
+                totalPeople?: number | null | undefined;
             }
             interface ListContactGroupsResponse {
-                contactGroups?: People.Schema.ContactGroup[] | undefined;
-                nextPageToken?: string | undefined;
-                nextSyncToken?: string | undefined;
-                totalItems?: number | undefined;
+                contactGroups?: Schema.ContactGroup[] | null | undefined;
+                nextPageToken?: string | null | undefined;
+                nextSyncToken?: string | null | undefined;
+                totalItems?: number | null | undefined;
             }
             interface ListDirectoryPeopleResponse {
-                nextPageToken?: string | undefined;
-                nextSyncToken?: string | undefined;
-                people?: People.Schema.Person[] | undefined;
+                nextPageToken?: string | null | undefined;
+                nextSyncToken?: string | null | undefined;
+                people?: Schema.Person[] | null | undefined;
             }
             interface ListOtherContactsResponse {
-                nextPageToken?: string | undefined;
-                nextSyncToken?: string | undefined;
-                otherContacts?: People.Schema.Person[] | undefined;
-                totalSize?: number | undefined;
+                nextPageToken?: string | null | undefined;
+                nextSyncToken?: string | null | undefined;
+                otherContacts?: Schema.Person[] | null | undefined;
+                totalSize?: number | null | undefined;
             }
             interface Locale {
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface Location {
-                buildingId?: string | undefined;
-                current?: boolean | undefined;
-                deskCode?: string | undefined;
-                floor?: string | undefined;
-                floorSection?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
-                value?: string | undefined;
+                buildingId?: string | null | undefined;
+                current?: boolean | null | undefined;
+                deskCode?: string | null | undefined;
+                floor?: string | null | undefined;
+                floorSection?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface Membership {
-                contactGroupMembership?: People.Schema.ContactGroupMembership | undefined;
-                domainMembership?: People.Schema.DomainMembership | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
+                contactGroupMembership?: Schema.ContactGroupMembership | null | undefined;
+                domainMembership?: Schema.DomainMembership | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
             }
             interface MiscKeyword {
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
                 type?:
                     | "TYPE_UNSPECIFIED"
                     | "OUTLOOK_BILLING_INFORMATION"
@@ -524,36 +541,37 @@ declare namespace GoogleAppsScript {
                     | "HOME"
                     | "WORK"
                     | "OTHER"
+                    | null
                     | undefined;
-                value?: string | undefined;
+                value?: string | null | undefined;
             }
             interface ModifyContactGroupMembersRequest {
-                resourceNamesToAdd?: Array<string> | undefined;
-                resourceNamesToRemove?: Array<string> | undefined;
+                resourceNamesToAdd?: Array<string> | null | undefined;
+                resourceNamesToRemove?: Array<string> | null | undefined;
             }
             interface ModifyContactGroupMembersResponse {
-                canNotRemoveLastContactGroupResourceNames?: Array<string> | undefined;
-                notFoundResourceNames?: Array<string> | undefined;
+                canNotRemoveLastContactGroupResourceNames?: Array<string> | null | undefined;
+                notFoundResourceNames?: Array<string> | null | undefined;
             }
             interface Name {
-                displayName?: string | undefined;
-                displayNameLastFirst?: string | undefined;
-                familyName?: string | undefined;
-                givenName?: string | undefined;
-                honorificPrefix?: string | undefined;
-                honorificSuffix?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                middleName?: string | undefined;
-                phoneticFamilyName?: string | undefined;
-                phoneticFullName?: string | undefined;
-                phoneticGivenName?: string | undefined;
-                phoneticHonorificPrefix?: string | undefined;
-                phoneticHonorificSuffix?: string | undefined;
-                phoneticMiddleName?: string | undefined;
-                unstructuredName?: string | undefined;
+                displayName?: string | null | undefined;
+                displayNameLastFirst?: string | null | undefined;
+                familyName?: string | null | undefined;
+                givenName?: string | null | undefined;
+                honorificPrefix?: string | null | undefined;
+                honorificSuffix?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                middleName?: string | null | undefined;
+                phoneticFamilyName?: string | null | undefined;
+                phoneticFullName?: string | null | undefined;
+                phoneticGivenName?: string | null | undefined;
+                phoneticHonorificPrefix?: string | null | undefined;
+                phoneticHonorificSuffix?: string | null | undefined;
+                phoneticMiddleName?: string | null | undefined;
+                unstructuredName?: string | null | undefined;
             }
             interface Nickname {
-                metadata?: People.Schema.FieldMetadata | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
                 type?:
                     | "DEFAULT"
                     | "MAIDEN_NAME"
@@ -562,151 +580,156 @@ declare namespace GoogleAppsScript {
                     | "OTHER_NAME"
                     | "ALTERNATE_NAME"
                     | "SHORT_NAME"
+                    | null
                     | undefined;
-                value?: string | undefined;
+                value?: string | null | undefined;
             }
             interface Occupation {
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface Organization {
-                costCenter?: string | undefined;
-                current?: boolean | undefined;
-                department?: string | undefined;
-                domain?: string | undefined;
-                endDate?: People.Schema.Date | undefined;
-                formattedType?: string | undefined;
-                fullTimeEquivalentMillipercent?: number | undefined;
-                jobDescription?: string | undefined;
-                location?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                name?: string | undefined;
-                phoneticName?: string | undefined;
-                startDate?: People.Schema.Date | undefined;
-                symbol?: string | undefined;
-                title?: string | undefined;
-                type?: string | undefined;
+                costCenter?: string | null | undefined;
+                current?: boolean | null | undefined;
+                department?: string | null | undefined;
+                domain?: string | null | undefined;
+                endDate?: Schema.Date | null | undefined;
+                formattedType?: string | null | undefined;
+                fullTimeEquivalentMillipercent?: number | null | undefined;
+                jobDescription?: string | null | undefined;
+                location?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                name?: string | null | undefined;
+                phoneticName?: string | null | undefined;
+                startDate?: Schema.Date | null | undefined;
+                symbol?: string | null | undefined;
+                title?: string | null | undefined;
+                type?: string | null | undefined;
             }
             interface Person {
-                addresses?: People.Schema.Address[] | undefined;
+                addresses?: Schema.Address[] | null | undefined;
                 ageRange?:
                     | "AGE_RANGE_UNSPECIFIED"
                     | "LESS_THAN_EIGHTEEN"
                     | "EIGHTEEN_TO_TWENTY"
                     | "TWENTY_ONE_OR_OLDER"
+                    | null
                     | undefined;
-                ageRanges?: People.Schema.AgeRangeType[] | undefined;
-                biographies?: People.Schema.Biography[] | undefined;
-                birthdays?: People.Schema.Birthday[] | undefined;
-                braggingRights?: People.Schema.BraggingRights[] | undefined;
-                calendarUrls?: People.Schema.CalendarUrl[] | undefined;
-                clientData?: People.Schema.ClientData[] | undefined;
-                coverPhotos?: People.Schema.CoverPhoto[] | undefined;
-                emailAddresses?: People.Schema.EmailAddress[] | undefined;
-                etag?: string | undefined;
-                events?: People.Schema.Event[] | undefined;
-                externalIds?: People.Schema.ExternalId[] | undefined;
-                fileAses?: People.Schema.FileAs[] | undefined;
-                genders?: People.Schema.Gender[] | undefined;
-                imClients?: People.Schema.ImClient[] | undefined;
-                interests?: People.Schema.Interest[] | undefined;
-                locales?: People.Schema.Locale[] | undefined;
-                locations?: People.Schema.Location[] | undefined;
-                memberships?: People.Schema.Membership[] | undefined;
-                metadata?: People.Schema.PersonMetadata | undefined;
-                miscKeywords?: People.Schema.MiscKeyword[] | undefined;
-                names?: People.Schema.Name[] | undefined;
-                nicknames?: People.Schema.Nickname[] | undefined;
-                occupations?: People.Schema.Occupation[] | undefined;
-                organizations?: People.Schema.Organization[] | undefined;
-                phoneNumbers?: People.Schema.PhoneNumber[] | undefined;
-                photos?: People.Schema.Photo[] | undefined;
-                relations?: People.Schema.Relation[] | undefined;
-                relationshipInterests?: People.Schema.RelationshipInterest[] | undefined;
-                relationshipStatuses?: People.Schema.RelationshipStatus[] | undefined;
-                residences?: People.Schema.Residence[] | undefined;
-                resourceName?: string | undefined;
-                sipAddresses?: People.Schema.SipAddress[] | undefined;
-                skills?: People.Schema.Skill[] | undefined;
-                taglines?: People.Schema.Tagline[] | undefined;
-                urls?: People.Schema.Url[] | undefined;
-                userDefined?: People.Schema.UserDefined[] | undefined;
+                ageRanges?: Schema.AgeRangeType[] | null | undefined;
+                biographies?: Schema.Biography[] | null | undefined;
+                birthdays?: Schema.Birthday[] | null | undefined;
+                braggingRights?: Schema.BraggingRights[] | null | undefined;
+                calendarUrls?: Schema.CalendarUrl[] | null | undefined;
+                clientData?: Schema.ClientData[] | null | undefined;
+                coverPhotos?: Schema.CoverPhoto[] | null | undefined;
+                emailAddresses?: Schema.EmailAddress[] | null | undefined;
+                etag?: string | null | undefined;
+                events?: Schema.Event[] | null | undefined;
+                externalIds?: Schema.ExternalId[] | null | undefined;
+                fileAses?: Schema.FileAs[] | null | undefined;
+                genders?: Schema.Gender[] | null | undefined;
+                imClients?: Schema.ImClient[] | null | undefined;
+                interests?: Schema.Interest[] | null | undefined;
+                locales?: Schema.Locale[] | null | undefined;
+                locations?: Schema.Location[] | null | undefined;
+                memberships?: Schema.Membership[] | null | undefined;
+                metadata?: Schema.PersonMetadata | null | undefined;
+                miscKeywords?: Schema.MiscKeyword[] | null | undefined;
+                names?: Schema.Name[] | null | undefined;
+                nicknames?: Schema.Nickname[] | null | undefined;
+                occupations?: Schema.Occupation[] | null | undefined;
+                organizations?: Schema.Organization[] | null | undefined;
+                phoneNumbers?: Schema.PhoneNumber[] | null | undefined;
+                photos?: Schema.Photo[] | null | undefined;
+                relations?: Schema.Relation[] | null | undefined;
+                relationshipInterests?: Schema.RelationshipInterest[] | null | undefined;
+                relationshipStatuses?: Schema.RelationshipStatus[] | null | undefined;
+                residences?: Schema.Residence[] | null | undefined;
+                resourceName?: string | null | undefined;
+                sipAddresses?: Schema.SipAddress[] | null | undefined;
+                skills?: Schema.Skill[] | null | undefined;
+                taglines?: Schema.Tagline[] | null | undefined;
+                urls?: Schema.Url[] | null | undefined;
+                userDefined?: Schema.UserDefined[] | null | undefined;
             }
             interface PersonMetadata {
-                deleted?: boolean | undefined;
-                linkedPeopleResourceNames?: Array<string> | undefined;
-                objectType?: "OBJECT_TYPE_UNSPECIFIED" | "PERSON" | "PAGE" | undefined;
-                previousResourceNames?: Array<string> | undefined;
-                sources?: People.Schema.Source[] | undefined;
+                deleted?: boolean | null | undefined;
+                linkedPeopleResourceNames?: Array<string> | null | undefined;
+                objectType?: "OBJECT_TYPE_UNSPECIFIED" | "PERSON" | "PAGE" | null | undefined;
+                previousResourceNames?: Array<string> | null | undefined;
+                sources?: Schema.Source[] | null | undefined;
             }
             interface PersonResponse {
-                httpStatusCode?: number | undefined;
-                person?: People.Schema.Person | undefined;
-                requestedResourceName?: string | undefined;
-                status?: People.Schema.Status | undefined;
+                httpStatusCode?: number | null | undefined;
+                person?: Schema.Person | null | undefined;
+                requestedResourceName?: string | null | undefined;
+                status?: Schema.Status | null | undefined;
             }
             interface PhoneNumber {
-                canonicalForm?: string | undefined;
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
-                value?: string | undefined;
+                canonicalForm?: string | null | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface Photo {
-                default?: boolean | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                url?: string | undefined;
+                default?: boolean | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                url?: string | null | undefined;
             }
             interface ProfileMetadata {
-                objectType?: "OBJECT_TYPE_UNSPECIFIED" | "PERSON" | "PAGE" | undefined;
-                userTypes?: Array<"USER_TYPE_UNKNOWN" | "GOOGLE_USER" | "GPLUS_USER" | "GOOGLE_APPS_USER"> | undefined;
+                objectType?: "OBJECT_TYPE_UNSPECIFIED" | "PERSON" | "PAGE" | null | undefined;
+                userTypes?:
+                    | Array<"USER_TYPE_UNKNOWN" | "GOOGLE_USER" | "GPLUS_USER" | "GOOGLE_APPS_USER">
+                    | null
+                    | undefined;
             }
             interface Relation {
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                person?: string | undefined;
-                type?: string | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                person?: string | null | undefined;
+                type?: string | null | undefined;
             }
             interface RelationshipInterest {
-                formattedValue?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                formattedValue?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface RelationshipStatus {
-                formattedValue?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                formattedValue?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface Residence {
-                current?: boolean | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                current?: boolean | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface SearchDirectoryPeopleResponse {
-                nextPageToken?: string | undefined;
-                people?: People.Schema.Person[] | undefined;
-                totalSize?: number | undefined;
+                nextPageToken?: string | null | undefined;
+                people?: Schema.Person[] | null | undefined;
+                totalSize?: number | null | undefined;
             }
             interface SearchResponse {
-                results?: People.Schema.SearchResult[] | undefined;
+                results?: Schema.SearchResult[] | null | undefined;
             }
             interface SearchResult {
-                person?: People.Schema.Person | undefined;
+                person?: Schema.Person | null | undefined;
             }
             interface SipAddress {
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
-                value?: string | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface Skill {
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface Source {
-                etag?: string | undefined;
-                id?: string | undefined;
-                profileMetadata?: People.Schema.ProfileMetadata | undefined;
+                etag?: string | null | undefined;
+                id?: string | null | undefined;
+                profileMetadata?: Schema.ProfileMetadata | null | undefined;
                 type?:
                     | "SOURCE_TYPE_UNSPECIFIED"
                     | "ACCOUNT"
@@ -715,26 +738,27 @@ declare namespace GoogleAppsScript {
                     | "CONTACT"
                     | "OTHER_CONTACT"
                     | "DOMAIN_CONTACT"
+                    | null
                     | undefined;
-                updateTime?: string | undefined;
+                updateTime?: string | null | undefined;
             }
             interface Status {
-                code?: number | undefined;
-                details?: Array<Record<string, any>> | undefined;
-                message?: string | undefined;
+                code?: number | null | undefined;
+                details?: Array<Record<string, any>> | null | undefined;
+                message?: string | null | undefined;
             }
             interface Tagline {
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
             interface UpdateContactGroupRequest {
-                contactGroup?: People.Schema.ContactGroup | undefined;
-                readGroupFields?: string | undefined;
-                updateGroupFields?: string | undefined;
+                contactGroup?: Schema.ContactGroup | null | undefined;
+                readGroupFields?: string | null | undefined;
+                updateGroupFields?: string | null | undefined;
             }
             interface UpdateContactPhotoRequest {
-                personFields?: string | undefined;
-                photoBytes?: string | undefined;
+                personFields?: string | null | undefined;
+                photoBytes?: string | null | undefined;
                 sources?:
                     | Array<
                         | "READ_SOURCE_TYPE_UNSPECIFIED"
@@ -743,21 +767,22 @@ declare namespace GoogleAppsScript {
                         | "READ_SOURCE_TYPE_DOMAIN_CONTACT"
                         | "READ_SOURCE_TYPE_OTHER_CONTACT"
                     >
+                    | null
                     | undefined;
             }
             interface UpdateContactPhotoResponse {
-                person?: People.Schema.Person | undefined;
+                person?: Schema.Person | null | undefined;
             }
             interface Url {
-                formattedType?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                type?: string | undefined;
-                value?: string | undefined;
+                formattedType?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                type?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface UserDefined {
-                key?: string | undefined;
-                metadata?: People.Schema.FieldMetadata | undefined;
-                value?: string | undefined;
+                key?: string | null | undefined;
+                metadata?: Schema.FieldMetadata | null | undefined;
+                value?: string | null | undefined;
             }
         }
     }
