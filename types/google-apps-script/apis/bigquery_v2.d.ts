@@ -6,46 +6,55 @@ declare namespace GoogleAppsScript {
                 get(
                     projectId: string,
                     datasetId: string,
-                    args?: {
-                        accessPolicyVersion?: number | undefined;
-                        datasetView?: "DATASET_VIEW_UNSPECIFIED" | "METADATA" | "ACL" | "FULL" | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        accessPolicyVersion?: number | null | undefined;
+                        datasetView?:
+                            | "DATASET_VIEW_UNSPECIFIED"
+                            | "METADATA"
+                            | "ACL"
+                            | "FULL"
+                            | "BASIC"
+                            | "BASIC_REPLICA_METADATA_VIEW"
+                            | null
+                            | undefined;
                     },
                 ): BigQuery.Schema.Dataset;
                 insert(
                     $resource: BigQuery.Schema.Dataset,
                     projectId: string,
-                    args?: {
-                        accessPolicyVersion?: number | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        accessPolicyVersion?: number | null | undefined;
                     },
                 ): BigQuery.Schema.Dataset;
                 list(
                     projectId: string,
-                    args?: {
-                        all?: boolean | undefined;
-                        filter?: string | undefined;
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        all?: boolean | null | undefined;
+                        filter?: string | null | undefined;
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): BigQuery.Schema.DatasetList;
                 patch(
                     $resource: BigQuery.Schema.Dataset,
                     projectId: string,
                     datasetId: string,
-                    args?: {
-                        accessPolicyVersion?: number | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        accessPolicyVersion?: number | null | undefined;
                         updateMode?:
                             | "UPDATE_MODE_UNSPECIFIED"
                             | "UPDATE_METADATA"
                             | "UPDATE_ACL"
                             | "UPDATE_FULL"
+                            | null
                             | undefined;
                     },
                 ): BigQuery.Schema.Dataset;
                 remove(
                     projectId: string,
                     datasetId: string,
-                    args?: {
-                        deleteContents?: boolean | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        deleteContents?: boolean | null | undefined;
                     },
                 ): void;
                 undelete(
@@ -57,13 +66,14 @@ declare namespace GoogleAppsScript {
                     $resource: BigQuery.Schema.Dataset,
                     projectId: string,
                     datasetId: string,
-                    args?: {
-                        accessPolicyVersion?: number | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        accessPolicyVersion?: number | null | undefined;
                         updateMode?:
                             | "UPDATE_MODE_UNSPECIFIED"
                             | "UPDATE_METADATA"
                             | "UPDATE_ACL"
                             | "UPDATE_FULL"
+                            | null
                             | undefined;
                     },
                 ): BigQuery.Schema.Dataset;
@@ -72,33 +82,34 @@ declare namespace GoogleAppsScript {
                 cancel(
                     projectId: string,
                     jobId: string,
-                    args?: {
-                        location?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        location?: string | null | undefined;
                     },
                 ): BigQuery.Schema.JobCancelResponse;
                 get(
                     projectId: string,
                     jobId: string,
-                    args?: {
-                        location?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        location?: string | null | undefined;
                     },
                 ): BigQuery.Schema.Job;
                 getQueryResults(
                     projectId: string,
                     jobId: string,
-                    args?: {
+                    args?: GoogleAppsScript.StandardParameters & {
                         "formatOptions.timestampOutputFormat"?:
                             | "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED"
                             | "FLOAT64"
                             | "INT64"
                             | "ISO8601_STRING"
+                            | null
                             | undefined;
-                        "formatOptions.useInt64Timestamp"?: boolean | undefined;
-                        location?: string | undefined;
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
-                        startIndex?: string | undefined;
-                        timeoutMs?: number | undefined;
+                        "formatOptions.useInt64Timestamp"?: boolean | null | undefined;
+                        location?: string | null | undefined;
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        startIndex?: string | null | undefined;
+                        timeoutMs?: number | null | undefined;
                     },
                 ): BigQuery.Schema.GetQueryResultsResponse;
                 insert(
@@ -108,15 +119,15 @@ declare namespace GoogleAppsScript {
                 ): BigQuery.Schema.Job;
                 list(
                     projectId: string,
-                    args?: {
-                        allUsers?: boolean | undefined;
-                        maxCreationTime?: string | undefined;
-                        maxResults?: number | undefined;
-                        minCreationTime?: string | undefined;
-                        pageToken?: string | undefined;
-                        parentJobId?: string | undefined;
-                        projection?: "full" | "minimal" | undefined;
-                        stateFilter?: "done" | "pending" | "running" | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        allUsers?: boolean | null | undefined;
+                        maxCreationTime?: string | null | undefined;
+                        maxResults?: number | null | undefined;
+                        minCreationTime?: string | null | undefined;
+                        pageToken?: string | null | undefined;
+                        parentJobId?: string | null | undefined;
+                        projection?: "full" | "minimal" | null | undefined;
+                        stateFilter?: Array<"done" | "pending" | "running"> | null | undefined;
                     },
                 ): BigQuery.Schema.JobList;
                 query(
@@ -126,8 +137,8 @@ declare namespace GoogleAppsScript {
                 remove(
                     projectId: string,
                     jobId: string,
-                    args?: {
-                        location?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        location?: string | null | undefined;
                     },
                 ): void;
             }
@@ -140,9 +151,9 @@ declare namespace GoogleAppsScript {
                 list(
                     projectId: string,
                     datasetId: string,
-                    args?: {
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): BigQuery.Schema.ListModelsResponse;
                 patch(
@@ -162,9 +173,9 @@ declare namespace GoogleAppsScript {
                     projectId: string,
                 ): BigQuery.Schema.GetServiceAccountResponse;
                 list(
-                    args?: {
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): BigQuery.Schema.ProjectList;
             }
@@ -173,8 +184,8 @@ declare namespace GoogleAppsScript {
                     projectId: string,
                     datasetId: string,
                     routineId: string,
-                    args?: {
-                        readMask?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        readMask?: string | null | undefined;
                     },
                 ): BigQuery.Schema.Routine;
                 getIamPolicy(
@@ -189,11 +200,11 @@ declare namespace GoogleAppsScript {
                 list(
                     projectId: string,
                     datasetId: string,
-                    args?: {
-                        filter?: string | undefined;
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
-                        readMask?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        filter?: string | null | undefined;
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        readMask?: string | null | undefined;
                     },
                 ): BigQuery.Schema.ListRoutinesResponse;
                 remove(
@@ -216,7 +227,7 @@ declare namespace GoogleAppsScript {
                     routineId: string,
                 ): BigQuery.Schema.Routine;
             }
-            interface RowaccesspoliciesCollection {
+            interface RowAccessPoliciesCollection {
                 batchDelete(
                     $resource: BigQuery.Schema.BatchDeleteRowAccessPoliciesRequest,
                     projectId: string,
@@ -243,9 +254,9 @@ declare namespace GoogleAppsScript {
                     projectId: string,
                     datasetId: string,
                     tableId: string,
-                    args?: {
-                        pageSize?: number | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        pageSize?: number | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): BigQuery.Schema.ListRowAccessPoliciesResponse;
                 remove(
@@ -253,8 +264,8 @@ declare namespace GoogleAppsScript {
                     datasetId: string,
                     tableId: string,
                     policyId: string,
-                    args?: {
-                        force?: boolean | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        force?: boolean | null | undefined;
                     },
                 ): void;
                 testIamPermissions(
@@ -280,18 +291,19 @@ declare namespace GoogleAppsScript {
                     projectId: string,
                     datasetId: string,
                     tableId: string,
-                    args?: {
+                    args?: GoogleAppsScript.StandardParameters & {
                         "formatOptions.timestampOutputFormat"?:
                             | "TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED"
                             | "FLOAT64"
                             | "INT64"
                             | "ISO8601_STRING"
+                            | null
                             | undefined;
-                        "formatOptions.useInt64Timestamp"?: boolean | undefined;
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
-                        selectedFields?: string | undefined;
-                        startIndex?: string | undefined;
+                        "formatOptions.useInt64Timestamp"?: boolean | null | undefined;
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        selectedFields?: string | null | undefined;
+                        startIndex?: string | null | undefined;
                     },
                 ): BigQuery.Schema.TableDataList;
             }
@@ -300,9 +312,15 @@ declare namespace GoogleAppsScript {
                     projectId: string,
                     datasetId: string,
                     tableId: string,
-                    args?: {
-                        selectedFields?: string | undefined;
-                        view?: "TABLE_METADATA_VIEW_UNSPECIFIED" | "BASIC" | "STORAGE_STATS" | "FULL" | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        selectedFields?: string | null | undefined;
+                        view?:
+                            | "TABLE_METADATA_VIEW_UNSPECIFIED"
+                            | "BASIC"
+                            | "STORAGE_STATS"
+                            | "FULL"
+                            | null
+                            | undefined;
                     },
                 ): BigQuery.Schema.Table;
                 getIamPolicy(
@@ -317,9 +335,9 @@ declare namespace GoogleAppsScript {
                 list(
                     projectId: string,
                     datasetId: string,
-                    args?: {
-                        maxResults?: number | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        maxResults?: number | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): BigQuery.Schema.TableList;
                 patch(
@@ -327,8 +345,8 @@ declare namespace GoogleAppsScript {
                     projectId: string,
                     datasetId: string,
                     tableId: string,
-                    args?: {
-                        autodetect_schema?: boolean | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        autodetect_schema?: boolean | null | undefined;
                     },
                 ): BigQuery.Schema.Table;
                 remove(
@@ -349,8 +367,8 @@ declare namespace GoogleAppsScript {
                     projectId: string,
                     datasetId: string,
                     tableId: string,
-                    args?: {
-                        autodetect_schema?: boolean | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        autodetect_schema?: boolean | null | undefined;
                     },
                 ): BigQuery.Schema.Table;
             }
@@ -358,17 +376,17 @@ declare namespace GoogleAppsScript {
 
         namespace Schema {
             interface AggregateClassificationMetrics {
-                accuracy?: number | undefined;
-                f1Score?: number | undefined;
-                logLoss?: number | undefined;
-                precision?: number | undefined;
-                recall?: number | undefined;
-                rocAuc?: number | undefined;
-                threshold?: number | undefined;
+                accuracy?: number | null | undefined;
+                f1Score?: number | null | undefined;
+                logLoss?: number | null | undefined;
+                precision?: number | null | undefined;
+                recall?: number | null | undefined;
+                rocAuc?: number | null | undefined;
+                threshold?: number | null | undefined;
             }
             interface AggregationThresholdPolicy {
-                privacyUnitColumns?: Array<string> | undefined;
-                threshold?: string | undefined;
+                privacyUnitColumns?: Array<string> | null | undefined;
+                threshold?: string | null | undefined;
             }
             interface Argument {
                 argumentKind?:
@@ -377,30 +395,32 @@ declare namespace GoogleAppsScript {
                     | "ANY_TYPE"
                     | "FIXED_TABLE"
                     | "ANY_TABLE"
+                    | null
                     | undefined;
-                dataType?: BigQuery.Schema.StandardSqlDataType | undefined;
-                isAggregate?: boolean | undefined;
-                mode?: "MODE_UNSPECIFIED" | "IN" | "OUT" | "INOUT" | undefined;
-                name?: string | undefined;
-                tableType?: BigQuery.Schema.StandardSqlTableType | undefined;
+                dataType?: BigQuery.Schema.StandardSqlDataType | null | undefined;
+                isAggregate?: boolean | null | undefined;
+                mode?: "MODE_UNSPECIFIED" | "IN" | "OUT" | "INOUT" | null | undefined;
+                name?: string | null | undefined;
+                tableType?: BigQuery.Schema.StandardSqlTableType | null | undefined;
             }
             interface ArimaCoefficients {
-                autoRegressiveCoefficients?: Array<number> | undefined;
-                interceptCoefficient?: number | undefined;
-                movingAverageCoefficients?: Array<number> | undefined;
+                autoRegressiveCoefficients?: Array<number> | null | undefined;
+                interceptCoefficient?: number | null | undefined;
+                movingAverageCoefficients?: Array<number> | null | undefined;
             }
             interface ArimaFittingMetrics {
-                aic?: number | undefined;
-                logLikelihood?: number | undefined;
-                variance?: number | undefined;
+                aic?: number | null | undefined;
+                logLikelihood?: number | null | undefined;
+                variance?: number | null | undefined;
             }
             interface ArimaForecastingMetrics {
-                arimaFittingMetrics?: BigQuery.Schema.ArimaFittingMetrics[] | undefined;
+                arimaFittingMetrics?: BigQuery.Schema.ArimaFittingMetrics[] | null | undefined;
                 arimaSingleModelForecastingMetrics?:
                     | BigQuery.Schema.ArimaSingleModelForecastingMetrics[]
+                    | null
                     | undefined;
-                hasDrift?: Array<boolean> | undefined;
-                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder[] | undefined;
+                hasDrift?: Array<boolean> | null | undefined;
+                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder[] | null | undefined;
                 seasonalPeriods?:
                     | Array<
                         | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
@@ -412,17 +432,18 @@ declare namespace GoogleAppsScript {
                         | "YEARLY"
                         | "HOURLY"
                     >
+                    | null
                     | undefined;
-                timeSeriesId?: Array<string> | undefined;
+                timeSeriesId?: Array<string> | null | undefined;
             }
             interface ArimaModelInfo {
-                arimaCoefficients?: BigQuery.Schema.ArimaCoefficients | undefined;
-                arimaFittingMetrics?: BigQuery.Schema.ArimaFittingMetrics | undefined;
-                hasDrift?: boolean | undefined;
-                hasHolidayEffect?: boolean | undefined;
-                hasSpikesAndDips?: boolean | undefined;
-                hasStepChanges?: boolean | undefined;
-                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder | undefined;
+                arimaCoefficients?: BigQuery.Schema.ArimaCoefficients | null | undefined;
+                arimaFittingMetrics?: BigQuery.Schema.ArimaFittingMetrics | null | undefined;
+                hasDrift?: boolean | null | undefined;
+                hasHolidayEffect?: boolean | null | undefined;
+                hasSpikesAndDips?: boolean | null | undefined;
+                hasStepChanges?: boolean | null | undefined;
+                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder | null | undefined;
                 seasonalPeriods?:
                     | Array<
                         | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
@@ -434,17 +455,18 @@ declare namespace GoogleAppsScript {
                         | "YEARLY"
                         | "HOURLY"
                     >
+                    | null
                     | undefined;
-                timeSeriesId?: string | undefined;
-                timeSeriesIds?: Array<string> | undefined;
+                timeSeriesId?: string | null | undefined;
+                timeSeriesIds?: Array<string> | null | undefined;
             }
             interface ArimaOrder {
-                d?: string | undefined;
-                p?: string | undefined;
-                q?: string | undefined;
+                d?: string | null | undefined;
+                p?: string | null | undefined;
+                q?: string | null | undefined;
             }
             interface ArimaResult {
-                arimaModelInfo?: BigQuery.Schema.ArimaModelInfo[] | undefined;
+                arimaModelInfo?: BigQuery.Schema.ArimaModelInfo[] | null | undefined;
                 seasonalPeriods?:
                     | Array<
                         | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
@@ -456,15 +478,16 @@ declare namespace GoogleAppsScript {
                         | "YEARLY"
                         | "HOURLY"
                     >
+                    | null
                     | undefined;
             }
             interface ArimaSingleModelForecastingMetrics {
-                arimaFittingMetrics?: BigQuery.Schema.ArimaFittingMetrics | undefined;
-                hasDrift?: boolean | undefined;
-                hasHolidayEffect?: boolean | undefined;
-                hasSpikesAndDips?: boolean | undefined;
-                hasStepChanges?: boolean | undefined;
-                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder | undefined;
+                arimaFittingMetrics?: BigQuery.Schema.ArimaFittingMetrics | null | undefined;
+                hasDrift?: boolean | null | undefined;
+                hasHolidayEffect?: boolean | null | undefined;
+                hasSpikesAndDips?: boolean | null | undefined;
+                hasStepChanges?: boolean | null | undefined;
+                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder | null | undefined;
                 seasonalPeriods?:
                     | Array<
                         | "SEASONAL_PERIOD_TYPE_UNSPECIFIED"
@@ -476,39 +499,41 @@ declare namespace GoogleAppsScript {
                         | "YEARLY"
                         | "HOURLY"
                     >
+                    | null
                     | undefined;
-                timeSeriesId?: string | undefined;
-                timeSeriesIds?: Array<string> | undefined;
+                timeSeriesId?: string | null | undefined;
+                timeSeriesIds?: Array<string> | null | undefined;
             }
             interface ArrowRecordBatch {
-                serializedRecordBatch?: string | undefined;
+                serializedRecordBatch?: string | null | undefined;
             }
             interface ArrowSchema {
-                serializedSchema?: string | undefined;
+                serializedSchema?: string | null | undefined;
             }
             interface ArrowSerializationOptions {
-                bufferCompression?: "COMPRESSION_UNSPECIFIED" | "LZ4_FRAME" | "ZSTD" | undefined;
+                bufferCompression?: "COMPRESSION_UNSPECIFIED" | "LZ4_FRAME" | "ZSTD" | null | undefined;
                 picosTimestampPrecision?:
                     | "PICOS_TIMESTAMP_PRECISION_UNSPECIFIED"
                     | "TIMESTAMP_PRECISION_MICROS"
                     | "TIMESTAMP_PRECISION_NANOS"
                     | "TIMESTAMP_PRECISION_PICOS"
+                    | null
                     | undefined;
             }
             interface AuditConfig {
-                auditLogConfigs?: BigQuery.Schema.AuditLogConfig[] | undefined;
-                service?: string | undefined;
+                auditLogConfigs?: BigQuery.Schema.AuditLogConfig[] | null | undefined;
+                service?: string | null | undefined;
             }
             interface AuditLogConfig {
-                exemptedMembers?: Array<string> | undefined;
-                logType?: "LOG_TYPE_UNSPECIFIED" | "ADMIN_READ" | "DATA_WRITE" | "DATA_READ" | undefined;
+                exemptedMembers?: Array<string> | null | undefined;
+                logType?: "LOG_TYPE_UNSPECIFIED" | "ADMIN_READ" | "DATA_WRITE" | "DATA_READ" | null | undefined;
             }
             interface AvroOptions {
-                useAvroLogicalTypes?: boolean | undefined;
+                useAvroLogicalTypes?: boolean | null | undefined;
             }
             interface BatchDeleteRowAccessPoliciesRequest {
-                force?: boolean | undefined;
-                policyIds?: Array<string> | undefined;
+                force?: boolean | null | undefined;
+                policyIds?: Array<string> | null | undefined;
             }
             interface BiEngineReason {
                 code?:
@@ -519,8 +544,9 @@ declare namespace GoogleAppsScript {
                     | "INPUT_TOO_LARGE"
                     | "OTHER_REASON"
                     | "TABLE_EXCLUDED"
+                    | null
                     | undefined;
-                message?: string | undefined;
+                message?: string | null | undefined;
             }
             interface BiEngineStatistics {
                 accelerationMode?:
@@ -529,140 +555,149 @@ declare namespace GoogleAppsScript {
                     | "PARTIAL_INPUT"
                     | "FULL_INPUT"
                     | "FULL_QUERY"
+                    | null
                     | undefined;
-                biEngineMode?: "ACCELERATION_MODE_UNSPECIFIED" | "DISABLED" | "PARTIAL" | "FULL" | undefined;
-                biEngineReasons?: BigQuery.Schema.BiEngineReason[] | undefined;
+                biEngineMode?: "ACCELERATION_MODE_UNSPECIFIED" | "DISABLED" | "PARTIAL" | "FULL" | null | undefined;
+                biEngineReasons?: BigQuery.Schema.BiEngineReason[] | null | undefined;
             }
             interface BigLakeConfiguration {
-                connectionId?: string | undefined;
-                fileFormat?: "FILE_FORMAT_UNSPECIFIED" | "PARQUET" | undefined;
-                storageUri?: string | undefined;
-                tableFormat?: "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG" | undefined;
+                connectionId?: string | null | undefined;
+                fileFormat?: "FILE_FORMAT_UNSPECIFIED" | "PARQUET" | null | undefined;
+                metadataExportMode?: "METADATA_EXPORT_MODE_UNSPECIFIED" | "ASYNC" | "MANUAL" | null | undefined;
+                storageUri?: string | null | undefined;
+                tableFormat?: "TABLE_FORMAT_UNSPECIFIED" | "ICEBERG" | null | undefined;
+                tableFormatVersion?: string | null | undefined;
             }
             interface BigQueryModelTraining {
-                currentIteration?: number | undefined;
-                expectedTotalIterations?: string | undefined;
+                currentIteration?: number | null | undefined;
+                expectedTotalIterations?: string | null | undefined;
             }
             interface BigtableColumn {
-                encoding?: string | undefined;
-                fieldName?: string | undefined;
-                onlyReadLatest?: boolean | undefined;
-                protoConfig?: BigQuery.Schema.BigtableProtoConfig | undefined;
-                qualifierEncoded?: string | undefined;
-                qualifierString?: string | undefined;
-                type?: string | undefined;
+                encoding?: string | null | undefined;
+                fieldName?: string | null | undefined;
+                onlyReadLatest?: boolean | null | undefined;
+                protoConfig?: BigQuery.Schema.BigtableProtoConfig | null | undefined;
+                qualifierEncoded?: string | null | undefined;
+                qualifierString?: string | null | undefined;
+                type?: string | null | undefined;
             }
             interface BigtableColumnFamily {
-                columns?: BigQuery.Schema.BigtableColumn[] | undefined;
-                encoding?: string | undefined;
-                familyId?: string | undefined;
-                onlyReadLatest?: boolean | undefined;
-                protoConfig?: BigQuery.Schema.BigtableProtoConfig | undefined;
-                type?: string | undefined;
+                columns?: BigQuery.Schema.BigtableColumn[] | null | undefined;
+                encoding?: string | null | undefined;
+                familyId?: string | null | undefined;
+                onlyReadLatest?: boolean | null | undefined;
+                protoConfig?: BigQuery.Schema.BigtableProtoConfig | null | undefined;
+                type?: string | null | undefined;
             }
             interface BigtableOptions {
-                columnFamilies?: BigQuery.Schema.BigtableColumnFamily[] | undefined;
-                ignoreUnspecifiedColumnFamilies?: boolean | undefined;
-                outputColumnFamiliesAsJson?: boolean | undefined;
-                readRowkeyAsString?: boolean | undefined;
+                columnFamilies?: BigQuery.Schema.BigtableColumnFamily[] | null | undefined;
+                ignoreUnspecifiedColumnFamilies?: boolean | null | undefined;
+                outputColumnFamiliesAsJson?: boolean | null | undefined;
+                readRowkeyAsString?: boolean | null | undefined;
             }
             interface BigtableProtoConfig {
-                protoMessageName?: string | undefined;
-                schemaBundleId?: string | undefined;
+                protoMessageName?: string | null | undefined;
+                schemaBundleId?: string | null | undefined;
             }
             interface BinaryClassificationMetrics {
-                aggregateClassificationMetrics?: BigQuery.Schema.AggregateClassificationMetrics | undefined;
-                binaryConfusionMatrixList?: BigQuery.Schema.BinaryConfusionMatrix[] | undefined;
-                negativeLabel?: string | undefined;
-                positiveLabel?: string | undefined;
+                aggregateClassificationMetrics?:
+                    | BigQuery.Schema.AggregateClassificationMetrics
+                    | null
+                    | undefined;
+                binaryConfusionMatrixList?: BigQuery.Schema.BinaryConfusionMatrix[] | null | undefined;
+                negativeLabel?: string | null | undefined;
+                positiveLabel?: string | null | undefined;
             }
             interface BinaryConfusionMatrix {
-                accuracy?: number | undefined;
-                f1Score?: number | undefined;
-                falseNegatives?: string | undefined;
-                falsePositives?: string | undefined;
-                positiveClassThreshold?: number | undefined;
-                precision?: number | undefined;
-                recall?: number | undefined;
-                trueNegatives?: string | undefined;
-                truePositives?: string | undefined;
+                accuracy?: number | null | undefined;
+                f1Score?: number | null | undefined;
+                falseNegatives?: string | null | undefined;
+                falsePositives?: string | null | undefined;
+                positiveClassThreshold?: number | null | undefined;
+                precision?: number | null | undefined;
+                recall?: number | null | undefined;
+                trueNegatives?: string | null | undefined;
+                truePositives?: string | null | undefined;
             }
             interface Binding {
-                condition?: BigQuery.Schema.Expr | undefined;
-                members?: Array<string> | undefined;
-                role?: string | undefined;
+                condition?: BigQuery.Schema.Expr | null | undefined;
+                members?: Array<string> | null | undefined;
+                role?: string | null | undefined;
             }
             interface BqmlIterationResult {
-                durationMs?: string | undefined;
-                evalLoss?: number | undefined;
-                index?: number | undefined;
-                learnRate?: number | undefined;
-                trainingLoss?: number | undefined;
+                durationMs?: string | null | undefined;
+                evalLoss?: number | null | undefined;
+                index?: number | null | undefined;
+                learnRate?: number | null | undefined;
+                trainingLoss?: number | null | undefined;
             }
             interface BqmlTrainingRun {
-                iterationResults?: BigQuery.Schema.BqmlIterationResult[] | undefined;
-                startTime?: string | undefined;
-                state?: string | undefined;
-                trainingOptions?: {
-                    earlyStop?: boolean | undefined;
-                    l1Reg?: number | undefined;
-                    l2Reg?: number | undefined;
-                    learnRate?: number | undefined;
-                    learnRateStrategy?: string | undefined;
-                    lineSearchInitLearnRate?: number | undefined;
-                    maxIteration?: string | undefined;
-                    minRelProgress?: number | undefined;
-                    warmStart?: boolean | undefined;
-                } | undefined;
+                iterationResults?: BigQuery.Schema.BqmlIterationResult[] | null | undefined;
+                startTime?: string | null | undefined;
+                state?: string | null | undefined;
+                trainingOptions?:
+                    | {
+                        earlyStop?: boolean | null | undefined;
+                        l1Reg?: number | null | undefined;
+                        l2Reg?: number | null | undefined;
+                        learnRate?: number | null | undefined;
+                        learnRateStrategy?: string | null | undefined;
+                        lineSearchInitLearnRate?: number | null | undefined;
+                        maxIteration?: string | null | undefined;
+                        minRelProgress?: number | null | undefined;
+                        warmStart?: boolean | null | undefined;
+                    }
+                    | null
+                    | undefined;
             }
             interface CategoricalValue {
-                categoryCounts?: BigQuery.Schema.CategoryCount[] | undefined;
+                categoryCounts?: BigQuery.Schema.CategoryCount[] | null | undefined;
             }
             interface CategoryCount {
-                category?: string | undefined;
-                count?: string | undefined;
+                category?: string | null | undefined;
+                count?: string | null | undefined;
             }
             interface CloneDefinition {
-                baseTableReference?: BigQuery.Schema.TableReference | undefined;
-                cloneTime?: string | undefined;
+                baseTableReference?: BigQuery.Schema.TableReference | null | undefined;
+                cloneTime?: string | null | undefined;
             }
             interface Cluster {
-                centroidId?: string | undefined;
-                count?: string | undefined;
-                featureValues?: BigQuery.Schema.FeatureValue[] | undefined;
+                centroidId?: string | null | undefined;
+                count?: string | null | undefined;
+                featureValues?: BigQuery.Schema.FeatureValue[] | null | undefined;
             }
             interface ClusterInfo {
-                centroidId?: string | undefined;
-                clusterRadius?: number | undefined;
-                clusterSize?: string | undefined;
+                centroidId?: string | null | undefined;
+                clusterRadius?: number | null | undefined;
+                clusterSize?: string | null | undefined;
             }
             interface Clustering {
-                fields?: Array<string> | undefined;
+                fields?: Array<string> | null | undefined;
             }
             interface ClusteringMetrics {
-                clusters?: BigQuery.Schema.Cluster[] | undefined;
-                daviesBouldinIndex?: number | undefined;
-                meanSquaredDistance?: number | undefined;
+                clusters?: BigQuery.Schema.Cluster[] | null | undefined;
+                daviesBouldinIndex?: number | null | undefined;
+                meanSquaredDistance?: number | null | undefined;
             }
             interface ConfusionMatrix {
-                confidenceThreshold?: number | undefined;
-                rows?: BigQuery.Schema.Row[] | undefined;
+                confidenceThreshold?: number | null | undefined;
+                rows?: BigQuery.Schema.Row[] | null | undefined;
             }
             interface ConnectionProperty {
-                key?: string | undefined;
-                value?: string | undefined;
+                key?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface CsvOptions {
-                allowJaggedRows?: boolean | undefined;
-                allowQuotedNewlines?: boolean | undefined;
-                encoding?: string | undefined;
-                fieldDelimiter?: string | undefined;
-                nullMarker?: string | undefined;
-                nullMarkers?: Array<string> | undefined;
-                preserveAsciiControlCharacters?: boolean | undefined;
-                quote?: string | undefined;
-                skipLeadingRows?: string | undefined;
-                sourceColumnMatch?: string | undefined;
+                allowJaggedRows?: boolean | null | undefined;
+                allowQuotedNewlines?: boolean | null | undefined;
+                encoding?: string | null | undefined;
+                fieldDelimiter?: string | null | undefined;
+                nullMarker?: string | null | undefined;
+                nullMarkers?: Array<string> | null | undefined;
+                preserveAsciiControlCharacters?: boolean | null | undefined;
+                quote?: string | null | undefined;
+                skipLeadingRows?: string | null | undefined;
+                sourceColumnMatch?: string | null | undefined;
             }
             interface DataFormatOptions {
                 timestampOutputFormat?:
@@ -670,413 +705,453 @@ declare namespace GoogleAppsScript {
                     | "FLOAT64"
                     | "INT64"
                     | "ISO8601_STRING"
+                    | null
                     | undefined;
-                useInt64Timestamp?: boolean | undefined;
+                useInt64Timestamp?: boolean | null | undefined;
             }
             interface DataMaskingStatistics {
-                dataMaskingApplied?: boolean | undefined;
+                dataMaskingApplied?: boolean | null | undefined;
             }
             interface DataPolicyList {
-                dataPolicies?: BigQuery.Schema.DataPolicyOption[] | undefined;
+                dataPolicies?: BigQuery.Schema.DataPolicyOption[] | null | undefined;
             }
             interface DataPolicyOption {
-                name?: string | undefined;
+                name?: string | null | undefined;
             }
             interface Dataset {
                 access?:
                     | Array<{
-                        condition?: BigQuery.Schema.Expr | undefined;
-                        dataset?: BigQuery.Schema.DatasetAccessEntry | undefined;
-                        domain?: string | undefined;
-                        groupByEmail?: string | undefined;
-                        iamMember?: string | undefined;
-                        role?: string | undefined;
-                        routine?: BigQuery.Schema.RoutineReference | undefined;
-                        specialGroup?: string | undefined;
-                        userByEmail?: string | undefined;
-                        view?: BigQuery.Schema.TableReference | undefined;
+                        condition?: BigQuery.Schema.Expr | null | undefined;
+                        dataset?: BigQuery.Schema.DatasetAccessEntry | null | undefined;
+                        domain?: string | null | undefined;
+                        groupByEmail?: string | null | undefined;
+                        iamMember?: string | null | undefined;
+                        role?: string | null | undefined;
+                        routine?: BigQuery.Schema.RoutineReference | null | undefined;
+                        specialGroup?: string | null | undefined;
+                        userByEmail?: string | null | undefined;
+                        view?: BigQuery.Schema.TableReference | null | undefined;
                     }>
+                    | null
                     | undefined;
-                catalogSource?: string | undefined;
-                creationTime?: string | undefined;
-                datasetReference?: BigQuery.Schema.DatasetReference | undefined;
-                defaultCollation?: string | undefined;
-                defaultEncryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | undefined;
-                defaultPartitionExpirationMs?: string | undefined;
+                catalogSource?: string | null | undefined;
+                creationTime?: string | null | undefined;
+                datasetReference?: BigQuery.Schema.DatasetReference | null | undefined;
+                defaultCollation?: string | null | undefined;
+                defaultEncryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | null | undefined;
+                defaultPartitionExpirationMs?: string | null | undefined;
                 defaultRoundingMode?:
                     | "ROUNDING_MODE_UNSPECIFIED"
                     | "ROUND_HALF_AWAY_FROM_ZERO"
                     | "ROUND_HALF_EVEN"
+                    | null
                     | undefined;
-                defaultTableExpirationMs?: string | undefined;
-                description?: string | undefined;
-                etag?: string | undefined;
-                externalCatalogDatasetOptions?: BigQuery.Schema.ExternalCatalogDatasetOptions | undefined;
-                externalDatasetReference?: BigQuery.Schema.ExternalDatasetReference | undefined;
-                friendlyName?: string | undefined;
-                id?: string | undefined;
-                isCaseInsensitive?: boolean | undefined;
-                kind?: string | undefined;
-                labels?: Record<string, string> | undefined;
-                lastModifiedTime?: string | undefined;
-                linkedDatasetMetadata?: BigQuery.Schema.LinkedDatasetMetadata | undefined;
-                linkedDatasetSource?: BigQuery.Schema.LinkedDatasetSource | undefined;
-                location?: string | undefined;
-                maxTimeTravelHours?: string | undefined;
-                resourceTags?: Record<string, string> | undefined;
-                restrictions?: BigQuery.Schema.RestrictionConfig | undefined;
-                satisfiesPzi?: boolean | undefined;
-                satisfiesPzs?: boolean | undefined;
-                selfLink?: string | undefined;
-                storageBillingModel?: "STORAGE_BILLING_MODEL_UNSPECIFIED" | "LOGICAL" | "PHYSICAL" | undefined;
+                defaultTableExpirationMs?: string | null | undefined;
+                description?: string | null | undefined;
+                etag?: string | null | undefined;
+                externalCatalogDatasetOptions?:
+                    | BigQuery.Schema.ExternalCatalogDatasetOptions
+                    | null
+                    | undefined;
+                externalDatasetReference?: BigQuery.Schema.ExternalDatasetReference | null | undefined;
+                failoverReservationId?: string | null | undefined;
+                friendlyName?: string | null | undefined;
+                id?: string | null | undefined;
+                isCaseInsensitive?: boolean | null | undefined;
+                kind?: string | null | undefined;
+                labels?: Record<string, string> | null | undefined;
+                lastModifiedTime?: string | null | undefined;
+                linkedDatasetMetadata?: BigQuery.Schema.LinkedDatasetMetadata | null | undefined;
+                linkedDatasetSource?: BigQuery.Schema.LinkedDatasetSource | null | undefined;
+                location?: string | null | undefined;
+                maxTimeTravelHours?: string | null | undefined;
+                replicas?: BigQuery.Schema.Replica[] | null | undefined;
+                resourceTags?: Record<string, string> | null | undefined;
+                restrictions?: BigQuery.Schema.RestrictionConfig | null | undefined;
+                satisfiesPzi?: boolean | null | undefined;
+                satisfiesPzs?: boolean | null | undefined;
+                selfLink?: string | null | undefined;
+                storageBillingModel?: "STORAGE_BILLING_MODEL_UNSPECIFIED" | "LOGICAL" | "PHYSICAL" | null | undefined;
                 tags?:
                     | Array<{
-                        tagKey?: string | undefined;
-                        tagValue?: string | undefined;
+                        tagKey?: string | null | undefined;
+                        tagValue?: string | null | undefined;
                     }>
+                    | null
                     | undefined;
-                type?: string | undefined;
+                type?: string | null | undefined;
             }
             interface DatasetAccessEntry {
-                dataset?: BigQuery.Schema.DatasetReference | undefined;
-                targetTypes?: Array<"TARGET_TYPE_UNSPECIFIED" | "VIEWS" | "ROUTINES"> | undefined;
+                dataset?: BigQuery.Schema.DatasetReference | null | undefined;
+                targetTypes?: Array<"TARGET_TYPE_UNSPECIFIED" | "VIEWS" | "ROUTINES"> | null | undefined;
             }
             interface DatasetList {
                 datasets?:
                     | Array<{
-                        catalogSource?: string | undefined;
-                        datasetReference?: BigQuery.Schema.DatasetReference | undefined;
-                        externalDatasetReference?: BigQuery.Schema.ExternalDatasetReference | undefined;
-                        friendlyName?: string | undefined;
-                        id?: string | undefined;
-                        kind?: string | undefined;
-                        labels?: Record<string, string> | undefined;
-                        location?: string | undefined;
-                        type?: string | undefined;
+                        catalogSource?: string | null | undefined;
+                        datasetReference?: BigQuery.Schema.DatasetReference | null | undefined;
+                        externalDatasetReference?:
+                            | BigQuery.Schema.ExternalDatasetReference
+                            | null
+                            | undefined;
+                        friendlyName?: string | null | undefined;
+                        id?: string | null | undefined;
+                        kind?: string | null | undefined;
+                        labels?: Record<string, string> | null | undefined;
+                        location?: string | null | undefined;
+                        type?: string | null | undefined;
                     }>
+                    | null
                     | undefined;
-                etag?: string | undefined;
-                kind?: string | undefined;
-                nextPageToken?: string | undefined;
-                unreachable?: Array<string> | undefined;
+                etag?: string | null | undefined;
+                kind?: string | null | undefined;
+                nextPageToken?: string | null | undefined;
+                unreachable?: Array<string> | null | undefined;
             }
             interface DatasetReference {
-                datasetId?: string | undefined;
-                projectId?: string | undefined;
+                datasetId?: string | null | undefined;
+                projectId?: string | null | undefined;
             }
             interface DataSplitResult {
-                evaluationTable?: BigQuery.Schema.TableReference | undefined;
-                testTable?: BigQuery.Schema.TableReference | undefined;
-                trainingTable?: BigQuery.Schema.TableReference | undefined;
+                evaluationTable?: BigQuery.Schema.TableReference | null | undefined;
+                testTable?: BigQuery.Schema.TableReference | null | undefined;
+                trainingTable?: BigQuery.Schema.TableReference | null | undefined;
             }
             interface DestinationTableProperties {
-                description?: string | undefined;
-                expirationTime?: string | undefined;
-                friendlyName?: string | undefined;
-                labels?: Record<string, string> | undefined;
+                description?: string | null | undefined;
+                expirationTime?: string | null | undefined;
+                friendlyName?: string | null | undefined;
+                labels?: Record<string, string> | null | undefined;
             }
             interface DifferentialPrivacyPolicy {
-                deltaBudget?: number | undefined;
-                deltaBudgetRemaining?: number | undefined;
-                deltaPerQuery?: number | undefined;
-                epsilonBudget?: number | undefined;
-                epsilonBudgetRemaining?: number | undefined;
-                maxEpsilonPerQuery?: number | undefined;
-                maxGroupsContributed?: string | undefined;
-                privacyUnitColumn?: string | undefined;
+                deltaBudget?: number | null | undefined;
+                deltaBudgetRemaining?: number | null | undefined;
+                deltaPerQuery?: number | null | undefined;
+                epsilonBudget?: number | null | undefined;
+                epsilonBudgetRemaining?: number | null | undefined;
+                maxEpsilonPerQuery?: number | null | undefined;
+                maxGroupsContributed?: string | null | undefined;
+                privacyUnitColumn?: string | null | undefined;
             }
             interface DimensionalityReductionMetrics {
-                totalExplainedVarianceRatio?: number | undefined;
+                totalExplainedVarianceRatio?: number | null | undefined;
             }
             interface DmlStatistics {
-                deletedRowCount?: string | undefined;
-                dmlMode?: "DML_MODE_UNSPECIFIED" | "COARSE_GRAINED_DML" | "FINE_GRAINED_DML" | undefined;
+                deletedRowCount?: string | null | undefined;
+                dmlMode?: "DML_MODE_UNSPECIFIED" | "COARSE_GRAINED_DML" | "FINE_GRAINED_DML" | null | undefined;
                 fineGrainedDmlUnusedReason?:
                     | "FINE_GRAINED_DML_UNUSED_REASON_UNSPECIFIED"
                     | "MAX_PARTITION_SIZE_EXCEEDED"
                     | "TABLE_NOT_ENROLLED"
                     | "DML_IN_MULTI_STATEMENT_TRANSACTION"
+                    | null
                     | undefined;
-                insertedRowCount?: string | undefined;
-                updatedRowCount?: string | undefined;
+                insertedRowCount?: string | null | undefined;
+                updatedRowCount?: string | null | undefined;
             }
             interface DoubleCandidates {
-                candidates?: Array<number> | undefined;
+                candidates?: Array<number> | null | undefined;
             }
             interface DoubleHparamSearchSpace {
-                candidates?: BigQuery.Schema.DoubleCandidates | undefined;
-                range?: BigQuery.Schema.DoubleRange | undefined;
+                candidates?: BigQuery.Schema.DoubleCandidates | null | undefined;
+                range?: BigQuery.Schema.DoubleRange | null | undefined;
             }
             interface DoubleRange {
-                max?: number | undefined;
-                min?: number | undefined;
+                max?: number | null | undefined;
+                min?: number | null | undefined;
             }
             interface EncryptionConfiguration {
-                kmsKeyName?: string | undefined;
+                kmsKeyName?: string | null | undefined;
+            }
+            interface EndpointGenAiStats {
+                cacheTokensDetails?: BigQuery.Schema.ModalityTokenCount[] | null | undefined;
+                candidatesTokensDetails?: BigQuery.Schema.ModalityTokenCount[] | null | undefined;
+                endpoint?: string | null | undefined;
+                promptTokensDetails?: BigQuery.Schema.ModalityTokenCount[] | null | undefined;
+                thoughtsTokenCount?: string | null | undefined;
+                trafficType?: "TRAFFIC_TYPE_UNSPECIFIED" | "ON_DEMAND" | "PROVISIONED_THROUGHPUT" | null | undefined;
             }
             interface Entry {
-                itemCount?: string | undefined;
-                predictedLabel?: string | undefined;
+                itemCount?: string | null | undefined;
+                predictedLabel?: string | null | undefined;
             }
             interface ErrorProto {
-                debugInfo?: string | undefined;
-                location?: string | undefined;
-                message?: string | undefined;
-                reason?: string | undefined;
+                debugInfo?: string | null | undefined;
+                location?: string | null | undefined;
+                message?: string | null | undefined;
+                reason?: string | null | undefined;
             }
             interface EvaluationMetrics {
-                arimaForecastingMetrics?: BigQuery.Schema.ArimaForecastingMetrics | undefined;
-                binaryClassificationMetrics?: BigQuery.Schema.BinaryClassificationMetrics | undefined;
-                clusteringMetrics?: BigQuery.Schema.ClusteringMetrics | undefined;
-                dimensionalityReductionMetrics?: BigQuery.Schema.DimensionalityReductionMetrics | undefined;
+                arimaForecastingMetrics?: BigQuery.Schema.ArimaForecastingMetrics | null | undefined;
+                binaryClassificationMetrics?:
+                    | BigQuery.Schema.BinaryClassificationMetrics
+                    | null
+                    | undefined;
+                clusteringMetrics?: BigQuery.Schema.ClusteringMetrics | null | undefined;
+                dimensionalityReductionMetrics?:
+                    | BigQuery.Schema.DimensionalityReductionMetrics
+                    | null
+                    | undefined;
                 multiClassClassificationMetrics?:
                     | BigQuery.Schema.MultiClassClassificationMetrics
+                    | null
                     | undefined;
-                rankingMetrics?: BigQuery.Schema.RankingMetrics | undefined;
-                regressionMetrics?: BigQuery.Schema.RegressionMetrics | undefined;
+                rankingMetrics?: BigQuery.Schema.RankingMetrics | null | undefined;
+                regressionMetrics?: BigQuery.Schema.RegressionMetrics | null | undefined;
             }
             interface ExplainQueryStage {
-                completedParallelInputs?: string | undefined;
-                computeMode?: "COMPUTE_MODE_UNSPECIFIED" | "BIGQUERY" | "BI_ENGINE" | undefined;
-                computeMsAvg?: string | undefined;
-                computeMsMax?: string | undefined;
-                computeRatioAvg?: number | undefined;
-                computeRatioMax?: number | undefined;
-                endMs?: string | undefined;
-                id?: string | undefined;
-                inputStages?: Array<string> | undefined;
-                name?: string | undefined;
-                parallelInputs?: string | undefined;
-                readMsAvg?: string | undefined;
-                readMsMax?: string | undefined;
-                readRatioAvg?: number | undefined;
-                readRatioMax?: number | undefined;
-                recordsRead?: string | undefined;
-                recordsWritten?: string | undefined;
-                shuffleOutputBytes?: string | undefined;
-                shuffleOutputBytesSpilled?: string | undefined;
-                slotMs?: string | undefined;
-                startMs?: string | undefined;
-                status?: string | undefined;
-                steps?: BigQuery.Schema.ExplainQueryStep[] | undefined;
-                waitMsAvg?: string | undefined;
-                waitMsMax?: string | undefined;
-                waitRatioAvg?: number | undefined;
-                waitRatioMax?: number | undefined;
-                writeMsAvg?: string | undefined;
-                writeMsMax?: string | undefined;
-                writeRatioAvg?: number | undefined;
-                writeRatioMax?: number | undefined;
+                completedParallelInputs?: string | null | undefined;
+                computeMode?: "COMPUTE_MODE_UNSPECIFIED" | "BIGQUERY" | "BI_ENGINE" | null | undefined;
+                computeMsAvg?: string | null | undefined;
+                computeMsMax?: string | null | undefined;
+                computeRatioAvg?: number | null | undefined;
+                computeRatioMax?: number | null | undefined;
+                endMs?: string | null | undefined;
+                id?: string | null | undefined;
+                inputStages?: Array<string> | null | undefined;
+                name?: string | null | undefined;
+                parallelInputs?: string | null | undefined;
+                readMsAvg?: string | null | undefined;
+                readMsMax?: string | null | undefined;
+                readRatioAvg?: number | null | undefined;
+                readRatioMax?: number | null | undefined;
+                recordsRead?: string | null | undefined;
+                recordsWritten?: string | null | undefined;
+                shuffleOutputBytes?: string | null | undefined;
+                shuffleOutputBytesSpilled?: string | null | undefined;
+                slotMs?: string | null | undefined;
+                startMs?: string | null | undefined;
+                status?: string | null | undefined;
+                steps?: BigQuery.Schema.ExplainQueryStep[] | null | undefined;
+                waitMsAvg?: string | null | undefined;
+                waitMsMax?: string | null | undefined;
+                waitRatioAvg?: number | null | undefined;
+                waitRatioMax?: number | null | undefined;
+                writeMsAvg?: string | null | undefined;
+                writeMsMax?: string | null | undefined;
+                writeRatioAvg?: number | null | undefined;
+                writeRatioMax?: number | null | undefined;
             }
             interface ExplainQueryStep {
-                kind?: string | undefined;
-                substeps?: Array<string> | undefined;
+                kind?: string | null | undefined;
+                substeps?: Array<string> | null | undefined;
             }
             interface Explanation {
-                attribution?: number | undefined;
-                featureName?: string | undefined;
+                attribution?: number | null | undefined;
+                featureName?: string | null | undefined;
             }
             interface ExportDataStatistics {
-                fileCount?: string | undefined;
-                rowCount?: string | undefined;
+                fileCount?: string | null | undefined;
+                rowCount?: string | null | undefined;
             }
             interface Expr {
-                description?: string | undefined;
-                expression?: string | undefined;
-                location?: string | undefined;
-                title?: string | undefined;
+                description?: string | null | undefined;
+                expression?: string | null | undefined;
+                location?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface ExternalCatalogDatasetOptions {
-                defaultStorageLocationUri?: string | undefined;
-                parameters?: Record<string, string> | undefined;
+                defaultStorageLocationUri?: string | null | undefined;
+                parameters?: Record<string, string> | null | undefined;
             }
             interface ExternalCatalogTableOptions {
-                connectionId?: string | undefined;
-                parameters?: Record<string, string> | undefined;
-                storageDescriptor?: BigQuery.Schema.StorageDescriptor | undefined;
+                connectionId?: string | null | undefined;
+                parameters?: Record<string, string> | null | undefined;
+                storageDescriptor?: BigQuery.Schema.StorageDescriptor | null | undefined;
             }
             interface ExternalDataConfiguration {
-                autodetect?: boolean | undefined;
-                avroOptions?: BigQuery.Schema.AvroOptions | undefined;
-                bigtableOptions?: BigQuery.Schema.BigtableOptions | undefined;
-                compression?: string | undefined;
-                connectionId?: string | undefined;
-                csvOptions?: BigQuery.Schema.CsvOptions | undefined;
-                dateFormat?: string | undefined;
-                datetimeFormat?: string | undefined;
+                autodetect?: boolean | null | undefined;
+                avroOptions?: BigQuery.Schema.AvroOptions | null | undefined;
+                bigtableOptions?: BigQuery.Schema.BigtableOptions | null | undefined;
+                compression?: string | null | undefined;
+                connectionId?: string | null | undefined;
+                csvOptions?: BigQuery.Schema.CsvOptions | null | undefined;
+                dateFormat?: string | null | undefined;
+                datetimeFormat?: string | null | undefined;
                 decimalTargetTypes?:
                     | Array<"DECIMAL_TARGET_TYPE_UNSPECIFIED" | "NUMERIC" | "BIGNUMERIC" | "STRING">
+                    | null
                     | undefined;
                 fileSetSpecType?:
                     | "FILE_SET_SPEC_TYPE_FILE_SYSTEM_MATCH"
                     | "FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST"
+                    | null
                     | undefined;
-                googleSheetsOptions?: BigQuery.Schema.GoogleSheetsOptions | undefined;
-                hivePartitioningOptions?: BigQuery.Schema.HivePartitioningOptions | undefined;
-                ignoreUnknownValues?: boolean | undefined;
-                jsonExtension?: "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON" | undefined;
-                jsonOptions?: BigQuery.Schema.JsonOptions | undefined;
-                maxBadRecords?: number | undefined;
-                metadataCacheMode?: "METADATA_CACHE_MODE_UNSPECIFIED" | "AUTOMATIC" | "MANUAL" | undefined;
-                objectMetadata?: "OBJECT_METADATA_UNSPECIFIED" | "DIRECTORY" | "SIMPLE" | undefined;
-                parquetOptions?: BigQuery.Schema.ParquetOptions | undefined;
-                referenceFileSchemaUri?: string | undefined;
-                schema?: BigQuery.Schema.TableSchema | undefined;
-                sourceFormat?: string | undefined;
-                sourceUris?: Array<string> | undefined;
-                timeFormat?: string | undefined;
-                timestampFormat?: string | undefined;
-                timestampTargetPrecision?: Array<number> | undefined;
-                timeZone?: string | undefined;
+                googleSheetsOptions?: BigQuery.Schema.GoogleSheetsOptions | null | undefined;
+                hivePartitioningOptions?: BigQuery.Schema.HivePartitioningOptions | null | undefined;
+                ignoreUnknownValues?: boolean | null | undefined;
+                jsonExtension?: "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON" | null | undefined;
+                jsonOptions?: BigQuery.Schema.JsonOptions | null | undefined;
+                maxBadRecords?: number | null | undefined;
+                metadataCacheMode?: "METADATA_CACHE_MODE_UNSPECIFIED" | "AUTOMATIC" | "MANUAL" | null | undefined;
+                objectMetadata?: "OBJECT_METADATA_UNSPECIFIED" | "DIRECTORY" | "SIMPLE" | null | undefined;
+                parquetOptions?: BigQuery.Schema.ParquetOptions | null | undefined;
+                referenceFileSchemaUri?: string | null | undefined;
+                schema?: BigQuery.Schema.TableSchema | null | undefined;
+                sourceFormat?: string | null | undefined;
+                sourceUris?: Array<string> | null | undefined;
+                timeFormat?: string | null | undefined;
+                timestampFormat?: string | null | undefined;
+                timestampTargetPrecision?: Array<number> | null | undefined;
+                timeZone?: string | null | undefined;
             }
             interface ExternalDatasetReference {
-                connection?: string | undefined;
-                externalSource?: string | undefined;
+                connection?: string | null | undefined;
+                externalSource?: string | null | undefined;
             }
             interface ExternalRuntimeOptions {
-                containerCpu?: number | undefined;
-                containerMemory?: string | undefined;
-                containerRequestConcurrency?: string | undefined;
-                maxBatchingRows?: string | undefined;
-                runtimeConnection?: string | undefined;
-                runtimeVersion?: string | undefined;
-                volumeMounts?: BigQuery.Schema.ExternalVolumeMount[] | undefined;
+                containerCpu?: number | null | undefined;
+                containerMemory?: string | null | undefined;
+                containerRequestConcurrency?: string | null | undefined;
+                maxBatchingRows?: string | null | undefined;
+                runtimeConnection?: string | null | undefined;
+                runtimeVersion?: string | null | undefined;
+                volumeMounts?: BigQuery.Schema.ExternalVolumeMount[] | null | undefined;
             }
             interface ExternalServiceCost {
-                billingMethod?: string | undefined;
-                bytesBilled?: string | undefined;
-                bytesProcessed?: string | undefined;
-                externalService?: string | undefined;
-                reservedSlotCount?: string | undefined;
-                slotMs?: string | undefined;
+                billingMethod?: string | null | undefined;
+                bytesBilled?: string | null | undefined;
+                bytesProcessed?: string | null | undefined;
+                externalService?: string | null | undefined;
+                reservedSlotCount?: string | null | undefined;
+                slotMs?: string | null | undefined;
             }
             interface ExternalVolumeMount {
-                mountPath?: string | undefined;
-                sourcePath?: string | undefined;
+                mountPath?: string | null | undefined;
+                sourcePath?: string | null | undefined;
             }
             interface FeatureValue {
-                categoricalValue?: BigQuery.Schema.CategoricalValue | undefined;
-                featureColumn?: string | undefined;
-                numericalValue?: number | undefined;
+                categoricalValue?: BigQuery.Schema.CategoricalValue | null | undefined;
+                featureColumn?: string | null | undefined;
+                numericalValue?: number | null | undefined;
             }
             interface ForeignTypeInfo {
-                typeSystem?: "TYPE_SYSTEM_UNSPECIFIED" | "HIVE" | undefined;
+                typeSystem?: "TYPE_SYSTEM_UNSPECIFIED" | "HIVE" | null | undefined;
             }
             interface ForeignViewDefinition {
-                dialect?: string | undefined;
-                query?: string | undefined;
+                dialect?: string | null | undefined;
+                query?: string | null | undefined;
             }
             interface GenAiErrorStats {
-                errors?: Array<string> | undefined;
+                errors?: Array<string> | null | undefined;
             }
             interface GenAiFunctionCacheStats {
-                numCacheHitRows?: string | undefined;
+                numCacheHitRows?: string | null | undefined;
             }
             interface GenAiFunctionCostOptimizationStats {
-                message?: string | undefined;
-                numCostOptimizedRows?: string | undefined;
+                message?: string | null | undefined;
+                numCostOptimizedRows?: string | null | undefined;
             }
             interface GenAiFunctionErrorStats {
-                errors?: Array<string> | undefined;
-                numFailedRows?: string | undefined;
+                errors?: Array<string> | null | undefined;
+                numFailedRows?: string | null | undefined;
             }
             interface GenAiFunctionStats {
-                cacheStats?: BigQuery.Schema.GenAiFunctionCacheStats | undefined;
-                costOptimizationStats?: BigQuery.Schema.GenAiFunctionCostOptimizationStats | undefined;
-                errorStats?: BigQuery.Schema.GenAiFunctionErrorStats | undefined;
-                functionName?: string | undefined;
-                numProcessedRows?: string | undefined;
-                prompt?: string | undefined;
+                cacheStats?: BigQuery.Schema.GenAiFunctionCacheStats | null | undefined;
+                costOptimizationStats?:
+                    | BigQuery.Schema.GenAiFunctionCostOptimizationStats
+                    | null
+                    | undefined;
+                errorStats?: BigQuery.Schema.GenAiFunctionErrorStats | null | undefined;
+                functionName?: string | null | undefined;
+                numProcessedRows?: string | null | undefined;
+                prompt?: string | null | undefined;
             }
             interface GenAiStats {
-                errorStats?: BigQuery.Schema.GenAiErrorStats | undefined;
-                functionStats?: BigQuery.Schema.GenAiFunctionStats[] | undefined;
+                endpointStats?: BigQuery.Schema.EndpointGenAiStats[] | null | undefined;
+                errorStats?: BigQuery.Schema.GenAiErrorStats | null | undefined;
+                functionStats?: BigQuery.Schema.GenAiFunctionStats[] | null | undefined;
             }
             interface GeneratedColumn {
-                generatedExpressionInfo?: BigQuery.Schema.GeneratedExpressionInfo | undefined;
-                generatedMode?: "GENERATED_MODE_UNSPECIFIED" | "GENERATED_ALWAYS" | "GENERATED_BY_DEFAULT" | undefined;
+                generatedExpressionInfo?: BigQuery.Schema.GeneratedExpressionInfo | null | undefined;
+                generatedMode?:
+                    | "GENERATED_MODE_UNSPECIFIED"
+                    | "GENERATED_ALWAYS"
+                    | "GENERATED_BY_DEFAULT"
+                    | null
+                    | undefined;
             }
             interface GeneratedExpressionInfo {
-                asynchronous?: boolean | undefined;
-                generationExpression?: string | undefined;
-                stored?: boolean | undefined;
+                asynchronous?: boolean | null | undefined;
+                generationExpression?: string | null | undefined;
+                stored?: boolean | null | undefined;
             }
             interface GetIamPolicyRequest {
-                options?: BigQuery.Schema.GetPolicyOptions | undefined;
+                options?: BigQuery.Schema.GetPolicyOptions | null | undefined;
             }
             interface GetPolicyOptions {
-                requestedPolicyVersion?: number | undefined;
+                requestedPolicyVersion?: number | null | undefined;
             }
             interface GetQueryResultsResponse {
-                cacheHit?: boolean | undefined;
-                errors?: BigQuery.Schema.ErrorProto[] | undefined;
-                etag?: string | undefined;
-                jobComplete?: boolean | undefined;
-                jobReference?: BigQuery.Schema.JobReference | undefined;
-                kind?: string | undefined;
-                numDmlAffectedRows?: string | undefined;
-                pageToken?: string | undefined;
-                rows?: BigQuery.Schema.TableRow[] | undefined;
-                schema?: BigQuery.Schema.TableSchema | undefined;
-                totalBytesProcessed?: string | undefined;
-                totalRows?: string | undefined;
+                cacheHit?: boolean | null | undefined;
+                errors?: BigQuery.Schema.ErrorProto[] | null | undefined;
+                etag?: string | null | undefined;
+                jobComplete?: boolean | null | undefined;
+                jobReference?: BigQuery.Schema.JobReference | null | undefined;
+                kind?: string | null | undefined;
+                numDmlAffectedRows?: string | null | undefined;
+                pageToken?: string | null | undefined;
+                rows?: BigQuery.Schema.TableRow[] | null | undefined;
+                schema?: BigQuery.Schema.TableSchema | null | undefined;
+                totalBytesProcessed?: string | null | undefined;
+                totalRows?: string | null | undefined;
             }
             interface GetServiceAccountResponse {
-                email?: string | undefined;
-                kind?: string | undefined;
+                email?: string | null | undefined;
+                kind?: string | null | undefined;
             }
             interface GlobalExplanation {
-                classLabel?: string | undefined;
-                explanations?: BigQuery.Schema.Explanation[] | undefined;
+                classLabel?: string | null | undefined;
+                explanations?: BigQuery.Schema.Explanation[] | null | undefined;
             }
             interface GoogleSheetsOptions {
-                range?: string | undefined;
-                skipLeadingRows?: string | undefined;
+                range?: string | null | undefined;
+                skipLeadingRows?: string | null | undefined;
             }
             interface HighCardinalityJoin {
-                leftRows?: string | undefined;
-                outputRows?: string | undefined;
-                rightRows?: string | undefined;
-                stepIndex?: number | undefined;
+                leftRows?: string | null | undefined;
+                outputRows?: string | null | undefined;
+                rightRows?: string | null | undefined;
+                stepIndex?: number | null | undefined;
             }
             interface HivePartitioningOptions {
-                fields?: Array<string> | undefined;
-                mode?: string | undefined;
-                requirePartitionFilter?: boolean | undefined;
-                sourceUriPrefix?: string | undefined;
+                fields?: Array<string> | null | undefined;
+                mode?: string | null | undefined;
+                requirePartitionFilter?: boolean | null | undefined;
+                sourceUriPrefix?: string | null | undefined;
             }
             interface HparamSearchSpaces {
-                activationFn?: BigQuery.Schema.StringHparamSearchSpace | undefined;
-                batchSize?: BigQuery.Schema.IntHparamSearchSpace | undefined;
-                boosterType?: BigQuery.Schema.StringHparamSearchSpace | undefined;
-                colsampleBylevel?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                colsampleBynode?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                colsampleBytree?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                dartNormalizeType?: BigQuery.Schema.StringHparamSearchSpace | undefined;
-                dropout?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                hiddenUnits?: BigQuery.Schema.IntArrayHparamSearchSpace | undefined;
-                l1Reg?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                l2Reg?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                learnRate?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                maxTreeDepth?: BigQuery.Schema.IntHparamSearchSpace | undefined;
-                minSplitLoss?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                minTreeChildWeight?: BigQuery.Schema.IntHparamSearchSpace | undefined;
-                numClusters?: BigQuery.Schema.IntHparamSearchSpace | undefined;
-                numFactors?: BigQuery.Schema.IntHparamSearchSpace | undefined;
-                numParallelTree?: BigQuery.Schema.IntHparamSearchSpace | undefined;
-                optimizer?: BigQuery.Schema.StringHparamSearchSpace | undefined;
-                subsample?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
-                treeMethod?: BigQuery.Schema.StringHparamSearchSpace | undefined;
-                walsAlpha?: BigQuery.Schema.DoubleHparamSearchSpace | undefined;
+                activationFn?: BigQuery.Schema.StringHparamSearchSpace | null | undefined;
+                batchSize?: BigQuery.Schema.IntHparamSearchSpace | null | undefined;
+                boosterType?: BigQuery.Schema.StringHparamSearchSpace | null | undefined;
+                colsampleBylevel?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                colsampleBynode?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                colsampleBytree?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                dartNormalizeType?: BigQuery.Schema.StringHparamSearchSpace | null | undefined;
+                dropout?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                hiddenUnits?: BigQuery.Schema.IntArrayHparamSearchSpace | null | undefined;
+                l1Reg?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                l2Reg?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                learnRate?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                maxTreeDepth?: BigQuery.Schema.IntHparamSearchSpace | null | undefined;
+                minSplitLoss?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                minTreeChildWeight?: BigQuery.Schema.IntHparamSearchSpace | null | undefined;
+                numClusters?: BigQuery.Schema.IntHparamSearchSpace | null | undefined;
+                numFactors?: BigQuery.Schema.IntHparamSearchSpace | null | undefined;
+                numParallelTree?: BigQuery.Schema.IntHparamSearchSpace | null | undefined;
+                optimizer?: BigQuery.Schema.StringHparamSearchSpace | null | undefined;
+                subsample?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
+                treeMethod?: BigQuery.Schema.StringHparamSearchSpace | null | undefined;
+                walsAlpha?: BigQuery.Schema.DoubleHparamSearchSpace | null | undefined;
             }
             interface HparamTuningTrial {
-                endTimeMs?: string | undefined;
-                errorMessage?: string | undefined;
-                evalLoss?: number | undefined;
-                evaluationMetrics?: BigQuery.Schema.EvaluationMetrics | undefined;
-                hparams?: BigQuery.Schema.TrainingOptions | undefined;
-                hparamTuningEvaluationMetrics?: BigQuery.Schema.EvaluationMetrics | undefined;
-                startTimeMs?: string | undefined;
+                endTimeMs?: string | null | undefined;
+                errorMessage?: string | null | undefined;
+                evalLoss?: number | null | undefined;
+                evaluationMetrics?: BigQuery.Schema.EvaluationMetrics | null | undefined;
+                hparams?: BigQuery.Schema.TrainingOptions | null | undefined;
+                hparamTuningEvaluationMetrics?: BigQuery.Schema.EvaluationMetrics | null | undefined;
+                startTimeMs?: string | null | undefined;
                 status?:
                     | "TRIAL_STATUS_UNSPECIFIED"
                     | "NOT_STARTED"
@@ -1085,27 +1160,28 @@ declare namespace GoogleAppsScript {
                     | "FAILED"
                     | "INFEASIBLE"
                     | "STOPPED_EARLY"
+                    | null
                     | undefined;
-                trainingLoss?: number | undefined;
-                trialId?: string | undefined;
+                trainingLoss?: number | null | undefined;
+                trialId?: string | null | undefined;
             }
             interface IncrementalResultStats {
-                disabledReason?: "DISABLED_REASON_UNSPECIFIED" | "OTHER" | "UNSUPPORTED_OPERATOR" | undefined;
-                disabledReasonDetails?: string | undefined;
-                firstIncrementalRowTime?: string | undefined;
-                incrementalRowCount?: string | undefined;
-                lastIncrementalRowTime?: string | undefined;
-                resultSetLastModifyTime?: string | undefined;
-                resultSetLastReplaceTime?: string | undefined;
+                disabledReason?: "DISABLED_REASON_UNSPECIFIED" | "OTHER" | "UNSUPPORTED_OPERATOR" | null | undefined;
+                disabledReasonDetails?: string | null | undefined;
+                firstIncrementalRowTime?: string | null | undefined;
+                incrementalRowCount?: string | null | undefined;
+                lastIncrementalRowTime?: string | null | undefined;
+                resultSetLastModifyTime?: string | null | undefined;
+                resultSetLastReplaceTime?: string | null | undefined;
             }
             interface IndexPruningStats {
-                baseTable?: BigQuery.Schema.TableReference | undefined;
-                indexId?: string | undefined;
-                postIndexPruningParallelInputCount?: string | undefined;
-                preIndexPruningParallelInputCount?: string | undefined;
+                baseTable?: BigQuery.Schema.TableReference | null | undefined;
+                indexId?: string | null | undefined;
+                postIndexPruningParallelInputCount?: string | null | undefined;
+                preIndexPruningParallelInputCount?: string | null | undefined;
             }
             interface IndexUnusedReason {
-                baseTable?: BigQuery.Schema.TableReference | undefined;
+                baseTable?: BigQuery.Schema.TableReference | null | undefined;
                 code?:
                     | "CODE_UNSPECIFIED"
                     | "INDEX_CONFIG_NOT_AVAILABLE"
@@ -1129,367 +1205,416 @@ declare namespace GoogleAppsScript {
                     | "STALE_INDEX"
                     | "INTERNAL_ERROR"
                     | "OTHER_REASON"
+                    | null
                     | undefined;
-                indexName?: string | undefined;
-                message?: string | undefined;
+                indexName?: string | null | undefined;
+                message?: string | null | undefined;
             }
             interface InputDataChange {
-                recordsReadDiffPercentage?: number | undefined;
+                recordsReadDiffPercentage?: number | null | undefined;
+            }
+            interface InstalledPackage {
+                name?: string | null | undefined;
+                sourceRepository?: string | null | undefined;
+                version?: string | null | undefined;
             }
             interface IntArray {
-                elements?: Array<string> | undefined;
+                elements?: Array<string> | null | undefined;
             }
             interface IntArrayHparamSearchSpace {
-                candidates?: BigQuery.Schema.IntArray[] | undefined;
+                candidates?: BigQuery.Schema.IntArray[] | null | undefined;
             }
             interface IntCandidates {
-                candidates?: Array<string> | undefined;
+                candidates?: Array<string> | null | undefined;
             }
             interface IntHparamSearchSpace {
-                candidates?: BigQuery.Schema.IntCandidates | undefined;
-                range?: BigQuery.Schema.IntRange | undefined;
+                candidates?: BigQuery.Schema.IntCandidates | null | undefined;
+                range?: BigQuery.Schema.IntRange | null | undefined;
             }
             interface IntRange {
-                max?: string | undefined;
-                min?: string | undefined;
+                max?: string | null | undefined;
+                min?: string | null | undefined;
             }
             interface IterationResult {
-                arimaResult?: BigQuery.Schema.ArimaResult | undefined;
-                clusterInfos?: BigQuery.Schema.ClusterInfo[] | undefined;
-                durationMs?: string | undefined;
-                evalLoss?: number | undefined;
-                index?: number | undefined;
-                learnRate?: number | undefined;
-                principalComponentInfos?: BigQuery.Schema.PrincipalComponentInfo[] | undefined;
-                trainingLoss?: number | undefined;
+                arimaResult?: BigQuery.Schema.ArimaResult | null | undefined;
+                clusterInfos?: BigQuery.Schema.ClusterInfo[] | null | undefined;
+                durationMs?: string | null | undefined;
+                evalLoss?: number | null | undefined;
+                index?: number | null | undefined;
+                learnRate?: number | null | undefined;
+                principalComponentInfos?: BigQuery.Schema.PrincipalComponentInfo[] | null | undefined;
+                trainingLoss?: number | null | undefined;
             }
             interface Job {
-                configuration?: BigQuery.Schema.JobConfiguration | undefined;
-                etag?: string | undefined;
-                id?: string | undefined;
-                jobCreationReason?: BigQuery.Schema.JobCreationReason | undefined;
-                jobReference?: BigQuery.Schema.JobReference | undefined;
-                kind?: string | undefined;
-                principal_subject?: string | undefined;
-                selfLink?: string | undefined;
-                statistics?: BigQuery.Schema.JobStatistics | undefined;
-                status?: BigQuery.Schema.JobStatus | undefined;
-                user_email?: string | undefined;
+                configuration?: BigQuery.Schema.JobConfiguration | null | undefined;
+                etag?: string | null | undefined;
+                id?: string | null | undefined;
+                jobCreationReason?: BigQuery.Schema.JobCreationReason | null | undefined;
+                jobReference?: BigQuery.Schema.JobReference | null | undefined;
+                kind?: string | null | undefined;
+                principal_subject?: string | null | undefined;
+                selfLink?: string | null | undefined;
+                statistics?: BigQuery.Schema.JobStatistics | null | undefined;
+                status?: BigQuery.Schema.JobStatus | null | undefined;
+                user_email?: string | null | undefined;
             }
             interface JobCancelResponse {
-                job?: BigQuery.Schema.Job | undefined;
-                kind?: string | undefined;
+                job?: BigQuery.Schema.Job | null | undefined;
+                kind?: string | null | undefined;
             }
             interface JobConfiguration {
-                copy?: BigQuery.Schema.JobConfigurationTableCopy | undefined;
-                dryRun?: boolean | undefined;
-                extract?: BigQuery.Schema.JobConfigurationExtract | undefined;
-                jobTimeoutMs?: string | undefined;
-                jobType?: string | undefined;
-                labels?: Record<string, string> | undefined;
-                load?: BigQuery.Schema.JobConfigurationLoad | undefined;
-                maxSlots?: number | undefined;
-                query?: BigQuery.Schema.JobConfigurationQuery | undefined;
-                reservation?: string | undefined;
+                copy?: BigQuery.Schema.JobConfigurationTableCopy | null | undefined;
+                dryRun?: boolean | null | undefined;
+                extract?: BigQuery.Schema.JobConfigurationExtract | null | undefined;
+                jobTimeoutMs?: string | null | undefined;
+                jobType?: string | null | undefined;
+                labels?: Record<string, string> | null | undefined;
+                load?: BigQuery.Schema.JobConfigurationLoad | null | undefined;
+                maxSlots?: number | null | undefined;
+                query?: BigQuery.Schema.JobConfigurationQuery | null | undefined;
+                reservation?: string | null | undefined;
             }
             interface JobConfigurationExtract {
-                compression?: string | undefined;
-                destinationFormat?: string | undefined;
-                destinationUri?: string | undefined;
-                destinationUris?: Array<string> | undefined;
-                fieldDelimiter?: string | undefined;
-                modelExtractOptions?: BigQuery.Schema.ModelExtractOptions | undefined;
-                nativeGeographyExportEnabled?: boolean | undefined;
-                printHeader?: boolean | undefined;
-                secureContext?: BigQuery.Schema.SecureContext | undefined;
-                sourceModel?: BigQuery.Schema.ModelReference | undefined;
-                sourceTable?: BigQuery.Schema.TableReference | undefined;
-                useAvroLogicalTypes?: boolean | undefined;
+                compression?: string | null | undefined;
+                destinationFormat?: string | null | undefined;
+                destinationUri?: string | null | undefined;
+                destinationUris?: Array<string> | null | undefined;
+                fieldDelimiter?: string | null | undefined;
+                modelExtractOptions?: BigQuery.Schema.ModelExtractOptions | null | undefined;
+                nativeGeographyExportEnabled?: boolean | null | undefined;
+                printHeader?: boolean | null | undefined;
+                secureContext?: BigQuery.Schema.SecureContext | null | undefined;
+                sourceModel?: BigQuery.Schema.ModelReference | null | undefined;
+                sourceTable?: BigQuery.Schema.TableReference | null | undefined;
+                useAvroLogicalTypes?: boolean | null | undefined;
             }
             interface JobConfigurationLoad {
-                allowJaggedRows?: boolean | undefined;
-                allowQuotedNewlines?: boolean | undefined;
-                autodetect?: boolean | undefined;
-                clustering?: BigQuery.Schema.Clustering | undefined;
-                columnNameCharacterMap?: "COLUMN_NAME_CHARACTER_MAP_UNSPECIFIED" | "STRICT" | "V1" | "V2" | undefined;
-                connectionProperties?: BigQuery.Schema.ConnectionProperty[] | undefined;
-                copyFilesOnly?: boolean | undefined;
-                createDisposition?: string | undefined;
-                createSession?: boolean | undefined;
-                dateFormat?: string | undefined;
-                datetimeFormat?: string | undefined;
+                allowJaggedRows?: boolean | null | undefined;
+                allowQuotedNewlines?: boolean | null | undefined;
+                autodetect?: boolean | null | undefined;
+                clustering?: BigQuery.Schema.Clustering | null | undefined;
+                columnNameCharacterMap?:
+                    | "COLUMN_NAME_CHARACTER_MAP_UNSPECIFIED"
+                    | "STRICT"
+                    | "V1"
+                    | "V2"
+                    | null
+                    | undefined;
+                connectionProperties?: BigQuery.Schema.ConnectionProperty[] | null | undefined;
+                copyFilesOnly?: boolean | null | undefined;
+                createDisposition?: string | null | undefined;
+                createSession?: boolean | null | undefined;
+                dateFormat?: string | null | undefined;
+                datetimeFormat?: string | null | undefined;
                 decimalTargetTypes?:
                     | Array<"DECIMAL_TARGET_TYPE_UNSPECIFIED" | "NUMERIC" | "BIGNUMERIC" | "STRING">
+                    | null
                     | undefined;
-                destinationEncryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | undefined;
-                destinationTable?: BigQuery.Schema.TableReference | undefined;
-                destinationTableProperties?: BigQuery.Schema.DestinationTableProperties | undefined;
-                encoding?: string | undefined;
-                fieldDelimiter?: string | undefined;
+                destinationEncryptionConfiguration?:
+                    | BigQuery.Schema.EncryptionConfiguration
+                    | null
+                    | undefined;
+                destinationTable?: BigQuery.Schema.TableReference | null | undefined;
+                destinationTableProperties?: BigQuery.Schema.DestinationTableProperties | null | undefined;
+                encoding?: string | null | undefined;
+                fieldDelimiter?: string | null | undefined;
                 fileSetSpecType?:
                     | "FILE_SET_SPEC_TYPE_FILE_SYSTEM_MATCH"
                     | "FILE_SET_SPEC_TYPE_NEW_LINE_DELIMITED_MANIFEST"
+                    | null
                     | undefined;
-                hivePartitioningOptions?: BigQuery.Schema.HivePartitioningOptions | undefined;
-                ignoreUnknownValues?: boolean | undefined;
-                jsonExtension?: "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON" | undefined;
-                maxBadRecords?: number | undefined;
-                nullMarker?: string | undefined;
-                nullMarkers?: Array<string> | undefined;
-                parquetOptions?: BigQuery.Schema.ParquetOptions | undefined;
-                preserveAsciiControlCharacters?: boolean | undefined;
-                projectionFields?: Array<string> | undefined;
-                quote?: string | undefined;
-                rangePartitioning?: BigQuery.Schema.RangePartitioning | undefined;
-                referenceFileSchemaUri?: string | undefined;
-                schema?: BigQuery.Schema.TableSchema | undefined;
-                schemaInline?: string | undefined;
-                schemaInlineFormat?: string | undefined;
-                schemaUpdateOptions?: Array<string> | undefined;
-                skipLeadingRows?: number | undefined;
-                sourceColumnMatch?: "SOURCE_COLUMN_MATCH_UNSPECIFIED" | "POSITION" | "NAME" | undefined;
-                sourceFormat?: string | undefined;
-                sourceUris?: Array<string> | undefined;
-                timeFormat?: string | undefined;
-                timePartitioning?: BigQuery.Schema.TimePartitioning | undefined;
-                timestampFormat?: string | undefined;
-                timestampTargetPrecision?: Array<number> | undefined;
-                timeZone?: string | undefined;
-                useAvroLogicalTypes?: boolean | undefined;
-                writeDisposition?: string | undefined;
+                hivePartitioningOptions?: BigQuery.Schema.HivePartitioningOptions | null | undefined;
+                ignoreUnknownValues?: boolean | null | undefined;
+                jsonExtension?: "JSON_EXTENSION_UNSPECIFIED" | "GEOJSON" | null | undefined;
+                maxBadRecords?: number | null | undefined;
+                nullMarker?: string | null | undefined;
+                nullMarkers?: Array<string> | null | undefined;
+                parquetOptions?: BigQuery.Schema.ParquetOptions | null | undefined;
+                preserveAsciiControlCharacters?: boolean | null | undefined;
+                projectionFields?: Array<string> | null | undefined;
+                quote?: string | null | undefined;
+                rangePartitioning?: BigQuery.Schema.RangePartitioning | null | undefined;
+                referenceFileSchemaUri?: string | null | undefined;
+                schema?: BigQuery.Schema.TableSchema | null | undefined;
+                schemaInline?: string | null | undefined;
+                schemaInlineFormat?: string | null | undefined;
+                schemaUpdateOptions?: Array<string> | null | undefined;
+                skipLeadingRows?: number | null | undefined;
+                sourceColumnMatch?: "SOURCE_COLUMN_MATCH_UNSPECIFIED" | "POSITION" | "NAME" | null | undefined;
+                sourceFormat?: string | null | undefined;
+                sourceUris?: Array<string> | null | undefined;
+                timeFormat?: string | null | undefined;
+                timePartitioning?: BigQuery.Schema.TimePartitioning | null | undefined;
+                timestampFormat?: string | null | undefined;
+                timestampTargetPrecision?: Array<number> | null | undefined;
+                timeZone?: string | null | undefined;
+                useAvroLogicalTypes?: boolean | null | undefined;
+                writeDisposition?: string | null | undefined;
             }
             interface JobConfigurationQuery {
-                allowLargeResults?: boolean | undefined;
-                clustering?: BigQuery.Schema.Clustering | undefined;
-                connectionProperties?: BigQuery.Schema.ConnectionProperty[] | undefined;
-                continuous?: boolean | undefined;
-                createDisposition?: string | undefined;
-                createSession?: boolean | undefined;
-                defaultDataset?: BigQuery.Schema.DatasetReference | undefined;
-                destinationEncryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | undefined;
-                destinationTable?: BigQuery.Schema.TableReference | undefined;
-                flattenResults?: boolean | undefined;
-                maximumBillingTier?: number | undefined;
-                maximumBytesBilled?: string | undefined;
-                parameterMode?: string | undefined;
-                preserveNulls?: boolean | undefined;
-                priority?: string | undefined;
-                query?: string | undefined;
-                queryParameters?: BigQuery.Schema.QueryParameter[] | undefined;
-                rangePartitioning?: BigQuery.Schema.RangePartitioning | undefined;
-                schemaUpdateOptions?: Array<string> | undefined;
-                scriptOptions?: BigQuery.Schema.ScriptOptions | undefined;
-                secureContext?: BigQuery.Schema.SecureContext | undefined;
-                systemVariables?: BigQuery.Schema.SystemVariables | undefined;
-                tableDefinitions?: Record<string, BigQuery.Schema.ExternalDataConfiguration> | undefined;
-                timePartitioning?: BigQuery.Schema.TimePartitioning | undefined;
-                useLegacySql?: boolean | undefined;
-                useQueryCache?: boolean | undefined;
-                userDefinedFunctionResources?: BigQuery.Schema.UserDefinedFunctionResource[] | undefined;
-                writeDisposition?: string | undefined;
-                writeIncrementalResults?: boolean | undefined;
+                allowLargeResults?: boolean | null | undefined;
+                clustering?: BigQuery.Schema.Clustering | null | undefined;
+                connectionProperties?: BigQuery.Schema.ConnectionProperty[] | null | undefined;
+                continuous?: boolean | null | undefined;
+                createDisposition?: string | null | undefined;
+                createSession?: boolean | null | undefined;
+                defaultDataset?: BigQuery.Schema.DatasetReference | null | undefined;
+                destinationEncryptionConfiguration?:
+                    | BigQuery.Schema.EncryptionConfiguration
+                    | null
+                    | undefined;
+                destinationTable?: BigQuery.Schema.TableReference | null | undefined;
+                flattenResults?: boolean | null | undefined;
+                maximumBillingTier?: number | null | undefined;
+                maximumBytesBilled?: string | null | undefined;
+                parameterMode?: string | null | undefined;
+                preserveNulls?: boolean | null | undefined;
+                priority?: string | null | undefined;
+                query?: string | null | undefined;
+                queryParameters?: BigQuery.Schema.QueryParameter[] | null | undefined;
+                rangePartitioning?: BigQuery.Schema.RangePartitioning | null | undefined;
+                schemaUpdateOptions?: Array<string> | null | undefined;
+                scriptOptions?: BigQuery.Schema.ScriptOptions | null | undefined;
+                secureContext?: BigQuery.Schema.SecureContext | null | undefined;
+                systemVariables?: BigQuery.Schema.SystemVariables | null | undefined;
+                tableDefinitions?:
+                    | Record<string, BigQuery.Schema.ExternalDataConfiguration>
+                    | null
+                    | undefined;
+                timePartitioning?: BigQuery.Schema.TimePartitioning | null | undefined;
+                useLegacySql?: boolean | null | undefined;
+                useQueryCache?: boolean | null | undefined;
+                userDefinedFunctionResources?:
+                    | BigQuery.Schema.UserDefinedFunctionResource[]
+                    | null
+                    | undefined;
+                writeDisposition?: string | null | undefined;
+                writeIncrementalResults?: boolean | null | undefined;
             }
             interface JobConfigurationTableCopy {
-                createDisposition?: string | undefined;
-                destinationEncryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | undefined;
-                destinationExpirationTime?: string | undefined;
-                destinationTable?: BigQuery.Schema.TableReference | undefined;
-                operationType?: "OPERATION_TYPE_UNSPECIFIED" | "COPY" | "SNAPSHOT" | "RESTORE" | "CLONE" | undefined;
-                sourceTable?: BigQuery.Schema.TableReference | undefined;
-                sourceTables?: BigQuery.Schema.TableReference[] | undefined;
-                writeDisposition?: string | undefined;
+                createDisposition?: string | null | undefined;
+                destinationEncryptionConfiguration?:
+                    | BigQuery.Schema.EncryptionConfiguration
+                    | null
+                    | undefined;
+                destinationExpirationTime?: string | null | undefined;
+                destinationTable?: BigQuery.Schema.TableReference | null | undefined;
+                operationType?:
+                    | "OPERATION_TYPE_UNSPECIFIED"
+                    | "COPY"
+                    | "SNAPSHOT"
+                    | "RESTORE"
+                    | "CLONE"
+                    | null
+                    | undefined;
+                recoverFromFailsafeStorage?: boolean | null | undefined;
+                sourceTable?: BigQuery.Schema.TableReference | null | undefined;
+                sourceTables?: BigQuery.Schema.TableReference[] | null | undefined;
+                writeDisposition?: string | null | undefined;
             }
             interface JobCreationReason {
-                code?: "CODE_UNSPECIFIED" | "REQUESTED" | "LONG_RUNNING" | "LARGE_RESULTS" | "OTHER" | undefined;
+                code?: "CODE_UNSPECIFIED" | "REQUESTED" | "LONG_RUNNING" | "LARGE_RESULTS" | "OTHER" | null | undefined;
             }
             interface JobList {
-                etag?: string | undefined;
+                etag?: string | null | undefined;
                 jobs?:
                     | Array<{
-                        configuration?: BigQuery.Schema.JobConfiguration | undefined;
-                        errorResult?: BigQuery.Schema.ErrorProto | undefined;
-                        id?: string | undefined;
-                        jobReference?: BigQuery.Schema.JobReference | undefined;
-                        kind?: string | undefined;
-                        principal_subject?: string | undefined;
-                        state?: string | undefined;
-                        statistics?: BigQuery.Schema.JobStatistics | undefined;
-                        status?: BigQuery.Schema.JobStatus | undefined;
-                        user_email?: string | undefined;
+                        configuration?: BigQuery.Schema.JobConfiguration | null | undefined;
+                        errorResult?: BigQuery.Schema.ErrorProto | null | undefined;
+                        id?: string | null | undefined;
+                        jobReference?: BigQuery.Schema.JobReference | null | undefined;
+                        kind?: string | null | undefined;
+                        principal_subject?: string | null | undefined;
+                        state?: string | null | undefined;
+                        statistics?: BigQuery.Schema.JobStatistics | null | undefined;
+                        status?: BigQuery.Schema.JobStatus | null | undefined;
+                        user_email?: string | null | undefined;
                     }>
+                    | null
                     | undefined;
-                kind?: string | undefined;
-                nextPageToken?: string | undefined;
-                unreachable?: Array<string> | undefined;
+                kind?: string | null | undefined;
+                nextPageToken?: string | null | undefined;
+                unreachable?: Array<string> | null | undefined;
             }
             interface JobReference {
-                jobId?: string | undefined;
-                location?: string | undefined;
-                projectId?: string | undefined;
+                jobId?: string | null | undefined;
+                location?: string | null | undefined;
+                projectId?: string | null | undefined;
             }
             interface JobStatistics {
-                completionRatio?: number | undefined;
-                copy?: BigQuery.Schema.JobStatistics5 | undefined;
-                creationTime?: string | undefined;
-                dataMaskingStatistics?: BigQuery.Schema.DataMaskingStatistics | undefined;
-                edition?: "RESERVATION_EDITION_UNSPECIFIED" | "STANDARD" | "ENTERPRISE" | "ENTERPRISE_PLUS" | undefined;
-                endTime?: string | undefined;
-                extract?: BigQuery.Schema.JobStatistics4 | undefined;
-                finalExecutionDurationMs?: string | undefined;
-                globalQueryRemoteRegions?: Array<string> | undefined;
-                load?: BigQuery.Schema.JobStatistics3 | undefined;
-                numChildJobs?: string | undefined;
-                parentGlobalQueryJob?: BigQuery.Schema.JobReference | undefined;
-                parentJobId?: string | undefined;
-                query?: BigQuery.Schema.JobStatistics2 | undefined;
-                quotaDeferments?: Array<string> | undefined;
-                reservationGroupPath?: Array<string> | undefined;
+                completionRatio?: number | null | undefined;
+                copy?: BigQuery.Schema.JobStatistics5 | null | undefined;
+                creationTime?: string | null | undefined;
+                dataMaskingStatistics?: BigQuery.Schema.DataMaskingStatistics | null | undefined;
+                edition?:
+                    | "RESERVATION_EDITION_UNSPECIFIED"
+                    | "STANDARD"
+                    | "ENTERPRISE"
+                    | "ENTERPRISE_PLUS"
+                    | null
+                    | undefined;
+                endTime?: string | null | undefined;
+                extract?: BigQuery.Schema.JobStatistics4 | null | undefined;
+                finalExecutionDurationMs?: string | null | undefined;
+                globalQueryRemoteRegions?: Array<string> | null | undefined;
+                load?: BigQuery.Schema.JobStatistics3 | null | undefined;
+                numChildJobs?: string | null | undefined;
+                parentGlobalQueryJob?: BigQuery.Schema.JobReference | null | undefined;
+                parentJobId?: string | null | undefined;
+                query?: BigQuery.Schema.JobStatistics2 | null | undefined;
+                quotaDeferments?: Array<string> | null | undefined;
+                reservationGroupPath?: Array<string> | null | undefined;
                 reservationUsage?:
                     | Array<{
-                        name?: string | undefined;
-                        slotMs?: string | undefined;
+                        name?: string | null | undefined;
+                        slotMs?: string | null | undefined;
                     }>
+                    | null
                     | undefined;
-                reservation_id?: string | undefined;
-                rowLevelSecurityStatistics?: BigQuery.Schema.RowLevelSecurityStatistics | undefined;
-                scriptStatistics?: BigQuery.Schema.ScriptStatistics | undefined;
-                sessionInfo?: BigQuery.Schema.SessionInfo | undefined;
-                startTime?: string | undefined;
-                totalBytesProcessed?: string | undefined;
-                totalSlotMs?: string | undefined;
-                transactionInfo?: BigQuery.Schema.TransactionInfo | undefined;
+                reservation_id?: string | null | undefined;
+                rowLevelSecurityStatistics?: BigQuery.Schema.RowLevelSecurityStatistics | null | undefined;
+                scriptStatistics?: BigQuery.Schema.ScriptStatistics | null | undefined;
+                sessionInfo?: BigQuery.Schema.SessionInfo | null | undefined;
+                startTime?: string | null | undefined;
+                totalBytesProcessed?: string | null | undefined;
+                totalSlotMs?: string | null | undefined;
+                transactionInfo?: BigQuery.Schema.TransactionInfo | null | undefined;
             }
             interface JobStatistics2 {
-                biEngineStatistics?: BigQuery.Schema.BiEngineStatistics | undefined;
-                billingTier?: number | undefined;
-                cacheHit?: boolean | undefined;
-                dclTargetDataset?: BigQuery.Schema.DatasetReference | undefined;
-                dclTargetTable?: BigQuery.Schema.TableReference | undefined;
-                dclTargetView?: BigQuery.Schema.TableReference | undefined;
-                ddlAffectedRowAccessPolicyCount?: string | undefined;
-                ddlDestinationTable?: BigQuery.Schema.TableReference | undefined;
-                ddlOperationPerformed?: string | undefined;
-                ddlTargetDataset?: BigQuery.Schema.DatasetReference | undefined;
-                ddlTargetRoutine?: BigQuery.Schema.RoutineReference | undefined;
-                ddlTargetRowAccessPolicy?: BigQuery.Schema.RowAccessPolicyReference | undefined;
-                ddlTargetTable?: BigQuery.Schema.TableReference | undefined;
-                dmlStats?: BigQuery.Schema.DmlStatistics | undefined;
-                estimatedBytesProcessed?: string | undefined;
-                exportDataStatistics?: BigQuery.Schema.ExportDataStatistics | undefined;
-                externalServiceCosts?: BigQuery.Schema.ExternalServiceCost[] | undefined;
-                genAiStats?: BigQuery.Schema.GenAiStats | undefined;
-                incrementalResultStats?: BigQuery.Schema.IncrementalResultStats | undefined;
-                loadQueryStatistics?: BigQuery.Schema.LoadQueryStatistics | undefined;
-                materializedViewStatistics?: BigQuery.Schema.MaterializedViewStatistics | undefined;
-                metadataCacheStatistics?: BigQuery.Schema.MetadataCacheStatistics | undefined;
-                mlStatistics?: BigQuery.Schema.MlStatistics | undefined;
-                modelTraining?: BigQuery.Schema.BigQueryModelTraining | undefined;
-                modelTrainingCurrentIteration?: number | undefined;
-                modelTrainingExpectedTotalIteration?: string | undefined;
-                numDmlAffectedRows?: string | undefined;
-                objectStorageStats?: BigQuery.Schema.ObjectStorageStats[] | undefined;
-                performanceInsights?: BigQuery.Schema.PerformanceInsights | undefined;
-                queryInfo?: BigQuery.Schema.QueryInfo | undefined;
-                queryPlan?: BigQuery.Schema.ExplainQueryStage[] | undefined;
-                referencedLogicalViews?: BigQuery.Schema.TableReference[] | undefined;
-                referencedPropertyGraphs?: BigQuery.Schema.PropertyGraphReference[] | undefined;
-                referencedRoutines?: BigQuery.Schema.RoutineReference[] | undefined;
-                referencedTables?: BigQuery.Schema.TableReference[] | undefined;
+                biEngineStatistics?: BigQuery.Schema.BiEngineStatistics | null | undefined;
+                billingTier?: number | null | undefined;
+                cacheHit?: boolean | null | undefined;
+                dclTargetDataset?: BigQuery.Schema.DatasetReference | null | undefined;
+                dclTargetTable?: BigQuery.Schema.TableReference | null | undefined;
+                dclTargetView?: BigQuery.Schema.TableReference | null | undefined;
+                ddlAffectedRowAccessPolicyCount?: string | null | undefined;
+                ddlDestinationTable?: BigQuery.Schema.TableReference | null | undefined;
+                ddlOperationPerformed?: string | null | undefined;
+                ddlTargetDataset?: BigQuery.Schema.DatasetReference | null | undefined;
+                ddlTargetRoutine?: BigQuery.Schema.RoutineReference | null | undefined;
+                ddlTargetRowAccessPolicy?: BigQuery.Schema.RowAccessPolicyReference | null | undefined;
+                ddlTargetTable?: BigQuery.Schema.TableReference | null | undefined;
+                dmlStats?: BigQuery.Schema.DmlStatistics | null | undefined;
+                estimatedBytesProcessed?: string | null | undefined;
+                exportDataStatistics?: BigQuery.Schema.ExportDataStatistics | null | undefined;
+                externalServiceCosts?: BigQuery.Schema.ExternalServiceCost[] | null | undefined;
+                genAiStats?: BigQuery.Schema.GenAiStats | null | undefined;
+                incrementalResultStats?: BigQuery.Schema.IncrementalResultStats | null | undefined;
+                loadQueryStatistics?: BigQuery.Schema.LoadQueryStatistics | null | undefined;
+                materializedViewStatistics?: BigQuery.Schema.MaterializedViewStatistics | null | undefined;
+                metadataCacheStatistics?: BigQuery.Schema.MetadataCacheStatistics | null | undefined;
+                mlStatistics?: BigQuery.Schema.MlStatistics | null | undefined;
+                modelTraining?: BigQuery.Schema.BigQueryModelTraining | null | undefined;
+                modelTrainingCurrentIteration?: number | null | undefined;
+                modelTrainingExpectedTotalIteration?: string | null | undefined;
+                numDmlAffectedRows?: string | null | undefined;
+                objectStorageStats?: BigQuery.Schema.ObjectStorageStats[] | null | undefined;
+                performanceInsights?: BigQuery.Schema.PerformanceInsights | null | undefined;
+                queryInfo?: BigQuery.Schema.QueryInfo | null | undefined;
+                queryPlan?: BigQuery.Schema.ExplainQueryStage[] | null | undefined;
+                referencedLogicalViews?: BigQuery.Schema.TableReference[] | null | undefined;
+                referencedPropertyGraphs?: BigQuery.Schema.PropertyGraphReference[] | null | undefined;
+                referencedRoutines?: BigQuery.Schema.RoutineReference[] | null | undefined;
+                referencedTables?: BigQuery.Schema.TableReference[] | null | undefined;
                 reservationUsage?:
                     | Array<{
-                        name?: string | undefined;
-                        slotMs?: string | undefined;
+                        name?: string | null | undefined;
+                        slotMs?: string | null | undefined;
                     }>
+                    | null
                     | undefined;
-                schema?: BigQuery.Schema.TableSchema | undefined;
-                searchStatistics?: BigQuery.Schema.SearchStatistics | undefined;
-                sparkStatistics?: BigQuery.Schema.SparkStatistics | undefined;
-                statementType?: string | undefined;
-                timeline?: BigQuery.Schema.QueryTimelineSample[] | undefined;
-                totalBytesBilled?: string | undefined;
-                totalBytesProcessed?: string | undefined;
-                totalBytesProcessedAccuracy?: string | undefined;
-                totalPartitionsProcessed?: string | undefined;
-                totalServicesSkuSlotMs?: string | undefined;
-                totalSlotMs?: string | undefined;
-                transferredBytes?: string | undefined;
-                undeclaredQueryParameters?: BigQuery.Schema.QueryParameter[] | undefined;
-                vectorSearchStatistics?: BigQuery.Schema.VectorSearchStatistics | undefined;
+                schema?: BigQuery.Schema.TableSchema | null | undefined;
+                searchIndexingStats?: BigQuery.Schema.SearchIndexingStats | null | undefined;
+                searchStatistics?: BigQuery.Schema.SearchStatistics | null | undefined;
+                sparkStatistics?: BigQuery.Schema.SparkStatistics | null | undefined;
+                statementType?: string | null | undefined;
+                timeline?: BigQuery.Schema.QueryTimelineSample[] | null | undefined;
+                totalBytesBilled?: string | null | undefined;
+                totalBytesProcessed?: string | null | undefined;
+                totalBytesProcessedAccuracy?: string | null | undefined;
+                totalPartitionsProcessed?: string | null | undefined;
+                totalServicesSkuSlotMs?: string | null | undefined;
+                totalSlotMs?: string | null | undefined;
+                transferredBytes?: string | null | undefined;
+                undeclaredQueryParameters?: BigQuery.Schema.QueryParameter[] | null | undefined;
+                vectorSearchIndexingStats?: BigQuery.Schema.VectorSearchIndexingStats | null | undefined;
+                vectorSearchStatistics?: BigQuery.Schema.VectorSearchStatistics | null | undefined;
             }
             interface JobStatistics3 {
-                badRecords?: string | undefined;
-                inputFileBytes?: string | undefined;
-                inputFiles?: string | undefined;
-                outputBytes?: string | undefined;
-                outputRows?: string | undefined;
-                timeline?: BigQuery.Schema.QueryTimelineSample[] | undefined;
+                badRecords?: string | null | undefined;
+                inputFileBytes?: string | null | undefined;
+                inputFiles?: string | null | undefined;
+                outputBytes?: string | null | undefined;
+                outputRows?: string | null | undefined;
+                timeline?: BigQuery.Schema.QueryTimelineSample[] | null | undefined;
             }
             interface JobStatistics4 {
-                destinationUriFileCounts?: Array<string> | undefined;
-                inputBytes?: string | undefined;
-                timeline?: BigQuery.Schema.QueryTimelineSample[] | undefined;
+                destinationUriFileCounts?: Array<string> | null | undefined;
+                inputBytes?: string | null | undefined;
+                timeline?: BigQuery.Schema.QueryTimelineSample[] | null | undefined;
             }
             interface JobStatistics5 {
-                copiedLogicalBytes?: string | undefined;
-                copiedRows?: string | undefined;
-                remoteDestinationRegion?: string | undefined;
+                copiedLogicalBytes?: string | null | undefined;
+                copiedRows?: string | null | undefined;
+                remoteDestinationRegion?: string | null | undefined;
             }
             interface JobStatus {
-                errorResult?: BigQuery.Schema.ErrorProto | undefined;
-                errors?: BigQuery.Schema.ErrorProto[] | undefined;
-                state?: string | undefined;
+                errorResult?: BigQuery.Schema.ErrorProto | null | undefined;
+                errors?: BigQuery.Schema.ErrorProto[] | null | undefined;
+                state?: string | null | undefined;
             }
             interface JoinRestrictionPolicy {
-                joinAllowedColumns?: Array<string> | undefined;
+                joinAllowedColumns?: Array<string> | null | undefined;
                 joinCondition?:
                     | "JOIN_CONDITION_UNSPECIFIED"
                     | "JOIN_ANY"
                     | "JOIN_ALL"
                     | "JOIN_NOT_REQUIRED"
                     | "JOIN_BLOCKED"
+                    | null
                     | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface JsonObject {
             }
             interface JsonOptions {
-                encoding?: string | undefined;
+                encoding?: string | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface JsonValue {
             }
             interface LinkedDatasetMetadata {
-                linkState?: "LINK_STATE_UNSPECIFIED" | "LINKED" | "UNLINKED" | undefined;
+                linkState?: "LINK_STATE_UNSPECIFIED" | "LINKED" | "UNLINKED" | null | undefined;
             }
             interface LinkedDatasetSource {
-                sourceDataset?: BigQuery.Schema.DatasetReference | undefined;
+                sourceDataset?: BigQuery.Schema.DatasetReference | null | undefined;
             }
             interface ListModelsResponse {
-                models?: BigQuery.Schema.Model[] | undefined;
-                nextPageToken?: string | undefined;
+                models?: BigQuery.Schema.Model[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListRoutinesResponse {
-                nextPageToken?: string | undefined;
-                routines?: BigQuery.Schema.Routine[] | undefined;
+                nextPageToken?: string | null | undefined;
+                routines?: BigQuery.Schema.Routine[] | null | undefined;
             }
             interface ListRowAccessPoliciesResponse {
-                nextPageToken?: string | undefined;
-                rowAccessPolicies?: BigQuery.Schema.RowAccessPolicy[] | undefined;
+                nextPageToken?: string | null | undefined;
+                rowAccessPolicies?: BigQuery.Schema.RowAccessPolicy[] | null | undefined;
             }
             interface LoadQueryStatistics {
-                badRecords?: string | undefined;
-                bytesTransferred?: string | undefined;
-                inputFileBytes?: string | undefined;
-                inputFiles?: string | undefined;
-                outputBytes?: string | undefined;
-                outputRows?: string | undefined;
+                badRecords?: string | null | undefined;
+                bytesTransferred?: string | null | undefined;
+                inputFileBytes?: string | null | undefined;
+                inputFiles?: string | null | undefined;
+                outputBytes?: string | null | undefined;
+                outputRows?: string | null | undefined;
             }
             interface LocationMetadata {
-                legacyLocationId?: string | undefined;
+                legacyLocationId?: string | null | undefined;
             }
             interface MaterializedView {
-                chosen?: boolean | undefined;
-                estimatedBytesSaved?: string | undefined;
+                chosen?: boolean | null | undefined;
+                estimatedBytesSaved?: string | null | undefined;
                 rejectedReason?:
                     | "REJECTED_REASON_UNSPECIFIED"
                     | "NO_DATA"
@@ -1503,35 +1628,36 @@ declare namespace GoogleAppsScript {
                     | "OUT_OF_TIME_TRAVEL_WINDOW"
                     | "BASE_TABLE_FINE_GRAINED_SECURITY_POLICY"
                     | "BASE_TABLE_TOO_STALE"
+                    | null
                     | undefined;
-                tableReference?: BigQuery.Schema.TableReference | undefined;
+                tableReference?: BigQuery.Schema.TableReference | null | undefined;
             }
             interface MaterializedViewDefinition {
-                allowNonIncrementalDefinition?: boolean | undefined;
-                enableRefresh?: boolean | undefined;
-                lastRefreshTime?: string | undefined;
-                maxStaleness?: string | undefined;
-                query?: string | undefined;
-                refreshIntervalMs?: string | undefined;
+                allowNonIncrementalDefinition?: boolean | null | undefined;
+                enableRefresh?: boolean | null | undefined;
+                lastRefreshTime?: string | null | undefined;
+                maxStaleness?: string | null | undefined;
+                query?: string | null | undefined;
+                refreshIntervalMs?: string | null | undefined;
             }
             interface MaterializedViewStatistics {
-                materializedView?: BigQuery.Schema.MaterializedView[] | undefined;
+                materializedView?: BigQuery.Schema.MaterializedView[] | null | undefined;
             }
             interface MaterializedViewStatus {
-                lastRefreshStatus?: BigQuery.Schema.ErrorProto | undefined;
-                refreshWatermark?: string | undefined;
+                lastRefreshStatus?: BigQuery.Schema.ErrorProto | null | undefined;
+                refreshWatermark?: string | null | undefined;
             }
             interface MetadataCacheStalenessInsight {
-                avgPreviousStalenessMs?: string | undefined;
-                stalenessPercentageIncrease?: number | undefined;
+                avgPreviousStalenessMs?: string | null | undefined;
+                stalenessPercentageIncrease?: number | null | undefined;
             }
             interface MetadataCacheStatistics {
-                tableMetadataCacheUsage?: BigQuery.Schema.TableMetadataCacheUsage[] | undefined;
+                tableMetadataCacheUsage?: BigQuery.Schema.TableMetadataCacheUsage[] | null | undefined;
             }
             interface MlStatistics {
-                hparamTrials?: BigQuery.Schema.HparamTuningTrial[] | undefined;
-                iterationResults?: BigQuery.Schema.IterationResult[] | undefined;
-                maxIterations?: string | undefined;
+                hparamTrials?: BigQuery.Schema.HparamTuningTrial[] | null | undefined;
+                iterationResults?: BigQuery.Schema.IterationResult[] | null | undefined;
+                maxIterations?: string | null | undefined;
                 modelType?:
                     | "MODEL_TYPE_UNSPECIFIED"
                     | "LINEAR_REGRESSION"
@@ -1559,26 +1685,39 @@ declare namespace GoogleAppsScript {
                     | "ONNX"
                     | "TRANSFORM_ONLY"
                     | "CONTRIBUTION_ANALYSIS"
+                    | null
                     | undefined;
-                trainingType?: "TRAINING_TYPE_UNSPECIFIED" | "SINGLE_TRAINING" | "HPARAM_TUNING" | undefined;
+                trainingType?: "TRAINING_TYPE_UNSPECIFIED" | "SINGLE_TRAINING" | "HPARAM_TUNING" | null | undefined;
+            }
+            interface ModalityTokenCount {
+                modality?:
+                    | "MODALITY_UNSPECIFIED"
+                    | "TEXT"
+                    | "IMAGE"
+                    | "VIDEO"
+                    | "AUDIO"
+                    | "DOCUMENT"
+                    | null
+                    | undefined;
+                tokenCount?: string | null | undefined;
             }
             interface Model {
-                bestTrialId?: string | undefined;
-                creationTime?: string | undefined;
-                defaultTrialId?: string | undefined;
-                description?: string | undefined;
-                encryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | undefined;
-                etag?: string | undefined;
-                expirationTime?: string | undefined;
-                featureColumns?: BigQuery.Schema.StandardSqlField[] | undefined;
-                friendlyName?: string | undefined;
-                hparamSearchSpaces?: BigQuery.Schema.HparamSearchSpaces | undefined;
-                hparamTrials?: BigQuery.Schema.HparamTuningTrial[] | undefined;
-                labelColumns?: BigQuery.Schema.StandardSqlField[] | undefined;
-                labels?: Record<string, string> | undefined;
-                lastModifiedTime?: string | undefined;
-                location?: string | undefined;
-                modelReference?: BigQuery.Schema.ModelReference | undefined;
+                bestTrialId?: string | null | undefined;
+                creationTime?: string | null | undefined;
+                defaultTrialId?: string | null | undefined;
+                description?: string | null | undefined;
+                encryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | null | undefined;
+                etag?: string | null | undefined;
+                expirationTime?: string | null | undefined;
+                featureColumns?: BigQuery.Schema.StandardSqlField[] | null | undefined;
+                friendlyName?: string | null | undefined;
+                hparamSearchSpaces?: BigQuery.Schema.HparamSearchSpaces | null | undefined;
+                hparamTrials?: BigQuery.Schema.HparamTuningTrial[] | null | undefined;
+                labelColumns?: BigQuery.Schema.StandardSqlField[] | null | undefined;
+                labels?: Record<string, string> | null | undefined;
+                lastModifiedTime?: string | null | undefined;
+                location?: string | null | undefined;
+                modelReference?: BigQuery.Schema.ModelReference | null | undefined;
                 modelType?:
                     | "MODEL_TYPE_UNSPECIFIED"
                     | "LINEAR_REGRESSION"
@@ -1606,409 +1745,486 @@ declare namespace GoogleAppsScript {
                     | "ONNX"
                     | "TRANSFORM_ONLY"
                     | "CONTRIBUTION_ANALYSIS"
+                    | null
                     | undefined;
-                optimalTrialIds?: Array<string> | undefined;
-                remoteModelInfo?: BigQuery.Schema.RemoteModelInfo | undefined;
-                trainingRuns?: BigQuery.Schema.TrainingRun[] | undefined;
-                transformColumns?: BigQuery.Schema.TransformColumn[] | undefined;
+                optimalTrialIds?: Array<string> | null | undefined;
+                remoteModelInfo?: BigQuery.Schema.RemoteModelInfo | null | undefined;
+                trainingRuns?: BigQuery.Schema.TrainingRun[] | null | undefined;
+                transformColumns?: BigQuery.Schema.TransformColumn[] | null | undefined;
             }
             interface ModelDefinition {
-                modelOptions?: {
-                    labels?: Array<string> | undefined;
-                    lossType?: string | undefined;
-                    modelType?: string | undefined;
-                } | undefined;
-                trainingRuns?: BigQuery.Schema.BqmlTrainingRun[] | undefined;
+                modelOptions?:
+                    | {
+                        labels?: Array<string> | null | undefined;
+                        lossType?: string | null | undefined;
+                        modelType?: string | null | undefined;
+                    }
+                    | null
+                    | undefined;
+                trainingRuns?: BigQuery.Schema.BqmlTrainingRun[] | null | undefined;
             }
             interface ModelExtractOptions {
-                trialId?: string | undefined;
+                trialId?: string | null | undefined;
             }
             interface ModelReference {
-                datasetId?: string | undefined;
-                modelId?: string | undefined;
-                projectId?: string | undefined;
+                datasetId?: string | null | undefined;
+                modelId?: string | null | undefined;
+                projectId?: string | null | undefined;
             }
             interface MultiClassClassificationMetrics {
-                aggregateClassificationMetrics?: BigQuery.Schema.AggregateClassificationMetrics | undefined;
-                confusionMatrixList?: BigQuery.Schema.ConfusionMatrix[] | undefined;
+                aggregateClassificationMetrics?:
+                    | BigQuery.Schema.AggregateClassificationMetrics
+                    | null
+                    | undefined;
+                confusionMatrixList?: BigQuery.Schema.ConfusionMatrix[] | null | undefined;
             }
             interface ObjectStorageStats {
-                cacheBytesRead?: string | undefined;
-                cloudProvider?: "CLOUD_PROVIDER_UNSPECIFIED" | "GCP" | "AWS" | "AZURE" | undefined;
-                objectStorageBytesRead?: string | undefined;
+                cacheBytesRead?: string | null | undefined;
+                cloudProvider?: "CLOUD_PROVIDER_UNSPECIFIED" | "GCP" | "AWS" | "AZURE" | null | undefined;
+                objectStorageBytesRead?: string | null | undefined;
             }
             interface ParquetOptions {
-                enableListInference?: boolean | undefined;
-                enumAsString?: boolean | undefined;
-                mapTargetType?: "MAP_TARGET_TYPE_UNSPECIFIED" | "ARRAY_OF_STRUCT" | undefined;
+                enableListInference?: boolean | null | undefined;
+                enumAsString?: boolean | null | undefined;
+                mapTargetType?: "MAP_TARGET_TYPE_UNSPECIFIED" | "ARRAY_OF_STRUCT" | null | undefined;
             }
             interface PartitionedColumn {
-                field?: string | undefined;
+                field?: string | null | undefined;
             }
             interface PartitioningDefinition {
-                partitionedColumn?: BigQuery.Schema.PartitionedColumn[] | undefined;
+                partitionedColumn?: BigQuery.Schema.PartitionedColumn[] | null | undefined;
             }
             interface PartitionSkew {
-                skewSources?: BigQuery.Schema.SkewSource[] | undefined;
+                skewSources?: BigQuery.Schema.SkewSource[] | null | undefined;
             }
             interface PerformanceInsights {
-                avgPreviousExecutionMs?: string | undefined;
+                avgPreviousExecutionMs?: string | null | undefined;
                 stagePerformanceChangeInsights?:
                     | BigQuery.Schema.StagePerformanceChangeInsight[]
+                    | null
                     | undefined;
                 stagePerformanceStandaloneInsights?:
                     | BigQuery.Schema.StagePerformanceStandaloneInsight[]
+                    | null
                     | undefined;
-                tableChangeInsights?: BigQuery.Schema.TableChangeInsight[] | undefined;
+                tableChangeInsights?: BigQuery.Schema.TableChangeInsight[] | null | undefined;
             }
             interface Policy {
-                auditConfigs?: BigQuery.Schema.AuditConfig[] | undefined;
-                bindings?: BigQuery.Schema.Binding[] | undefined;
-                etag?: string | undefined;
-                version?: number | undefined;
+                auditConfigs?: BigQuery.Schema.AuditConfig[] | null | undefined;
+                bindings?: BigQuery.Schema.Binding[] | null | undefined;
+                etag?: string | null | undefined;
+                version?: number | null | undefined;
             }
             interface PrincipalComponentInfo {
-                cumulativeExplainedVarianceRatio?: number | undefined;
-                explainedVariance?: number | undefined;
-                explainedVarianceRatio?: number | undefined;
-                principalComponentId?: string | undefined;
+                cumulativeExplainedVarianceRatio?: number | null | undefined;
+                explainedVariance?: number | null | undefined;
+                explainedVarianceRatio?: number | null | undefined;
+                principalComponentId?: string | null | undefined;
             }
             interface PrivacyPolicy {
-                aggregationThresholdPolicy?: BigQuery.Schema.AggregationThresholdPolicy | undefined;
-                differentialPrivacyPolicy?: BigQuery.Schema.DifferentialPrivacyPolicy | undefined;
-                joinRestrictionPolicy?: BigQuery.Schema.JoinRestrictionPolicy | undefined;
+                aggregationThresholdPolicy?: BigQuery.Schema.AggregationThresholdPolicy | null | undefined;
+                differentialPrivacyPolicy?: BigQuery.Schema.DifferentialPrivacyPolicy | null | undefined;
+                joinRestrictionPolicy?: BigQuery.Schema.JoinRestrictionPolicy | null | undefined;
             }
             interface ProjectList {
-                etag?: string | undefined;
-                kind?: string | undefined;
-                nextPageToken?: string | undefined;
+                etag?: string | null | undefined;
+                kind?: string | null | undefined;
+                nextPageToken?: string | null | undefined;
                 projects?:
                     | Array<{
-                        friendlyName?: string | undefined;
-                        id?: string | undefined;
-                        kind?: string | undefined;
-                        numericId?: string | undefined;
-                        projectReference?: BigQuery.Schema.ProjectReference | undefined;
+                        friendlyName?: string | null | undefined;
+                        id?: string | null | undefined;
+                        kind?: string | null | undefined;
+                        numericId?: string | null | undefined;
+                        projectReference?: BigQuery.Schema.ProjectReference | null | undefined;
                     }>
+                    | null
                     | undefined;
-                totalItems?: number | undefined;
+                totalItems?: number | null | undefined;
             }
             interface ProjectReference {
-                projectId?: string | undefined;
+                projectId?: string | null | undefined;
             }
             interface PropertyGraphReference {
-                datasetId?: string | undefined;
-                projectId?: string | undefined;
-                propertyGraphId?: string | undefined;
+                datasetId?: string | null | undefined;
+                projectId?: string | null | undefined;
+                propertyGraphId?: string | null | undefined;
             }
             interface PruningStats {
-                postCmetaPruningParallelInputCount?: string | undefined;
-                postCmetaPruningPartitionCount?: string | undefined;
-                preCmetaPruningParallelInputCount?: string | undefined;
+                postCmetaPruningParallelInputCount?: string | null | undefined;
+                postCmetaPruningPartitionCount?: string | null | undefined;
+                preCmetaPruningParallelInputCount?: string | null | undefined;
             }
             interface PythonOptions {
-                entryPoint?: string | undefined;
-                packages?: Array<string> | undefined;
+                buildConnection?: string | null | undefined;
+                entryPoint?: string | null | undefined;
+                extraPackageRepositories?: Array<string> | null | undefined;
+                packages?: Array<string> | null | undefined;
             }
             interface QueryInfo {
-                optimizationDetails?: Record<string, any> | undefined;
+                optimizationDetails?: Record<string, any> | null | undefined;
             }
             interface QueryParameter {
-                name?: string | undefined;
-                parameterType?: BigQuery.Schema.QueryParameterType | undefined;
-                parameterValue?: BigQuery.Schema.QueryParameterValue | undefined;
+                name?: string | null | undefined;
+                parameterType?: BigQuery.Schema.QueryParameterType | null | undefined;
+                parameterValue?: BigQuery.Schema.QueryParameterValue | null | undefined;
             }
             interface QueryParameterType {
-                arrayType?: BigQuery.Schema.QueryParameterType | undefined;
-                rangeElementType?: BigQuery.Schema.QueryParameterType | undefined;
+                arrayType?: BigQuery.Schema.QueryParameterType | null | undefined;
+                rangeElementType?: BigQuery.Schema.QueryParameterType | null | undefined;
                 structTypes?:
                     | Array<{
-                        description?: string | undefined;
-                        name?: string | undefined;
-                        type?: BigQuery.Schema.QueryParameterType | undefined;
+                        description?: string | null | undefined;
+                        name?: string | null | undefined;
+                        type?: BigQuery.Schema.QueryParameterType | null | undefined;
                     }>
+                    | null
                     | undefined;
-                timestampPrecision?: string | undefined;
-                type?: string | undefined;
+                timestampPrecision?: string | null | undefined;
+                type?: string | null | undefined;
             }
             interface QueryParameterValue {
-                arrayValues?: BigQuery.Schema.QueryParameterValue[] | undefined;
-                rangeValue?: BigQuery.Schema.RangeValue | undefined;
-                structValues?: Record<string, BigQuery.Schema.QueryParameterValue> | undefined;
-                value?: string | undefined;
+                arrayValues?: BigQuery.Schema.QueryParameterValue[] | null | undefined;
+                rangeValue?: BigQuery.Schema.RangeValue | null | undefined;
+                structValues?: Record<string, BigQuery.Schema.QueryParameterValue> | null | undefined;
+                value?: string | null | undefined;
             }
             interface QueryRequest {
-                arrowSerializationOptions?: BigQuery.Schema.ArrowSerializationOptions | undefined;
-                connectionProperties?: BigQuery.Schema.ConnectionProperty[] | undefined;
-                continuous?: boolean | undefined;
-                createSession?: boolean | undefined;
-                defaultDataset?: BigQuery.Schema.DatasetReference | undefined;
-                destinationEncryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | undefined;
-                dryRun?: boolean | undefined;
-                formatOptions?: BigQuery.Schema.DataFormatOptions | undefined;
+                arrowSerializationOptions?: BigQuery.Schema.ArrowSerializationOptions | null | undefined;
+                connectionProperties?: BigQuery.Schema.ConnectionProperty[] | null | undefined;
+                continuous?: boolean | null | undefined;
+                createSession?: boolean | null | undefined;
+                defaultDataset?: BigQuery.Schema.DatasetReference | null | undefined;
+                destinationEncryptionConfiguration?:
+                    | BigQuery.Schema.EncryptionConfiguration
+                    | null
+                    | undefined;
+                dryRun?: boolean | null | undefined;
+                formatOptions?: BigQuery.Schema.DataFormatOptions | null | undefined;
                 jobCreationMode?:
                     | "JOB_CREATION_MODE_UNSPECIFIED"
                     | "JOB_CREATION_REQUIRED"
                     | "JOB_CREATION_OPTIONAL"
+                    | null
                     | undefined;
-                jobTimeoutMs?: string | undefined;
-                kind?: string | undefined;
-                labels?: Record<string, string> | undefined;
-                location?: string | undefined;
-                maximumBytesBilled?: string | undefined;
-                maxResults?: number | undefined;
-                maxSlots?: number | undefined;
-                parameterMode?: string | undefined;
-                preserveNulls?: boolean | undefined;
-                query?: string | undefined;
-                queryParameters?: BigQuery.Schema.QueryParameter[] | undefined;
-                queryResultsFormat?: "QUERY_RESULTS_FORMAT_UNSPECIFIED" | "STRUCT_ENCODING" | "ARROW" | undefined;
-                requestId?: string | undefined;
-                reservation?: string | undefined;
-                secureContext?: BigQuery.Schema.SecureContext | undefined;
-                timeoutMs?: number | undefined;
-                useLegacySql?: boolean | undefined;
-                useQueryCache?: boolean | undefined;
-                writeIncrementalResults?: boolean | undefined;
+                jobTimeoutMs?: string | null | undefined;
+                kind?: string | null | undefined;
+                labels?: Record<string, string> | null | undefined;
+                location?: string | null | undefined;
+                maximumBytesBilled?: string | null | undefined;
+                maxResults?: number | null | undefined;
+                maxSlots?: number | null | undefined;
+                parameterMode?: string | null | undefined;
+                preserveNulls?: boolean | null | undefined;
+                query?: string | null | undefined;
+                queryParameters?: BigQuery.Schema.QueryParameter[] | null | undefined;
+                queryResultsFormat?:
+                    | "QUERY_RESULTS_FORMAT_UNSPECIFIED"
+                    | "STRUCT_ENCODING"
+                    | "ARROW"
+                    | null
+                    | undefined;
+                requestId?: string | null | undefined;
+                reservation?: string | null | undefined;
+                secureContext?: BigQuery.Schema.SecureContext | null | undefined;
+                timeoutMs?: number | null | undefined;
+                useLegacySql?: boolean | null | undefined;
+                useQueryCache?: boolean | null | undefined;
+                writeIncrementalResults?: boolean | null | undefined;
             }
             interface QueryResponse {
-                arrowRecordBatch?: BigQuery.Schema.ArrowRecordBatch | undefined;
-                arrowSchema?: BigQuery.Schema.ArrowSchema | undefined;
-                cacheHit?: boolean | undefined;
-                creationTime?: string | undefined;
-                dmlStats?: BigQuery.Schema.DmlStatistics | undefined;
-                endTime?: string | undefined;
-                errors?: BigQuery.Schema.ErrorProto[] | undefined;
-                jobComplete?: boolean | undefined;
-                jobCreationReason?: BigQuery.Schema.JobCreationReason | undefined;
-                jobReference?: BigQuery.Schema.JobReference | undefined;
-                kind?: string | undefined;
-                location?: string | undefined;
-                numDmlAffectedRows?: string | undefined;
-                pageRowCount?: string | undefined;
-                pageToken?: string | undefined;
-                queryId?: string | undefined;
-                rows?: BigQuery.Schema.TableRow[] | undefined;
-                schema?: BigQuery.Schema.TableSchema | undefined;
-                sessionInfo?: BigQuery.Schema.SessionInfo | undefined;
-                startTime?: string | undefined;
-                statementType?: string | undefined;
-                totalBytesBilled?: string | undefined;
-                totalBytesProcessed?: string | undefined;
-                totalRows?: string | undefined;
-                totalSlotMs?: string | undefined;
+                arrowRecordBatch?: BigQuery.Schema.ArrowRecordBatch | null | undefined;
+                arrowSchema?: BigQuery.Schema.ArrowSchema | null | undefined;
+                cacheHit?: boolean | null | undefined;
+                creationTime?: string | null | undefined;
+                dmlStats?: BigQuery.Schema.DmlStatistics | null | undefined;
+                endTime?: string | null | undefined;
+                errors?: BigQuery.Schema.ErrorProto[] | null | undefined;
+                jobComplete?: boolean | null | undefined;
+                jobCreationReason?: BigQuery.Schema.JobCreationReason | null | undefined;
+                jobReference?: BigQuery.Schema.JobReference | null | undefined;
+                kind?: string | null | undefined;
+                location?: string | null | undefined;
+                numDmlAffectedRows?: string | null | undefined;
+                pageRowCount?: string | null | undefined;
+                pageToken?: string | null | undefined;
+                queryId?: string | null | undefined;
+                rows?: BigQuery.Schema.TableRow[] | null | undefined;
+                schema?: BigQuery.Schema.TableSchema | null | undefined;
+                sessionInfo?: BigQuery.Schema.SessionInfo | null | undefined;
+                startTime?: string | null | undefined;
+                statementType?: string | null | undefined;
+                totalBytesBilled?: string | null | undefined;
+                totalBytesProcessed?: string | null | undefined;
+                totalRows?: string | null | undefined;
+                totalSlotMs?: string | null | undefined;
             }
             interface QueryTimelineSample {
-                activeUnits?: string | undefined;
-                completedUnits?: string | undefined;
-                elapsedMs?: string | undefined;
-                estimatedRunnableUnits?: string | undefined;
-                pendingUnits?: string | undefined;
-                shuffleRamUsageRatio?: number | undefined;
-                totalSlotMs?: string | undefined;
+                activeUnits?: string | null | undefined;
+                completedUnits?: string | null | undefined;
+                elapsedMs?: string | null | undefined;
+                estimatedRunnableUnits?: string | null | undefined;
+                pendingUnits?: string | null | undefined;
+                shuffleRamUsageRatio?: number | null | undefined;
+                totalSlotMs?: string | null | undefined;
             }
             interface RangePartitioning {
-                field?: string | undefined;
-                range?: {
-                    end?: string | undefined;
-                    interval?: string | undefined;
-                    start?: string | undefined;
-                } | undefined;
+                field?: string | null | undefined;
+                range?:
+                    | {
+                        end?: string | null | undefined;
+                        interval?: string | null | undefined;
+                        start?: string | null | undefined;
+                    }
+                    | null
+                    | undefined;
             }
             interface RangeValue {
-                end?: BigQuery.Schema.QueryParameterValue | undefined;
-                start?: BigQuery.Schema.QueryParameterValue | undefined;
+                end?: BigQuery.Schema.QueryParameterValue | null | undefined;
+                start?: BigQuery.Schema.QueryParameterValue | null | undefined;
             }
             interface RankingMetrics {
-                averageRank?: number | undefined;
-                meanAveragePrecision?: number | undefined;
-                meanSquaredError?: number | undefined;
-                normalizedDiscountedCumulativeGain?: number | undefined;
+                averageRank?: number | null | undefined;
+                meanAveragePrecision?: number | null | undefined;
+                meanSquaredError?: number | null | undefined;
+                normalizedDiscountedCumulativeGain?: number | null | undefined;
             }
             interface RegressionMetrics {
-                meanAbsoluteError?: number | undefined;
-                meanSquaredError?: number | undefined;
-                meanSquaredLogError?: number | undefined;
-                medianAbsoluteError?: number | undefined;
-                rSquared?: number | undefined;
+                meanAbsoluteError?: number | null | undefined;
+                meanSquaredError?: number | null | undefined;
+                meanSquaredLogError?: number | null | undefined;
+                medianAbsoluteError?: number | null | undefined;
+                rSquared?: number | null | undefined;
             }
             interface RemoteFunctionOptions {
-                connection?: string | undefined;
-                endpoint?: string | undefined;
-                maxBatchingRows?: string | undefined;
-                userDefinedContext?: Record<string, string> | undefined;
+                connection?: string | null | undefined;
+                endpoint?: string | null | undefined;
+                maxBatchingRows?: string | null | undefined;
+                userDefinedContext?: Record<string, string> | null | undefined;
             }
             interface RemoteModelInfo {
-                connection?: string | undefined;
-                endpoint?: string | undefined;
-                maxBatchingRows?: string | undefined;
-                remoteModelVersion?: string | undefined;
+                connection?: string | null | undefined;
+                endpoint?: string | null | undefined;
+                maxBatchingRows?: string | null | undefined;
+                remoteModelVersion?: string | null | undefined;
                 remoteServiceType?:
                     | "REMOTE_SERVICE_TYPE_UNSPECIFIED"
                     | "CLOUD_AI_TRANSLATE_V3"
                     | "CLOUD_AI_VISION_V1"
                     | "CLOUD_AI_NATURAL_LANGUAGE_V1"
                     | "CLOUD_AI_SPEECH_TO_TEXT_V2"
+                    | null
                     | undefined;
-                speechRecognizer?: string | undefined;
+                speechRecognizer?: string | null | undefined;
+            }
+            interface Replica {
+                backfillCompletionTime?: string | null | undefined;
+                creationTime?: string | null | undefined;
+                failoverReservationUri?: string | null | undefined;
+                id?: string | null | undefined;
+                location?: string | null | undefined;
+                primaryAssignmentCompletionTime?: string | null | undefined;
+                primaryAssignmentTime?: string | null | undefined;
+                replicaOptions?: BigQuery.Schema.ReplicaOptions | null | undefined;
+                replicaState?:
+                    | "REPLICA_STATE_UNSPECIFIED"
+                    | "PRIMARY"
+                    | "SECONDARY"
+                    | "ASSIGNED_PRIMARY"
+                    | "PREVIOUSLY_ASSIGNED_PRIMARY"
+                    | "BACKFILLING"
+                    | null
+                    | undefined;
+            }
+            interface ReplicaOptions {
+                defaultKmsKeyName?: string | null | undefined;
+            }
+            interface ResourcePolicyMember {
+                iamPolicyNamePrincipal?: string | null | undefined;
+                iamPolicyUidPrincipal?: string | null | undefined;
             }
             interface RestrictionConfig {
-                type?: "RESTRICTION_TYPE_UNSPECIFIED" | "RESTRICTED_DATA_EGRESS" | undefined;
+                type?: "RESTRICTION_TYPE_UNSPECIFIED" | "RESTRICTED_DATA_EGRESS" | null | undefined;
             }
             interface Routine {
-                arguments?: BigQuery.Schema.Argument[] | undefined;
-                buildStatus?: BigQuery.Schema.RoutineBuildStatus | undefined;
-                creationTime?: string | undefined;
-                dataGovernanceType?: "DATA_GOVERNANCE_TYPE_UNSPECIFIED" | "DATA_MASKING" | undefined;
-                definitionBody?: string | undefined;
-                description?: string | undefined;
-                determinismLevel?: "DETERMINISM_LEVEL_UNSPECIFIED" | "DETERMINISTIC" | "NOT_DETERMINISTIC" | undefined;
-                etag?: string | undefined;
-                externalRuntimeOptions?: BigQuery.Schema.ExternalRuntimeOptions | undefined;
-                importedLibraries?: Array<string> | undefined;
-                language?: "LANGUAGE_UNSPECIFIED" | "SQL" | "JAVASCRIPT" | "PYTHON" | "JAVA" | "SCALA" | undefined;
-                lastModifiedTime?: string | undefined;
-                pythonOptions?: BigQuery.Schema.PythonOptions | undefined;
-                remoteFunctionOptions?: BigQuery.Schema.RemoteFunctionOptions | undefined;
-                returnTableType?: BigQuery.Schema.StandardSqlTableType | undefined;
-                returnType?: BigQuery.Schema.StandardSqlDataType | undefined;
-                routineReference?: BigQuery.Schema.RoutineReference | undefined;
+                arguments?: BigQuery.Schema.Argument[] | null | undefined;
+                buildStatus?: BigQuery.Schema.RoutineBuildStatus | null | undefined;
+                creationTime?: string | null | undefined;
+                dataGovernanceType?: "DATA_GOVERNANCE_TYPE_UNSPECIFIED" | "DATA_MASKING" | null | undefined;
+                definitionBody?: string | null | undefined;
+                description?: string | null | undefined;
+                determinismLevel?:
+                    | "DETERMINISM_LEVEL_UNSPECIFIED"
+                    | "DETERMINISTIC"
+                    | "NOT_DETERMINISTIC"
+                    | null
+                    | undefined;
+                etag?: string | null | undefined;
+                externalRuntimeOptions?: BigQuery.Schema.ExternalRuntimeOptions | null | undefined;
+                importedLibraries?: Array<string> | null | undefined;
+                language?:
+                    | "LANGUAGE_UNSPECIFIED"
+                    | "SQL"
+                    | "JAVASCRIPT"
+                    | "PYTHON"
+                    | "JAVA"
+                    | "SCALA"
+                    | null
+                    | undefined;
+                lastModifiedTime?: string | null | undefined;
+                pythonOptions?: BigQuery.Schema.PythonOptions | null | undefined;
+                remoteFunctionOptions?: BigQuery.Schema.RemoteFunctionOptions | null | undefined;
+                returnTableType?: BigQuery.Schema.StandardSqlTableType | null | undefined;
+                returnType?: BigQuery.Schema.StandardSqlDataType | null | undefined;
+                routineReference?: BigQuery.Schema.RoutineReference | null | undefined;
                 routineType?:
                     | "ROUTINE_TYPE_UNSPECIFIED"
                     | "SCALAR_FUNCTION"
                     | "PROCEDURE"
                     | "TABLE_VALUED_FUNCTION"
                     | "AGGREGATE_FUNCTION"
+                    | null
                     | undefined;
-                securityMode?: "SECURITY_MODE_UNSPECIFIED" | "DEFINER" | "INVOKER" | undefined;
-                sparkOptions?: BigQuery.Schema.SparkOptions | undefined;
-                strictMode?: boolean | undefined;
+                securityMode?: "SECURITY_MODE_UNSPECIFIED" | "DEFINER" | "INVOKER" | null | undefined;
+                sparkOptions?: BigQuery.Schema.SparkOptions | null | undefined;
+                strictMode?: boolean | null | undefined;
             }
             interface RoutineBuildStatus {
-                buildDuration?: string | undefined;
-                buildState?: "BUILD_STATE_UNSPECIFIED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | undefined;
-                buildStateUpdateTime?: string | undefined;
-                errorResult?: BigQuery.Schema.ErrorProto | undefined;
-                imageSizeBytes?: string | undefined;
+                buildDuration?: string | null | undefined;
+                buildState?: "BUILD_STATE_UNSPECIFIED" | "IN_PROGRESS" | "SUCCEEDED" | "FAILED" | null | undefined;
+                buildStateUpdateTime?: string | null | undefined;
+                errorResult?: BigQuery.Schema.ErrorProto | null | undefined;
+                imageSizeBytes?: string | null | undefined;
+                installedPackages?: BigQuery.Schema.InstalledPackage[] | null | undefined;
             }
             interface RoutineReference {
-                datasetId?: string | undefined;
-                projectId?: string | undefined;
-                routineId?: string | undefined;
+                datasetId?: string | null | undefined;
+                projectId?: string | null | undefined;
+                routineId?: string | null | undefined;
             }
             interface Row {
-                actualLabel?: string | undefined;
-                entries?: BigQuery.Schema.Entry[] | undefined;
+                actualLabel?: string | null | undefined;
+                entries?: BigQuery.Schema.Entry[] | null | undefined;
             }
             interface RowAccessPolicy {
-                creationTime?: string | undefined;
-                etag?: string | undefined;
-                filterPredicate?: string | undefined;
-                grantees?: Array<string> | undefined;
-                lastModifiedTime?: string | undefined;
-                rowAccessPolicyReference?: BigQuery.Schema.RowAccessPolicyReference | undefined;
+                creationTime?: string | null | undefined;
+                etag?: string | null | undefined;
+                filterPredicate?: string | null | undefined;
+                grantees?: Array<string> | null | undefined;
+                lastModifiedTime?: string | null | undefined;
+                rowAccessPolicyReference?: BigQuery.Schema.RowAccessPolicyReference | null | undefined;
             }
             interface RowAccessPolicyReference {
-                datasetId?: string | undefined;
-                policyId?: string | undefined;
-                projectId?: string | undefined;
-                tableId?: string | undefined;
+                datasetId?: string | null | undefined;
+                policyId?: string | null | undefined;
+                projectId?: string | null | undefined;
+                tableId?: string | null | undefined;
             }
             interface RowLevelSecurityStatistics {
-                rowLevelSecurityApplied?: boolean | undefined;
+                rowLevelSecurityApplied?: boolean | null | undefined;
             }
             interface ScriptOptions {
-                keyResultStatement?: "KEY_RESULT_STATEMENT_KIND_UNSPECIFIED" | "LAST" | "FIRST_SELECT" | undefined;
-                statementByteBudget?: string | undefined;
-                statementTimeoutMs?: string | undefined;
+                keyResultStatement?:
+                    | "KEY_RESULT_STATEMENT_KIND_UNSPECIFIED"
+                    | "LAST"
+                    | "FIRST_SELECT"
+                    | null
+                    | undefined;
+                statementByteBudget?: string | null | undefined;
+                statementTimeoutMs?: string | null | undefined;
             }
             interface ScriptStackFrame {
-                endColumn?: number | undefined;
-                endLine?: number | undefined;
-                procedureId?: string | undefined;
-                startColumn?: number | undefined;
-                startLine?: number | undefined;
-                text?: string | undefined;
+                endColumn?: number | null | undefined;
+                endLine?: number | null | undefined;
+                procedureId?: string | null | undefined;
+                startColumn?: number | null | undefined;
+                startLine?: number | null | undefined;
+                text?: string | null | undefined;
             }
             interface ScriptStatistics {
-                evaluationKind?: "EVALUATION_KIND_UNSPECIFIED" | "STATEMENT" | "EXPRESSION" | undefined;
-                stackFrames?: BigQuery.Schema.ScriptStackFrame[] | undefined;
+                evaluationKind?: "EVALUATION_KIND_UNSPECIFIED" | "STATEMENT" | "EXPRESSION" | null | undefined;
+                stackFrames?: BigQuery.Schema.ScriptStackFrame[] | null | undefined;
+            }
+            interface SearchIndexingStats {
+                baseTable?: BigQuery.Schema.TableReference | null | undefined;
+                indexName?: string | null | undefined;
             }
             interface SearchStatistics {
-                indexPruningStats?: BigQuery.Schema.IndexPruningStats[] | undefined;
-                indexUnusedReasons?: BigQuery.Schema.IndexUnusedReason[] | undefined;
+                indexPruningStats?: BigQuery.Schema.IndexPruningStats[] | null | undefined;
+                indexUnusedReasons?: BigQuery.Schema.IndexUnusedReason[] | null | undefined;
                 indexUsageMode?:
                     | "INDEX_USAGE_MODE_UNSPECIFIED"
                     | "UNUSED"
                     | "PARTIALLY_USED"
                     | "FULLY_USED"
+                    | null
                     | undefined;
             }
             interface SecureContext {
-                secureParameterEntries?: Record<string, any> | undefined;
+                secureParameterEntries?: Record<string, any> | null | undefined;
             }
             interface SerDeInfo {
-                name?: string | undefined;
-                parameters?: Record<string, string> | undefined;
-                serializationLibrary?: string | undefined;
+                name?: string | null | undefined;
+                parameters?: Record<string, string> | null | undefined;
+                serializationLibrary?: string | null | undefined;
             }
             interface SessionInfo {
-                sessionId?: string | undefined;
+                sessionId?: string | null | undefined;
             }
             interface SetIamPolicyRequest {
-                policy?: BigQuery.Schema.Policy | undefined;
-                updateMask?: string | undefined;
+                policy?: BigQuery.Schema.Policy | null | undefined;
+                updateMask?: string | null | undefined;
             }
             interface SkewSource {
-                outputBytesMax?: string | undefined;
-                outputBytesMedian?: string | undefined;
-                outputBytesP95?: string | undefined;
-                stageId?: string | undefined;
+                outputBytesMax?: string | null | undefined;
+                outputBytesMedian?: string | null | undefined;
+                outputBytesP95?: string | null | undefined;
+                stageId?: string | null | undefined;
             }
             interface SnapshotDefinition {
-                baseTableReference?: BigQuery.Schema.TableReference | undefined;
-                snapshotTime?: string | undefined;
+                baseTableReference?: BigQuery.Schema.TableReference | null | undefined;
+                snapshotTime?: string | null | undefined;
             }
             interface SparkLoggingInfo {
-                projectId?: string | undefined;
-                resourceType?: string | undefined;
+                projectId?: string | null | undefined;
+                resourceType?: string | null | undefined;
             }
             interface SparkOptions {
-                archiveUris?: Array<string> | undefined;
-                connection?: string | undefined;
-                containerImage?: string | undefined;
-                fileUris?: Array<string> | undefined;
-                jarUris?: Array<string> | undefined;
-                mainClass?: string | undefined;
-                mainFileUri?: string | undefined;
-                properties?: Record<string, string> | undefined;
-                pyFileUris?: Array<string> | undefined;
-                runtimeVersion?: string | undefined;
+                archiveUris?: Array<string> | null | undefined;
+                connection?: string | null | undefined;
+                containerImage?: string | null | undefined;
+                fileUris?: Array<string> | null | undefined;
+                jarUris?: Array<string> | null | undefined;
+                mainClass?: string | null | undefined;
+                mainFileUri?: string | null | undefined;
+                properties?: Record<string, string> | null | undefined;
+                pyFileUris?: Array<string> | null | undefined;
+                runtimeVersion?: string | null | undefined;
             }
             interface SparkStatistics {
-                endpoints?: Record<string, string> | undefined;
-                gcsStagingBucket?: string | undefined;
-                kmsKeyName?: string | undefined;
-                loggingInfo?: BigQuery.Schema.SparkLoggingInfo | undefined;
-                sparkJobId?: string | undefined;
-                sparkJobLocation?: string | undefined;
+                endpoints?: Record<string, string> | null | undefined;
+                gcsStagingBucket?: string | null | undefined;
+                kmsKeyName?: string | null | undefined;
+                loggingInfo?: BigQuery.Schema.SparkLoggingInfo | null | undefined;
+                sparkJobId?: string | null | undefined;
+                sparkJobLocation?: string | null | undefined;
             }
             interface StagePerformanceChangeInsight {
-                inputDataChange?: BigQuery.Schema.InputDataChange | undefined;
-                stageId?: string | undefined;
+                inputDataChange?: BigQuery.Schema.InputDataChange | null | undefined;
+                stageId?: string | null | undefined;
             }
             interface StagePerformanceStandaloneInsight {
-                biEngineReasons?: BigQuery.Schema.BiEngineReason[] | undefined;
-                highCardinalityJoins?: BigQuery.Schema.HighCardinalityJoin[] | undefined;
-                insufficientShuffleQuota?: boolean | undefined;
-                partitionSkew?: BigQuery.Schema.PartitionSkew | undefined;
-                slotContention?: boolean | undefined;
-                stageId?: string | undefined;
+                biEngineReasons?: BigQuery.Schema.BiEngineReason[] | null | undefined;
+                highCardinalityJoins?: BigQuery.Schema.HighCardinalityJoin[] | null | undefined;
+                insufficientShuffleQuota?: boolean | null | undefined;
+                partitionSkew?: BigQuery.Schema.PartitionSkew | null | undefined;
+                slotContention?: boolean | null | undefined;
+                stageId?: string | null | undefined;
             }
             interface StandardSqlDataType {
-                arrayElementType?: BigQuery.Schema.StandardSqlDataType | undefined;
-                rangeElementType?: BigQuery.Schema.StandardSqlDataType | undefined;
-                structType?: BigQuery.Schema.StandardSqlStructType | undefined;
+                arrayElementType?: BigQuery.Schema.StandardSqlDataType | null | undefined;
+                rangeElementType?: BigQuery.Schema.StandardSqlDataType | null | undefined;
+                structType?: BigQuery.Schema.StandardSqlStructType | null | undefined;
                 typeKind?:
                     | "TYPE_KIND_UNSPECIFIED"
                     | "INT64"
@@ -2029,23 +2245,24 @@ declare namespace GoogleAppsScript {
                     | "STRUCT"
                     | "RANGE"
                     | "UUID"
+                    | null
                     | undefined;
             }
             interface StandardSqlField {
-                name?: string | undefined;
-                type?: BigQuery.Schema.StandardSqlDataType | undefined;
+                name?: string | null | undefined;
+                type?: BigQuery.Schema.StandardSqlDataType | null | undefined;
             }
             interface StandardSqlStructType {
-                fields?: BigQuery.Schema.StandardSqlField[] | undefined;
+                fields?: BigQuery.Schema.StandardSqlField[] | null | undefined;
             }
             interface StandardSqlTableType {
-                columns?: BigQuery.Schema.StandardSqlField[] | undefined;
+                columns?: BigQuery.Schema.StandardSqlField[] | null | undefined;
             }
             interface StorageDescriptor {
-                inputFormat?: string | undefined;
-                locationUri?: string | undefined;
-                outputFormat?: string | undefined;
-                serdeInfo?: BigQuery.Schema.SerDeInfo | undefined;
+                inputFormat?: string | null | undefined;
+                locationUri?: string | null | undefined;
+                outputFormat?: string | null | undefined;
+                serdeInfo?: BigQuery.Schema.SerDeInfo | null | undefined;
             }
             interface StoredColumnsUnusedReason {
                 code?:
@@ -2056,278 +2273,317 @@ declare namespace GoogleAppsScript {
                     | "UNSUPPORTED_PREFILTER"
                     | "INTERNAL_ERROR"
                     | "OTHER_REASON"
+                    | null
                     | undefined;
-                message?: string | undefined;
-                uncoveredColumns?: Array<string> | undefined;
+                message?: string | null | undefined;
+                uncoveredColumns?: Array<string> | null | undefined;
             }
             interface StoredColumnsUsage {
-                baseTable?: BigQuery.Schema.TableReference | undefined;
-                isQueryAccelerated?: boolean | undefined;
-                storedColumnsUnusedReasons?: BigQuery.Schema.StoredColumnsUnusedReason[] | undefined;
+                baseTable?: BigQuery.Schema.TableReference | null | undefined;
+                isQueryAccelerated?: boolean | null | undefined;
+                storedColumnsUnusedReasons?: BigQuery.Schema.StoredColumnsUnusedReason[] | null | undefined;
             }
             interface Streamingbuffer {
-                estimatedBytes?: string | undefined;
-                estimatedRows?: string | undefined;
-                oldestEntryTime?: string | undefined;
+                estimatedBytes?: string | null | undefined;
+                estimatedRows?: string | null | undefined;
+                oldestEntryTime?: string | null | undefined;
             }
             interface StringHparamSearchSpace {
-                candidates?: Array<string> | undefined;
+                candidates?: Array<string> | null | undefined;
             }
             interface SystemVariables {
-                types?: Record<string, BigQuery.Schema.StandardSqlDataType> | undefined;
-                values?: Record<string, any> | undefined;
+                types?: Record<string, BigQuery.Schema.StandardSqlDataType> | null | undefined;
+                values?: Record<string, any> | null | undefined;
             }
             interface Table {
-                biglakeConfiguration?: BigQuery.Schema.BigLakeConfiguration | undefined;
-                cloneDefinition?: BigQuery.Schema.CloneDefinition | undefined;
-                clustering?: BigQuery.Schema.Clustering | undefined;
-                creationTime?: string | undefined;
-                defaultCollation?: string | undefined;
+                biglakeConfiguration?: BigQuery.Schema.BigLakeConfiguration | null | undefined;
+                cloneDefinition?: BigQuery.Schema.CloneDefinition | null | undefined;
+                clustering?: BigQuery.Schema.Clustering | null | undefined;
+                creationTime?: string | null | undefined;
+                defaultCollation?: string | null | undefined;
                 defaultRoundingMode?:
                     | "ROUNDING_MODE_UNSPECIFIED"
                     | "ROUND_HALF_AWAY_FROM_ZERO"
                     | "ROUND_HALF_EVEN"
+                    | null
                     | undefined;
-                description?: string | undefined;
-                encryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | undefined;
-                etag?: string | undefined;
-                expirationTime?: string | undefined;
-                externalCatalogTableOptions?: BigQuery.Schema.ExternalCatalogTableOptions | undefined;
-                externalDataConfiguration?: BigQuery.Schema.ExternalDataConfiguration | undefined;
-                friendlyName?: string | undefined;
-                id?: string | undefined;
-                kind?: string | undefined;
-                labels?: Record<string, string> | undefined;
-                lastModifiedTime?: string | undefined;
-                location?: string | undefined;
-                managedTableType?: "MANAGED_TABLE_TYPE_UNSPECIFIED" | "NATIVE" | "BIGLAKE" | undefined;
-                materializedView?: BigQuery.Schema.MaterializedViewDefinition | undefined;
-                materializedViewStatus?: BigQuery.Schema.MaterializedViewStatus | undefined;
-                maxStaleness?: string | undefined;
-                model?: BigQuery.Schema.ModelDefinition | undefined;
-                numActiveLogicalBytes?: string | undefined;
-                numActivePhysicalBytes?: string | undefined;
-                numBytes?: string | undefined;
-                numCurrentPhysicalBytes?: string | undefined;
-                numLongTermBytes?: string | undefined;
-                numLongTermLogicalBytes?: string | undefined;
-                numLongTermPhysicalBytes?: string | undefined;
-                numPartitions?: string | undefined;
-                numPhysicalBytes?: string | undefined;
-                numRows?: string | undefined;
-                numTimeTravelPhysicalBytes?: string | undefined;
-                numTotalLogicalBytes?: string | undefined;
-                numTotalPhysicalBytes?: string | undefined;
-                partitionDefinition?: BigQuery.Schema.PartitioningDefinition | undefined;
-                rangePartitioning?: BigQuery.Schema.RangePartitioning | undefined;
-                replicas?: BigQuery.Schema.TableReference[] | undefined;
-                requirePartitionFilter?: boolean | undefined;
-                resourceTags?: Record<string, string> | undefined;
-                restrictions?: BigQuery.Schema.RestrictionConfig | undefined;
-                schema?: BigQuery.Schema.TableSchema | undefined;
-                selfLink?: string | undefined;
-                snapshotDefinition?: BigQuery.Schema.SnapshotDefinition | undefined;
-                streamingBuffer?: BigQuery.Schema.Streamingbuffer | undefined;
-                tableConstraints?: BigQuery.Schema.TableConstraints | undefined;
-                tableReference?: BigQuery.Schema.TableReference | undefined;
-                tableReplicationInfo?: BigQuery.Schema.TableReplicationInfo | undefined;
-                timePartitioning?: BigQuery.Schema.TimePartitioning | undefined;
-                type?: string | undefined;
-                view?: BigQuery.Schema.ViewDefinition | undefined;
+                description?: string | null | undefined;
+                encryptionConfiguration?: BigQuery.Schema.EncryptionConfiguration | null | undefined;
+                etag?: string | null | undefined;
+                expirationTime?: string | null | undefined;
+                externalCatalogTableOptions?:
+                    | BigQuery.Schema.ExternalCatalogTableOptions
+                    | null
+                    | undefined;
+                externalDataConfiguration?: BigQuery.Schema.ExternalDataConfiguration | null | undefined;
+                friendlyName?: string | null | undefined;
+                id?: string | null | undefined;
+                kind?: string | null | undefined;
+                labels?: Record<string, string> | null | undefined;
+                lastModifiedTime?: string | null | undefined;
+                location?: string | null | undefined;
+                managedTableType?: "MANAGED_TABLE_TYPE_UNSPECIFIED" | "NATIVE" | "BIGLAKE" | null | undefined;
+                materializedView?: BigQuery.Schema.MaterializedViewDefinition | null | undefined;
+                materializedViewStatus?: BigQuery.Schema.MaterializedViewStatus | null | undefined;
+                maxStaleness?: string | null | undefined;
+                model?: BigQuery.Schema.ModelDefinition | null | undefined;
+                numActiveLogicalBytes?: string | null | undefined;
+                numActivePhysicalBytes?: string | null | undefined;
+                numBytes?: string | null | undefined;
+                numCurrentPhysicalBytes?: string | null | undefined;
+                numLongTermBytes?: string | null | undefined;
+                numLongTermLogicalBytes?: string | null | undefined;
+                numLongTermPhysicalBytes?: string | null | undefined;
+                numPartitions?: string | null | undefined;
+                numPhysicalBytes?: string | null | undefined;
+                numRows?: string | null | undefined;
+                numTimeTravelPhysicalBytes?: string | null | undefined;
+                numTotalLogicalBytes?: string | null | undefined;
+                numTotalPhysicalBytes?: string | null | undefined;
+                partitionDefinition?: BigQuery.Schema.PartitioningDefinition | null | undefined;
+                policyMember?: BigQuery.Schema.ResourcePolicyMember | null | undefined;
+                rangePartitioning?: BigQuery.Schema.RangePartitioning | null | undefined;
+                replicas?: BigQuery.Schema.TableReference[] | null | undefined;
+                requirePartitionFilter?: boolean | null | undefined;
+                resourceTags?: Record<string, string> | null | undefined;
+                restrictions?: BigQuery.Schema.RestrictionConfig | null | undefined;
+                schema?: BigQuery.Schema.TableSchema | null | undefined;
+                selfLink?: string | null | undefined;
+                snapshotDefinition?: BigQuery.Schema.SnapshotDefinition | null | undefined;
+                streamingBuffer?: BigQuery.Schema.Streamingbuffer | null | undefined;
+                tableConstraints?: BigQuery.Schema.TableConstraints | null | undefined;
+                tableReference?: BigQuery.Schema.TableReference | null | undefined;
+                tableReplicationInfo?: BigQuery.Schema.TableReplicationInfo | null | undefined;
+                timePartitioning?: BigQuery.Schema.TimePartitioning | null | undefined;
+                type?: string | null | undefined;
+                view?: BigQuery.Schema.ViewDefinition | null | undefined;
             }
             interface TableCell {
                 v?: any;
             }
             interface TableChangeInsight {
-                metadataCacheNotUsedButUsedPreviously?: boolean | undefined;
-                metadataCacheStalenessInsight?: BigQuery.Schema.MetadataCacheStalenessInsight | undefined;
-                tableReference?: BigQuery.Schema.TableReference | undefined;
+                metadataCacheNotUsedButUsedPreviously?: boolean | null | undefined;
+                metadataCacheStalenessInsight?:
+                    | BigQuery.Schema.MetadataCacheStalenessInsight
+                    | null
+                    | undefined;
+                tableReference?: BigQuery.Schema.TableReference | null | undefined;
             }
             interface TableConstraints {
                 foreignKeys?:
                     | Array<{
                         columnReferences?:
                             | Array<{
-                                referencedColumn?: string | undefined;
-                                referencingColumn?: string | undefined;
+                                referencedColumn?: string | null | undefined;
+                                referencingColumn?: string | null | undefined;
                             }>
+                            | null
                             | undefined;
-                        name?: string | undefined;
-                        referencedTable?: {
-                            datasetId?: string | undefined;
-                            projectId?: string | undefined;
-                            tableId?: string | undefined;
-                        } | undefined;
+                        name?: string | null | undefined;
+                        referencedTable?:
+                            | {
+                                datasetId?: string | null | undefined;
+                                projectId?: string | null | undefined;
+                                tableId?: string | null | undefined;
+                            }
+                            | null
+                            | undefined;
                     }>
+                    | null
                     | undefined;
-                primaryKey?: {
-                    columns?: Array<string> | undefined;
-                } | undefined;
+                primaryKey?:
+                    | {
+                        columns?: Array<string> | null | undefined;
+                    }
+                    | null
+                    | undefined;
             }
             interface TableDataInsertAllRequest {
-                ignoreUnknownValues?: boolean | undefined;
-                kind?: string | undefined;
+                ignoreUnknownValues?: boolean | null | undefined;
+                kind?: string | null | undefined;
                 rows?:
                     | Array<{
-                        insertId?: string | undefined;
-                        json?: BigQuery.Schema.JsonObject | undefined;
+                        insertId?: string | null | undefined;
+                        json?: BigQuery.Schema.JsonObject | null | undefined;
                     }>
+                    | null
                     | undefined;
-                skipInvalidRows?: boolean | undefined;
-                templateSuffix?: string | undefined;
-                traceId?: string | undefined;
+                skipInvalidRows?: boolean | null | undefined;
+                templateSuffix?: string | null | undefined;
+                traceId?: string | null | undefined;
             }
             interface TableDataInsertAllResponse {
                 insertErrors?:
                     | Array<{
-                        errors?: BigQuery.Schema.ErrorProto[] | undefined;
-                        index?: number | undefined;
+                        errors?: BigQuery.Schema.ErrorProto[] | null | undefined;
+                        index?: number | null | undefined;
                     }>
+                    | null
                     | undefined;
-                kind?: string | undefined;
+                kind?: string | null | undefined;
             }
             interface TableDataList {
-                etag?: string | undefined;
-                kind?: string | undefined;
-                pageToken?: string | undefined;
-                rows?: BigQuery.Schema.TableRow[] | undefined;
-                totalRows?: string | undefined;
+                etag?: string | null | undefined;
+                kind?: string | null | undefined;
+                pageToken?: string | null | undefined;
+                rows?: BigQuery.Schema.TableRow[] | null | undefined;
+                totalRows?: string | null | undefined;
             }
             interface TableFieldSchema {
-                categories?: {
-                    names?: Array<string> | undefined;
-                } | undefined;
-                collation?: string | undefined;
-                dataGovernanceTagsInfo?: {
-                    dataGovernanceTags?: Record<string, string> | undefined;
-                } | undefined;
-                dataPolicies?: BigQuery.Schema.DataPolicyOption[] | undefined;
-                dataPolicyList?: BigQuery.Schema.DataPolicyList | undefined;
-                defaultValueExpression?: string | undefined;
-                description?: string | undefined;
-                fields?: BigQuery.Schema.TableFieldSchema[] | undefined;
-                foreignTypeDefinition?: string | undefined;
-                generatedColumn?: BigQuery.Schema.GeneratedColumn | undefined;
-                maxLength?: string | undefined;
-                mode?: string | undefined;
-                name?: string | undefined;
-                policyTags?: {
-                    names?: Array<string> | undefined;
-                } | undefined;
-                precision?: string | undefined;
-                rangeElementType?: {
-                    type?: string | undefined;
-                } | undefined;
+                categories?:
+                    | {
+                        names?: Array<string> | null | undefined;
+                    }
+                    | null
+                    | undefined;
+                collation?: string | null | undefined;
+                dataGovernanceTagsInfo?:
+                    | {
+                        dataGovernanceTags?: Record<string, string> | null | undefined;
+                    }
+                    | null
+                    | undefined;
+                dataPolicies?: BigQuery.Schema.DataPolicyOption[] | null | undefined;
+                dataPolicyList?: BigQuery.Schema.DataPolicyList | null | undefined;
+                defaultValueExpression?: string | null | undefined;
+                description?: string | null | undefined;
+                fields?: BigQuery.Schema.TableFieldSchema[] | null | undefined;
+                foreignTypeDefinition?: string | null | undefined;
+                generatedColumn?: BigQuery.Schema.GeneratedColumn | null | undefined;
+                maxLength?: string | null | undefined;
+                mode?: string | null | undefined;
+                name?: string | null | undefined;
+                policyTags?:
+                    | {
+                        names?: Array<string> | null | undefined;
+                    }
+                    | null
+                    | undefined;
+                precision?: string | null | undefined;
+                rangeElementType?:
+                    | {
+                        type?: string | null | undefined;
+                    }
+                    | null
+                    | undefined;
                 roundingMode?:
                     | "ROUNDING_MODE_UNSPECIFIED"
                     | "ROUND_HALF_AWAY_FROM_ZERO"
                     | "ROUND_HALF_EVEN"
+                    | null
                     | undefined;
-                scale?: string | undefined;
-                timestampPrecision?: string | undefined;
-                type?: string | undefined;
+                scale?: string | null | undefined;
+                timestampPrecision?: string | null | undefined;
+                type?: string | null | undefined;
             }
             interface TableList {
-                etag?: string | undefined;
-                kind?: string | undefined;
-                nextPageToken?: string | undefined;
+                etag?: string | null | undefined;
+                kind?: string | null | undefined;
+                nextPageToken?: string | null | undefined;
                 tables?:
                     | Array<{
-                        clustering?: BigQuery.Schema.Clustering | undefined;
-                        creationTime?: string | undefined;
-                        expirationTime?: string | undefined;
-                        friendlyName?: string | undefined;
-                        id?: string | undefined;
-                        kind?: string | undefined;
-                        labels?: Record<string, string> | undefined;
-                        rangePartitioning?: BigQuery.Schema.RangePartitioning | undefined;
-                        requirePartitionFilter?: boolean | undefined;
-                        tableReference?: BigQuery.Schema.TableReference | undefined;
-                        timePartitioning?: BigQuery.Schema.TimePartitioning | undefined;
-                        type?: string | undefined;
-                        view?: {
-                            privacyPolicy?: BigQuery.Schema.PrivacyPolicy | undefined;
-                            useLegacySql?: boolean | undefined;
-                        } | undefined;
+                        clustering?: BigQuery.Schema.Clustering | null | undefined;
+                        creationTime?: string | null | undefined;
+                        expirationTime?: string | null | undefined;
+                        friendlyName?: string | null | undefined;
+                        id?: string | null | undefined;
+                        kind?: string | null | undefined;
+                        labels?: Record<string, string> | null | undefined;
+                        rangePartitioning?: BigQuery.Schema.RangePartitioning | null | undefined;
+                        requirePartitionFilter?: boolean | null | undefined;
+                        tableReference?: BigQuery.Schema.TableReference | null | undefined;
+                        timePartitioning?: BigQuery.Schema.TimePartitioning | null | undefined;
+                        type?: string | null | undefined;
+                        view?:
+                            | {
+                                privacyPolicy?: BigQuery.Schema.PrivacyPolicy | null | undefined;
+                                useLegacySql?: boolean | null | undefined;
+                            }
+                            | null
+                            | undefined;
                     }>
+                    | null
                     | undefined;
-                totalItems?: number | undefined;
+                totalItems?: number | null | undefined;
             }
             interface TableMetadataCacheUsage {
-                explanation?: string | undefined;
-                pruningStats?: BigQuery.Schema.PruningStats | undefined;
-                staleness?: string | undefined;
-                tableReference?: BigQuery.Schema.TableReference | undefined;
-                tableType?: string | undefined;
+                explanation?: string | null | undefined;
+                pruningStats?: BigQuery.Schema.PruningStats | null | undefined;
+                staleness?: string | null | undefined;
+                tableReference?: BigQuery.Schema.TableReference | null | undefined;
+                tableType?: string | null | undefined;
                 unusedReason?:
                     | "UNUSED_REASON_UNSPECIFIED"
                     | "EXCEEDED_MAX_STALENESS"
                     | "METADATA_CACHING_NOT_ENABLED"
                     | "OTHER_REASON"
+                    | null
                     | undefined;
             }
             interface TableReference {
-                datasetId?: string | undefined;
-                projectId?: string | undefined;
-                tableId?: string | undefined;
+                datasetId?: string | null | undefined;
+                projectId?: string | null | undefined;
+                tableId?: string | null | undefined;
             }
             interface TableReplicationInfo {
-                replicatedSourceLastRefreshTime?: string | undefined;
-                replicationError?: BigQuery.Schema.ErrorProto | undefined;
-                replicationIntervalMs?: string | undefined;
+                replicatedSourceLastRefreshTime?: string | null | undefined;
+                replicationError?: BigQuery.Schema.ErrorProto | null | undefined;
+                replicationIntervalMs?: string | null | undefined;
                 replicationStatus?:
                     | "REPLICATION_STATUS_UNSPECIFIED"
                     | "ACTIVE"
                     | "SOURCE_DELETED"
                     | "PERMISSION_DENIED"
                     | "UNSUPPORTED_CONFIGURATION"
+                    | null
                     | undefined;
-                sourceTable?: BigQuery.Schema.TableReference | undefined;
+                sourceTable?: BigQuery.Schema.TableReference | null | undefined;
             }
             interface TableRow {
-                f?: BigQuery.Schema.TableCell[] | undefined;
+                f?: BigQuery.Schema.TableCell[] | null | undefined;
             }
             interface TableSchema {
-                fields?: BigQuery.Schema.TableFieldSchema[] | undefined;
-                foreignTypeInfo?: BigQuery.Schema.ForeignTypeInfo | undefined;
+                fields?: BigQuery.Schema.TableFieldSchema[] | null | undefined;
+                foreignTypeInfo?: BigQuery.Schema.ForeignTypeInfo | null | undefined;
             }
             interface TestIamPermissionsRequest {
-                permissions?: Array<string> | undefined;
+                permissions?: Array<string> | null | undefined;
             }
             interface TestIamPermissionsResponse {
-                permissions?: Array<string> | undefined;
+                permissions?: Array<string> | null | undefined;
             }
             interface TimePartitioning {
-                expirationMs?: string | undefined;
-                field?: string | undefined;
-                requirePartitionFilter?: boolean | undefined;
-                type?: string | undefined;
+                expirationMs?: string | null | undefined;
+                field?: string | null | undefined;
+                requirePartitionFilter?: boolean | null | undefined;
+                type?: string | null | undefined;
             }
             interface TrainingOptions {
-                activationFn?: string | undefined;
-                adjustStepChanges?: boolean | undefined;
-                approxGlobalFeatureContrib?: boolean | undefined;
-                autoArima?: boolean | undefined;
-                autoArimaMaxOrder?: string | undefined;
-                autoArimaMinOrder?: string | undefined;
-                autoClassWeights?: boolean | undefined;
-                batchSize?: string | undefined;
-                boosterType?: "BOOSTER_TYPE_UNSPECIFIED" | "GBTREE" | "DART" | undefined;
-                budgetHours?: number | undefined;
-                calculatePValues?: boolean | undefined;
+                activationFn?: string | null | undefined;
+                adjustStepChanges?: boolean | null | undefined;
+                approxGlobalFeatureContrib?: boolean | null | undefined;
+                autoArima?: boolean | null | undefined;
+                autoArimaMaxOrder?: string | null | undefined;
+                autoArimaMinOrder?: string | null | undefined;
+                autoClassWeights?: boolean | null | undefined;
+                batchSize?: string | null | undefined;
+                boosterType?: "BOOSTER_TYPE_UNSPECIFIED" | "GBTREE" | "DART" | null | undefined;
+                budgetHours?: number | null | undefined;
+                calculatePValues?: boolean | null | undefined;
                 categoryEncodingMethod?:
                     | "ENCODING_METHOD_UNSPECIFIED"
                     | "ONE_HOT_ENCODING"
                     | "LABEL_ENCODING"
                     | "DUMMY_ENCODING"
+                    | null
                     | undefined;
-                cleanSpikesAndDips?: boolean | undefined;
-                colorSpace?: "COLOR_SPACE_UNSPECIFIED" | "RGB" | "HSV" | "YIQ" | "YUV" | "GRAYSCALE" | undefined;
-                colsampleBylevel?: number | undefined;
-                colsampleBynode?: number | undefined;
-                colsampleBytree?: number | undefined;
-                contributionMetric?: string | undefined;
-                dartNormalizeType?: "DART_NORMALIZE_TYPE_UNSPECIFIED" | "TREE" | "FOREST" | undefined;
+                cleanSpikesAndDips?: boolean | null | undefined;
+                colorSpace?: "COLOR_SPACE_UNSPECIFIED" | "RGB" | "HSV" | "YIQ" | "YUV" | "GRAYSCALE" | null | undefined;
+                colsampleBylevel?: number | null | undefined;
+                colsampleBynode?: number | null | undefined;
+                colsampleBytree?: number | null | undefined;
+                contributionMetric?: string | null | undefined;
+                dartNormalizeType?: "DART_NORMALIZE_TYPE_UNSPECIFIED" | "TREE" | "FOREST" | null | undefined;
                 dataFrequency?:
                     | "DATA_FREQUENCY_UNSPECIFIED"
                     | "AUTO_FREQUENCY"
@@ -2338,9 +2594,10 @@ declare namespace GoogleAppsScript {
                     | "DAILY"
                     | "HOURLY"
                     | "PER_MINUTE"
+                    | null
                     | undefined;
-                dataSplitColumn?: string | undefined;
-                dataSplitEvalFraction?: number | undefined;
+                dataSplitColumn?: string | null | undefined;
+                dataSplitEvalFraction?: number | null | undefined;
                 dataSplitMethod?:
                     | "DATA_SPLIT_METHOD_UNSPECIFIED"
                     | "RANDOM"
@@ -2348,19 +2605,20 @@ declare namespace GoogleAppsScript {
                     | "SEQUENTIAL"
                     | "NO_SPLIT"
                     | "AUTO_SPLIT"
+                    | null
                     | undefined;
-                decomposeTimeSeries?: boolean | undefined;
-                dimensionIdColumns?: Array<string> | undefined;
-                distanceType?: "DISTANCE_TYPE_UNSPECIFIED" | "EUCLIDEAN" | "COSINE" | undefined;
-                dropout?: number | undefined;
-                earlyStop?: boolean | undefined;
-                enableGlobalExplain?: boolean | undefined;
-                endpointIdleTtl?: string | undefined;
-                feedbackType?: "FEEDBACK_TYPE_UNSPECIFIED" | "IMPLICIT" | "EXPLICIT" | undefined;
-                fitIntercept?: boolean | undefined;
-                forecastLimitLowerBound?: number | undefined;
-                forecastLimitUpperBound?: number | undefined;
-                hiddenUnits?: Array<string> | undefined;
+                decomposeTimeSeries?: boolean | null | undefined;
+                dimensionIdColumns?: Array<string> | null | undefined;
+                distanceType?: "DISTANCE_TYPE_UNSPECIFIED" | "EUCLIDEAN" | "COSINE" | null | undefined;
+                dropout?: number | null | undefined;
+                earlyStop?: boolean | null | undefined;
+                enableGlobalExplain?: boolean | null | undefined;
+                endpointIdleTtl?: string | null | undefined;
+                feedbackType?: "FEEDBACK_TYPE_UNSPECIFIED" | "IMPLICIT" | "EXPLICIT" | null | undefined;
+                fitIntercept?: boolean | null | undefined;
+                forecastLimitLowerBound?: number | null | undefined;
+                forecastLimitUpperBound?: number | null | undefined;
+                hiddenUnits?: Array<string> | null | undefined;
                 holidayRegion?:
                     | "HOLIDAY_REGION_UNSPECIFIED"
                     | "GLOBAL"
@@ -2431,6 +2689,7 @@ declare namespace GoogleAppsScript {
                     | "VE"
                     | "VN"
                     | "ZA"
+                    | null
                     | undefined;
                 holidayRegions?:
                     | Array<
@@ -2504,8 +2763,9 @@ declare namespace GoogleAppsScript {
                         | "VN"
                         | "ZA"
                     >
+                    | null
                     | undefined;
-                horizon?: string | undefined;
+                horizon?: string | null | undefined;
                 hparamTuningObjectives?:
                     | Array<
                         | "HPARAM_TUNING_OBJECTIVE_UNSPECIFIED"
@@ -2526,128 +2786,140 @@ declare namespace GoogleAppsScript {
                         | "NORMALIZED_DISCOUNTED_CUMULATIVE_GAIN"
                         | "AVERAGE_RANK"
                     >
+                    | null
                     | undefined;
-                huggingFaceModelId?: string | undefined;
-                includeDrift?: boolean | undefined;
-                initialLearnRate?: number | undefined;
-                inputLabelColumns?: Array<string> | undefined;
-                instanceWeightColumn?: string | undefined;
-                integratedGradientsNumSteps?: string | undefined;
-                isTestColumn?: string | undefined;
-                itemColumn?: string | undefined;
-                kmeansInitializationColumn?: string | undefined;
+                huggingFaceModelId?: string | null | undefined;
+                includeDrift?: boolean | null | undefined;
+                initialLearnRate?: number | null | undefined;
+                inputLabelColumns?: Array<string> | null | undefined;
+                instanceWeightColumn?: string | null | undefined;
+                integratedGradientsNumSteps?: string | null | undefined;
+                isTestColumn?: string | null | undefined;
+                itemColumn?: string | null | undefined;
+                kmeansInitializationColumn?: string | null | undefined;
                 kmeansInitializationMethod?:
                     | "KMEANS_INITIALIZATION_METHOD_UNSPECIFIED"
                     | "RANDOM"
                     | "CUSTOM"
                     | "KMEANS_PLUS_PLUS"
+                    | null
                     | undefined;
-                l1RegActivation?: number | undefined;
-                l1Regularization?: number | undefined;
-                l2Regularization?: number | undefined;
-                labelClassWeights?: Record<string, number> | undefined;
-                learnRate?: number | undefined;
-                learnRateStrategy?: "LEARN_RATE_STRATEGY_UNSPECIFIED" | "LINE_SEARCH" | "CONSTANT" | undefined;
-                lossType?: "LOSS_TYPE_UNSPECIFIED" | "MEAN_SQUARED_LOSS" | "MEAN_LOG_LOSS" | undefined;
-                machineType?: string | undefined;
-                maxIterations?: string | undefined;
-                maxParallelTrials?: string | undefined;
-                maxReplicaCount?: string | undefined;
-                maxTimeSeriesLength?: string | undefined;
-                maxTreeDepth?: string | undefined;
-                minAprioriSupport?: number | undefined;
-                minRelativeProgress?: number | undefined;
-                minReplicaCount?: string | undefined;
-                minSplitLoss?: number | undefined;
-                minTimeSeriesLength?: string | undefined;
-                minTreeChildWeight?: string | undefined;
-                modelGardenModelName?: string | undefined;
-                modelRegistry?: "MODEL_REGISTRY_UNSPECIFIED" | "VERTEX_AI" | undefined;
-                modelUri?: string | undefined;
-                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder | undefined;
-                numClusters?: string | undefined;
-                numFactors?: string | undefined;
-                numParallelTree?: string | undefined;
-                numPrincipalComponents?: string | undefined;
-                numTrials?: string | undefined;
+                l1RegActivation?: number | null | undefined;
+                l1Regularization?: number | null | undefined;
+                l2Regularization?: number | null | undefined;
+                labelClassWeights?: Record<string, number> | null | undefined;
+                learnRate?: number | null | undefined;
+                learnRateStrategy?: "LEARN_RATE_STRATEGY_UNSPECIFIED" | "LINE_SEARCH" | "CONSTANT" | null | undefined;
+                lossType?: "LOSS_TYPE_UNSPECIFIED" | "MEAN_SQUARED_LOSS" | "MEAN_LOG_LOSS" | null | undefined;
+                machineType?: string | null | undefined;
+                maxIterations?: string | null | undefined;
+                maxParallelTrials?: string | null | undefined;
+                maxReplicaCount?: string | null | undefined;
+                maxTimeSeriesLength?: string | null | undefined;
+                maxTreeDepth?: string | null | undefined;
+                minAprioriSupport?: number | null | undefined;
+                minRelativeProgress?: number | null | undefined;
+                minReplicaCount?: string | null | undefined;
+                minSplitLoss?: number | null | undefined;
+                minTimeSeriesLength?: string | null | undefined;
+                minTreeChildWeight?: string | null | undefined;
+                modelGardenModelName?: string | null | undefined;
+                modelRegistry?: "MODEL_REGISTRY_UNSPECIFIED" | "VERTEX_AI" | null | undefined;
+                modelUri?: string | null | undefined;
+                nonSeasonalOrder?: BigQuery.Schema.ArimaOrder | null | undefined;
+                numClusters?: string | null | undefined;
+                numFactors?: string | null | undefined;
+                numParallelTree?: string | null | undefined;
+                numPrincipalComponents?: string | null | undefined;
+                numTrials?: string | null | undefined;
                 optimizationStrategy?:
                     | "OPTIMIZATION_STRATEGY_UNSPECIFIED"
                     | "BATCH_GRADIENT_DESCENT"
                     | "NORMAL_EQUATION"
+                    | null
                     | undefined;
-                optimizer?: string | undefined;
-                pcaExplainedVarianceRatio?: number | undefined;
-                pcaSolver?: "UNSPECIFIED" | "FULL" | "RANDOMIZED" | "AUTO" | undefined;
-                reservationAffinityKey?: string | undefined;
+                optimizer?: string | null | undefined;
+                pcaExplainedVarianceRatio?: number | null | undefined;
+                pcaSolver?: "UNSPECIFIED" | "FULL" | "RANDOMIZED" | "AUTO" | null | undefined;
+                reservationAffinityKey?: string | null | undefined;
                 reservationAffinityType?:
                     | "RESERVATION_AFFINITY_TYPE_UNSPECIFIED"
                     | "NO_RESERVATION"
                     | "ANY_RESERVATION"
                     | "SPECIFIC_RESERVATION"
+                    | null
                     | undefined;
-                reservationAffinityValues?: Array<string> | undefined;
-                sampledShapleyNumPaths?: string | undefined;
-                scaleFeatures?: boolean | undefined;
-                standardizeFeatures?: boolean | undefined;
-                subsample?: number | undefined;
-                tfVersion?: string | undefined;
-                timeSeriesDataColumn?: string | undefined;
-                timeSeriesIdColumn?: string | undefined;
-                timeSeriesIdColumns?: Array<string> | undefined;
-                timeSeriesLengthFraction?: number | undefined;
-                timeSeriesTimestampColumn?: string | undefined;
-                treeMethod?: "TREE_METHOD_UNSPECIFIED" | "AUTO" | "EXACT" | "APPROX" | "HIST" | undefined;
-                trendSmoothingWindowSize?: string | undefined;
-                userColumn?: string | undefined;
-                vertexAiModelVersionAliases?: Array<string> | undefined;
-                walsAlpha?: number | undefined;
-                warmStart?: boolean | undefined;
-                xgboostVersion?: string | undefined;
+                reservationAffinityValues?: Array<string> | null | undefined;
+                sampledShapleyNumPaths?: string | null | undefined;
+                scaleFeatures?: boolean | null | undefined;
+                standardizeFeatures?: boolean | null | undefined;
+                subsample?: number | null | undefined;
+                tfVersion?: string | null | undefined;
+                timeSeriesDataColumn?: string | null | undefined;
+                timeSeriesIdColumn?: string | null | undefined;
+                timeSeriesIdColumns?: Array<string> | null | undefined;
+                timeSeriesLengthFraction?: number | null | undefined;
+                timeSeriesTimestampColumn?: string | null | undefined;
+                treeMethod?: "TREE_METHOD_UNSPECIFIED" | "AUTO" | "EXACT" | "APPROX" | "HIST" | null | undefined;
+                trendSmoothingWindowSize?: string | null | undefined;
+                userColumn?: string | null | undefined;
+                vertexAiModelVersionAliases?: Array<string> | null | undefined;
+                walsAlpha?: number | null | undefined;
+                warmStart?: boolean | null | undefined;
+                xgboostVersion?: string | null | undefined;
             }
             interface TrainingRun {
-                classLevelGlobalExplanations?: BigQuery.Schema.GlobalExplanation[] | undefined;
-                dataSplitResult?: BigQuery.Schema.DataSplitResult | undefined;
-                evaluationMetrics?: BigQuery.Schema.EvaluationMetrics | undefined;
-                modelLevelGlobalExplanation?: BigQuery.Schema.GlobalExplanation | undefined;
-                results?: BigQuery.Schema.IterationResult[] | undefined;
-                startTime?: string | undefined;
-                trainingOptions?: BigQuery.Schema.TrainingOptions | undefined;
-                trainingStartTime?: string | undefined;
-                vertexAiModelId?: string | undefined;
-                vertexAiModelVersion?: string | undefined;
+                classLevelGlobalExplanations?: BigQuery.Schema.GlobalExplanation[] | null | undefined;
+                dataSplitResult?: BigQuery.Schema.DataSplitResult | null | undefined;
+                evaluationMetrics?: BigQuery.Schema.EvaluationMetrics | null | undefined;
+                modelLevelGlobalExplanation?: BigQuery.Schema.GlobalExplanation | null | undefined;
+                results?: BigQuery.Schema.IterationResult[] | null | undefined;
+                startTime?: string | null | undefined;
+                trainingOptions?: BigQuery.Schema.TrainingOptions | null | undefined;
+                trainingStartTime?: string | null | undefined;
+                vertexAiModelId?: string | null | undefined;
+                vertexAiModelVersion?: string | null | undefined;
             }
             interface TransactionInfo {
-                transactionId?: string | undefined;
+                transactionId?: string | null | undefined;
             }
             interface TransformColumn {
-                name?: string | undefined;
-                transformSql?: string | undefined;
-                type?: BigQuery.Schema.StandardSqlDataType | undefined;
+                name?: string | null | undefined;
+                transformSql?: string | null | undefined;
+                type?: BigQuery.Schema.StandardSqlDataType | null | undefined;
             }
             interface UndeleteDatasetRequest {
-                deletionTime?: string | undefined;
+                deletionTime?: string | null | undefined;
             }
             interface UserDefinedFunctionResource {
-                inlineCode?: string | undefined;
-                resourceUri?: string | undefined;
+                inlineCode?: string | null | undefined;
+                resourceUri?: string | null | undefined;
+            }
+            interface VectorSearchIndexingStats {
+                baseTable?: BigQuery.Schema.TableReference | null | undefined;
+                indexName?: string | null | undefined;
             }
             interface VectorSearchStatistics {
-                indexUnusedReasons?: BigQuery.Schema.IndexUnusedReason[] | undefined;
+                indexUnusedReasons?: BigQuery.Schema.IndexUnusedReason[] | null | undefined;
                 indexUsageMode?:
                     | "INDEX_USAGE_MODE_UNSPECIFIED"
                     | "UNUSED"
                     | "PARTIALLY_USED"
                     | "FULLY_USED"
+                    | null
                     | undefined;
-                storedColumnsUsages?: BigQuery.Schema.StoredColumnsUsage[] | undefined;
+                storedColumnsUsages?: BigQuery.Schema.StoredColumnsUsage[] | null | undefined;
             }
             interface ViewDefinition {
-                foreignDefinitions?: BigQuery.Schema.ForeignViewDefinition[] | undefined;
-                privacyPolicy?: BigQuery.Schema.PrivacyPolicy | undefined;
-                query?: string | undefined;
-                useExplicitColumnNames?: boolean | undefined;
-                useLegacySql?: boolean | undefined;
-                userDefinedFunctionResources?: BigQuery.Schema.UserDefinedFunctionResource[] | undefined;
+                foreignDefinitions?: BigQuery.Schema.ForeignViewDefinition[] | null | undefined;
+                privacyPolicy?: BigQuery.Schema.PrivacyPolicy | null | undefined;
+                query?: string | null | undefined;
+                useExplicitColumnNames?: boolean | null | undefined;
+                useLegacySql?: boolean | null | undefined;
+                userDefinedFunctionResources?:
+                    | BigQuery.Schema.UserDefinedFunctionResource[]
+                    | null
+                    | undefined;
             }
         }
     }
