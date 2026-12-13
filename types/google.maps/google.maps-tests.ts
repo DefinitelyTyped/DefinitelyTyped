@@ -1,3 +1,3 @@
 // No tests required for generated types
-// Synced from: https://github.com/googlemaps/js-types/commit/955a157be905d45759637e887a8697aedd9abb45
+// Synced from: https://github.com/googlemaps/js-types/commit/057e178b496b81b60fe3a0f0d3c711acd70c61d0
 google.maps.Map;
