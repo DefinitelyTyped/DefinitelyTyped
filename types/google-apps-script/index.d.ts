@@ -39,6 +39,7 @@
 /// <reference path="addons/google-apps-script.addon-event-objects.d.ts" />
 
 // API Types (Advanced Google Services)
+/// <reference path="apis/_standard_parameters.d.ts" />
 /// <reference path="apis/adsense_v1_4.d.ts"/>
 /// <reference path="apis/bigquery_v2.d.ts"/>
 /// <reference path="apis/calendar_v3.d.ts"/>
