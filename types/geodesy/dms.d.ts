@@ -2,7 +2,7 @@
  * @format
  */
 
-import { Dp, Format } from ".";
+import { Dp, Format } from "./index.js";
 
 type Precision = 1 | 2 | 3;
 

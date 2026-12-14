@@ -514,6 +514,10 @@ export type ExchangeTrade = TradeCommon & Partial<TradeError> & {
     // locally used fields
     offerType?: "bestRate" | "favorite" | undefined;
     tradeForm?: FormResponse;
+    /** Bridge transfer speed the quote was made for */
+    bridgeSpeed?: ExchangeBridgeSpeed;
+    /** Bridge transfer speeds available on this route */
+    bridgeSpeeds?: ExchangeBridgeSpeedOption[];
 };
 
 export interface ExchangeTradeSigned extends ExchangeTrade {
@@ -540,6 +544,18 @@ export interface ExchangeTradeQuoteRequest {
     fromAddress?: string; // user's address from which the tx is sent - used in DEX
     receiveAddress?: string; // user's address where they'll receive exchanged crypto
     dex?: "enable" | "exclusively" | undefined; // 'enable' means add dex offers, 'exclusively' means only dex offers
+    bridgeSpeed?: ExchangeBridgeSpeed; // Bridge transfer speed, only for bridges supporting both; provider picks a default per route and ignores speeds the route lacks
+}
+
+/** 'fast' settles in seconds for a protocol fee, 'standard' waits for source chain finality with no protocol fee */
+export type ExchangeBridgeSpeed = "standard" | "fast";
+
+export interface ExchangeBridgeSpeedOption {
+    speed: ExchangeBridgeSpeed;
+    /** Bridge protocol fee in percent of the send amount, for example 0.013; excludes `forwardFee` */
+    feePercent: number;
+    /** Estimated flat forwarding fee in send currency, for example "0.2"; quote `fee` includes the selected speed's */
+    forwardFee: string;
 }
 
 export type ExchangeTradeQuoteResponse = ExchangeTrade[];

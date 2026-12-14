@@ -9,7 +9,6 @@
     "failingPackages": [
         "af-utils__react-table",
         "af-utils__react-virtual-headless",
-        "af-utils__react-virtual-list",
         "ahoy.js",
         "alcides",
         "angular-gridster",
@@ -115,7 +114,6 @@
         "frctl__fractal",
         "frecency",
         "fs-extra",
-        "geodesy",
         "get-folder-size",
         "github-label-sync",
         "glidejs__glide",

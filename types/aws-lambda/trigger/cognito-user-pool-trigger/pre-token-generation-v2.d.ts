@@ -1,5 +1,5 @@
 import { Handler } from "../../handler";
-import { BaseTriggerEvent, StringMap } from "./_common";
+import { BaseTriggerEvent, ClaimsMap, StringMap } from "./_common";
 
 export interface GroupOverrideDetailsV2 {
     groupsToOverride?: string[] | undefined;
@@ -11,12 +11,12 @@ export interface GroupOverrideDetailsV2 {
  * @see https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html#cognito-user-pools-lambda-trigger-syntax-pre-token-generation
  */
 export interface IdTokenGeneration {
-    claimsToAddOrOverride?: StringMap | undefined;
+    claimsToAddOrOverride?: ClaimsMap | undefined;
     claimsToSuppress?: string[] | undefined;
 }
 
 export interface AccessTokenGeneration {
-    claimsToAddOrOverride?: StringMap | undefined;
+    claimsToAddOrOverride?: ClaimsMap | undefined;
     claimsToSuppress?: string[] | undefined;
     scopesToAdd?: string[] | undefined;
     scopesToSuppress?: string[] | undefined;

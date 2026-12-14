@@ -7,7 +7,6 @@
     ],
     "dependencies": {
         "@types/accepts": "*",
-        "@types/content-disposition": "*",
         "@types/cookies": "*",
         "@types/http-assert": "*",
         "@types/http-errors": "^2",
