@@ -467,9 +467,95 @@ Stalker.follow(Process.getCurrentThreadId(), {
             if (startAddress == ptr(0)) {
                 iterator.putChainingReturn();
             }
+            if (instruction.mnemonic === "jz") {
+                // $ExpectType void
+                iterator.putChainingJump(instruction.next);
+                // @ts-expect-error
+                iterator.putChainingJump();
+                continue;
+            }
+            // $ExpectType void
+            iterator.releaseUserDataReg();
             iterator.keep();
         } while ((instruction = iterator.next()) !== null);
     },
+});
+
+const excludedModule = Process.getModuleByName("libc.so");
+Stalker.follow(Process.getCurrentThreadId(), {
+    exclude: excludedModule,
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    exclude: [excludedModule, { base: ptr("0x1000"), size: 4096 }],
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    // @ts-expect-error
+    exclude: ptr("0x1000"),
+});
+
+// $ExpectType string | null
+Stalker.cacheDir;
+Stalker.cacheDir = "/path/to/cache";
+Stalker.cacheDir = null;
+
+const onInstruction: StalkerNativeCallout = cm.on_instruction;
+function onRet(context: CpuContext, data: { site: NativePointer; hits: number }) {
+    if (data.hits++ === 0) {
+        send(data.site);
+    }
+}
+Stalker.follow(Process.getCurrentThreadId(), {
+    transform(iterator: StalkerArm64Iterator) {
+        let instruction;
+        while ((instruction = iterator.next()) !== null) {
+            if (instruction.mnemonic === "ret") {
+                // $ExpectType void
+                iterator.putCallout(onRet, { site: instruction.address, hits: 0 });
+                // @ts-expect-error
+                iterator.putCallout(onRet, 42);
+            }
+            if (instruction.mnemonic === "svc") {
+                // $ExpectType void
+                iterator.markUncacheable();
+                iterator.putCallout(context => {});
+                iterator.putCallout(onInstruction, ptr(42));
+                // @ts-expect-error
+                iterator.putCallout(onInstruction, { site: instruction.address });
+                const anyCallout: StalkerCallout = onInstruction;
+                // $ExpectType void
+                iterator.putCallout(anyCallout);
+                // $ExpectType void
+                iterator.putCallout(anyCallout, ptr(42));
+            }
+            iterator.keep();
+        }
+    },
+    cache: {
+        key: "my-tracer:v3",
+        callouts: { onRet },
+    },
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    transform: cm.transform,
+    data: ptr(42),
+    cache: {
+        key: "coverage-v1",
+        regions: [{ name: "callouts", base: cm.on_block, size: 4 }],
+        userData: "indirect",
+        restore: cm.restore,
+    },
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    // @ts-expect-error
+    cache: {},
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    // @ts-expect-error
+    cache: { key: "coverage-v1", userData: "shared" },
+});
+Stalker.follow(Process.getCurrentThreadId(), {
+    // @ts-expect-error
+    cache: { key: "coverage-v1", regions: [{ base: cm.on_block, size: 4 }] },
 });
 
 const basicBlockStartAddress = ptr("0x400000");
@@ -569,6 +655,8 @@ x86Writer.putKmovqRegOffsetPtrKreg("rax", 0, 0);
 x86Writer.putKmovqKregRegOffsetPtr(0, "rax", 0);
 // $ExpectType void
 x86Writer.putEndbr();
+// $ExpectType void
+x86Writer.putBswapReg("eax");
 x86Writer.flush();
 
 const x86Relocator = new X86Relocator(ptr("0x1234"), x86Writer);
@@ -580,6 +668,10 @@ arm64Writer.putPaciaRegReg("x0", "x1");
 arm64Writer.putPacizaReg("x0");
 // $ExpectType void
 arm64Writer.putSvcImm(0x80);
+// $ExpectType void
+arm64Writer.putLdurRegRegOffset("x0", "x1", -8);
+// $ExpectType void
+arm64Writer.putEorRegRegImm("x0", "x1", 0xff);
 arm64Writer.flush();
 
 const arm64Relocator = new Arm64Relocator(ptr("0x1234"), arm64Writer);
@@ -589,6 +681,34 @@ arm64Relocator.readUntilResumable("online");
 arm64Relocator.pickExitReg(ptr("0x1234"));
 // $ExpectType boolean
 arm64Relocator.isIpRegLiveAt(ptr("0x1234"));
+
+const armWriter = new ArmWriter(Memory.alloc(Process.pageSize));
+// $ExpectType void
+armWriter.putLdrhRegRegOffset("r0", "r1", 2);
+// $ExpectType void
+armWriter.putVldrRegRegOffset("d0", "r1", 8);
+// $ExpectType void
+armWriter.putMrc(15, 0, "r0", 13, 0, 3);
+// $ExpectType void
+armWriter.putRevRegReg("r0", "r1");
+// $ExpectType void
+armWriter.commitLiterals();
+armWriter.flush();
+
+const thumbWriter = new ThumbWriter(Memory.alloc(Process.pageSize));
+// $ExpectType void
+thumbWriter.putBranchLinkAddress(ptr("0x1234"));
+// $ExpectType void
+thumbWriter.putAddwRegRegImm("r0", "pc", 0x123);
+// $ExpectType void
+thumbWriter.putSubwRegRegImm("r0", "pc", 0x123);
+// $ExpectType void
+thumbWriter.putArmVeneerEntry();
+// $ExpectType void
+thumbWriter.putArmInstruction(0xe12fff1e);
+// $ExpectType void
+thumbWriter.commitLiterals();
+thumbWriter.flush();
 
 const mipsWriter = new MipsWriter(Memory.alloc(Process.pageSize));
 mipsWriter.putLw32RegRegOffset("v0", "a0", 0);

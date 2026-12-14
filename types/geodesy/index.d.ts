@@ -35,15 +35,15 @@ export interface GeoJSON {
 
 export type Polygon<T> = T[];
 
-import "./latlon-ellipsoidal-datum";
-import "./dms";
-import "./latlon-ellipsoidal-referenceframe";
-import "./latlon-ellipsoidal-vincenty";
-import "./latlon-ellipsoidal";
-import "./latlon-nvector-ellipsoidal";
-import "./latlon-nvector-spherical";
-import "./latlon-spherical";
-import "./mgrs";
-import "./osgridref";
-import "./utm";
-import "./vector3d";
+import "./latlon-ellipsoidal-datum.js";
+import "./dms.js";
+import "./latlon-ellipsoidal-referenceframe.js";
+import "./latlon-ellipsoidal-vincenty.js";
+import "./latlon-ellipsoidal.js";
+import "./latlon-nvector-ellipsoidal.js";
+import "./latlon-nvector-spherical.js";
+import "./latlon-spherical.js";
+import "./mgrs.js";
+import "./osgridref.js";
+import "./utm.js";
+import "./vector3d.js";

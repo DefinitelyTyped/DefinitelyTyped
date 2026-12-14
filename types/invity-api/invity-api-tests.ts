@@ -286,6 +286,7 @@ const exchangeTradeQuoteRequest: ExchangeTradeQuoteRequest = {
     sendStringAmount: "0.1",
     fromAddress: "fromAddress",
     receiveAddress: "receiveAddress",
+    bridgeSpeed: "standard",
 };
 
 const buyListResponse: BuyListResponse = {
