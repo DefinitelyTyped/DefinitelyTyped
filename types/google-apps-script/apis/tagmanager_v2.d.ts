@@ -7,7 +7,7 @@ declare namespace GoogleAppsScript {
                         interface Built_in_variablesCollection {
                             create(
                                 parent: string,
-                                args?: {
+                                args?: GoogleAppsScript.StandardParameters & {
                                     type?:
                                         | Array<
                                             | "builtInVariableTypeUnspecified"
@@ -128,18 +128,19 @@ declare namespace GoogleAppsScript {
                                             | "analyticsSessionId"
                                             | "analyticsSessionNumber"
                                         >
+                                        | null
                                         | undefined;
                                 },
                             ): TagManager.Schema.CreateBuiltInVariableResponse;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListEnabledBuiltInVariablesResponse;
                             remove(
                                 path: string,
-                                args?: {
+                                args?: GoogleAppsScript.StandardParameters & {
                                     type?:
                                         | Array<
                                             | "builtInVariableTypeUnspecified"
@@ -260,12 +261,13 @@ declare namespace GoogleAppsScript {
                                             | "analyticsSessionId"
                                             | "analyticsSessionNumber"
                                         >
+                                        | null
                                         | undefined;
                                 },
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
+                                args?: GoogleAppsScript.StandardParameters & {
                                     type?:
                                         | "builtInVariableTypeUnspecified"
                                         | "pageUrl"
@@ -384,6 +386,7 @@ declare namespace GoogleAppsScript {
                                         | "analyticsClientId"
                                         | "analyticsSessionId"
                                         | "analyticsSessionNumber"
+                                        | null
                                         | undefined;
                                 },
                             ): TagManager.Schema.RevertBuiltInVariableResponse;
@@ -398,8 +401,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Client;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListClientsResponse;
                             remove(
@@ -407,15 +410,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertClientResponse;
                             update(
                                 $resource: TagManager.Schema.Client,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.Client;
                         }
@@ -426,8 +429,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Folder;
                             entities(
                                 path: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.FolderEntities;
                             get(
@@ -435,17 +438,17 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Folder;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListFoldersResponse;
                             move_entities_to_folder(
                                 $resource: TagManager.Schema.Folder,
                                 path: string,
-                                args?: {
-                                    tagId?: Array<string> | undefined;
-                                    triggerId?: Array<string> | undefined;
-                                    variableId?: Array<string> | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    tagId?: Array<string> | null | undefined;
+                                    triggerId?: Array<string> | null | undefined;
+                                    variableId?: Array<string> | null | undefined;
                                 },
                             ): void;
                             remove(
@@ -453,15 +456,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertFolderResponse;
                             update(
                                 $resource: TagManager.Schema.Folder,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.Folder;
                         }
@@ -475,8 +478,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.GtagConfig;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListGtagConfigResponse;
                             remove(
@@ -485,8 +488,8 @@ declare namespace GoogleAppsScript {
                             update(
                                 $resource: TagManager.Schema.GtagConfig,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.GtagConfig;
                         }
@@ -500,8 +503,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Tag;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListTagsResponse;
                             remove(
@@ -509,15 +512,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertTagResponse;
                             update(
                                 $resource: TagManager.Schema.Tag,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.Tag;
                         }
@@ -531,17 +534,17 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.CustomTemplate;
                             import_from_gallery(
                                 parent: string,
-                                args?: {
-                                    acknowledgePermissions?: boolean | undefined;
-                                    galleryOwner?: string | undefined;
-                                    galleryRepository?: string | undefined;
-                                    gallerySha?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    acknowledgePermissions?: boolean | null | undefined;
+                                    galleryOwner?: string | null | undefined;
+                                    galleryRepository?: string | null | undefined;
+                                    gallerySha?: string | null | undefined;
                                 },
                             ): TagManager.Schema.CustomTemplate;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListTemplatesResponse;
                             remove(
@@ -549,15 +552,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertTemplateResponse;
                             update(
                                 $resource: TagManager.Schema.CustomTemplate,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.CustomTemplate;
                         }
@@ -571,8 +574,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Transformation;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListTransformationsResponse;
                             remove(
@@ -580,15 +583,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertTransformationResponse;
                             update(
                                 $resource: TagManager.Schema.Transformation,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.Transformation;
                         }
@@ -602,8 +605,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Trigger;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListTriggersResponse;
                             remove(
@@ -611,15 +614,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertTriggerResponse;
                             update(
                                 $resource: TagManager.Schema.Trigger,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.Trigger;
                         }
@@ -633,8 +636,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Variable;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListVariablesResponse;
                             remove(
@@ -642,15 +645,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertVariableResponse;
                             update(
                                 $resource: TagManager.Schema.Variable,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.Variable;
                         }
@@ -664,8 +667,8 @@ declare namespace GoogleAppsScript {
                             ): TagManager.Schema.Zone;
                             list(
                                 parent: string,
-                                args?: {
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageToken?: string | null | undefined;
                                 },
                             ): TagManager.Schema.ListZonesResponse;
                             remove(
@@ -673,15 +676,15 @@ declare namespace GoogleAppsScript {
                             ): void;
                             revert(
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.RevertZoneResponse;
                             update(
                                 $resource: TagManager.Schema.Zone,
                                 path: string,
-                                args?: {
-                                    fingerprint?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    fingerprint?: string | null | undefined;
                                 },
                             ): TagManager.Schema.Zone;
                         }
@@ -692,9 +695,9 @@ declare namespace GoogleAppsScript {
                         ): TagManager.Schema.Destination;
                         link(
                             parent: string,
-                            args?: {
-                                allowUserPermissionFeatureUpdate?: boolean | undefined;
-                                destinationId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                allowUserPermissionFeatureUpdate?: boolean | null | undefined;
+                                destinationId?: string | null | undefined;
                             },
                         ): TagManager.Schema.Destination;
                         list(
@@ -711,8 +714,8 @@ declare namespace GoogleAppsScript {
                         ): TagManager.Schema.Environment;
                         list(
                             parent: string,
-                            args?: {
-                                pageToken?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                pageToken?: string | null | undefined;
                             },
                         ): TagManager.Schema.ListEnvironmentsResponse;
                         reauthorize(
@@ -725,16 +728,16 @@ declare namespace GoogleAppsScript {
                         update(
                             $resource: TagManager.Schema.Environment,
                             path: string,
-                            args?: {
-                                fingerprint?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                fingerprint?: string | null | undefined;
                             },
                         ): TagManager.Schema.Environment;
                     }
                     interface VersionsCollection {
                         get(
                             path: string,
-                            args?: {
-                                containerVersionId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                containerVersionId?: string | null | undefined;
                             },
                         ): TagManager.Schema.ContainerVersion;
                         live(
@@ -742,8 +745,8 @@ declare namespace GoogleAppsScript {
                         ): TagManager.Schema.ContainerVersion;
                         publish(
                             path: string,
-                            args?: {
-                                fingerprint?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                fingerprint?: string | null | undefined;
                             },
                         ): TagManager.Schema.PublishContainerVersionResponse;
                         remove(
@@ -758,8 +761,8 @@ declare namespace GoogleAppsScript {
                         update(
                             $resource: TagManager.Schema.ContainerVersion,
                             path: string,
-                            args?: {
-                                fingerprint?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                fingerprint?: string | null | undefined;
                             },
                         ): TagManager.Schema.ContainerVersion;
                     }
@@ -769,9 +772,9 @@ declare namespace GoogleAppsScript {
                         ): TagManager.Schema.ContainerVersionHeader;
                         list(
                             parent: string,
-                            args?: {
-                                includeDeleted?: boolean | undefined;
-                                pageToken?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                includeDeleted?: boolean | null | undefined;
+                                pageToken?: string | null | undefined;
                             },
                         ): TagManager.Schema.ListContainerVersionsResponse;
                     }
@@ -806,8 +809,8 @@ declare namespace GoogleAppsScript {
                         ): TagManager.Schema.GetWorkspaceStatusResponse;
                         list(
                             parent: string,
-                            args?: {
-                                pageToken?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                pageToken?: string | null | undefined;
                             },
                         ): TagManager.Schema.ListWorkspacesResponse;
                         quick_preview(
@@ -819,8 +822,8 @@ declare namespace GoogleAppsScript {
                         resolve_conflict(
                             $resource: TagManager.Schema.Entity,
                             path: string,
-                            args?: {
-                                fingerprint?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                fingerprint?: string | null | undefined;
                             },
                         ): void;
                         sync(
@@ -829,8 +832,8 @@ declare namespace GoogleAppsScript {
                         update(
                             $resource: TagManager.Schema.Workspace,
                             path: string,
-                            args?: {
-                                fingerprint?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                fingerprint?: string | null | undefined;
                             },
                         ): TagManager.Schema.Workspace;
                     }
@@ -843,10 +846,10 @@ declare namespace GoogleAppsScript {
                     Workspaces: Containers.WorkspacesCollection;
                     combine(
                         path: string,
-                        args?: {
-                            allowUserPermissionFeatureUpdate?: boolean | undefined;
-                            containerId?: string | undefined;
-                            settingSource?: "settingSourceUnspecified" | "current" | "other" | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            allowUserPermissionFeatureUpdate?: boolean | null | undefined;
+                            containerId?: string | null | undefined;
+                            settingSource?: "settingSourceUnspecified" | "current" | "other" | null | undefined;
                         },
                     ): TagManager.Schema.Container;
                     create(
@@ -858,25 +861,25 @@ declare namespace GoogleAppsScript {
                     ): TagManager.Schema.Container;
                     list(
                         parent: string,
-                        args?: {
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageToken?: string | null | undefined;
                         },
                     ): TagManager.Schema.ListContainersResponse;
                     lookup(
-                        args?: {
-                            destinationId?: string | undefined;
-                            tagId?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            destinationId?: string | null | undefined;
+                            tagId?: string | null | undefined;
                         },
                     ): TagManager.Schema.Container;
                     move_tag_id(
                         path: string,
-                        args?: {
-                            allowUserPermissionFeatureUpdate?: boolean | undefined;
-                            copySettings?: boolean | undefined;
-                            copyTermsOfService?: boolean | undefined;
-                            copyUsers?: boolean | undefined;
-                            tagId?: string | undefined;
-                            tagName?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            allowUserPermissionFeatureUpdate?: boolean | null | undefined;
+                            copySettings?: boolean | null | undefined;
+                            copyTermsOfService?: boolean | null | undefined;
+                            copyUsers?: boolean | null | undefined;
+                            tagId?: string | null | undefined;
+                            tagName?: string | null | undefined;
                         },
                     ): TagManager.Schema.Container;
                     remove(
@@ -888,8 +891,8 @@ declare namespace GoogleAppsScript {
                     update(
                         $resource: TagManager.Schema.Container,
                         path: string,
-                        args?: {
-                            fingerprint?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            fingerprint?: string | null | undefined;
                         },
                     ): TagManager.Schema.Container;
                 }
@@ -903,8 +906,8 @@ declare namespace GoogleAppsScript {
                     ): TagManager.Schema.UserPermission;
                     list(
                         parent: string,
-                        args?: {
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageToken?: string | null | undefined;
                         },
                     ): TagManager.Schema.ListUserPermissionsResponse;
                     remove(
@@ -923,42 +926,43 @@ declare namespace GoogleAppsScript {
                     path: string,
                 ): TagManager.Schema.Account;
                 list(
-                    args?: {
-                        includeGoogleTags?: boolean | undefined;
-                        pageToken?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        includeGoogleTags?: boolean | null | undefined;
+                        pageToken?: string | null | undefined;
                     },
                 ): TagManager.Schema.ListAccountsResponse;
                 update(
                     $resource: TagManager.Schema.Account,
                     path: string,
-                    args?: {
-                        fingerprint?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        fingerprint?: string | null | undefined;
                     },
                 ): TagManager.Schema.Account;
             }
         }
+
         namespace Schema {
             interface Account {
-                accountId?: string | undefined;
-                features?: TagManager.Schema.AccountFeatures | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                path?: string | undefined;
-                shareData?: boolean | undefined;
-                tagManagerUrl?: string | undefined;
+                accountId?: string | null | undefined;
+                features?: TagManager.Schema.AccountFeatures | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                path?: string | null | undefined;
+                shareData?: boolean | null | undefined;
+                tagManagerUrl?: string | null | undefined;
             }
             interface AccountAccess {
-                permission?: "accountPermissionUnspecified" | "noAccess" | "user" | "admin" | undefined;
+                permission?: "accountPermissionUnspecified" | "noAccess" | "user" | "admin" | null | undefined;
             }
             interface AccountFeatures {
-                supportMultipleContainers?: boolean | undefined;
-                supportUserPermissions?: boolean | undefined;
+                supportMultipleContainers?: boolean | null | undefined;
+                supportUserPermissions?: boolean | null | undefined;
             }
             interface BuiltInVariable {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                name?: string | undefined;
-                path?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                name?: string | null | undefined;
+                path?: string | null | undefined;
                 type?:
                     | "builtInVariableTypeUnspecified"
                     | "pageUrl"
@@ -1077,29 +1081,30 @@ declare namespace GoogleAppsScript {
                     | "analyticsClientId"
                     | "analyticsSessionId"
                     | "analyticsSessionNumber"
+                    | null
                     | undefined;
-                workspaceId?: string | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface BulkUpdateWorkspaceResponse {
-                changes?: TagManager.Schema.Entity[] | undefined;
+                changes?: TagManager.Schema.Entity[] | null | undefined;
             }
             interface Client {
-                accountId?: string | undefined;
-                clientId?: string | undefined;
-                containerId?: string | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                parameter?: TagManager.Schema.Parameter[] | undefined;
-                parentFolderId?: string | undefined;
-                path?: string | undefined;
-                priority?: number | undefined;
-                tagManagerUrl?: string | undefined;
-                type?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                clientId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                parameter?: TagManager.Schema.Parameter[] | null | undefined;
+                parentFolderId?: string | null | undefined;
+                path?: string | null | undefined;
+                priority?: number | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                type?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface Condition {
-                parameter?: TagManager.Schema.Parameter[] | undefined;
+                parameter?: TagManager.Schema.Parameter[] | null | undefined;
                 type?:
                     | "conditionTypeUnspecified"
                     | "equals"
@@ -1113,21 +1118,22 @@ declare namespace GoogleAppsScript {
                     | "lessOrEquals"
                     | "cssSelector"
                     | "urlMatches"
+                    | null
                     | undefined;
             }
             interface Container {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                domainName?: Array<string> | undefined;
-                features?: TagManager.Schema.ContainerFeatures | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                path?: string | undefined;
-                publicId?: string | undefined;
-                taggingServerUrls?: Array<string> | undefined;
-                tagIds?: Array<string> | undefined;
-                tagManagerUrl?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                domainName?: Array<string> | null | undefined;
+                features?: TagManager.Schema.ContainerFeatures | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                path?: string | null | undefined;
+                publicId?: string | null | undefined;
+                taggingServerUrls?: Array<string> | null | undefined;
+                tagIds?: Array<string> | null | undefined;
+                tagManagerUrl?: string | null | undefined;
                 usageContext?:
                     | Array<
                         | "usageContextUnspecified"
@@ -1139,10 +1145,11 @@ declare namespace GoogleAppsScript {
                         | "amp"
                         | "server"
                     >
+                    | null
                     | undefined;
             }
             interface ContainerAccess {
-                containerId?: string | undefined;
+                containerId?: string | null | undefined;
                 permission?:
                     | "containerPermissionUnspecified"
                     | "noAccess"
@@ -1150,250 +1157,251 @@ declare namespace GoogleAppsScript {
                     | "edit"
                     | "approve"
                     | "publish"
+                    | null
                     | undefined;
             }
             interface ContainerFeatures {
-                supportBuiltInVariables?: boolean | undefined;
-                supportClients?: boolean | undefined;
-                supportEnvironments?: boolean | undefined;
-                supportFolders?: boolean | undefined;
-                supportGtagConfigs?: boolean | undefined;
-                supportTags?: boolean | undefined;
-                supportTemplates?: boolean | undefined;
-                supportTransformations?: boolean | undefined;
-                supportTriggers?: boolean | undefined;
-                supportUserPermissions?: boolean | undefined;
-                supportVariables?: boolean | undefined;
-                supportVersions?: boolean | undefined;
-                supportWorkspaces?: boolean | undefined;
-                supportZones?: boolean | undefined;
+                supportBuiltInVariables?: boolean | null | undefined;
+                supportClients?: boolean | null | undefined;
+                supportEnvironments?: boolean | null | undefined;
+                supportFolders?: boolean | null | undefined;
+                supportGtagConfigs?: boolean | null | undefined;
+                supportTags?: boolean | null | undefined;
+                supportTemplates?: boolean | null | undefined;
+                supportTransformations?: boolean | null | undefined;
+                supportTriggers?: boolean | null | undefined;
+                supportUserPermissions?: boolean | null | undefined;
+                supportVariables?: boolean | null | undefined;
+                supportVersions?: boolean | null | undefined;
+                supportWorkspaces?: boolean | null | undefined;
+                supportZones?: boolean | null | undefined;
             }
             interface ContainerVersion {
-                accountId?: string | undefined;
-                builtInVariable?: TagManager.Schema.BuiltInVariable[] | undefined;
-                client?: TagManager.Schema.Client[] | undefined;
-                container?: TagManager.Schema.Container | undefined;
-                containerId?: string | undefined;
-                containerVersionId?: string | undefined;
-                customTemplate?: TagManager.Schema.CustomTemplate[] | undefined;
-                deleted?: boolean | undefined;
-                description?: string | undefined;
-                fingerprint?: string | undefined;
-                folder?: TagManager.Schema.Folder[] | undefined;
-                gtagConfig?: TagManager.Schema.GtagConfig[] | undefined;
-                name?: string | undefined;
-                path?: string | undefined;
-                tag?: TagManager.Schema.Tag[] | undefined;
-                tagManagerUrl?: string | undefined;
-                transformation?: TagManager.Schema.Transformation[] | undefined;
-                trigger?: TagManager.Schema.Trigger[] | undefined;
-                variable?: TagManager.Schema.Variable[] | undefined;
-                zone?: TagManager.Schema.Zone[] | undefined;
+                accountId?: string | null | undefined;
+                builtInVariable?: TagManager.Schema.BuiltInVariable[] | null | undefined;
+                client?: TagManager.Schema.Client[] | null | undefined;
+                container?: TagManager.Schema.Container | null | undefined;
+                containerId?: string | null | undefined;
+                containerVersionId?: string | null | undefined;
+                customTemplate?: TagManager.Schema.CustomTemplate[] | null | undefined;
+                deleted?: boolean | null | undefined;
+                description?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                folder?: TagManager.Schema.Folder[] | null | undefined;
+                gtagConfig?: TagManager.Schema.GtagConfig[] | null | undefined;
+                name?: string | null | undefined;
+                path?: string | null | undefined;
+                tag?: TagManager.Schema.Tag[] | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                transformation?: TagManager.Schema.Transformation[] | null | undefined;
+                trigger?: TagManager.Schema.Trigger[] | null | undefined;
+                variable?: TagManager.Schema.Variable[] | null | undefined;
+                zone?: TagManager.Schema.Zone[] | null | undefined;
             }
             interface ContainerVersionHeader {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                containerVersionId?: string | undefined;
-                deleted?: boolean | undefined;
-                name?: string | undefined;
-                numClients?: string | undefined;
-                numCustomTemplates?: string | undefined;
-                numGtagConfigs?: string | undefined;
-                numTags?: string | undefined;
-                numTransformations?: string | undefined;
-                numTriggers?: string | undefined;
-                numVariables?: string | undefined;
-                numZones?: string | undefined;
-                path?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                containerVersionId?: string | null | undefined;
+                deleted?: boolean | null | undefined;
+                name?: string | null | undefined;
+                numClients?: string | null | undefined;
+                numCustomTemplates?: string | null | undefined;
+                numGtagConfigs?: string | null | undefined;
+                numTags?: string | null | undefined;
+                numTransformations?: string | null | undefined;
+                numTriggers?: string | null | undefined;
+                numVariables?: string | null | undefined;
+                numZones?: string | null | undefined;
+                path?: string | null | undefined;
             }
             interface CreateBuiltInVariableResponse {
-                builtInVariable?: TagManager.Schema.BuiltInVariable[] | undefined;
+                builtInVariable?: TagManager.Schema.BuiltInVariable[] | null | undefined;
             }
             interface CreateContainerVersionRequestVersionOptions {
-                name?: string | undefined;
-                notes?: string | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
             }
             interface CreateContainerVersionResponse {
-                compilerError?: boolean | undefined;
-                containerVersion?: TagManager.Schema.ContainerVersion | undefined;
-                newWorkspacePath?: string | undefined;
-                syncStatus?: TagManager.Schema.SyncStatus | undefined;
+                compilerError?: boolean | null | undefined;
+                containerVersion?: TagManager.Schema.ContainerVersion | null | undefined;
+                newWorkspacePath?: string | null | undefined;
+                syncStatus?: TagManager.Schema.SyncStatus | null | undefined;
             }
             interface CustomTemplate {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                fingerprint?: string | undefined;
-                galleryReference?: TagManager.Schema.GalleryReference | undefined;
-                name?: string | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                templateData?: string | undefined;
-                templateId?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                galleryReference?: TagManager.Schema.GalleryReference | null | undefined;
+                name?: string | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                templateData?: string | null | undefined;
+                templateId?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface Destination {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                destinationId?: string | undefined;
-                destinationLinkId?: string | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                destinationId?: string | null | undefined;
+                destinationLinkId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
             }
             interface Entity {
-                builtInVariable?: TagManager.Schema.BuiltInVariable | undefined;
-                changeStatus?: "changeStatusUnspecified" | "none" | "added" | "deleted" | "updated" | undefined;
-                client?: TagManager.Schema.Client | undefined;
-                customTemplate?: TagManager.Schema.CustomTemplate | undefined;
-                folder?: TagManager.Schema.Folder | undefined;
-                gtagConfig?: TagManager.Schema.GtagConfig | undefined;
-                tag?: TagManager.Schema.Tag | undefined;
-                transformation?: TagManager.Schema.Transformation | undefined;
-                trigger?: TagManager.Schema.Trigger | undefined;
-                variable?: TagManager.Schema.Variable | undefined;
-                zone?: TagManager.Schema.Zone | undefined;
+                builtInVariable?: TagManager.Schema.BuiltInVariable | null | undefined;
+                changeStatus?: "changeStatusUnspecified" | "none" | "added" | "deleted" | "updated" | null | undefined;
+                client?: TagManager.Schema.Client | null | undefined;
+                customTemplate?: TagManager.Schema.CustomTemplate | null | undefined;
+                folder?: TagManager.Schema.Folder | null | undefined;
+                gtagConfig?: TagManager.Schema.GtagConfig | null | undefined;
+                tag?: TagManager.Schema.Tag | null | undefined;
+                transformation?: TagManager.Schema.Transformation | null | undefined;
+                trigger?: TagManager.Schema.Trigger | null | undefined;
+                variable?: TagManager.Schema.Variable | null | undefined;
+                zone?: TagManager.Schema.Zone | null | undefined;
             }
             interface Environment {
-                accountId?: string | undefined;
-                authorizationCode?: string | undefined;
-                authorizationTimestamp?: string | undefined;
-                containerId?: string | undefined;
-                containerVersionId?: string | undefined;
-                description?: string | undefined;
-                enableDebug?: boolean | undefined;
-                environmentId?: string | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                type?: "user" | "live" | "latest" | "workspace" | undefined;
-                url?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                authorizationCode?: string | null | undefined;
+                authorizationTimestamp?: string | null | undefined;
+                containerId?: string | null | undefined;
+                containerVersionId?: string | null | undefined;
+                description?: string | null | undefined;
+                enableDebug?: boolean | null | undefined;
+                environmentId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                type?: "user" | "live" | "latest" | "workspace" | null | undefined;
+                url?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface Folder {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                fingerprint?: string | undefined;
-                folderId?: string | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                folderId?: string | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface FolderEntities {
-                nextPageToken?: string | undefined;
-                tag?: TagManager.Schema.Tag[] | undefined;
-                trigger?: TagManager.Schema.Trigger[] | undefined;
-                variable?: TagManager.Schema.Variable[] | undefined;
+                nextPageToken?: string | null | undefined;
+                tag?: TagManager.Schema.Tag[] | null | undefined;
+                trigger?: TagManager.Schema.Trigger[] | null | undefined;
+                variable?: TagManager.Schema.Variable[] | null | undefined;
             }
             interface GalleryReference {
-                galleryTemplateId?: string | undefined;
-                host?: string | undefined;
-                isModified?: boolean | undefined;
-                owner?: string | undefined;
-                repository?: string | undefined;
-                signature?: string | undefined;
-                templateDeveloperId?: string | undefined;
-                version?: string | undefined;
+                galleryTemplateId?: string | null | undefined;
+                host?: string | null | undefined;
+                isModified?: boolean | null | undefined;
+                owner?: string | null | undefined;
+                repository?: string | null | undefined;
+                signature?: string | null | undefined;
+                templateDeveloperId?: string | null | undefined;
+                version?: string | null | undefined;
             }
             interface GetContainerSnippetResponse {
-                containerConfig?: string | undefined;
-                snippet?: string | undefined;
+                containerConfig?: string | null | undefined;
+                snippet?: string | null | undefined;
             }
             interface GetWorkspaceStatusResponse {
-                mergeConflict?: TagManager.Schema.MergeConflict[] | undefined;
-                workspaceChange?: TagManager.Schema.Entity[] | undefined;
+                mergeConflict?: TagManager.Schema.MergeConflict[] | null | undefined;
+                workspaceChange?: TagManager.Schema.Entity[] | null | undefined;
             }
             interface GtagConfig {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                fingerprint?: string | undefined;
-                gtagConfigId?: string | undefined;
-                parameter?: TagManager.Schema.Parameter[] | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                type?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                gtagConfigId?: string | null | undefined;
+                parameter?: TagManager.Schema.Parameter[] | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                type?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface ListAccountsResponse {
-                account?: TagManager.Schema.Account[] | undefined;
-                nextPageToken?: string | undefined;
+                account?: TagManager.Schema.Account[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListClientsResponse {
-                client?: TagManager.Schema.Client[] | undefined;
-                nextPageToken?: string | undefined;
+                client?: TagManager.Schema.Client[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListContainersResponse {
-                container?: TagManager.Schema.Container[] | undefined;
-                nextPageToken?: string | undefined;
+                container?: TagManager.Schema.Container[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListContainerVersionsResponse {
-                containerVersionHeader?: TagManager.Schema.ContainerVersionHeader[] | undefined;
-                nextPageToken?: string | undefined;
+                containerVersionHeader?: TagManager.Schema.ContainerVersionHeader[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListDestinationsResponse {
-                destination?: TagManager.Schema.Destination[] | undefined;
-                nextPageToken?: string | undefined;
+                destination?: TagManager.Schema.Destination[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListEnabledBuiltInVariablesResponse {
-                builtInVariable?: TagManager.Schema.BuiltInVariable[] | undefined;
-                nextPageToken?: string | undefined;
+                builtInVariable?: TagManager.Schema.BuiltInVariable[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListEnvironmentsResponse {
-                environment?: TagManager.Schema.Environment[] | undefined;
-                nextPageToken?: string | undefined;
+                environment?: TagManager.Schema.Environment[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListFoldersResponse {
-                folder?: TagManager.Schema.Folder[] | undefined;
-                nextPageToken?: string | undefined;
+                folder?: TagManager.Schema.Folder[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListGtagConfigResponse {
-                gtagConfig?: TagManager.Schema.GtagConfig[] | undefined;
-                nextPageToken?: string | undefined;
+                gtagConfig?: TagManager.Schema.GtagConfig[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListTagsResponse {
-                nextPageToken?: string | undefined;
-                tag?: TagManager.Schema.Tag[] | undefined;
+                nextPageToken?: string | null | undefined;
+                tag?: TagManager.Schema.Tag[] | null | undefined;
             }
             interface ListTemplatesResponse {
-                nextPageToken?: string | undefined;
-                template?: TagManager.Schema.CustomTemplate[] | undefined;
+                nextPageToken?: string | null | undefined;
+                template?: TagManager.Schema.CustomTemplate[] | null | undefined;
             }
             interface ListTransformationsResponse {
-                nextPageToken?: string | undefined;
-                transformation?: TagManager.Schema.Transformation[] | undefined;
+                nextPageToken?: string | null | undefined;
+                transformation?: TagManager.Schema.Transformation[] | null | undefined;
             }
             interface ListTriggersResponse {
-                nextPageToken?: string | undefined;
-                trigger?: TagManager.Schema.Trigger[] | undefined;
+                nextPageToken?: string | null | undefined;
+                trigger?: TagManager.Schema.Trigger[] | null | undefined;
             }
             interface ListUserPermissionsResponse {
-                nextPageToken?: string | undefined;
-                userPermission?: TagManager.Schema.UserPermission[] | undefined;
+                nextPageToken?: string | null | undefined;
+                userPermission?: TagManager.Schema.UserPermission[] | null | undefined;
             }
             interface ListVariablesResponse {
-                nextPageToken?: string | undefined;
-                variable?: TagManager.Schema.Variable[] | undefined;
+                nextPageToken?: string | null | undefined;
+                variable?: TagManager.Schema.Variable[] | null | undefined;
             }
             interface ListWorkspacesResponse {
-                nextPageToken?: string | undefined;
-                workspace?: TagManager.Schema.Workspace[] | undefined;
+                nextPageToken?: string | null | undefined;
+                workspace?: TagManager.Schema.Workspace[] | null | undefined;
             }
             interface ListZonesResponse {
-                nextPageToken?: string | undefined;
-                zone?: TagManager.Schema.Zone[] | undefined;
+                nextPageToken?: string | null | undefined;
+                zone?: TagManager.Schema.Zone[] | null | undefined;
             }
             interface MergeConflict {
-                entityInBaseVersion?: TagManager.Schema.Entity | undefined;
-                entityInWorkspace?: TagManager.Schema.Entity | undefined;
+                entityInBaseVersion?: TagManager.Schema.Entity | null | undefined;
+                entityInWorkspace?: TagManager.Schema.Entity | null | undefined;
             }
             interface Parameter {
-                isWeakReference?: boolean | undefined;
-                key?: string | undefined;
-                list?: TagManager.Schema.Parameter[] | undefined;
-                map?: TagManager.Schema.Parameter[] | undefined;
+                isWeakReference?: boolean | null | undefined;
+                key?: string | null | undefined;
+                list?: TagManager.Schema.Parameter[] | null | undefined;
+                map?: TagManager.Schema.Parameter[] | null | undefined;
                 type?:
                     | "typeUnspecified"
                     | "template"
@@ -1403,138 +1411,140 @@ declare namespace GoogleAppsScript {
                     | "map"
                     | "triggerReference"
                     | "tagReference"
+                    | null
                     | undefined;
-                value?: string | undefined;
+                value?: string | null | undefined;
             }
             interface ProposedChange {
-                changes?: TagManager.Schema.Entity[] | undefined;
+                changes?: TagManager.Schema.Entity[] | null | undefined;
             }
             interface PublishContainerVersionResponse {
-                compilerError?: boolean | undefined;
-                containerVersion?: TagManager.Schema.ContainerVersion | undefined;
+                compilerError?: boolean | null | undefined;
+                containerVersion?: TagManager.Schema.ContainerVersion | null | undefined;
             }
             interface QuickPreviewResponse {
-                compilerError?: boolean | undefined;
-                containerVersion?: TagManager.Schema.ContainerVersion | undefined;
-                syncStatus?: TagManager.Schema.SyncStatus | undefined;
+                compilerError?: boolean | null | undefined;
+                containerVersion?: TagManager.Schema.ContainerVersion | null | undefined;
+                syncStatus?: TagManager.Schema.SyncStatus | null | undefined;
             }
             interface RevertBuiltInVariableResponse {
-                enabled?: boolean | undefined;
+                enabled?: boolean | null | undefined;
             }
             interface RevertClientResponse {
-                client?: TagManager.Schema.Client | undefined;
+                client?: TagManager.Schema.Client | null | undefined;
             }
             interface RevertFolderResponse {
-                folder?: TagManager.Schema.Folder | undefined;
+                folder?: TagManager.Schema.Folder | null | undefined;
             }
             interface RevertTagResponse {
-                tag?: TagManager.Schema.Tag | undefined;
+                tag?: TagManager.Schema.Tag | null | undefined;
             }
             interface RevertTemplateResponse {
-                template?: TagManager.Schema.CustomTemplate | undefined;
+                template?: TagManager.Schema.CustomTemplate | null | undefined;
             }
             interface RevertTransformationResponse {
-                transformation?: TagManager.Schema.Transformation | undefined;
+                transformation?: TagManager.Schema.Transformation | null | undefined;
             }
             interface RevertTriggerResponse {
-                trigger?: TagManager.Schema.Trigger | undefined;
+                trigger?: TagManager.Schema.Trigger | null | undefined;
             }
             interface RevertVariableResponse {
-                variable?: TagManager.Schema.Variable | undefined;
+                variable?: TagManager.Schema.Variable | null | undefined;
             }
             interface RevertZoneResponse {
-                zone?: TagManager.Schema.Zone | undefined;
+                zone?: TagManager.Schema.Zone | null | undefined;
             }
             interface SetupTag {
-                stopOnSetupFailure?: boolean | undefined;
-                tagName?: string | undefined;
+                stopOnSetupFailure?: boolean | null | undefined;
+                tagName?: string | null | undefined;
             }
             interface SyncStatus {
-                mergeConflict?: boolean | undefined;
-                syncError?: boolean | undefined;
+                mergeConflict?: boolean | null | undefined;
+                syncError?: boolean | null | undefined;
             }
             interface SyncWorkspaceResponse {
-                mergeConflict?: TagManager.Schema.MergeConflict[] | undefined;
-                syncStatus?: TagManager.Schema.SyncStatus | undefined;
+                mergeConflict?: TagManager.Schema.MergeConflict[] | null | undefined;
+                syncStatus?: TagManager.Schema.SyncStatus | null | undefined;
             }
             interface Tag {
-                accountId?: string | undefined;
-                blockingTriggerId?: Array<string> | undefined;
-                consentSettings?: TagManager.Schema.TagConsentSetting | undefined;
-                containerId?: string | undefined;
-                fingerprint?: string | undefined;
-                firingTriggerId?: Array<string> | undefined;
-                liveOnly?: boolean | undefined;
-                monitoringMetadata?: TagManager.Schema.Parameter | undefined;
-                monitoringMetadataTagNameKey?: string | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                parameter?: TagManager.Schema.Parameter[] | undefined;
-                parentFolderId?: string | undefined;
-                path?: string | undefined;
-                paused?: boolean | undefined;
-                priority?: TagManager.Schema.Parameter | undefined;
-                scheduleEndMs?: string | undefined;
-                scheduleStartMs?: string | undefined;
-                setupTag?: TagManager.Schema.SetupTag[] | undefined;
+                accountId?: string | null | undefined;
+                blockingTriggerId?: Array<string> | null | undefined;
+                consentSettings?: TagManager.Schema.TagConsentSetting | null | undefined;
+                containerId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                firingTriggerId?: Array<string> | null | undefined;
+                liveOnly?: boolean | null | undefined;
+                monitoringMetadata?: TagManager.Schema.Parameter | null | undefined;
+                monitoringMetadataTagNameKey?: string | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                parameter?: TagManager.Schema.Parameter[] | null | undefined;
+                parentFolderId?: string | null | undefined;
+                path?: string | null | undefined;
+                paused?: boolean | null | undefined;
+                priority?: TagManager.Schema.Parameter | null | undefined;
+                scheduleEndMs?: string | null | undefined;
+                scheduleStartMs?: string | null | undefined;
+                setupTag?: TagManager.Schema.SetupTag[] | null | undefined;
                 tagFiringOption?:
                     | "tagFiringOptionUnspecified"
                     | "unlimited"
                     | "oncePerEvent"
                     | "oncePerLoad"
+                    | null
                     | undefined;
-                tagId?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                teardownTag?: TagManager.Schema.TeardownTag[] | undefined;
-                type?: string | undefined;
-                workspaceId?: string | undefined;
+                tagId?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                teardownTag?: TagManager.Schema.TeardownTag[] | null | undefined;
+                type?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface TagConsentSetting {
-                consentStatus?: "notSet" | "notNeeded" | "needed" | undefined;
-                consentType?: TagManager.Schema.Parameter | undefined;
+                consentStatus?: "notSet" | "notNeeded" | "needed" | null | undefined;
+                consentType?: TagManager.Schema.Parameter | null | undefined;
             }
             interface TeardownTag {
-                stopTeardownOnFailure?: boolean | undefined;
-                tagName?: string | undefined;
+                stopTeardownOnFailure?: boolean | null | undefined;
+                tagName?: string | null | undefined;
             }
             interface Transformation {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                parameter?: TagManager.Schema.Parameter[] | undefined;
-                parentFolderId?: string | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                transformationId?: string | undefined;
-                type?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                parameter?: TagManager.Schema.Parameter[] | null | undefined;
+                parentFolderId?: string | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                transformationId?: string | null | undefined;
+                type?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface Trigger {
-                accountId?: string | undefined;
-                autoEventFilter?: TagManager.Schema.Condition[] | undefined;
-                checkValidation?: TagManager.Schema.Parameter | undefined;
-                containerId?: string | undefined;
-                continuousTimeMinMilliseconds?: TagManager.Schema.Parameter | undefined;
-                customEventFilter?: TagManager.Schema.Condition[] | undefined;
-                eventName?: TagManager.Schema.Parameter | undefined;
-                filter?: TagManager.Schema.Condition[] | undefined;
-                fingerprint?: string | undefined;
-                horizontalScrollPercentageList?: TagManager.Schema.Parameter | undefined;
-                interval?: TagManager.Schema.Parameter | undefined;
-                intervalSeconds?: TagManager.Schema.Parameter | undefined;
-                limit?: TagManager.Schema.Parameter | undefined;
-                maxTimerLengthSeconds?: TagManager.Schema.Parameter | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                parameter?: TagManager.Schema.Parameter[] | undefined;
-                parentFolderId?: string | undefined;
-                path?: string | undefined;
-                selector?: TagManager.Schema.Parameter | undefined;
-                tagManagerUrl?: string | undefined;
-                totalTimeMinMilliseconds?: TagManager.Schema.Parameter | undefined;
-                triggerId?: string | undefined;
+                accountId?: string | null | undefined;
+                autoEventFilter?: TagManager.Schema.Condition[] | null | undefined;
+                checkValidation?: TagManager.Schema.Parameter | null | undefined;
+                containerId?: string | null | undefined;
+                continuousTimeMinMilliseconds?: TagManager.Schema.Parameter | null | undefined;
+                customEventFilter?: TagManager.Schema.Condition[] | null | undefined;
+                eventName?: TagManager.Schema.Parameter | null | undefined;
+                filter?: TagManager.Schema.Condition[] | null | undefined;
+                fingerprint?: string | null | undefined;
+                horizontalScrollPercentageList?: TagManager.Schema.Parameter | null | undefined;
+                interval?: TagManager.Schema.Parameter | null | undefined;
+                intervalSeconds?: TagManager.Schema.Parameter | null | undefined;
+                limit?: TagManager.Schema.Parameter | null | undefined;
+                maxTimerLengthSeconds?: TagManager.Schema.Parameter | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                parameter?: TagManager.Schema.Parameter[] | null | undefined;
+                parentFolderId?: string | null | undefined;
+                path?: string | null | undefined;
+                selector?: TagManager.Schema.Parameter | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                totalTimeMinMilliseconds?: TagManager.Schema.Parameter | null | undefined;
+                triggerId?: string | null | undefined;
                 type?:
                     | "eventTypeUnspecified"
                     | "pageview"
@@ -1571,86 +1581,93 @@ declare namespace GoogleAppsScript {
                     | "youTubeVideo"
                     | "scrollDepth"
                     | "elementVisibility"
+                    | null
                     | undefined;
-                uniqueTriggerId?: TagManager.Schema.Parameter | undefined;
-                verticalScrollPercentageList?: TagManager.Schema.Parameter | undefined;
-                visibilitySelector?: TagManager.Schema.Parameter | undefined;
-                visiblePercentageMax?: TagManager.Schema.Parameter | undefined;
-                visiblePercentageMin?: TagManager.Schema.Parameter | undefined;
-                waitForTags?: TagManager.Schema.Parameter | undefined;
-                waitForTagsTimeout?: TagManager.Schema.Parameter | undefined;
-                workspaceId?: string | undefined;
+                uniqueTriggerId?: TagManager.Schema.Parameter | null | undefined;
+                verticalScrollPercentageList?: TagManager.Schema.Parameter | null | undefined;
+                visibilitySelector?: TagManager.Schema.Parameter | null | undefined;
+                visiblePercentageMax?: TagManager.Schema.Parameter | null | undefined;
+                visiblePercentageMin?: TagManager.Schema.Parameter | null | undefined;
+                waitForTags?: TagManager.Schema.Parameter | null | undefined;
+                waitForTagsTimeout?: TagManager.Schema.Parameter | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface UserPermission {
-                accountAccess?: TagManager.Schema.AccountAccess | undefined;
-                accountId?: string | undefined;
-                containerAccess?: TagManager.Schema.ContainerAccess[] | undefined;
-                emailAddress?: string | undefined;
-                path?: string | undefined;
+                accountAccess?: TagManager.Schema.AccountAccess | null | undefined;
+                accountId?: string | null | undefined;
+                containerAccess?: TagManager.Schema.ContainerAccess[] | null | undefined;
+                emailAddress?: string | null | undefined;
+                path?: string | null | undefined;
             }
             interface Variable {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                disablingTriggerId?: Array<string> | undefined;
-                enablingTriggerId?: Array<string> | undefined;
-                fingerprint?: string | undefined;
-                formatValue?: TagManager.Schema.VariableFormatValue | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                parameter?: TagManager.Schema.Parameter[] | undefined;
-                parentFolderId?: string | undefined;
-                path?: string | undefined;
-                scheduleEndMs?: string | undefined;
-                scheduleStartMs?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                type?: string | undefined;
-                variableId?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                disablingTriggerId?: Array<string> | null | undefined;
+                enablingTriggerId?: Array<string> | null | undefined;
+                fingerprint?: string | null | undefined;
+                formatValue?: TagManager.Schema.VariableFormatValue | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                parameter?: TagManager.Schema.Parameter[] | null | undefined;
+                parentFolderId?: string | null | undefined;
+                path?: string | null | undefined;
+                scheduleEndMs?: string | null | undefined;
+                scheduleStartMs?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                type?: string | null | undefined;
+                variableId?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface VariableFormatValue {
-                caseConversionType?: "none" | "lowercase" | "uppercase" | undefined;
-                convertFalseToValue?: TagManager.Schema.Parameter | undefined;
-                convertNullToValue?: TagManager.Schema.Parameter | undefined;
-                convertToBoolean?: boolean | undefined;
-                convertToNumber?: "decimalSeparatorTypeUnspecified" | "period" | "comma" | "automatic" | undefined;
-                convertTrueToValue?: TagManager.Schema.Parameter | undefined;
-                convertUndefinedToValue?: TagManager.Schema.Parameter | undefined;
+                caseConversionType?: "none" | "lowercase" | "uppercase" | null | undefined;
+                convertFalseToValue?: TagManager.Schema.Parameter | null | undefined;
+                convertNullToValue?: TagManager.Schema.Parameter | null | undefined;
+                convertToBoolean?: boolean | null | undefined;
+                convertToNumber?:
+                    | "decimalSeparatorTypeUnspecified"
+                    | "period"
+                    | "comma"
+                    | "automatic"
+                    | null
+                    | undefined;
+                convertTrueToValue?: TagManager.Schema.Parameter | null | undefined;
+                convertUndefinedToValue?: TagManager.Schema.Parameter | null | undefined;
             }
             interface Workspace {
-                accountId?: string | undefined;
-                containerId?: string | undefined;
-                description?: string | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                workspaceId?: string | undefined;
+                accountId?: string | null | undefined;
+                containerId?: string | null | undefined;
+                description?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                workspaceId?: string | null | undefined;
             }
             interface Zone {
-                accountId?: string | undefined;
-                boundary?: TagManager.Schema.ZoneBoundary | undefined;
-                childContainer?: TagManager.Schema.ZoneChildContainer[] | undefined;
-                containerId?: string | undefined;
-                fingerprint?: string | undefined;
-                name?: string | undefined;
-                notes?: string | undefined;
-                path?: string | undefined;
-                tagManagerUrl?: string | undefined;
-                typeRestriction?: TagManager.Schema.ZoneTypeRestriction | undefined;
-                workspaceId?: string | undefined;
-                zoneId?: string | undefined;
+                accountId?: string | null | undefined;
+                boundary?: TagManager.Schema.ZoneBoundary | null | undefined;
+                childContainer?: TagManager.Schema.ZoneChildContainer[] | null | undefined;
+                containerId?: string | null | undefined;
+                fingerprint?: string | null | undefined;
+                name?: string | null | undefined;
+                notes?: string | null | undefined;
+                path?: string | null | undefined;
+                tagManagerUrl?: string | null | undefined;
+                typeRestriction?: TagManager.Schema.ZoneTypeRestriction | null | undefined;
+                workspaceId?: string | null | undefined;
+                zoneId?: string | null | undefined;
             }
             interface ZoneBoundary {
-                condition?: TagManager.Schema.Condition[] | undefined;
-                customEvaluationTriggerId?: Array<string> | undefined;
+                condition?: TagManager.Schema.Condition[] | null | undefined;
+                customEvaluationTriggerId?: Array<string> | null | undefined;
             }
             interface ZoneChildContainer {
-                nickname?: string | undefined;
-                publicId?: string | undefined;
+                nickname?: string | null | undefined;
+                publicId?: string | null | undefined;
             }
             interface ZoneTypeRestriction {
-                enable?: boolean | undefined;
-                whitelistedTypeId?: Array<string> | undefined;
+                enable?: boolean | null | undefined;
+                whitelistedTypeId?: Array<string> | null | undefined;
             }
         }
     }
