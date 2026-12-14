@@ -39,7 +39,7 @@ const customGateway: BraintreeGateway = new braintree.BraintreeGateway({
         streetAddress: "222 Oak Street",
     };
     const response = await customGateway.address.create(addressRequest).catch(console.error);
-    if (!response) return;
+    if (!response || !response.success) return;
     const { id, customerId, createdAt }: Address = response.address;
     // Assert type string
     createdAt.toUpperCase();
@@ -64,7 +64,7 @@ const gateway: BraintreeGateway = new braintree.BraintreeGateway({
         streetAddress: "222 Oak Street",
     };
     const response = await gateway.address.create(addressRequest).catch(console.error);
-    if (!response) return;
+    if (!response || !response.success) return;
     const { id, customerId, createdAt }: Address = response.address;
     // Assert type string
     createdAt.toUpperCase();
@@ -76,7 +76,7 @@ const gateway: BraintreeGateway = new braintree.BraintreeGateway({
         cvv: "123",
     };
     const response = await gateway.creditCard.update("abcdef", creditCardRequest).catch(console.error);
-    if (!response) return;
+    if (!response || !response.success) return;
     const { bin, maskedNumber, last4, createdAt }: CreditCard = response.creditCard;
     // Assert type string
     createdAt.toUpperCase();
@@ -96,7 +96,7 @@ const gateway: BraintreeGateway = new braintree.BraintreeGateway({
         paymentMethodNonce: "i-am-a-nonce",
     };
     const response = await gateway.paymentMethod.create(paymentMethodRequest).catch(console.error);
-    if (!response) return;
+    if (!response || !response.success) return;
     const { token }: PaymentMethod = response.paymentMethod;
     const applePayCard = <ApplePayCard> response.paymentMethod;
     const paypalAccount = <PayPalAccount> response.paymentMethod;
@@ -110,7 +110,7 @@ const gateway: BraintreeGateway = new braintree.BraintreeGateway({
 
 (async () => {
     const response = await gateway.paymentMethodNonce.create("token").catch(console.error);
-    if (!response) return;
+    if (!response || !response.success) return;
     const nonce: PaymentMethodNonce = response.paymentMethodNonce;
 })();
 
@@ -120,7 +120,7 @@ const gateway: BraintreeGateway = new braintree.BraintreeGateway({
         shippingTaxAmount: "10.00",
     };
     const response = await gateway.transaction.sale(transactionRequest).catch(console.error);
-    if (!response) return;
+    if (!response || !response.success) return;
     const {
         additionalProcessorResponse,
         amount,
@@ -257,6 +257,7 @@ const gateway: BraintreeGateway = new braintree.BraintreeGateway({
         paymentMethodToken: "token",
         planId: "planId",
     });
+    if (!result.success) return;
 
     const { subscription } = result;
 
@@ -367,7 +368,7 @@ const gateway2: BraintreeGateway = new braintree.BraintreeGateway({
         tosAccepted: true,
     };
     const response = await gateway2.merchantAccount.create(merchantAccount);
-    if (!response) return;
+    if (!response || !response.success) return;
     const id = response.merchantAccount.masterMerchantAccount?.id;
 })();
 
@@ -418,4 +419,35 @@ braintree.MerchantAccount.FundingDestination.MobilePhone;
         result.verification.gatewayRejectionReason; // $ExpectType string | undefined
     }
     result.verification; // $ExpectType CreditCardVerification | undefined
+})();
+
+(async () => {
+    const result = await gateway.customer.create({ email: "not-an-email" });
+    // @ts-expect-error - customer is not set on error responses
+    result.customer;
+    if (!result.success) {
+        result.message; // $ExpectType string
+        return;
+    }
+    result.customer; // $ExpectType Customer
+})();
+
+(async () => {
+    const result = await gateway.transaction.sale({ amount: "10.00", paymentMethodNonce: "fake-valid-nonce" });
+    if (result.success) {
+        result.transaction; // $ExpectType Transaction
+    } else {
+        // set on a processor decline, absent on a validation error such as an invalid nonce
+        result.transaction; // $ExpectType Transaction | undefined
+        result.transaction?.processorResponseCode;
+    }
+})();
+
+(async () => {
+    const result = await gateway.clientToken.generate({ customerId: "123456" });
+    // @ts-expect-error - clientToken is not set on error responses
+    result.clientToken;
+    if (result.success) {
+        result.clientToken; // $ExpectType string
+    }
 })();
