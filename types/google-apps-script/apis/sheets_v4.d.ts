@@ -24,12 +24,22 @@ declare namespace GoogleAppsScript {
                         $resource: Sheets.Schema.ValueRange,
                         spreadsheetId: string,
                         range: string,
-                        args?: {
-                            includeValuesInResponse?: boolean | undefined;
-                            insertDataOption?: "OVERWRITE" | "INSERT_ROWS" | undefined;
-                            responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | undefined;
-                            responseValueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | undefined;
-                            valueInputOption?: "INPUT_VALUE_OPTION_UNSPECIFIED" | "RAW" | "USER_ENTERED" | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            includeValuesInResponse?: boolean | null | undefined;
+                            insertDataOption?: "OVERWRITE" | "INSERT_ROWS" | null | undefined;
+                            responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | null | undefined;
+                            responseValueRenderOption?:
+                                | "FORMATTED_VALUE"
+                                | "UNFORMATTED_VALUE"
+                                | "FORMULA"
+                                | null
+                                | undefined;
+                            valueInputOption?:
+                                | "INPUT_VALUE_OPTION_UNSPECIFIED"
+                                | "RAW"
+                                | "USER_ENTERED"
+                                | null
+                                | undefined;
                         },
                     ): Sheets.Schema.AppendValuesResponse;
                     batchClear(
@@ -42,11 +52,11 @@ declare namespace GoogleAppsScript {
                     ): Sheets.Schema.BatchClearValuesByDataFilterResponse;
                     batchGet(
                         spreadsheetId: string,
-                        args?: {
-                            dateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | undefined;
-                            majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                            ranges?: Array<string> | undefined;
-                            valueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            dateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | null | undefined;
+                            majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                            ranges?: Array<string> | null | undefined;
+                            valueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | null | undefined;
                         },
                     ): Sheets.Schema.BatchGetValuesResponse;
                     batchGetByDataFilter(
@@ -69,21 +79,31 @@ declare namespace GoogleAppsScript {
                     get(
                         spreadsheetId: string,
                         range: string,
-                        args?: {
-                            dateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | undefined;
-                            majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                            valueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            dateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | null | undefined;
+                            majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                            valueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | null | undefined;
                         },
                     ): Sheets.Schema.ValueRange;
                     update(
                         $resource: Sheets.Schema.ValueRange,
                         spreadsheetId: string,
                         range: string,
-                        args?: {
-                            includeValuesInResponse?: boolean | undefined;
-                            responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | undefined;
-                            responseValueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | undefined;
-                            valueInputOption?: "INPUT_VALUE_OPTION_UNSPECIFIED" | "RAW" | "USER_ENTERED" | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            includeValuesInResponse?: boolean | null | undefined;
+                            responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | null | undefined;
+                            responseValueRenderOption?:
+                                | "FORMATTED_VALUE"
+                                | "UNFORMATTED_VALUE"
+                                | "FORMULA"
+                                | null
+                                | undefined;
+                            valueInputOption?:
+                                | "INPUT_VALUE_OPTION_UNSPECIFIED"
+                                | "RAW"
+                                | "USER_ENTERED"
+                                | null
+                                | undefined;
                         },
                     ): Sheets.Schema.UpdateValuesResponse;
                 }
@@ -101,16 +121,17 @@ declare namespace GoogleAppsScript {
                 ): Sheets.Schema.Spreadsheet;
                 get(
                     spreadsheetId: string,
-                    args?: {
+                    args?: GoogleAppsScript.StandardParameters & {
                         commentsViewMode?:
                             | "COMMENTS_VIEW_MODE_UNSPECIFIED"
                             | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
                             | "COMMENTS_VIEW_MODE_OMITTED"
                             | "COMMENTS_VIEW_MODE_INCLUDED"
+                            | null
                             | undefined;
-                        excludeTablesInBandedRanges?: boolean | undefined;
-                        includeGridData?: boolean | undefined;
-                        ranges?: Array<string> | undefined;
+                        excludeTablesInBandedRanges?: boolean | null | undefined;
+                        includeGridData?: boolean | null | undefined;
+                        ranges?: Array<string> | null | undefined;
                     },
                 ): Sheets.Schema.Spreadsheet;
                 getByDataFilter(
@@ -121,162 +142,165 @@ declare namespace GoogleAppsScript {
         }
         namespace Schema {
             interface AddBandingRequest {
-                bandedRange?: Sheets.Schema.BandedRange | undefined;
+                bandedRange?: Sheets.Schema.BandedRange | null | undefined;
             }
             interface AddBandingResponse {
-                bandedRange?: Sheets.Schema.BandedRange | undefined;
+                bandedRange?: Sheets.Schema.BandedRange | null | undefined;
             }
             interface AddChartRequest {
-                chart?: Sheets.Schema.EmbeddedChart | undefined;
+                chart?: Sheets.Schema.EmbeddedChart | null | undefined;
             }
             interface AddChartResponse {
-                chart?: Sheets.Schema.EmbeddedChart | undefined;
+                chart?: Sheets.Schema.EmbeddedChart | null | undefined;
             }
             interface AddCommentReplyRequest {
-                commentId?: string | undefined;
-                post?: Sheets.Schema.Post | undefined;
+                commentId?: string | null | undefined;
+                post?: Sheets.Schema.Post | null | undefined;
             }
             interface AddCommentReplyResponse {
-                post?: Sheets.Schema.Post | undefined;
+                post?: Sheets.Schema.Post | null | undefined;
             }
             interface AddConditionalFormatRuleRequest {
-                index?: number | undefined;
-                rule?: Sheets.Schema.ConditionalFormatRule | undefined;
+                index?: number | null | undefined;
+                rule?: Sheets.Schema.ConditionalFormatRule | null | undefined;
             }
             interface AddDataSourceRequest {
-                dataSource?: Sheets.Schema.DataSource | undefined;
+                dataSource?: Sheets.Schema.DataSource | null | undefined;
             }
             interface AddDataSourceResponse {
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                dataSource?: Sheets.Schema.DataSource | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                dataSource?: Sheets.Schema.DataSource | null | undefined;
             }
             interface AddDimensionGroupRequest {
-                range?: Sheets.Schema.DimensionRange | undefined;
+                range?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface AddDimensionGroupResponse {
-                dimensionGroups?: Sheets.Schema.DimensionGroup[] | undefined;
+                dimensionGroups?: Sheets.Schema.DimensionGroup[] | null | undefined;
             }
             interface AddFilterViewRequest {
-                filter?: Sheets.Schema.FilterView | undefined;
+                filter?: Sheets.Schema.FilterView | null | undefined;
             }
             interface AddFilterViewResponse {
-                filter?: Sheets.Schema.FilterView | undefined;
+                filter?: Sheets.Schema.FilterView | null | undefined;
             }
             interface AddNamedRangeRequest {
-                namedRange?: Sheets.Schema.NamedRange | undefined;
+                namedRange?: Sheets.Schema.NamedRange | null | undefined;
             }
             interface AddNamedRangeResponse {
-                namedRange?: Sheets.Schema.NamedRange | undefined;
+                namedRange?: Sheets.Schema.NamedRange | null | undefined;
             }
             interface AddProtectedRangeRequest {
-                protectedRange?: Sheets.Schema.ProtectedRange | undefined;
+                protectedRange?: Sheets.Schema.ProtectedRange | null | undefined;
             }
             interface AddProtectedRangeResponse {
-                protectedRange?: Sheets.Schema.ProtectedRange | undefined;
+                protectedRange?: Sheets.Schema.ProtectedRange | null | undefined;
             }
             interface AddSheetRequest {
-                properties?: Sheets.Schema.SheetProperties | undefined;
+                properties?: Sheets.Schema.SheetProperties | null | undefined;
             }
             interface AddSheetResponse {
-                properties?: Sheets.Schema.SheetProperties | undefined;
+                properties?: Sheets.Schema.SheetProperties | null | undefined;
             }
             interface AddSlicerRequest {
-                slicer?: Sheets.Schema.Slicer | undefined;
+                slicer?: Sheets.Schema.Slicer | null | undefined;
             }
             interface AddSlicerResponse {
-                slicer?: Sheets.Schema.Slicer | undefined;
+                slicer?: Sheets.Schema.Slicer | null | undefined;
             }
             interface AddTableRequest {
-                table?: Sheets.Schema.Table | undefined;
+                table?: Sheets.Schema.Table | null | undefined;
             }
             interface AddTableResponse {
-                table?: Sheets.Schema.Table | undefined;
+                table?: Sheets.Schema.Table | null | undefined;
             }
             interface AppendCellsRequest {
-                fields?: string | undefined;
-                rows?: Sheets.Schema.RowData[] | undefined;
-                sheetId?: number | undefined;
-                tableId?: string | undefined;
+                fields?: string | null | undefined;
+                rows?: Sheets.Schema.RowData[] | null | undefined;
+                sheetId?: number | null | undefined;
+                tableId?: string | null | undefined;
             }
             interface AppendDimensionRequest {
-                dimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                length?: number | undefined;
-                sheetId?: number | undefined;
+                dimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                length?: number | null | undefined;
+                sheetId?: number | null | undefined;
             }
             interface AppendValuesResponse {
-                spreadsheetId?: string | undefined;
-                tableRange?: string | undefined;
-                updates?: Sheets.Schema.UpdateValuesResponse | undefined;
+                spreadsheetId?: string | null | undefined;
+                tableRange?: string | null | undefined;
+                updates?: Sheets.Schema.UpdateValuesResponse | null | undefined;
             }
             interface AutoFillRequest {
-                range?: Sheets.Schema.GridRange | undefined;
-                sourceAndDestination?: Sheets.Schema.SourceAndDestination | undefined;
-                useAlternateSeries?: boolean | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                sourceAndDestination?: Sheets.Schema.SourceAndDestination | null | undefined;
+                useAlternateSeries?: boolean | null | undefined;
             }
             interface AutoResizeDimensionsRequest {
-                dataSourceSheetDimensions?: Sheets.Schema.DataSourceSheetDimensionRange | undefined;
-                dimensions?: Sheets.Schema.DimensionRange | undefined;
+                dataSourceSheetDimensions?: Sheets.Schema.DataSourceSheetDimensionRange | null | undefined;
+                dimensions?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface BandedRange {
-                bandedRangeId?: number | undefined;
-                bandedRangeReference?: string | undefined;
-                columnProperties?: Sheets.Schema.BandingProperties | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                rowProperties?: Sheets.Schema.BandingProperties | undefined;
+                bandedRangeId?: number | null | undefined;
+                bandedRangeReference?: string | null | undefined;
+                columnProperties?: Sheets.Schema.BandingProperties | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                rowProperties?: Sheets.Schema.BandingProperties | null | undefined;
             }
             interface BandingProperties {
-                firstBandColor?: Sheets.Schema.Color | undefined;
-                firstBandColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                footerColor?: Sheets.Schema.Color | undefined;
-                footerColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                headerColor?: Sheets.Schema.Color | undefined;
-                headerColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                secondBandColor?: Sheets.Schema.Color | undefined;
-                secondBandColorStyle?: Sheets.Schema.ColorStyle | undefined;
+                firstBandColor?: Sheets.Schema.Color | null | undefined;
+                firstBandColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                footerColor?: Sheets.Schema.Color | null | undefined;
+                footerColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                headerColor?: Sheets.Schema.Color | null | undefined;
+                headerColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                secondBandColor?: Sheets.Schema.Color | null | undefined;
+                secondBandColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
             }
             interface BaselineValueFormat {
                 comparisonType?:
                     | "COMPARISON_TYPE_UNDEFINED"
                     | "ABSOLUTE_DIFFERENCE"
                     | "PERCENTAGE_DIFFERENCE"
+                    | null
                     | undefined;
-                description?: string | undefined;
-                negativeColor?: Sheets.Schema.Color | undefined;
-                negativeColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                position?: Sheets.Schema.TextPosition | undefined;
-                positiveColor?: Sheets.Schema.Color | undefined;
-                positiveColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                textFormat?: Sheets.Schema.TextFormat | undefined;
+                description?: string | null | undefined;
+                negativeColor?: Sheets.Schema.Color | null | undefined;
+                negativeColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                position?: Sheets.Schema.TextPosition | null | undefined;
+                positiveColor?: Sheets.Schema.Color | null | undefined;
+                positiveColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                textFormat?: Sheets.Schema.TextFormat | null | undefined;
             }
             interface BasicChartAxis {
-                format?: Sheets.Schema.TextFormat | undefined;
+                format?: Sheets.Schema.TextFormat | null | undefined;
                 position?:
                     | "BASIC_CHART_AXIS_POSITION_UNSPECIFIED"
                     | "BOTTOM_AXIS"
                     | "LEFT_AXIS"
                     | "RIGHT_AXIS"
+                    | null
                     | undefined;
-                title?: string | undefined;
-                titleTextPosition?: Sheets.Schema.TextPosition | undefined;
-                viewWindowOptions?: Sheets.Schema.ChartAxisViewWindowOptions | undefined;
+                title?: string | null | undefined;
+                titleTextPosition?: Sheets.Schema.TextPosition | null | undefined;
+                viewWindowOptions?: Sheets.Schema.ChartAxisViewWindowOptions | null | undefined;
             }
             interface BasicChartDomain {
-                domain?: Sheets.Schema.ChartData | undefined;
-                reversed?: boolean | undefined;
+                domain?: Sheets.Schema.ChartData | null | undefined;
+                reversed?: boolean | null | undefined;
             }
             interface BasicChartSeries {
-                color?: Sheets.Schema.Color | undefined;
-                colorStyle?: Sheets.Schema.ColorStyle | undefined;
-                dataLabel?: Sheets.Schema.DataLabel | undefined;
-                lineStyle?: Sheets.Schema.LineStyle | undefined;
-                pointStyle?: Sheets.Schema.PointStyle | undefined;
-                series?: Sheets.Schema.ChartData | undefined;
-                styleOverrides?: Sheets.Schema.BasicSeriesDataPointStyleOverride[] | undefined;
+                color?: Sheets.Schema.Color | null | undefined;
+                colorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                dataLabel?: Sheets.Schema.DataLabel | null | undefined;
+                lineStyle?: Sheets.Schema.LineStyle | null | undefined;
+                pointStyle?: Sheets.Schema.PointStyle | null | undefined;
+                series?: Sheets.Schema.ChartData | null | undefined;
+                styleOverrides?: Sheets.Schema.BasicSeriesDataPointStyleOverride[] | null | undefined;
                 targetAxis?:
                     | "BASIC_CHART_AXIS_POSITION_UNSPECIFIED"
                     | "BOTTOM_AXIS"
                     | "LEFT_AXIS"
                     | "RIGHT_AXIS"
+                    | null
                     | undefined;
                 type?:
                     | "BASIC_CHART_TYPE_UNSPECIFIED"
@@ -287,10 +311,11 @@ declare namespace GoogleAppsScript {
                     | "SCATTER"
                     | "COMBO"
                     | "STEPPED_AREA"
+                    | null
                     | undefined;
             }
             interface BasicChartSpec {
-                axis?: Sheets.Schema.BasicChartAxis[] | undefined;
+                axis?: Sheets.Schema.BasicChartAxis[] | null | undefined;
                 chartType?:
                     | "BASIC_CHART_TYPE_UNSPECIFIED"
                     | "BAR"
@@ -300,11 +325,12 @@ declare namespace GoogleAppsScript {
                     | "SCATTER"
                     | "COMBO"
                     | "STEPPED_AREA"
+                    | null
                     | undefined;
-                compareMode?: "BASIC_CHART_COMPARE_MODE_UNSPECIFIED" | "DATUM" | "CATEGORY" | undefined;
-                domains?: Sheets.Schema.BasicChartDomain[] | undefined;
-                headerCount?: number | undefined;
-                interpolateNulls?: boolean | undefined;
+                compareMode?: "BASIC_CHART_COMPARE_MODE_UNSPECIFIED" | "DATUM" | "CATEGORY" | null | undefined;
+                domains?: Sheets.Schema.BasicChartDomain[] | null | undefined;
+                headerCount?: number | null | undefined;
+                interpolateNulls?: boolean | null | undefined;
                 legendPosition?:
                     | "BASIC_CHART_LEGEND_POSITION_UNSPECIFIED"
                     | "BOTTOM_LEGEND"
@@ -312,58 +338,60 @@ declare namespace GoogleAppsScript {
                     | "RIGHT_LEGEND"
                     | "TOP_LEGEND"
                     | "NO_LEGEND"
+                    | null
                     | undefined;
-                lineSmoothing?: boolean | undefined;
-                series?: Sheets.Schema.BasicChartSeries[] | undefined;
+                lineSmoothing?: boolean | null | undefined;
+                series?: Sheets.Schema.BasicChartSeries[] | null | undefined;
                 stackedType?:
                     | "BASIC_CHART_STACKED_TYPE_UNSPECIFIED"
                     | "NOT_STACKED"
                     | "STACKED"
                     | "PERCENT_STACKED"
+                    | null
                     | undefined;
-                threeDimensional?: boolean | undefined;
-                totalDataLabel?: Sheets.Schema.DataLabel | undefined;
+                threeDimensional?: boolean | null | undefined;
+                totalDataLabel?: Sheets.Schema.DataLabel | null | undefined;
             }
             interface BasicFilter {
-                criteria?: Record<string, Sheets.Schema.FilterCriteria> | undefined;
-                filterSpecs?: Sheets.Schema.FilterSpec[] | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                sortSpecs?: Sheets.Schema.SortSpec[] | undefined;
-                tableId?: string | undefined;
+                criteria?: Record<string, Sheets.Schema.FilterCriteria> | null | undefined;
+                filterSpecs?: Sheets.Schema.FilterSpec[] | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                sortSpecs?: Sheets.Schema.SortSpec[] | null | undefined;
+                tableId?: string | null | undefined;
             }
             interface BasicSeriesDataPointStyleOverride {
-                color?: Sheets.Schema.Color | undefined;
-                colorStyle?: Sheets.Schema.ColorStyle | undefined;
-                index?: number | undefined;
-                pointStyle?: Sheets.Schema.PointStyle | undefined;
+                color?: Sheets.Schema.Color | null | undefined;
+                colorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                index?: number | null | undefined;
+                pointStyle?: Sheets.Schema.PointStyle | null | undefined;
             }
             interface BatchClearValuesByDataFilterRequest {
-                dataFilters?: Sheets.Schema.DataFilter[] | undefined;
+                dataFilters?: Sheets.Schema.DataFilter[] | null | undefined;
             }
             interface BatchClearValuesByDataFilterResponse {
-                clearedRanges?: Array<string> | undefined;
-                spreadsheetId?: string | undefined;
+                clearedRanges?: Array<string> | null | undefined;
+                spreadsheetId?: string | null | undefined;
             }
             interface BatchClearValuesRequest {
-                ranges?: Array<string> | undefined;
+                ranges?: Array<string> | null | undefined;
             }
             interface BatchClearValuesResponse {
-                clearedRanges?: Array<string> | undefined;
-                spreadsheetId?: string | undefined;
+                clearedRanges?: Array<string> | null | undefined;
+                spreadsheetId?: string | null | undefined;
             }
             interface BatchGetValuesByDataFilterRequest {
-                dataFilters?: Sheets.Schema.DataFilter[] | undefined;
-                dateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | undefined;
-                majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                valueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | undefined;
+                dataFilters?: Sheets.Schema.DataFilter[] | null | undefined;
+                dateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | null | undefined;
+                majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                valueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | null | undefined;
             }
             interface BatchGetValuesByDataFilterResponse {
-                spreadsheetId?: string | undefined;
-                valueRanges?: Sheets.Schema.MatchedValueRange[] | undefined;
+                spreadsheetId?: string | null | undefined;
+                valueRanges?: Sheets.Schema.MatchedValueRange[] | null | undefined;
             }
             interface BatchGetValuesResponse {
-                spreadsheetId?: string | undefined;
-                valueRanges?: Sheets.Schema.ValueRange[] | undefined;
+                spreadsheetId?: string | null | undefined;
+                valueRanges?: Sheets.Schema.ValueRange[] | null | undefined;
             }
             interface BatchUpdateSpreadsheetRequest {
                 commentsViewMode?:
@@ -371,11 +399,12 @@ declare namespace GoogleAppsScript {
                     | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
                     | "COMMENTS_VIEW_MODE_OMITTED"
                     | "COMMENTS_VIEW_MODE_INCLUDED"
+                    | null
                     | undefined;
-                includeSpreadsheetInResponse?: boolean | undefined;
-                requests?: Sheets.Schema.Request[] | undefined;
-                responseIncludeGridData?: boolean | undefined;
-                responseRanges?: Array<string> | undefined;
+                includeSpreadsheetInResponse?: boolean | null | undefined;
+                requests?: Sheets.Schema.Request[] | null | undefined;
+                responseIncludeGridData?: boolean | null | undefined;
+                responseRanges?: Array<string> | null | undefined;
             }
             interface BatchUpdateSpreadsheetResponse {
                 commentUpdateState?:
@@ -383,53 +412,54 @@ declare namespace GoogleAppsScript {
                     | "NO_UPDATES_REQUESTED"
                     | "ALL_SAVED"
                     | "ALL_FAILED_UNKNOWN_REASON"
+                    | null
                     | undefined;
-                replies?: Sheets.Schema.Response[] | undefined;
-                spreadsheetId?: string | undefined;
-                updatedSpreadsheet?: Sheets.Schema.Spreadsheet | undefined;
+                replies?: Sheets.Schema.Response[] | null | undefined;
+                spreadsheetId?: string | null | undefined;
+                updatedSpreadsheet?: Sheets.Schema.Spreadsheet | null | undefined;
             }
             interface BatchUpdateValuesByDataFilterRequest {
-                data?: Sheets.Schema.DataFilterValueRange[] | undefined;
-                includeValuesInResponse?: boolean | undefined;
-                responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | undefined;
-                responseValueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | undefined;
-                valueInputOption?: "INPUT_VALUE_OPTION_UNSPECIFIED" | "RAW" | "USER_ENTERED" | undefined;
+                data?: Sheets.Schema.DataFilterValueRange[] | null | undefined;
+                includeValuesInResponse?: boolean | null | undefined;
+                responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | null | undefined;
+                responseValueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | null | undefined;
+                valueInputOption?: "INPUT_VALUE_OPTION_UNSPECIFIED" | "RAW" | "USER_ENTERED" | null | undefined;
             }
             interface BatchUpdateValuesByDataFilterResponse {
-                responses?: Sheets.Schema.UpdateValuesByDataFilterResponse[] | undefined;
-                spreadsheetId?: string | undefined;
-                totalUpdatedCells?: number | undefined;
-                totalUpdatedColumns?: number | undefined;
-                totalUpdatedRows?: number | undefined;
-                totalUpdatedSheets?: number | undefined;
+                responses?: Sheets.Schema.UpdateValuesByDataFilterResponse[] | null | undefined;
+                spreadsheetId?: string | null | undefined;
+                totalUpdatedCells?: number | null | undefined;
+                totalUpdatedColumns?: number | null | undefined;
+                totalUpdatedRows?: number | null | undefined;
+                totalUpdatedSheets?: number | null | undefined;
             }
             interface BatchUpdateValuesRequest {
-                data?: Sheets.Schema.ValueRange[] | undefined;
-                includeValuesInResponse?: boolean | undefined;
-                responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | undefined;
-                responseValueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | undefined;
-                valueInputOption?: "INPUT_VALUE_OPTION_UNSPECIFIED" | "RAW" | "USER_ENTERED" | undefined;
+                data?: Sheets.Schema.ValueRange[] | null | undefined;
+                includeValuesInResponse?: boolean | null | undefined;
+                responseDateTimeRenderOption?: "SERIAL_NUMBER" | "FORMATTED_STRING" | null | undefined;
+                responseValueRenderOption?: "FORMATTED_VALUE" | "UNFORMATTED_VALUE" | "FORMULA" | null | undefined;
+                valueInputOption?: "INPUT_VALUE_OPTION_UNSPECIFIED" | "RAW" | "USER_ENTERED" | null | undefined;
             }
             interface BatchUpdateValuesResponse {
-                responses?: Sheets.Schema.UpdateValuesResponse[] | undefined;
-                spreadsheetId?: string | undefined;
-                totalUpdatedCells?: number | undefined;
-                totalUpdatedColumns?: number | undefined;
-                totalUpdatedRows?: number | undefined;
-                totalUpdatedSheets?: number | undefined;
+                responses?: Sheets.Schema.UpdateValuesResponse[] | null | undefined;
+                spreadsheetId?: string | null | undefined;
+                totalUpdatedCells?: number | null | undefined;
+                totalUpdatedColumns?: number | null | undefined;
+                totalUpdatedRows?: number | null | undefined;
+                totalUpdatedSheets?: number | null | undefined;
             }
             interface BigQueryDataSourceSpec {
-                projectId?: string | undefined;
-                querySpec?: Sheets.Schema.BigQueryQuerySpec | undefined;
-                tableSpec?: Sheets.Schema.BigQueryTableSpec | undefined;
+                projectId?: string | null | undefined;
+                querySpec?: Sheets.Schema.BigQueryQuerySpec | null | undefined;
+                tableSpec?: Sheets.Schema.BigQueryTableSpec | null | undefined;
             }
             interface BigQueryQuerySpec {
-                rawQuery?: string | undefined;
+                rawQuery?: string | null | undefined;
             }
             interface BigQueryTableSpec {
-                datasetId?: string | undefined;
-                tableId?: string | undefined;
-                tableProjectId?: string | undefined;
+                datasetId?: string | null | undefined;
+                tableId?: string | null | undefined;
+                tableProjectId?: string | null | undefined;
             }
             interface BooleanCondition {
                 type?:
@@ -466,16 +496,17 @@ declare namespace GoogleAppsScript {
                     | "TEXT_NOT_EQ"
                     | "DATE_NOT_EQ"
                     | "FILTER_EXPRESSION"
+                    | null
                     | undefined;
-                values?: Sheets.Schema.ConditionValue[] | undefined;
+                values?: Sheets.Schema.ConditionValue[] | null | undefined;
             }
             interface BooleanRule {
-                condition?: Sheets.Schema.BooleanCondition | undefined;
-                format?: Sheets.Schema.CellFormat | undefined;
+                condition?: Sheets.Schema.BooleanCondition | null | undefined;
+                format?: Sheets.Schema.CellFormat | null | undefined;
             }
             interface Border {
-                color?: Sheets.Schema.Color | undefined;
-                colorStyle?: Sheets.Schema.ColorStyle | undefined;
+                color?: Sheets.Schema.Color | null | undefined;
+                colorStyle?: Sheets.Schema.ColorStyle | null | undefined;
                 style?:
                     | "STYLE_UNSPECIFIED"
                     | "DOTTED"
@@ -485,26 +516,27 @@ declare namespace GoogleAppsScript {
                     | "SOLID_THICK"
                     | "NONE"
                     | "DOUBLE"
+                    | null
                     | undefined;
-                width?: number | undefined;
+                width?: number | null | undefined;
             }
             interface Borders {
-                bottom?: Sheets.Schema.Border | undefined;
-                left?: Sheets.Schema.Border | undefined;
-                right?: Sheets.Schema.Border | undefined;
-                top?: Sheets.Schema.Border | undefined;
+                bottom?: Sheets.Schema.Border | null | undefined;
+                left?: Sheets.Schema.Border | null | undefined;
+                right?: Sheets.Schema.Border | null | undefined;
+                top?: Sheets.Schema.Border | null | undefined;
             }
             interface BubbleChartSpec {
-                bubbleBorderColor?: Sheets.Schema.Color | undefined;
-                bubbleBorderColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                bubbleLabels?: Sheets.Schema.ChartData | undefined;
-                bubbleMaxRadiusSize?: number | undefined;
-                bubbleMinRadiusSize?: number | undefined;
-                bubbleOpacity?: number | undefined;
-                bubbleSizes?: Sheets.Schema.ChartData | undefined;
-                bubbleTextStyle?: Sheets.Schema.TextFormat | undefined;
-                domain?: Sheets.Schema.ChartData | undefined;
-                groupIds?: Sheets.Schema.ChartData | undefined;
+                bubbleBorderColor?: Sheets.Schema.Color | null | undefined;
+                bubbleBorderColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                bubbleLabels?: Sheets.Schema.ChartData | null | undefined;
+                bubbleMaxRadiusSize?: number | null | undefined;
+                bubbleMinRadiusSize?: number | null | undefined;
+                bubbleOpacity?: number | null | undefined;
+                bubbleSizes?: Sheets.Schema.ChartData | null | undefined;
+                bubbleTextStyle?: Sheets.Schema.TextFormat | null | undefined;
+                domain?: Sheets.Schema.ChartData | null | undefined;
+                groupIds?: Sheets.Schema.ChartData | null | undefined;
                 legendPosition?:
                     | "BUBBLE_CHART_LEGEND_POSITION_UNSPECIFIED"
                     | "BOTTOM_LEGEND"
@@ -513,86 +545,94 @@ declare namespace GoogleAppsScript {
                     | "TOP_LEGEND"
                     | "NO_LEGEND"
                     | "INSIDE_LEGEND"
+                    | null
                     | undefined;
-                series?: Sheets.Schema.ChartData | undefined;
+                series?: Sheets.Schema.ChartData | null | undefined;
             }
             interface CancelDataSourceRefreshRequest {
-                dataSourceId?: string | undefined;
-                isAll?: boolean | undefined;
-                references?: Sheets.Schema.DataSourceObjectReferences | undefined;
+                dataSourceId?: string | null | undefined;
+                isAll?: boolean | null | undefined;
+                references?: Sheets.Schema.DataSourceObjectReferences | null | undefined;
             }
             interface CancelDataSourceRefreshResponse {
-                statuses?: Sheets.Schema.CancelDataSourceRefreshStatus[] | undefined;
+                statuses?: Sheets.Schema.CancelDataSourceRefreshStatus[] | null | undefined;
             }
             interface CancelDataSourceRefreshStatus {
-                reference?: Sheets.Schema.DataSourceObjectReference | undefined;
-                refreshCancellationStatus?: Sheets.Schema.RefreshCancellationStatus | undefined;
+                reference?: Sheets.Schema.DataSourceObjectReference | null | undefined;
+                refreshCancellationStatus?: Sheets.Schema.RefreshCancellationStatus | null | undefined;
             }
             interface CandlestickChartSpec {
-                data?: Sheets.Schema.CandlestickData[] | undefined;
-                domain?: Sheets.Schema.CandlestickDomain | undefined;
+                data?: Sheets.Schema.CandlestickData[] | null | undefined;
+                domain?: Sheets.Schema.CandlestickDomain | null | undefined;
             }
             interface CandlestickData {
-                closeSeries?: Sheets.Schema.CandlestickSeries | undefined;
-                highSeries?: Sheets.Schema.CandlestickSeries | undefined;
-                lowSeries?: Sheets.Schema.CandlestickSeries | undefined;
-                openSeries?: Sheets.Schema.CandlestickSeries | undefined;
+                closeSeries?: Sheets.Schema.CandlestickSeries | null | undefined;
+                highSeries?: Sheets.Schema.CandlestickSeries | null | undefined;
+                lowSeries?: Sheets.Schema.CandlestickSeries | null | undefined;
+                openSeries?: Sheets.Schema.CandlestickSeries | null | undefined;
             }
             interface CandlestickDomain {
-                data?: Sheets.Schema.ChartData | undefined;
-                reversed?: boolean | undefined;
+                data?: Sheets.Schema.ChartData | null | undefined;
+                reversed?: boolean | null | undefined;
             }
             interface CandlestickSeries {
-                data?: Sheets.Schema.ChartData | undefined;
+                data?: Sheets.Schema.ChartData | null | undefined;
             }
             interface CellData {
-                chipRuns?: Sheets.Schema.ChipRun[] | undefined;
-                dataSourceFormula?: Sheets.Schema.DataSourceFormula | undefined;
-                dataSourceTable?: Sheets.Schema.DataSourceTable | undefined;
-                dataValidation?: Sheets.Schema.DataValidationRule | undefined;
-                effectiveFormat?: Sheets.Schema.CellFormat | undefined;
-                effectiveValue?: Sheets.Schema.ExtendedValue | undefined;
-                formattedValue?: string | undefined;
-                hyperlink?: string | undefined;
-                note?: string | undefined;
-                pivotTable?: Sheets.Schema.PivotTable | undefined;
-                textFormatRuns?: Sheets.Schema.TextFormatRun[] | undefined;
-                userEnteredFormat?: Sheets.Schema.CellFormat | undefined;
-                userEnteredValue?: Sheets.Schema.ExtendedValue | undefined;
+                chipRuns?: Sheets.Schema.ChipRun[] | null | undefined;
+                dataSourceFormula?: Sheets.Schema.DataSourceFormula | null | undefined;
+                dataSourceTable?: Sheets.Schema.DataSourceTable | null | undefined;
+                dataValidation?: Sheets.Schema.DataValidationRule | null | undefined;
+                effectiveFormat?: Sheets.Schema.CellFormat | null | undefined;
+                effectiveValue?: Sheets.Schema.ExtendedValue | null | undefined;
+                formattedValue?: string | null | undefined;
+                hyperlink?: string | null | undefined;
+                note?: string | null | undefined;
+                pivotTable?: Sheets.Schema.PivotTable | null | undefined;
+                textFormatRuns?: Sheets.Schema.TextFormatRun[] | null | undefined;
+                userEnteredFormat?: Sheets.Schema.CellFormat | null | undefined;
+                userEnteredValue?: Sheets.Schema.ExtendedValue | null | undefined;
             }
             interface CellFormat {
-                backgroundColor?: Sheets.Schema.Color | undefined;
-                backgroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                borders?: Sheets.Schema.Borders | undefined;
-                horizontalAlignment?: "HORIZONTAL_ALIGN_UNSPECIFIED" | "LEFT" | "CENTER" | "RIGHT" | undefined;
-                hyperlinkDisplayType?: "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED" | "LINKED" | "PLAIN_TEXT" | undefined;
-                numberFormat?: Sheets.Schema.NumberFormat | undefined;
-                padding?: Sheets.Schema.Padding | undefined;
-                textDirection?: "TEXT_DIRECTION_UNSPECIFIED" | "LEFT_TO_RIGHT" | "RIGHT_TO_LEFT" | undefined;
-                textFormat?: Sheets.Schema.TextFormat | undefined;
-                textRotation?: Sheets.Schema.TextRotation | undefined;
-                verticalAlignment?: "VERTICAL_ALIGN_UNSPECIFIED" | "TOP" | "MIDDLE" | "BOTTOM" | undefined;
+                backgroundColor?: Sheets.Schema.Color | null | undefined;
+                backgroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                borders?: Sheets.Schema.Borders | null | undefined;
+                horizontalAlignment?: "HORIZONTAL_ALIGN_UNSPECIFIED" | "LEFT" | "CENTER" | "RIGHT" | null | undefined;
+                hyperlinkDisplayType?:
+                    | "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED"
+                    | "LINKED"
+                    | "PLAIN_TEXT"
+                    | null
+                    | undefined;
+                numberFormat?: Sheets.Schema.NumberFormat | null | undefined;
+                padding?: Sheets.Schema.Padding | null | undefined;
+                textDirection?: "TEXT_DIRECTION_UNSPECIFIED" | "LEFT_TO_RIGHT" | "RIGHT_TO_LEFT" | null | undefined;
+                textFormat?: Sheets.Schema.TextFormat | null | undefined;
+                textRotation?: Sheets.Schema.TextRotation | null | undefined;
+                verticalAlignment?: "VERTICAL_ALIGN_UNSPECIFIED" | "TOP" | "MIDDLE" | "BOTTOM" | null | undefined;
                 wrapStrategy?:
                     | "WRAP_STRATEGY_UNSPECIFIED"
                     | "OVERFLOW_CELL"
                     | "LEGACY_WRAP"
                     | "CLIP"
                     | "WRAP"
+                    | null
                     | undefined;
             }
             interface ChartAxisViewWindowOptions {
-                viewWindowMax?: number | undefined;
-                viewWindowMin?: number | undefined;
+                viewWindowMax?: number | null | undefined;
+                viewWindowMin?: number | null | undefined;
                 viewWindowMode?:
                     | "DEFAULT_VIEW_WINDOW_MODE"
                     | "VIEW_WINDOW_MODE_UNSUPPORTED"
                     | "EXPLICIT"
                     | "PRETTY"
+                    | null
                     | undefined;
             }
             interface ChartCustomNumberFormatOptions {
-                prefix?: string | undefined;
-                suffix?: string | undefined;
+                prefix?: string | null | undefined;
+                suffix?: string | null | undefined;
             }
             interface ChartData {
                 aggregateType?:
@@ -603,10 +643,11 @@ declare namespace GoogleAppsScript {
                     | "MEDIAN"
                     | "MIN"
                     | "SUM"
+                    | null
                     | undefined;
-                columnReference?: Sheets.Schema.DataSourceColumnReference | undefined;
-                groupRule?: Sheets.Schema.ChartGroupRule | undefined;
-                sourceRange?: Sheets.Schema.ChartSourceRange | undefined;
+                columnReference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
+                groupRule?: Sheets.Schema.ChartGroupRule | null | undefined;
+                sourceRange?: Sheets.Schema.ChartSourceRange | null | undefined;
             }
             interface ChartDateTimeRule {
                 type?:
@@ -626,78 +667,80 @@ declare namespace GoogleAppsScript {
                     | "YEAR_MONTH"
                     | "YEAR_QUARTER"
                     | "YEAR_MONTH_DAY"
+                    | null
                     | undefined;
             }
             interface ChartGroupRule {
-                dateTimeRule?: Sheets.Schema.ChartDateTimeRule | undefined;
-                histogramRule?: Sheets.Schema.ChartHistogramRule | undefined;
+                dateTimeRule?: Sheets.Schema.ChartDateTimeRule | null | undefined;
+                histogramRule?: Sheets.Schema.ChartHistogramRule | null | undefined;
             }
             interface ChartHistogramRule {
-                intervalSize?: number | undefined;
-                maxValue?: number | undefined;
-                minValue?: number | undefined;
+                intervalSize?: number | null | undefined;
+                maxValue?: number | null | undefined;
+                minValue?: number | null | undefined;
             }
             interface ChartSourceRange {
-                sources?: Sheets.Schema.GridRange[] | undefined;
+                sources?: Sheets.Schema.GridRange[] | null | undefined;
             }
             interface ChartSpec {
-                altText?: string | undefined;
-                backgroundColor?: Sheets.Schema.Color | undefined;
-                backgroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                basicChart?: Sheets.Schema.BasicChartSpec | undefined;
-                bubbleChart?: Sheets.Schema.BubbleChartSpec | undefined;
-                candlestickChart?: Sheets.Schema.CandlestickChartSpec | undefined;
-                dataSourceChartProperties?: Sheets.Schema.DataSourceChartProperties | undefined;
-                filterSpecs?: Sheets.Schema.FilterSpec[] | undefined;
-                fontName?: string | undefined;
+                altText?: string | null | undefined;
+                backgroundColor?: Sheets.Schema.Color | null | undefined;
+                backgroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                basicChart?: Sheets.Schema.BasicChartSpec | null | undefined;
+                bubbleChart?: Sheets.Schema.BubbleChartSpec | null | undefined;
+                candlestickChart?: Sheets.Schema.CandlestickChartSpec | null | undefined;
+                dataSourceChartProperties?: Sheets.Schema.DataSourceChartProperties | null | undefined;
+                filterSpecs?: Sheets.Schema.FilterSpec[] | null | undefined;
+                fontName?: string | null | undefined;
                 hiddenDimensionStrategy?:
                     | "CHART_HIDDEN_DIMENSION_STRATEGY_UNSPECIFIED"
                     | "SKIP_HIDDEN_ROWS_AND_COLUMNS"
                     | "SKIP_HIDDEN_ROWS"
                     | "SKIP_HIDDEN_COLUMNS"
                     | "SHOW_ALL"
+                    | null
                     | undefined;
-                histogramChart?: Sheets.Schema.HistogramChartSpec | undefined;
-                maximized?: boolean | undefined;
-                orgChart?: Sheets.Schema.OrgChartSpec | undefined;
-                pieChart?: Sheets.Schema.PieChartSpec | undefined;
-                scorecardChart?: Sheets.Schema.ScorecardChartSpec | undefined;
-                sortSpecs?: Sheets.Schema.SortSpec[] | undefined;
-                subtitle?: string | undefined;
-                subtitleTextFormat?: Sheets.Schema.TextFormat | undefined;
-                subtitleTextPosition?: Sheets.Schema.TextPosition | undefined;
-                title?: string | undefined;
-                titleTextFormat?: Sheets.Schema.TextFormat | undefined;
-                titleTextPosition?: Sheets.Schema.TextPosition | undefined;
-                treemapChart?: Sheets.Schema.TreemapChartSpec | undefined;
-                waterfallChart?: Sheets.Schema.WaterfallChartSpec | undefined;
+                histogramChart?: Sheets.Schema.HistogramChartSpec | null | undefined;
+                maximized?: boolean | null | undefined;
+                orgChart?: Sheets.Schema.OrgChartSpec | null | undefined;
+                pieChart?: Sheets.Schema.PieChartSpec | null | undefined;
+                scorecardChart?: Sheets.Schema.ScorecardChartSpec | null | undefined;
+                sortSpecs?: Sheets.Schema.SortSpec[] | null | undefined;
+                subtitle?: string | null | undefined;
+                subtitleTextFormat?: Sheets.Schema.TextFormat | null | undefined;
+                subtitleTextPosition?: Sheets.Schema.TextPosition | null | undefined;
+                title?: string | null | undefined;
+                titleTextFormat?: Sheets.Schema.TextFormat | null | undefined;
+                titleTextPosition?: Sheets.Schema.TextPosition | null | undefined;
+                treemapChart?: Sheets.Schema.TreemapChartSpec | null | undefined;
+                waterfallChart?: Sheets.Schema.WaterfallChartSpec | null | undefined;
             }
             interface Chip {
-                personProperties?: Sheets.Schema.PersonProperties | undefined;
-                richLinkProperties?: Sheets.Schema.RichLinkProperties | undefined;
+                personProperties?: Sheets.Schema.PersonProperties | null | undefined;
+                richLinkProperties?: Sheets.Schema.RichLinkProperties | null | undefined;
             }
             interface ChipRun {
-                chip?: Sheets.Schema.Chip | undefined;
-                startIndex?: number | undefined;
+                chip?: Sheets.Schema.Chip | null | undefined;
+                startIndex?: number | null | undefined;
             }
             interface ClearBasicFilterRequest {
-                sheetId?: number | undefined;
+                sheetId?: number | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface ClearValuesRequest {
             }
             interface ClearValuesResponse {
-                clearedRange?: string | undefined;
-                spreadsheetId?: string | undefined;
+                clearedRange?: string | null | undefined;
+                spreadsheetId?: string | null | undefined;
             }
             interface Color {
-                alpha?: number | undefined;
-                blue?: number | undefined;
-                green?: number | undefined;
-                red?: number | undefined;
+                alpha?: number | null | undefined;
+                blue?: number | null | undefined;
+                green?: number | null | undefined;
+                red?: number | null | undefined;
             }
             interface ColorStyle {
-                rgbColor?: Sheets.Schema.Color | undefined;
+                rgbColor?: Sheets.Schema.Color | null | undefined;
                 themeColor?:
                     | "THEME_COLOR_TYPE_UNSPECIFIED"
                     | "TEXT"
@@ -709,24 +752,25 @@ declare namespace GoogleAppsScript {
                     | "ACCENT5"
                     | "ACCENT6"
                     | "LINK"
+                    | null
                     | undefined;
             }
             interface CommentAnchor {
-                anchorId?: string | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
+                anchorId?: string | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface CommentThread {
-                anchorId?: string | undefined;
-                commentId?: string | undefined;
-                headPost?: Sheets.Schema.Post | undefined;
-                plainTextQuote?: string | undefined;
-                replies?: Sheets.Schema.Post[] | undefined;
-                status?: "STATUS_UNSPECIFIED" | "OPEN" | "RESOLVED" | undefined;
+                anchorId?: string | null | undefined;
+                commentId?: string | null | undefined;
+                headPost?: Sheets.Schema.Post | null | undefined;
+                plainTextQuote?: string | null | undefined;
+                replies?: Sheets.Schema.Post[] | null | undefined;
+                status?: "STATUS_UNSPECIFIED" | "OPEN" | "RESOLVED" | null | undefined;
             }
             interface ConditionalFormatRule {
-                booleanRule?: Sheets.Schema.BooleanRule | undefined;
-                gradientRule?: Sheets.Schema.GradientRule | undefined;
-                ranges?: Sheets.Schema.GridRange[] | undefined;
+                booleanRule?: Sheets.Schema.BooleanRule | null | undefined;
+                gradientRule?: Sheets.Schema.GradientRule | null | undefined;
+                ranges?: Sheets.Schema.GridRange[] | null | undefined;
             }
             interface ConditionValue {
                 relativeDate?:
@@ -737,12 +781,13 @@ declare namespace GoogleAppsScript {
                     | "YESTERDAY"
                     | "TODAY"
                     | "TOMORROW"
+                    | null
                     | undefined;
-                userEnteredValue?: string | undefined;
+                userEnteredValue?: string | null | undefined;
             }
             interface CopyPasteRequest {
-                destination?: Sheets.Schema.GridRange | undefined;
-                pasteOrientation?: "NORMAL" | "TRANSPOSE" | undefined;
+                destination?: Sheets.Schema.GridRange | null | undefined;
+                pasteOrientation?: "NORMAL" | "TRANSPOSE" | null | undefined;
                 pasteType?:
                     | "PASTE_NORMAL"
                     | "PASTE_VALUES"
@@ -751,20 +796,21 @@ declare namespace GoogleAppsScript {
                     | "PASTE_FORMULA"
                     | "PASTE_DATA_VALIDATION"
                     | "PASTE_CONDITIONAL_FORMATTING"
+                    | null
                     | undefined;
-                source?: Sheets.Schema.GridRange | undefined;
+                source?: Sheets.Schema.GridRange | null | undefined;
             }
             interface CopySheetToAnotherSpreadsheetRequest {
-                destinationSpreadsheetId?: string | undefined;
+                destinationSpreadsheetId?: string | null | undefined;
             }
             interface CreateDeveloperMetadataRequest {
-                developerMetadata?: Sheets.Schema.DeveloperMetadata | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata | null | undefined;
             }
             interface CreateDeveloperMetadataResponse {
-                developerMetadata?: Sheets.Schema.DeveloperMetadata | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata | null | undefined;
             }
             interface CutPasteRequest {
-                destination?: Sheets.Schema.GridCoordinate | undefined;
+                destination?: Sheets.Schema.GridCoordinate | null | undefined;
                 pasteType?:
                     | "PASTE_NORMAL"
                     | "PASTE_VALUES"
@@ -773,8 +819,9 @@ declare namespace GoogleAppsScript {
                     | "PASTE_FORMULA"
                     | "PASTE_DATA_VALIDATION"
                     | "PASTE_CONDITIONAL_FORMATTING"
+                    | null
                     | undefined;
-                source?: Sheets.Schema.GridRange | undefined;
+                source?: Sheets.Schema.GridRange | null | undefined;
             }
             interface DataExecutionStatus {
                 errorCode?:
@@ -798,9 +845,10 @@ declare namespace GoogleAppsScript {
                     | "OBJECT_IN_ERROR_STATE"
                     | "OBJECT_SPEC_INVALID"
                     | "DATA_EXECUTION_CANCELLED"
+                    | null
                     | undefined;
-                errorMessage?: string | undefined;
-                lastRefreshTime?: string | undefined;
+                errorMessage?: string | null | undefined;
+                lastRefreshTime?: string | null | undefined;
                 state?:
                     | "DATA_EXECUTION_STATE_UNSPECIFIED"
                     | "NOT_STARTED"
@@ -808,20 +856,21 @@ declare namespace GoogleAppsScript {
                     | "CANCELLING"
                     | "SUCCEEDED"
                     | "FAILED"
+                    | null
                     | undefined;
             }
             interface DataFilter {
-                a1Range?: string | undefined;
-                developerMetadataLookup?: Sheets.Schema.DeveloperMetadataLookup | undefined;
-                gridRange?: Sheets.Schema.GridRange | undefined;
+                a1Range?: string | null | undefined;
+                developerMetadataLookup?: Sheets.Schema.DeveloperMetadataLookup | null | undefined;
+                gridRange?: Sheets.Schema.GridRange | null | undefined;
             }
             interface DataFilterValueRange {
-                dataFilter?: Sheets.Schema.DataFilter | undefined;
-                majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                values?: Array<Array<any>> | undefined;
+                dataFilter?: Sheets.Schema.DataFilter | null | undefined;
+                majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                values?: Array<Array<any>> | null | undefined;
             }
             interface DataLabel {
-                customLabelData?: Sheets.Schema.ChartData | undefined;
+                customLabelData?: Sheets.Schema.ChartData | null | undefined;
                 placement?:
                     | "DATA_LABEL_PLACEMENT_UNSPECIFIED"
                     | "CENTER"
@@ -832,60 +881,61 @@ declare namespace GoogleAppsScript {
                     | "INSIDE_END"
                     | "INSIDE_BASE"
                     | "OUTSIDE_END"
+                    | null
                     | undefined;
-                textFormat?: Sheets.Schema.TextFormat | undefined;
-                type?: "DATA_LABEL_TYPE_UNSPECIFIED" | "NONE" | "DATA" | "CUSTOM" | undefined;
+                textFormat?: Sheets.Schema.TextFormat | null | undefined;
+                type?: "DATA_LABEL_TYPE_UNSPECIFIED" | "NONE" | "DATA" | "CUSTOM" | null | undefined;
             }
             interface DataSource {
-                calculatedColumns?: Sheets.Schema.DataSourceColumn[] | undefined;
-                dataSourceId?: string | undefined;
-                sheetId?: number | undefined;
-                spec?: Sheets.Schema.DataSourceSpec | undefined;
+                calculatedColumns?: Sheets.Schema.DataSourceColumn[] | null | undefined;
+                dataSourceId?: string | null | undefined;
+                sheetId?: number | null | undefined;
+                spec?: Sheets.Schema.DataSourceSpec | null | undefined;
             }
             interface DataSourceChartProperties {
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                dataSourceId?: string | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                dataSourceId?: string | null | undefined;
             }
             interface DataSourceColumn {
-                formula?: string | undefined;
-                reference?: Sheets.Schema.DataSourceColumnReference | undefined;
+                formula?: string | null | undefined;
+                reference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
             }
             interface DataSourceColumnReference {
-                name?: string | undefined;
+                name?: string | null | undefined;
             }
             interface DataSourceFormula {
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                dataSourceId?: string | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                dataSourceId?: string | null | undefined;
             }
             interface DataSourceObjectReference {
-                chartId?: number | undefined;
-                dataSourceFormulaCell?: Sheets.Schema.GridCoordinate | undefined;
-                dataSourcePivotTableAnchorCell?: Sheets.Schema.GridCoordinate | undefined;
-                dataSourceTableAnchorCell?: Sheets.Schema.GridCoordinate | undefined;
-                sheetId?: string | undefined;
+                chartId?: number | null | undefined;
+                dataSourceFormulaCell?: Sheets.Schema.GridCoordinate | null | undefined;
+                dataSourcePivotTableAnchorCell?: Sheets.Schema.GridCoordinate | null | undefined;
+                dataSourceTableAnchorCell?: Sheets.Schema.GridCoordinate | null | undefined;
+                sheetId?: string | null | undefined;
             }
             interface DataSourceObjectReferences {
-                references?: Sheets.Schema.DataSourceObjectReference[] | undefined;
+                references?: Sheets.Schema.DataSourceObjectReference[] | null | undefined;
             }
             interface DataSourceParameter {
-                name?: string | undefined;
-                namedRangeId?: string | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
+                name?: string | null | undefined;
+                namedRangeId?: string | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface DataSourceRefreshDailySchedule {
-                startTime?: Sheets.Schema.TimeOfDay | undefined;
+                startTime?: Sheets.Schema.TimeOfDay | null | undefined;
             }
             interface DataSourceRefreshMonthlySchedule {
-                daysOfMonth?: Array<number> | undefined;
-                startTime?: Sheets.Schema.TimeOfDay | undefined;
+                daysOfMonth?: Array<number> | null | undefined;
+                startTime?: Sheets.Schema.TimeOfDay | null | undefined;
             }
             interface DataSourceRefreshSchedule {
-                dailySchedule?: Sheets.Schema.DataSourceRefreshDailySchedule | undefined;
-                enabled?: boolean | undefined;
-                monthlySchedule?: Sheets.Schema.DataSourceRefreshMonthlySchedule | undefined;
-                nextRun?: Sheets.Schema.Interval | undefined;
-                refreshScope?: "DATA_SOURCE_REFRESH_SCOPE_UNSPECIFIED" | "ALL_DATA_SOURCES" | undefined;
-                weeklySchedule?: Sheets.Schema.DataSourceRefreshWeeklySchedule | undefined;
+                dailySchedule?: Sheets.Schema.DataSourceRefreshDailySchedule | null | undefined;
+                enabled?: boolean | null | undefined;
+                monthlySchedule?: Sheets.Schema.DataSourceRefreshMonthlySchedule | null | undefined;
+                nextRun?: Sheets.Schema.Interval | null | undefined;
+                refreshScope?: "DATA_SOURCE_REFRESH_SCOPE_UNSPECIFIED" | "ALL_DATA_SOURCES" | null | undefined;
+                weeklySchedule?: Sheets.Schema.DataSourceRefreshWeeklySchedule | null | undefined;
             }
             interface DataSourceRefreshWeeklySchedule {
                 daysOfWeek?:
@@ -899,41 +949,43 @@ declare namespace GoogleAppsScript {
                         | "SATURDAY"
                         | "SUNDAY"
                     >
+                    | null
                     | undefined;
-                startTime?: Sheets.Schema.TimeOfDay | undefined;
+                startTime?: Sheets.Schema.TimeOfDay | null | undefined;
             }
             interface DataSourceSheetDimensionRange {
-                columnReferences?: Sheets.Schema.DataSourceColumnReference[] | undefined;
-                sheetId?: number | undefined;
+                columnReferences?: Sheets.Schema.DataSourceColumnReference[] | null | undefined;
+                sheetId?: number | null | undefined;
             }
             interface DataSourceSheetProperties {
-                columns?: Sheets.Schema.DataSourceColumn[] | undefined;
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                dataSourceId?: string | undefined;
+                columns?: Sheets.Schema.DataSourceColumn[] | null | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                dataSourceId?: string | null | undefined;
             }
             interface DataSourceSpec {
-                bigQuery?: Sheets.Schema.BigQueryDataSourceSpec | undefined;
-                looker?: Sheets.Schema.LookerDataSourceSpec | undefined;
-                parameters?: Sheets.Schema.DataSourceParameter[] | undefined;
+                bigQuery?: Sheets.Schema.BigQueryDataSourceSpec | null | undefined;
+                looker?: Sheets.Schema.LookerDataSourceSpec | null | undefined;
+                parameters?: Sheets.Schema.DataSourceParameter[] | null | undefined;
             }
             interface DataSourceTable {
-                columns?: Sheets.Schema.DataSourceColumnReference[] | undefined;
+                columns?: Sheets.Schema.DataSourceColumnReference[] | null | undefined;
                 columnSelectionType?:
                     | "DATA_SOURCE_TABLE_COLUMN_SELECTION_TYPE_UNSPECIFIED"
                     | "SELECTED"
                     | "SYNC_ALL"
+                    | null
                     | undefined;
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                dataSourceId?: string | undefined;
-                filterSpecs?: Sheets.Schema.FilterSpec[] | undefined;
-                rowLimit?: number | undefined;
-                sortSpecs?: Sheets.Schema.SortSpec[] | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                dataSourceId?: string | null | undefined;
+                filterSpecs?: Sheets.Schema.FilterSpec[] | null | undefined;
+                rowLimit?: number | null | undefined;
+                sortSpecs?: Sheets.Schema.SortSpec[] | null | undefined;
             }
             interface DataValidationRule {
-                condition?: Sheets.Schema.BooleanCondition | undefined;
-                inputMessage?: string | undefined;
-                showCustomUi?: boolean | undefined;
-                strict?: boolean | undefined;
+                condition?: Sheets.Schema.BooleanCondition | null | undefined;
+                inputMessage?: string | null | undefined;
+                showCustomUi?: boolean | null | undefined;
+                strict?: boolean | null | undefined;
             }
             interface DateTimeRule {
                 type?:
@@ -953,96 +1005,99 @@ declare namespace GoogleAppsScript {
                     | "YEAR_MONTH"
                     | "YEAR_QUARTER"
                     | "YEAR_MONTH_DAY"
+                    | null
                     | undefined;
             }
             interface DeleteBandingRequest {
-                bandedRangeId?: number | undefined;
+                bandedRangeId?: number | null | undefined;
             }
             interface DeleteCommentReplyRequest {
-                commentId?: string | undefined;
-                postId?: string | undefined;
+                commentId?: string | null | undefined;
+                postId?: string | null | undefined;
             }
             interface DeleteCommentRequest {
-                commentId?: string | undefined;
+                commentId?: string | null | undefined;
             }
             interface DeleteConditionalFormatRuleRequest {
-                index?: number | undefined;
-                sheetId?: number | undefined;
+                index?: number | null | undefined;
+                sheetId?: number | null | undefined;
             }
             interface DeleteConditionalFormatRuleResponse {
-                rule?: Sheets.Schema.ConditionalFormatRule | undefined;
+                rule?: Sheets.Schema.ConditionalFormatRule | null | undefined;
             }
             interface DeleteDataSourceRequest {
-                dataSourceId?: string | undefined;
+                dataSourceId?: string | null | undefined;
             }
             interface DeleteDeveloperMetadataRequest {
-                dataFilter?: Sheets.Schema.DataFilter | undefined;
+                dataFilter?: Sheets.Schema.DataFilter | null | undefined;
             }
             interface DeleteDeveloperMetadataResponse {
-                deletedDeveloperMetadata?: Sheets.Schema.DeveloperMetadata[] | undefined;
+                deletedDeveloperMetadata?: Sheets.Schema.DeveloperMetadata[] | null | undefined;
             }
             interface DeleteDimensionGroupRequest {
-                range?: Sheets.Schema.DimensionRange | undefined;
+                range?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface DeleteDimensionGroupResponse {
-                dimensionGroups?: Sheets.Schema.DimensionGroup[] | undefined;
+                dimensionGroups?: Sheets.Schema.DimensionGroup[] | null | undefined;
             }
             interface DeleteDimensionRequest {
-                range?: Sheets.Schema.DimensionRange | undefined;
+                range?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface DeleteDuplicatesRequest {
-                comparisonColumns?: Sheets.Schema.DimensionRange[] | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
+                comparisonColumns?: Sheets.Schema.DimensionRange[] | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface DeleteDuplicatesResponse {
-                duplicatesRemovedCount?: number | undefined;
+                duplicatesRemovedCount?: number | null | undefined;
             }
             interface DeleteEmbeddedObjectRequest {
-                objectId?: number | undefined;
+                objectId?: number | null | undefined;
             }
             interface DeleteFilterViewRequest {
-                filterId?: number | undefined;
+                filterId?: number | null | undefined;
             }
             interface DeleteNamedRangeRequest {
-                namedRangeId?: string | undefined;
+                namedRangeId?: string | null | undefined;
             }
             interface DeleteProtectedRangeRequest {
-                protectedRangeId?: number | undefined;
+                protectedRangeId?: number | null | undefined;
             }
             interface DeleteRangeRequest {
-                range?: Sheets.Schema.GridRange | undefined;
-                shiftDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                shiftDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
             }
             interface DeleteSheetRequest {
-                sheetId?: number | undefined;
+                sheetId?: number | null | undefined;
             }
             interface DeleteTableRequest {
-                tableId?: string | undefined;
+                tableId?: string | null | undefined;
             }
             interface DeveloperMetadata {
-                location?: Sheets.Schema.DeveloperMetadataLocation | undefined;
-                metadataId?: number | undefined;
-                metadataKey?: string | undefined;
-                metadataValue?: string | undefined;
-                visibility?: "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED" | "DOCUMENT" | "PROJECT" | undefined;
+                location?: Sheets.Schema.DeveloperMetadataLocation | null | undefined;
+                metadataId?: number | null | undefined;
+                metadataKey?: string | null | undefined;
+                metadataValue?: string | null | undefined;
+                visibility?: "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED" | "DOCUMENT" | "PROJECT" | null | undefined;
             }
             interface DeveloperMetadataLocation {
-                dimensionRange?: Sheets.Schema.DimensionRange | undefined;
+                dimensionRange?: Sheets.Schema.DimensionRange | null | undefined;
                 locationType?:
                     | "DEVELOPER_METADATA_LOCATION_TYPE_UNSPECIFIED"
                     | "ROW"
                     | "COLUMN"
                     | "SHEET"
                     | "SPREADSHEET"
+                    | null
                     | undefined;
-                sheetId?: number | undefined;
-                spreadsheet?: boolean | undefined;
+                sheetId?: number | null | undefined;
+                spreadsheet?: boolean | null | undefined;
             }
             interface DeveloperMetadataLookup {
                 locationMatchingStrategy?:
                     | "DEVELOPER_METADATA_LOCATION_MATCHING_STRATEGY_UNSPECIFIED"
                     | "EXACT_LOCATION"
                     | "INTERSECTING_LOCATION"
+                    | null
                     | undefined;
                 locationType?:
                     | "DEVELOPER_METADATA_LOCATION_TYPE_UNSPECIFIED"
@@ -1050,68 +1105,77 @@ declare namespace GoogleAppsScript {
                     | "COLUMN"
                     | "SHEET"
                     | "SPREADSHEET"
+                    | null
                     | undefined;
-                metadataId?: number | undefined;
-                metadataKey?: string | undefined;
-                metadataLocation?: Sheets.Schema.DeveloperMetadataLocation | undefined;
-                metadataValue?: string | undefined;
-                visibility?: "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED" | "DOCUMENT" | "PROJECT" | undefined;
+                metadataId?: number | null | undefined;
+                metadataKey?: string | null | undefined;
+                metadataLocation?: Sheets.Schema.DeveloperMetadataLocation | null | undefined;
+                metadataValue?: string | null | undefined;
+                visibility?: "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED" | "DOCUMENT" | "PROJECT" | null | undefined;
             }
             interface DimensionGroup {
-                collapsed?: boolean | undefined;
-                depth?: number | undefined;
-                range?: Sheets.Schema.DimensionRange | undefined;
+                collapsed?: boolean | null | undefined;
+                depth?: number | null | undefined;
+                range?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface DimensionProperties {
-                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | undefined;
-                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | undefined;
-                hiddenByFilter?: boolean | undefined;
-                hiddenByUser?: boolean | undefined;
-                pixelSize?: number | undefined;
+                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | null | undefined;
+                hiddenByFilter?: boolean | null | undefined;
+                hiddenByUser?: boolean | null | undefined;
+                pixelSize?: number | null | undefined;
             }
             interface DimensionRange {
-                dimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                endIndex?: number | undefined;
-                sheetId?: number | undefined;
-                startIndex?: number | undefined;
+                dimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                endIndex?: number | null | undefined;
+                sheetId?: number | null | undefined;
+                startIndex?: number | null | undefined;
+            }
+            interface Drawing {
+                drawingId?: number | null | undefined;
+                position?: Sheets.Schema.EmbeddedObjectPosition | null | undefined;
             }
             interface DuplicateFilterViewRequest {
-                filterId?: number | undefined;
+                filterId?: number | null | undefined;
             }
             interface DuplicateFilterViewResponse {
-                filter?: Sheets.Schema.FilterView | undefined;
+                filter?: Sheets.Schema.FilterView | null | undefined;
             }
             interface DuplicateSheetRequest {
-                insertSheetIndex?: number | undefined;
-                newSheetId?: number | undefined;
-                newSheetName?: string | undefined;
-                sourceSheetId?: number | undefined;
+                insertSheetIndex?: number | null | undefined;
+                newSheetId?: number | null | undefined;
+                newSheetName?: string | null | undefined;
+                sourceSheetId?: number | null | undefined;
             }
             interface DuplicateSheetResponse {
-                properties?: Sheets.Schema.SheetProperties | undefined;
+                properties?: Sheets.Schema.SheetProperties | null | undefined;
             }
             interface Editors {
-                domainUsersCanEdit?: boolean | undefined;
-                groups?: Array<string> | undefined;
-                users?: Array<string> | undefined;
+                domainUsersCanEdit?: boolean | null | undefined;
+                groups?: Array<string> | null | undefined;
+                users?: Array<string> | null | undefined;
             }
             interface EmbeddedChart {
-                border?: Sheets.Schema.EmbeddedObjectBorder | undefined;
-                chartId?: number | undefined;
-                position?: Sheets.Schema.EmbeddedObjectPosition | undefined;
-                spec?: Sheets.Schema.ChartSpec | undefined;
+                border?: Sheets.Schema.EmbeddedObjectBorder | null | undefined;
+                chartId?: number | null | undefined;
+                position?: Sheets.Schema.EmbeddedObjectPosition | null | undefined;
+                spec?: Sheets.Schema.ChartSpec | null | undefined;
+            }
+            interface EmbeddedImage {
+                embeddedImageId?: number | null | undefined;
+                position?: Sheets.Schema.EmbeddedObjectPosition | null | undefined;
             }
             interface EmbeddedObjectBorder {
-                color?: Sheets.Schema.Color | undefined;
-                colorStyle?: Sheets.Schema.ColorStyle | undefined;
+                color?: Sheets.Schema.Color | null | undefined;
+                colorStyle?: Sheets.Schema.ColorStyle | null | undefined;
             }
             interface EmbeddedObjectPosition {
-                newSheet?: boolean | undefined;
-                overlayPosition?: Sheets.Schema.OverlayPosition | undefined;
-                sheetId?: number | undefined;
+                newSheet?: boolean | null | undefined;
+                overlayPosition?: Sheets.Schema.OverlayPosition | null | undefined;
+                sheetId?: number | null | undefined;
             }
             interface ErrorValue {
-                message?: string | undefined;
+                message?: string | null | undefined;
                 type?:
                     | "ERROR_TYPE_UNSPECIFIED"
                     | "ERROR"
@@ -1123,55 +1187,56 @@ declare namespace GoogleAppsScript {
                     | "NUM"
                     | "N_A"
                     | "LOADING"
+                    | null
                     | undefined;
             }
             interface ExtendedValue {
-                boolValue?: boolean | undefined;
-                errorValue?: Sheets.Schema.ErrorValue | undefined;
-                formulaValue?: string | undefined;
-                numberValue?: number | undefined;
-                stringValue?: string | undefined;
+                boolValue?: boolean | null | undefined;
+                errorValue?: Sheets.Schema.ErrorValue | null | undefined;
+                formulaValue?: string | null | undefined;
+                numberValue?: number | null | undefined;
+                stringValue?: string | null | undefined;
             }
             interface FilterCriteria {
-                condition?: Sheets.Schema.BooleanCondition | undefined;
-                hiddenValues?: Array<string> | undefined;
-                visibleBackgroundColor?: Sheets.Schema.Color | undefined;
-                visibleBackgroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                visibleForegroundColor?: Sheets.Schema.Color | undefined;
-                visibleForegroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
+                condition?: Sheets.Schema.BooleanCondition | null | undefined;
+                hiddenValues?: Array<string> | null | undefined;
+                visibleBackgroundColor?: Sheets.Schema.Color | null | undefined;
+                visibleBackgroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                visibleForegroundColor?: Sheets.Schema.Color | null | undefined;
+                visibleForegroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
             }
             interface FilterSpec {
-                columnIndex?: number | undefined;
-                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | undefined;
-                filterCriteria?: Sheets.Schema.FilterCriteria | undefined;
+                columnIndex?: number | null | undefined;
+                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
+                filterCriteria?: Sheets.Schema.FilterCriteria | null | undefined;
             }
             interface FilterView {
-                criteria?: Record<string, Sheets.Schema.FilterCriteria> | undefined;
-                filterSpecs?: Sheets.Schema.FilterSpec[] | undefined;
-                filterViewId?: number | undefined;
-                namedRangeId?: string | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                sortSpecs?: Sheets.Schema.SortSpec[] | undefined;
-                tableId?: string | undefined;
-                title?: string | undefined;
+                criteria?: Record<string, Sheets.Schema.FilterCriteria> | null | undefined;
+                filterSpecs?: Sheets.Schema.FilterSpec[] | null | undefined;
+                filterViewId?: number | null | undefined;
+                namedRangeId?: string | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                sortSpecs?: Sheets.Schema.SortSpec[] | null | undefined;
+                tableId?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface FindReplaceRequest {
-                allSheets?: boolean | undefined;
-                find?: string | undefined;
-                includeFormulas?: boolean | undefined;
-                matchCase?: boolean | undefined;
-                matchEntireCell?: boolean | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                replacement?: string | undefined;
-                searchByRegex?: boolean | undefined;
-                sheetId?: number | undefined;
+                allSheets?: boolean | null | undefined;
+                find?: string | null | undefined;
+                includeFormulas?: boolean | null | undefined;
+                matchCase?: boolean | null | undefined;
+                matchEntireCell?: boolean | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                replacement?: string | null | undefined;
+                searchByRegex?: boolean | null | undefined;
+                sheetId?: number | null | undefined;
             }
             interface FindReplaceResponse {
-                formulasChanged?: number | undefined;
-                occurrencesChanged?: number | undefined;
-                rowsChanged?: number | undefined;
-                sheetsChanged?: number | undefined;
-                valuesChanged?: number | undefined;
+                formulasChanged?: number | null | undefined;
+                occurrencesChanged?: number | null | undefined;
+                rowsChanged?: number | null | undefined;
+                sheetsChanged?: number | null | undefined;
+                valuesChanged?: number | null | undefined;
             }
             interface GetSpreadsheetByDataFilterRequest {
                 commentsViewMode?:
@@ -1179,46 +1244,47 @@ declare namespace GoogleAppsScript {
                     | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
                     | "COMMENTS_VIEW_MODE_OMITTED"
                     | "COMMENTS_VIEW_MODE_INCLUDED"
+                    | null
                     | undefined;
-                dataFilters?: Sheets.Schema.DataFilter[] | undefined;
-                excludeTablesInBandedRanges?: boolean | undefined;
-                includeGridData?: boolean | undefined;
+                dataFilters?: Sheets.Schema.DataFilter[] | null | undefined;
+                excludeTablesInBandedRanges?: boolean | null | undefined;
+                includeGridData?: boolean | null | undefined;
             }
             interface GradientRule {
-                maxpoint?: Sheets.Schema.InterpolationPoint | undefined;
-                midpoint?: Sheets.Schema.InterpolationPoint | undefined;
-                minpoint?: Sheets.Schema.InterpolationPoint | undefined;
+                maxpoint?: Sheets.Schema.InterpolationPoint | null | undefined;
+                midpoint?: Sheets.Schema.InterpolationPoint | null | undefined;
+                minpoint?: Sheets.Schema.InterpolationPoint | null | undefined;
             }
             interface GridCoordinate {
-                columnIndex?: number | undefined;
-                rowIndex?: number | undefined;
-                sheetId?: number | undefined;
+                columnIndex?: number | null | undefined;
+                rowIndex?: number | null | undefined;
+                sheetId?: number | null | undefined;
             }
             interface GridData {
-                columnMetadata?: Sheets.Schema.DimensionProperties[] | undefined;
-                rowData?: Sheets.Schema.RowData[] | undefined;
-                rowMetadata?: Sheets.Schema.DimensionProperties[] | undefined;
-                startColumn?: number | undefined;
-                startRow?: number | undefined;
+                columnMetadata?: Sheets.Schema.DimensionProperties[] | null | undefined;
+                rowData?: Sheets.Schema.RowData[] | null | undefined;
+                rowMetadata?: Sheets.Schema.DimensionProperties[] | null | undefined;
+                startColumn?: number | null | undefined;
+                startRow?: number | null | undefined;
             }
             interface GridProperties {
-                columnCount?: number | undefined;
-                columnGroupControlAfter?: boolean | undefined;
-                frozenColumnCount?: number | undefined;
-                frozenRowCount?: number | undefined;
-                hideGridlines?: boolean | undefined;
-                rowCount?: number | undefined;
-                rowGroupControlAfter?: boolean | undefined;
+                columnCount?: number | null | undefined;
+                columnGroupControlAfter?: boolean | null | undefined;
+                frozenColumnCount?: number | null | undefined;
+                frozenRowCount?: number | null | undefined;
+                hideGridlines?: boolean | null | undefined;
+                rowCount?: number | null | undefined;
+                rowGroupControlAfter?: boolean | null | undefined;
             }
             interface GridRange {
-                endColumnIndex?: number | undefined;
-                endRowIndex?: number | undefined;
-                sheetId?: number | undefined;
-                startColumnIndex?: number | undefined;
-                startRowIndex?: number | undefined;
+                endColumnIndex?: number | null | undefined;
+                endRowIndex?: number | null | undefined;
+                sheetId?: number | null | undefined;
+                startColumnIndex?: number | null | undefined;
+                startRowIndex?: number | null | undefined;
             }
             interface HistogramChartSpec {
-                bucketSize?: number | undefined;
+                bucketSize?: number | null | undefined;
                 legendPosition?:
                     | "HISTOGRAM_CHART_LEGEND_POSITION_UNSPECIFIED"
                     | "BOTTOM_LEGEND"
@@ -1227,40 +1293,41 @@ declare namespace GoogleAppsScript {
                     | "TOP_LEGEND"
                     | "NO_LEGEND"
                     | "INSIDE_LEGEND"
+                    | null
                     | undefined;
-                outlierPercentile?: number | undefined;
-                series?: Sheets.Schema.HistogramSeries[] | undefined;
-                showItemDividers?: boolean | undefined;
+                outlierPercentile?: number | null | undefined;
+                series?: Sheets.Schema.HistogramSeries[] | null | undefined;
+                showItemDividers?: boolean | null | undefined;
             }
             interface HistogramRule {
-                end?: number | undefined;
-                interval?: number | undefined;
-                start?: number | undefined;
+                end?: number | null | undefined;
+                interval?: number | null | undefined;
+                start?: number | null | undefined;
             }
             interface HistogramSeries {
-                barColor?: Sheets.Schema.Color | undefined;
-                barColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                data?: Sheets.Schema.ChartData | undefined;
+                barColor?: Sheets.Schema.Color | null | undefined;
+                barColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                data?: Sheets.Schema.ChartData | null | undefined;
             }
             interface InsertCommentRequest {
-                assigneeEmailAddress?: string | undefined;
-                content?: string | undefined;
-                coordinate?: Sheets.Schema.GridCoordinate | undefined;
+                assigneeEmailAddress?: string | null | undefined;
+                content?: string | null | undefined;
+                coordinate?: Sheets.Schema.GridCoordinate | null | undefined;
             }
             interface InsertCommentResponse {
-                commentThread?: Sheets.Schema.CommentThread | undefined;
+                commentThread?: Sheets.Schema.CommentThread | null | undefined;
             }
             interface InsertDimensionRequest {
-                inheritFromBefore?: boolean | undefined;
-                range?: Sheets.Schema.DimensionRange | undefined;
+                inheritFromBefore?: boolean | null | undefined;
+                range?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface InsertRangeRequest {
-                range?: Sheets.Schema.GridRange | undefined;
-                shiftDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                shiftDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
             }
             interface InterpolationPoint {
-                color?: Sheets.Schema.Color | undefined;
-                colorStyle?: Sheets.Schema.ColorStyle | undefined;
+                color?: Sheets.Schema.Color | null | undefined;
+                colorStyle?: Sheets.Schema.ColorStyle | null | undefined;
                 type?:
                     | "INTERPOLATION_POINT_TYPE_UNSPECIFIED"
                     | "MIN"
@@ -1268,20 +1335,21 @@ declare namespace GoogleAppsScript {
                     | "NUMBER"
                     | "PERCENT"
                     | "PERCENTILE"
+                    | null
                     | undefined;
-                value?: string | undefined;
+                value?: string | null | undefined;
             }
             interface Interval {
-                endTime?: string | undefined;
-                startTime?: string | undefined;
+                endTime?: string | null | undefined;
+                startTime?: string | null | undefined;
             }
             interface IterativeCalculationSettings {
-                convergenceThreshold?: number | undefined;
-                maxIterations?: number | undefined;
+                convergenceThreshold?: number | null | undefined;
+                maxIterations?: number | null | undefined;
             }
             interface KeyValueFormat {
-                position?: Sheets.Schema.TextPosition | undefined;
-                textFormat?: Sheets.Schema.TextFormat | undefined;
+                position?: Sheets.Schema.TextPosition | null | undefined;
+                textFormat?: Sheets.Schema.TextFormat | null | undefined;
             }
             interface LineStyle {
                 type?:
@@ -1294,47 +1362,48 @@ declare namespace GoogleAppsScript {
                     | "MEDIUM_DASHED_DOTTED"
                     | "LONG_DASHED"
                     | "LONG_DASHED_DOTTED"
+                    | null
                     | undefined;
-                width?: number | undefined;
+                width?: number | null | undefined;
             }
             interface Link {
-                uri?: string | undefined;
+                uri?: string | null | undefined;
             }
             interface LookerDataSourceSpec {
-                explore?: string | undefined;
-                instanceUri?: string | undefined;
-                model?: string | undefined;
+                explore?: string | null | undefined;
+                instanceUri?: string | null | undefined;
+                model?: string | null | undefined;
             }
             interface ManualRule {
-                groups?: Sheets.Schema.ManualRuleGroup[] | undefined;
+                groups?: Sheets.Schema.ManualRuleGroup[] | null | undefined;
             }
             interface ManualRuleGroup {
-                groupName?: Sheets.Schema.ExtendedValue | undefined;
-                items?: Sheets.Schema.ExtendedValue[] | undefined;
+                groupName?: Sheets.Schema.ExtendedValue | null | undefined;
+                items?: Sheets.Schema.ExtendedValue[] | null | undefined;
             }
             interface MatchedDeveloperMetadata {
-                dataFilters?: Sheets.Schema.DataFilter[] | undefined;
-                developerMetadata?: Sheets.Schema.DeveloperMetadata | undefined;
+                dataFilters?: Sheets.Schema.DataFilter[] | null | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata | null | undefined;
             }
             interface MatchedValueRange {
-                dataFilters?: Sheets.Schema.DataFilter[] | undefined;
-                valueRange?: Sheets.Schema.ValueRange | undefined;
+                dataFilters?: Sheets.Schema.DataFilter[] | null | undefined;
+                valueRange?: Sheets.Schema.ValueRange | null | undefined;
             }
             interface MergeCellsRequest {
-                mergeType?: "MERGE_ALL" | "MERGE_COLUMNS" | "MERGE_ROWS" | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
+                mergeType?: "MERGE_ALL" | "MERGE_COLUMNS" | "MERGE_ROWS" | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface MoveDimensionRequest {
-                destinationIndex?: number | undefined;
-                source?: Sheets.Schema.DimensionRange | undefined;
+                destinationIndex?: number | null | undefined;
+                source?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface NamedRange {
-                name?: string | undefined;
-                namedRangeId?: string | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
+                name?: string | null | undefined;
+                namedRangeId?: string | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface NumberFormat {
-                pattern?: string | undefined;
+                pattern?: string | null | undefined;
                 type?:
                     | "NUMBER_FORMAT_TYPE_UNSPECIFIED"
                     | "TEXT"
@@ -1345,36 +1414,37 @@ declare namespace GoogleAppsScript {
                     | "TIME"
                     | "DATE_TIME"
                     | "SCIENTIFIC"
+                    | null
                     | undefined;
             }
             interface OrgChartSpec {
-                labels?: Sheets.Schema.ChartData | undefined;
-                nodeColor?: Sheets.Schema.Color | undefined;
-                nodeColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                nodeSize?: "ORG_CHART_LABEL_SIZE_UNSPECIFIED" | "SMALL" | "MEDIUM" | "LARGE" | undefined;
-                parentLabels?: Sheets.Schema.ChartData | undefined;
-                selectedNodeColor?: Sheets.Schema.Color | undefined;
-                selectedNodeColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                tooltips?: Sheets.Schema.ChartData | undefined;
+                labels?: Sheets.Schema.ChartData | null | undefined;
+                nodeColor?: Sheets.Schema.Color | null | undefined;
+                nodeColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                nodeSize?: "ORG_CHART_LABEL_SIZE_UNSPECIFIED" | "SMALL" | "MEDIUM" | "LARGE" | null | undefined;
+                parentLabels?: Sheets.Schema.ChartData | null | undefined;
+                selectedNodeColor?: Sheets.Schema.Color | null | undefined;
+                selectedNodeColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                tooltips?: Sheets.Schema.ChartData | null | undefined;
             }
             interface OverlayPosition {
-                anchorCell?: Sheets.Schema.GridCoordinate | undefined;
-                heightPixels?: number | undefined;
-                offsetXPixels?: number | undefined;
-                offsetYPixels?: number | undefined;
-                widthPixels?: number | undefined;
+                anchorCell?: Sheets.Schema.GridCoordinate | null | undefined;
+                heightPixels?: number | null | undefined;
+                offsetXPixels?: number | null | undefined;
+                offsetYPixels?: number | null | undefined;
+                widthPixels?: number | null | undefined;
             }
             interface Padding {
-                bottom?: number | undefined;
-                left?: number | undefined;
-                right?: number | undefined;
-                top?: number | undefined;
+                bottom?: number | null | undefined;
+                left?: number | null | undefined;
+                right?: number | null | undefined;
+                top?: number | null | undefined;
             }
             interface PasteDataRequest {
-                coordinate?: Sheets.Schema.GridCoordinate | undefined;
-                data?: string | undefined;
-                delimiter?: string | undefined;
-                html?: boolean | undefined;
+                coordinate?: Sheets.Schema.GridCoordinate | null | undefined;
+                data?: string | null | undefined;
+                delimiter?: string | null | undefined;
+                html?: boolean | null | undefined;
                 type?:
                     | "PASTE_NORMAL"
                     | "PASTE_VALUES"
@@ -1383,6 +1453,7 @@ declare namespace GoogleAppsScript {
                     | "PASTE_FORMULA"
                     | "PASTE_DATA_VALIDATION"
                     | "PASTE_CONDITIONAL_FORMATTING"
+                    | null
                     | undefined;
             }
             interface PersonProperties {
@@ -1391,11 +1462,12 @@ declare namespace GoogleAppsScript {
                     | "DEFAULT"
                     | "LAST_NAME_COMMA_FIRST_NAME"
                     | "EMAIL"
+                    | null
                     | undefined;
-                email?: string | undefined;
+                email?: string | null | undefined;
             }
             interface PieChartSpec {
-                domain?: Sheets.Schema.ChartData | undefined;
+                domain?: Sheets.Schema.ChartData | null | undefined;
                 legendPosition?:
                     | "PIE_CHART_LEGEND_POSITION_UNSPECIFIED"
                     | "BOTTOM_LEGEND"
@@ -1404,60 +1476,61 @@ declare namespace GoogleAppsScript {
                     | "TOP_LEGEND"
                     | "NO_LEGEND"
                     | "LABELED_LEGEND"
+                    | null
                     | undefined;
-                pieHole?: number | undefined;
-                series?: Sheets.Schema.ChartData | undefined;
-                threeDimensional?: boolean | undefined;
+                pieHole?: number | null | undefined;
+                series?: Sheets.Schema.ChartData | null | undefined;
+                threeDimensional?: boolean | null | undefined;
             }
             interface PivotFilterCriteria {
-                condition?: Sheets.Schema.BooleanCondition | undefined;
-                visibleByDefault?: boolean | undefined;
-                visibleValues?: Array<string> | undefined;
+                condition?: Sheets.Schema.BooleanCondition | null | undefined;
+                visibleByDefault?: boolean | null | undefined;
+                visibleValues?: Array<string> | null | undefined;
             }
             interface PivotFilterSpec {
-                columnOffsetIndex?: number | undefined;
-                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | undefined;
-                filterCriteria?: Sheets.Schema.PivotFilterCriteria | undefined;
+                columnOffsetIndex?: number | null | undefined;
+                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
+                filterCriteria?: Sheets.Schema.PivotFilterCriteria | null | undefined;
             }
             interface PivotGroup {
-                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | undefined;
-                groupLimit?: Sheets.Schema.PivotGroupLimit | undefined;
-                groupRule?: Sheets.Schema.PivotGroupRule | undefined;
-                label?: string | undefined;
-                repeatHeadings?: boolean | undefined;
-                showTotals?: boolean | undefined;
-                sortOrder?: "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING" | undefined;
-                sourceColumnOffset?: number | undefined;
-                valueBucket?: Sheets.Schema.PivotGroupSortValueBucket | undefined;
-                valueMetadata?: Sheets.Schema.PivotGroupValueMetadata[] | undefined;
+                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
+                groupLimit?: Sheets.Schema.PivotGroupLimit | null | undefined;
+                groupRule?: Sheets.Schema.PivotGroupRule | null | undefined;
+                label?: string | null | undefined;
+                repeatHeadings?: boolean | null | undefined;
+                showTotals?: boolean | null | undefined;
+                sortOrder?: "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING" | null | undefined;
+                sourceColumnOffset?: number | null | undefined;
+                valueBucket?: Sheets.Schema.PivotGroupSortValueBucket | null | undefined;
+                valueMetadata?: Sheets.Schema.PivotGroupValueMetadata[] | null | undefined;
             }
             interface PivotGroupLimit {
-                applyOrder?: number | undefined;
-                countLimit?: number | undefined;
+                applyOrder?: number | null | undefined;
+                countLimit?: number | null | undefined;
             }
             interface PivotGroupRule {
-                dateTimeRule?: Sheets.Schema.DateTimeRule | undefined;
-                histogramRule?: Sheets.Schema.HistogramRule | undefined;
-                manualRule?: Sheets.Schema.ManualRule | undefined;
+                dateTimeRule?: Sheets.Schema.DateTimeRule | null | undefined;
+                histogramRule?: Sheets.Schema.HistogramRule | null | undefined;
+                manualRule?: Sheets.Schema.ManualRule | null | undefined;
             }
             interface PivotGroupSortValueBucket {
-                buckets?: Sheets.Schema.ExtendedValue[] | undefined;
-                valuesIndex?: number | undefined;
+                buckets?: Sheets.Schema.ExtendedValue[] | null | undefined;
+                valuesIndex?: number | null | undefined;
             }
             interface PivotGroupValueMetadata {
-                collapsed?: boolean | undefined;
-                value?: Sheets.Schema.ExtendedValue | undefined;
+                collapsed?: boolean | null | undefined;
+                value?: Sheets.Schema.ExtendedValue | null | undefined;
             }
             interface PivotTable {
-                columns?: Sheets.Schema.PivotGroup[] | undefined;
-                criteria?: Record<string, Sheets.Schema.PivotFilterCriteria> | undefined;
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                dataSourceId?: string | undefined;
-                filterSpecs?: Sheets.Schema.PivotFilterSpec[] | undefined;
-                rows?: Sheets.Schema.PivotGroup[] | undefined;
-                source?: Sheets.Schema.GridRange | undefined;
-                valueLayout?: "HORIZONTAL" | "VERTICAL" | undefined;
-                values?: Sheets.Schema.PivotValue[] | undefined;
+                columns?: Sheets.Schema.PivotGroup[] | null | undefined;
+                criteria?: Record<string, Sheets.Schema.PivotFilterCriteria> | null | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                dataSourceId?: string | null | undefined;
+                filterSpecs?: Sheets.Schema.PivotFilterSpec[] | null | undefined;
+                rows?: Sheets.Schema.PivotGroup[] | null | undefined;
+                source?: Sheets.Schema.GridRange | null | undefined;
+                valueLayout?: "HORIZONTAL" | "VERTICAL" | null | undefined;
+                values?: Sheets.Schema.PivotValue[] | null | undefined;
             }
             interface PivotValue {
                 calculatedDisplayType?:
@@ -1465,11 +1538,12 @@ declare namespace GoogleAppsScript {
                     | "PERCENT_OF_ROW_TOTAL"
                     | "PERCENT_OF_COLUMN_TOTAL"
                     | "PERCENT_OF_GRAND_TOTAL"
+                    | null
                     | undefined;
-                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | undefined;
-                formula?: string | undefined;
-                name?: string | undefined;
-                sourceColumnOffset?: number | undefined;
+                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
+                formula?: string | null | undefined;
+                name?: string | null | undefined;
+                sourceColumnOffset?: number | null | undefined;
                 summarizeFunction?:
                     | "PIVOT_STANDARD_VALUE_FUNCTION_UNSPECIFIED"
                     | "SUM"
@@ -1487,6 +1561,7 @@ declare namespace GoogleAppsScript {
                     | "VARP"
                     | "CUSTOM"
                     | "NONE"
+                    | null
                     | undefined;
             }
             interface PointStyle {
@@ -1500,46 +1575,48 @@ declare namespace GoogleAppsScript {
                     | "STAR"
                     | "TRIANGLE"
                     | "X_MARK"
+                    | null
                     | undefined;
-                size?: number | undefined;
+                size?: number | null | undefined;
             }
             interface Post {
-                assigneeEmail?: string | undefined;
-                author?: Sheets.Schema.PostAuthor | undefined;
+                assigneeEmail?: string | null | undefined;
+                author?: Sheets.Schema.PostAuthor | null | undefined;
                 commentAction?:
                     | "COMMENT_ACTION_TYPE_UNSPECIFIED"
                     | "NO_COMMENT_ACTION_CHANGE"
                     | "RESOLVE"
                     | "REOPEN"
+                    | null
                     | undefined;
-                content?: string | undefined;
-                contentHtml?: string | undefined;
-                createTime?: string | undefined;
-                deleted?: boolean | undefined;
-                fromCopiedSpreadsheet?: boolean | undefined;
-                fromImportedSpreadsheet?: boolean | undefined;
-                postId?: string | undefined;
-                updateTime?: string | undefined;
+                content?: string | null | undefined;
+                contentHtml?: string | null | undefined;
+                createTime?: string | null | undefined;
+                deleted?: boolean | null | undefined;
+                fromCopiedSpreadsheet?: boolean | null | undefined;
+                fromImportedSpreadsheet?: boolean | null | undefined;
+                postId?: string | null | undefined;
+                updateTime?: string | null | undefined;
             }
             interface PostAuthor {
-                anonymous?: boolean | undefined;
-                displayName?: string | undefined;
-                me?: boolean | undefined;
-                user?: string | undefined;
+                anonymous?: boolean | null | undefined;
+                displayName?: string | null | undefined;
+                me?: boolean | null | undefined;
+                user?: string | null | undefined;
             }
             interface ProtectedRange {
-                description?: string | undefined;
-                editors?: Sheets.Schema.Editors | undefined;
-                namedRangeId?: string | undefined;
-                protectedRangeId?: number | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                requestingUserCanEdit?: boolean | undefined;
-                tableId?: string | undefined;
-                unprotectedRanges?: Sheets.Schema.GridRange[] | undefined;
-                warningOnly?: boolean | undefined;
+                description?: string | null | undefined;
+                editors?: Sheets.Schema.Editors | null | undefined;
+                namedRangeId?: string | null | undefined;
+                protectedRangeId?: number | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                requestingUserCanEdit?: boolean | null | undefined;
+                tableId?: string | null | undefined;
+                unprotectedRanges?: Sheets.Schema.GridRange[] | null | undefined;
+                warningOnly?: boolean | null | undefined;
             }
             interface RandomizeRangeRequest {
-                range?: Sheets.Schema.GridRange | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface RefreshCancellationStatus {
                 errorCode?:
@@ -1549,142 +1626,171 @@ declare namespace GoogleAppsScript {
                     | "QUERY_EXECUTION_COMPLETED"
                     | "CONCURRENT_CANCELLATION"
                     | "CANCEL_OTHER_ERROR"
+                    | null
                     | undefined;
-                state?: "REFRESH_CANCELLATION_STATE_UNSPECIFIED" | "CANCEL_SUCCEEDED" | "CANCEL_FAILED" | undefined;
+                state?:
+                    | "REFRESH_CANCELLATION_STATE_UNSPECIFIED"
+                    | "CANCEL_SUCCEEDED"
+                    | "CANCEL_FAILED"
+                    | null
+                    | undefined;
             }
             interface RefreshDataSourceObjectExecutionStatus {
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                reference?: Sheets.Schema.DataSourceObjectReference | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                reference?: Sheets.Schema.DataSourceObjectReference | null | undefined;
             }
             interface RefreshDataSourceRequest {
-                dataSourceId?: string | undefined;
-                force?: boolean | undefined;
-                isAll?: boolean | undefined;
-                references?: Sheets.Schema.DataSourceObjectReferences | undefined;
+                dataSourceId?: string | null | undefined;
+                force?: boolean | null | undefined;
+                isAll?: boolean | null | undefined;
+                references?: Sheets.Schema.DataSourceObjectReferences | null | undefined;
             }
             interface RefreshDataSourceResponse {
-                statuses?: Sheets.Schema.RefreshDataSourceObjectExecutionStatus[] | undefined;
+                statuses?: Sheets.Schema.RefreshDataSourceObjectExecutionStatus[] | null | undefined;
             }
             interface RepeatCellRequest {
-                cell?: Sheets.Schema.CellData | undefined;
-                fields?: string | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
+                cell?: Sheets.Schema.CellData | null | undefined;
+                fields?: string | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface Request {
-                addBanding?: Sheets.Schema.AddBandingRequest | undefined;
-                addChart?: Sheets.Schema.AddChartRequest | undefined;
-                addCommentReply?: Sheets.Schema.AddCommentReplyRequest | undefined;
-                addConditionalFormatRule?: Sheets.Schema.AddConditionalFormatRuleRequest | undefined;
-                addDataSource?: Sheets.Schema.AddDataSourceRequest | undefined;
-                addDimensionGroup?: Sheets.Schema.AddDimensionGroupRequest | undefined;
-                addFilterView?: Sheets.Schema.AddFilterViewRequest | undefined;
-                addNamedRange?: Sheets.Schema.AddNamedRangeRequest | undefined;
-                addProtectedRange?: Sheets.Schema.AddProtectedRangeRequest | undefined;
-                addSheet?: Sheets.Schema.AddSheetRequest | undefined;
-                addSlicer?: Sheets.Schema.AddSlicerRequest | undefined;
-                addTable?: Sheets.Schema.AddTableRequest | undefined;
-                appendCells?: Sheets.Schema.AppendCellsRequest | undefined;
-                appendDimension?: Sheets.Schema.AppendDimensionRequest | undefined;
-                autoFill?: Sheets.Schema.AutoFillRequest | undefined;
-                autoResizeDimensions?: Sheets.Schema.AutoResizeDimensionsRequest | undefined;
-                cancelDataSourceRefresh?: Sheets.Schema.CancelDataSourceRefreshRequest | undefined;
-                clearBasicFilter?: Sheets.Schema.ClearBasicFilterRequest | undefined;
-                copyPaste?: Sheets.Schema.CopyPasteRequest | undefined;
-                createDeveloperMetadata?: Sheets.Schema.CreateDeveloperMetadataRequest | undefined;
-                cutPaste?: Sheets.Schema.CutPasteRequest | undefined;
-                deleteBanding?: Sheets.Schema.DeleteBandingRequest | undefined;
-                deleteComment?: Sheets.Schema.DeleteCommentRequest | undefined;
-                deleteCommentReply?: Sheets.Schema.DeleteCommentReplyRequest | undefined;
-                deleteConditionalFormatRule?: Sheets.Schema.DeleteConditionalFormatRuleRequest | undefined;
-                deleteDataSource?: Sheets.Schema.DeleteDataSourceRequest | undefined;
-                deleteDeveloperMetadata?: Sheets.Schema.DeleteDeveloperMetadataRequest | undefined;
-                deleteDimension?: Sheets.Schema.DeleteDimensionRequest | undefined;
-                deleteDimensionGroup?: Sheets.Schema.DeleteDimensionGroupRequest | undefined;
-                deleteDuplicates?: Sheets.Schema.DeleteDuplicatesRequest | undefined;
-                deleteEmbeddedObject?: Sheets.Schema.DeleteEmbeddedObjectRequest | undefined;
-                deleteFilterView?: Sheets.Schema.DeleteFilterViewRequest | undefined;
-                deleteNamedRange?: Sheets.Schema.DeleteNamedRangeRequest | undefined;
-                deleteProtectedRange?: Sheets.Schema.DeleteProtectedRangeRequest | undefined;
-                deleteRange?: Sheets.Schema.DeleteRangeRequest | undefined;
-                deleteSheet?: Sheets.Schema.DeleteSheetRequest | undefined;
-                deleteTable?: Sheets.Schema.DeleteTableRequest | undefined;
-                duplicateFilterView?: Sheets.Schema.DuplicateFilterViewRequest | undefined;
-                duplicateSheet?: Sheets.Schema.DuplicateSheetRequest | undefined;
-                findReplace?: Sheets.Schema.FindReplaceRequest | undefined;
-                insertComment?: Sheets.Schema.InsertCommentRequest | undefined;
-                insertDimension?: Sheets.Schema.InsertDimensionRequest | undefined;
-                insertRange?: Sheets.Schema.InsertRangeRequest | undefined;
-                mergeCells?: Sheets.Schema.MergeCellsRequest | undefined;
-                moveDimension?: Sheets.Schema.MoveDimensionRequest | undefined;
-                pasteData?: Sheets.Schema.PasteDataRequest | undefined;
-                randomizeRange?: Sheets.Schema.RandomizeRangeRequest | undefined;
-                refreshDataSource?: Sheets.Schema.RefreshDataSourceRequest | undefined;
-                repeatCell?: Sheets.Schema.RepeatCellRequest | undefined;
-                setBasicFilter?: Sheets.Schema.SetBasicFilterRequest | undefined;
-                setDataValidation?: Sheets.Schema.SetDataValidationRequest | undefined;
-                sortRange?: Sheets.Schema.SortRangeRequest | undefined;
-                textToColumns?: Sheets.Schema.TextToColumnsRequest | undefined;
-                trimWhitespace?: Sheets.Schema.TrimWhitespaceRequest | undefined;
-                unmergeCells?: Sheets.Schema.UnmergeCellsRequest | undefined;
-                updateBanding?: Sheets.Schema.UpdateBandingRequest | undefined;
-                updateBorders?: Sheets.Schema.UpdateBordersRequest | undefined;
-                updateCells?: Sheets.Schema.UpdateCellsRequest | undefined;
-                updateChartSpec?: Sheets.Schema.UpdateChartSpecRequest | undefined;
-                updateCommentPost?: Sheets.Schema.UpdateCommentPostRequest | undefined;
-                updateConditionalFormatRule?: Sheets.Schema.UpdateConditionalFormatRuleRequest | undefined;
-                updateDataSource?: Sheets.Schema.UpdateDataSourceRequest | undefined;
-                updateDeveloperMetadata?: Sheets.Schema.UpdateDeveloperMetadataRequest | undefined;
-                updateDimensionGroup?: Sheets.Schema.UpdateDimensionGroupRequest | undefined;
-                updateDimensionProperties?: Sheets.Schema.UpdateDimensionPropertiesRequest | undefined;
-                updateEmbeddedObjectBorder?: Sheets.Schema.UpdateEmbeddedObjectBorderRequest | undefined;
+                addBanding?: Sheets.Schema.AddBandingRequest | null | undefined;
+                addChart?: Sheets.Schema.AddChartRequest | null | undefined;
+                addCommentReply?: Sheets.Schema.AddCommentReplyRequest | null | undefined;
+                addConditionalFormatRule?: Sheets.Schema.AddConditionalFormatRuleRequest | null | undefined;
+                addDataSource?: Sheets.Schema.AddDataSourceRequest | null | undefined;
+                addDimensionGroup?: Sheets.Schema.AddDimensionGroupRequest | null | undefined;
+                addFilterView?: Sheets.Schema.AddFilterViewRequest | null | undefined;
+                addNamedRange?: Sheets.Schema.AddNamedRangeRequest | null | undefined;
+                addProtectedRange?: Sheets.Schema.AddProtectedRangeRequest | null | undefined;
+                addSheet?: Sheets.Schema.AddSheetRequest | null | undefined;
+                addSlicer?: Sheets.Schema.AddSlicerRequest | null | undefined;
+                addTable?: Sheets.Schema.AddTableRequest | null | undefined;
+                appendCells?: Sheets.Schema.AppendCellsRequest | null | undefined;
+                appendDimension?: Sheets.Schema.AppendDimensionRequest | null | undefined;
+                autoFill?: Sheets.Schema.AutoFillRequest | null | undefined;
+                autoResizeDimensions?: Sheets.Schema.AutoResizeDimensionsRequest | null | undefined;
+                cancelDataSourceRefresh?: Sheets.Schema.CancelDataSourceRefreshRequest | null | undefined;
+                clearBasicFilter?: Sheets.Schema.ClearBasicFilterRequest | null | undefined;
+                copyPaste?: Sheets.Schema.CopyPasteRequest | null | undefined;
+                createDeveloperMetadata?: Sheets.Schema.CreateDeveloperMetadataRequest | null | undefined;
+                cutPaste?: Sheets.Schema.CutPasteRequest | null | undefined;
+                deleteBanding?: Sheets.Schema.DeleteBandingRequest | null | undefined;
+                deleteComment?: Sheets.Schema.DeleteCommentRequest | null | undefined;
+                deleteCommentReply?: Sheets.Schema.DeleteCommentReplyRequest | null | undefined;
+                deleteConditionalFormatRule?:
+                    | Sheets.Schema.DeleteConditionalFormatRuleRequest
+                    | null
+                    | undefined;
+                deleteDataSource?: Sheets.Schema.DeleteDataSourceRequest | null | undefined;
+                deleteDeveloperMetadata?: Sheets.Schema.DeleteDeveloperMetadataRequest | null | undefined;
+                deleteDimension?: Sheets.Schema.DeleteDimensionRequest | null | undefined;
+                deleteDimensionGroup?: Sheets.Schema.DeleteDimensionGroupRequest | null | undefined;
+                deleteDuplicates?: Sheets.Schema.DeleteDuplicatesRequest | null | undefined;
+                deleteEmbeddedObject?: Sheets.Schema.DeleteEmbeddedObjectRequest | null | undefined;
+                deleteFilterView?: Sheets.Schema.DeleteFilterViewRequest | null | undefined;
+                deleteNamedRange?: Sheets.Schema.DeleteNamedRangeRequest | null | undefined;
+                deleteProtectedRange?: Sheets.Schema.DeleteProtectedRangeRequest | null | undefined;
+                deleteRange?: Sheets.Schema.DeleteRangeRequest | null | undefined;
+                deleteSheet?: Sheets.Schema.DeleteSheetRequest | null | undefined;
+                deleteTable?: Sheets.Schema.DeleteTableRequest | null | undefined;
+                duplicateFilterView?: Sheets.Schema.DuplicateFilterViewRequest | null | undefined;
+                duplicateSheet?: Sheets.Schema.DuplicateSheetRequest | null | undefined;
+                findReplace?: Sheets.Schema.FindReplaceRequest | null | undefined;
+                insertComment?: Sheets.Schema.InsertCommentRequest | null | undefined;
+                insertDimension?: Sheets.Schema.InsertDimensionRequest | null | undefined;
+                insertRange?: Sheets.Schema.InsertRangeRequest | null | undefined;
+                mergeCells?: Sheets.Schema.MergeCellsRequest | null | undefined;
+                moveDimension?: Sheets.Schema.MoveDimensionRequest | null | undefined;
+                pasteData?: Sheets.Schema.PasteDataRequest | null | undefined;
+                randomizeRange?: Sheets.Schema.RandomizeRangeRequest | null | undefined;
+                refreshDataSource?: Sheets.Schema.RefreshDataSourceRequest | null | undefined;
+                repeatCell?: Sheets.Schema.RepeatCellRequest | null | undefined;
+                setBasicFilter?: Sheets.Schema.SetBasicFilterRequest | null | undefined;
+                setDataValidation?: Sheets.Schema.SetDataValidationRequest | null | undefined;
+                sortRange?: Sheets.Schema.SortRangeRequest | null | undefined;
+                textToColumns?: Sheets.Schema.TextToColumnsRequest | null | undefined;
+                trimWhitespace?: Sheets.Schema.TrimWhitespaceRequest | null | undefined;
+                unmergeCells?: Sheets.Schema.UnmergeCellsRequest | null | undefined;
+                updateBanding?: Sheets.Schema.UpdateBandingRequest | null | undefined;
+                updateBorders?: Sheets.Schema.UpdateBordersRequest | null | undefined;
+                updateCells?: Sheets.Schema.UpdateCellsRequest | null | undefined;
+                updateChartSpec?: Sheets.Schema.UpdateChartSpecRequest | null | undefined;
+                updateCommentPost?: Sheets.Schema.UpdateCommentPostRequest | null | undefined;
+                updateConditionalFormatRule?:
+                    | Sheets.Schema.UpdateConditionalFormatRuleRequest
+                    | null
+                    | undefined;
+                updateDataSource?: Sheets.Schema.UpdateDataSourceRequest | null | undefined;
+                updateDeveloperMetadata?: Sheets.Schema.UpdateDeveloperMetadataRequest | null | undefined;
+                updateDimensionGroup?: Sheets.Schema.UpdateDimensionGroupRequest | null | undefined;
+                updateDimensionProperties?:
+                    | Sheets.Schema.UpdateDimensionPropertiesRequest
+                    | null
+                    | undefined;
+                updateEmbeddedObjectBorder?:
+                    | Sheets.Schema.UpdateEmbeddedObjectBorderRequest
+                    | null
+                    | undefined;
                 updateEmbeddedObjectPosition?:
                     | Sheets.Schema.UpdateEmbeddedObjectPositionRequest
+                    | null
                     | undefined;
-                updateFilterView?: Sheets.Schema.UpdateFilterViewRequest | undefined;
-                updateNamedRange?: Sheets.Schema.UpdateNamedRangeRequest | undefined;
-                updateProtectedRange?: Sheets.Schema.UpdateProtectedRangeRequest | undefined;
-                updateSheetProperties?: Sheets.Schema.UpdateSheetPropertiesRequest | undefined;
-                updateSlicerSpec?: Sheets.Schema.UpdateSlicerSpecRequest | undefined;
-                updateSpreadsheetProperties?: Sheets.Schema.UpdateSpreadsheetPropertiesRequest | undefined;
-                updateTable?: Sheets.Schema.UpdateTableRequest | undefined;
+                updateFilterView?: Sheets.Schema.UpdateFilterViewRequest | null | undefined;
+                updateNamedRange?: Sheets.Schema.UpdateNamedRangeRequest | null | undefined;
+                updateProtectedRange?: Sheets.Schema.UpdateProtectedRangeRequest | null | undefined;
+                updateSheetProperties?: Sheets.Schema.UpdateSheetPropertiesRequest | null | undefined;
+                updateSlicerSpec?: Sheets.Schema.UpdateSlicerSpecRequest | null | undefined;
+                updateSpreadsheetProperties?:
+                    | Sheets.Schema.UpdateSpreadsheetPropertiesRequest
+                    | null
+                    | undefined;
+                updateTable?: Sheets.Schema.UpdateTableRequest | null | undefined;
             }
             interface Response {
-                addBanding?: Sheets.Schema.AddBandingResponse | undefined;
-                addChart?: Sheets.Schema.AddChartResponse | undefined;
-                addCommentReply?: Sheets.Schema.AddCommentReplyResponse | undefined;
-                addDataSource?: Sheets.Schema.AddDataSourceResponse | undefined;
-                addDimensionGroup?: Sheets.Schema.AddDimensionGroupResponse | undefined;
-                addFilterView?: Sheets.Schema.AddFilterViewResponse | undefined;
-                addNamedRange?: Sheets.Schema.AddNamedRangeResponse | undefined;
-                addProtectedRange?: Sheets.Schema.AddProtectedRangeResponse | undefined;
-                addSheet?: Sheets.Schema.AddSheetResponse | undefined;
-                addSlicer?: Sheets.Schema.AddSlicerResponse | undefined;
-                addTable?: Sheets.Schema.AddTableResponse | undefined;
-                cancelDataSourceRefresh?: Sheets.Schema.CancelDataSourceRefreshResponse | undefined;
-                createDeveloperMetadata?: Sheets.Schema.CreateDeveloperMetadataResponse | undefined;
-                deleteConditionalFormatRule?: Sheets.Schema.DeleteConditionalFormatRuleResponse | undefined;
-                deleteDeveloperMetadata?: Sheets.Schema.DeleteDeveloperMetadataResponse | undefined;
-                deleteDimensionGroup?: Sheets.Schema.DeleteDimensionGroupResponse | undefined;
-                deleteDuplicates?: Sheets.Schema.DeleteDuplicatesResponse | undefined;
-                duplicateFilterView?: Sheets.Schema.DuplicateFilterViewResponse | undefined;
-                duplicateSheet?: Sheets.Schema.DuplicateSheetResponse | undefined;
-                findReplace?: Sheets.Schema.FindReplaceResponse | undefined;
-                insertComment?: Sheets.Schema.InsertCommentResponse | undefined;
-                refreshDataSource?: Sheets.Schema.RefreshDataSourceResponse | undefined;
-                trimWhitespace?: Sheets.Schema.TrimWhitespaceResponse | undefined;
-                updateConditionalFormatRule?: Sheets.Schema.UpdateConditionalFormatRuleResponse | undefined;
-                updateDataSource?: Sheets.Schema.UpdateDataSourceResponse | undefined;
-                updateDeveloperMetadata?: Sheets.Schema.UpdateDeveloperMetadataResponse | undefined;
+                addBanding?: Sheets.Schema.AddBandingResponse | null | undefined;
+                addChart?: Sheets.Schema.AddChartResponse | null | undefined;
+                addCommentReply?: Sheets.Schema.AddCommentReplyResponse | null | undefined;
+                addDataSource?: Sheets.Schema.AddDataSourceResponse | null | undefined;
+                addDimensionGroup?: Sheets.Schema.AddDimensionGroupResponse | null | undefined;
+                addFilterView?: Sheets.Schema.AddFilterViewResponse | null | undefined;
+                addNamedRange?: Sheets.Schema.AddNamedRangeResponse | null | undefined;
+                addProtectedRange?: Sheets.Schema.AddProtectedRangeResponse | null | undefined;
+                addSheet?: Sheets.Schema.AddSheetResponse | null | undefined;
+                addSlicer?: Sheets.Schema.AddSlicerResponse | null | undefined;
+                addTable?: Sheets.Schema.AddTableResponse | null | undefined;
+                cancelDataSourceRefresh?: Sheets.Schema.CancelDataSourceRefreshResponse | null | undefined;
+                createDeveloperMetadata?: Sheets.Schema.CreateDeveloperMetadataResponse | null | undefined;
+                deleteConditionalFormatRule?:
+                    | Sheets.Schema.DeleteConditionalFormatRuleResponse
+                    | null
+                    | undefined;
+                deleteDeveloperMetadata?: Sheets.Schema.DeleteDeveloperMetadataResponse | null | undefined;
+                deleteDimensionGroup?: Sheets.Schema.DeleteDimensionGroupResponse | null | undefined;
+                deleteDuplicates?: Sheets.Schema.DeleteDuplicatesResponse | null | undefined;
+                duplicateFilterView?: Sheets.Schema.DuplicateFilterViewResponse | null | undefined;
+                duplicateSheet?: Sheets.Schema.DuplicateSheetResponse | null | undefined;
+                findReplace?: Sheets.Schema.FindReplaceResponse | null | undefined;
+                insertComment?: Sheets.Schema.InsertCommentResponse | null | undefined;
+                refreshDataSource?: Sheets.Schema.RefreshDataSourceResponse | null | undefined;
+                trimWhitespace?: Sheets.Schema.TrimWhitespaceResponse | null | undefined;
+                updateConditionalFormatRule?:
+                    | Sheets.Schema.UpdateConditionalFormatRuleResponse
+                    | null
+                    | undefined;
+                updateDataSource?: Sheets.Schema.UpdateDataSourceResponse | null | undefined;
+                updateDeveloperMetadata?: Sheets.Schema.UpdateDeveloperMetadataResponse | null | undefined;
                 updateEmbeddedObjectPosition?:
                     | Sheets.Schema.UpdateEmbeddedObjectPositionResponse
+                    | null
                     | undefined;
             }
             interface RichLinkProperties {
-                mimeType?: string | undefined;
-                uri?: string | undefined;
+                mimeType?: string | null | undefined;
+                uri?: string | null | undefined;
             }
             interface RowData {
-                values?: Sheets.Schema.CellData[] | undefined;
+                values?: Sheets.Schema.CellData[] | null | undefined;
             }
             interface ScorecardChartSpec {
                 aggregateType?:
@@ -1695,136 +1801,143 @@ declare namespace GoogleAppsScript {
                     | "MEDIAN"
                     | "MIN"
                     | "SUM"
+                    | null
                     | undefined;
-                baselineValueData?: Sheets.Schema.ChartData | undefined;
-                baselineValueFormat?: Sheets.Schema.BaselineValueFormat | undefined;
-                customFormatOptions?: Sheets.Schema.ChartCustomNumberFormatOptions | undefined;
-                keyValueData?: Sheets.Schema.ChartData | undefined;
-                keyValueFormat?: Sheets.Schema.KeyValueFormat | undefined;
-                numberFormatSource?: "CHART_NUMBER_FORMAT_SOURCE_UNDEFINED" | "FROM_DATA" | "CUSTOM" | undefined;
-                scaleFactor?: number | undefined;
+                baselineValueData?: Sheets.Schema.ChartData | null | undefined;
+                baselineValueFormat?: Sheets.Schema.BaselineValueFormat | null | undefined;
+                customFormatOptions?: Sheets.Schema.ChartCustomNumberFormatOptions | null | undefined;
+                keyValueData?: Sheets.Schema.ChartData | null | undefined;
+                keyValueFormat?: Sheets.Schema.KeyValueFormat | null | undefined;
+                numberFormatSource?: "CHART_NUMBER_FORMAT_SOURCE_UNDEFINED" | "FROM_DATA" | "CUSTOM" | null | undefined;
+                scaleFactor?: number | null | undefined;
             }
             interface SearchDeveloperMetadataRequest {
-                dataFilters?: Sheets.Schema.DataFilter[] | undefined;
+                dataFilters?: Sheets.Schema.DataFilter[] | null | undefined;
             }
             interface SearchDeveloperMetadataResponse {
-                matchedDeveloperMetadata?: Sheets.Schema.MatchedDeveloperMetadata[] | undefined;
+                matchedDeveloperMetadata?: Sheets.Schema.MatchedDeveloperMetadata[] | null | undefined;
             }
             interface SetBasicFilterRequest {
-                filter?: Sheets.Schema.BasicFilter | undefined;
+                filter?: Sheets.Schema.BasicFilter | null | undefined;
             }
             interface SetDataValidationRequest {
-                filteredRowsIncluded?: boolean | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                rule?: Sheets.Schema.DataValidationRule | undefined;
+                filteredRowsIncluded?: boolean | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                rule?: Sheets.Schema.DataValidationRule | null | undefined;
             }
             interface Sheet {
-                bandedRanges?: Sheets.Schema.BandedRange[] | undefined;
-                basicFilter?: Sheets.Schema.BasicFilter | undefined;
-                charts?: Sheets.Schema.EmbeddedChart[] | undefined;
-                columnGroups?: Sheets.Schema.DimensionGroup[] | undefined;
-                commentAnchors?: Sheets.Schema.CommentAnchor[] | undefined;
-                conditionalFormats?: Sheets.Schema.ConditionalFormatRule[] | undefined;
-                data?: Sheets.Schema.GridData[] | undefined;
-                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | undefined;
-                filterViews?: Sheets.Schema.FilterView[] | undefined;
-                merges?: Sheets.Schema.GridRange[] | undefined;
-                properties?: Sheets.Schema.SheetProperties | undefined;
-                protectedRanges?: Sheets.Schema.ProtectedRange[] | undefined;
-                rowGroups?: Sheets.Schema.DimensionGroup[] | undefined;
-                slicers?: Sheets.Schema.Slicer[] | undefined;
-                tables?: Sheets.Schema.Table[] | undefined;
+                bandedRanges?: Sheets.Schema.BandedRange[] | null | undefined;
+                basicFilter?: Sheets.Schema.BasicFilter | null | undefined;
+                charts?: Sheets.Schema.EmbeddedChart[] | null | undefined;
+                columnGroups?: Sheets.Schema.DimensionGroup[] | null | undefined;
+                commentAnchors?: Sheets.Schema.CommentAnchor[] | null | undefined;
+                conditionalFormats?: Sheets.Schema.ConditionalFormatRule[] | null | undefined;
+                data?: Sheets.Schema.GridData[] | null | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | null | undefined;
+                drawings?: Sheets.Schema.Drawing[] | null | undefined;
+                embeddedImages?: Sheets.Schema.EmbeddedImage[] | null | undefined;
+                filterViews?: Sheets.Schema.FilterView[] | null | undefined;
+                merges?: Sheets.Schema.GridRange[] | null | undefined;
+                properties?: Sheets.Schema.SheetProperties | null | undefined;
+                protectedRanges?: Sheets.Schema.ProtectedRange[] | null | undefined;
+                rowGroups?: Sheets.Schema.DimensionGroup[] | null | undefined;
+                slicers?: Sheets.Schema.Slicer[] | null | undefined;
+                tables?: Sheets.Schema.Table[] | null | undefined;
             }
             interface SheetProperties {
-                dataSourceSheetProperties?: Sheets.Schema.DataSourceSheetProperties | undefined;
-                gridProperties?: Sheets.Schema.GridProperties | undefined;
-                hidden?: boolean | undefined;
-                index?: number | undefined;
-                rightToLeft?: boolean | undefined;
-                sheetId?: number | undefined;
-                sheetType?: "SHEET_TYPE_UNSPECIFIED" | "GRID" | "OBJECT" | "DATA_SOURCE" | undefined;
-                tabColor?: Sheets.Schema.Color | undefined;
-                tabColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                title?: string | undefined;
+                dataSourceSheetProperties?: Sheets.Schema.DataSourceSheetProperties | null | undefined;
+                gridProperties?: Sheets.Schema.GridProperties | null | undefined;
+                hidden?: boolean | null | undefined;
+                index?: number | null | undefined;
+                rightToLeft?: boolean | null | undefined;
+                sheetId?: number | null | undefined;
+                sheetType?: "SHEET_TYPE_UNSPECIFIED" | "GRID" | "OBJECT" | "DATA_SOURCE" | null | undefined;
+                tabColor?: Sheets.Schema.Color | null | undefined;
+                tabColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                title?: string | null | undefined;
             }
             interface Slicer {
-                position?: Sheets.Schema.EmbeddedObjectPosition | undefined;
-                slicerId?: number | undefined;
-                spec?: Sheets.Schema.SlicerSpec | undefined;
+                position?: Sheets.Schema.EmbeddedObjectPosition | null | undefined;
+                slicerId?: number | null | undefined;
+                spec?: Sheets.Schema.SlicerSpec | null | undefined;
             }
             interface SlicerSpec {
-                applyToPivotTables?: boolean | undefined;
-                backgroundColor?: Sheets.Schema.Color | undefined;
-                backgroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                columnIndex?: number | undefined;
-                dataRange?: Sheets.Schema.GridRange | undefined;
-                filterCriteria?: Sheets.Schema.FilterCriteria | undefined;
-                horizontalAlignment?: "HORIZONTAL_ALIGN_UNSPECIFIED" | "LEFT" | "CENTER" | "RIGHT" | undefined;
-                textFormat?: Sheets.Schema.TextFormat | undefined;
-                title?: string | undefined;
+                applyToPivotTables?: boolean | null | undefined;
+                backgroundColor?: Sheets.Schema.Color | null | undefined;
+                backgroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                columnIndex?: number | null | undefined;
+                dataRange?: Sheets.Schema.GridRange | null | undefined;
+                filterCriteria?: Sheets.Schema.FilterCriteria | null | undefined;
+                horizontalAlignment?: "HORIZONTAL_ALIGN_UNSPECIFIED" | "LEFT" | "CENTER" | "RIGHT" | null | undefined;
+                textFormat?: Sheets.Schema.TextFormat | null | undefined;
+                title?: string | null | undefined;
             }
             interface SortRangeRequest {
-                range?: Sheets.Schema.GridRange | undefined;
-                sortSpecs?: Sheets.Schema.SortSpec[] | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                sortSpecs?: Sheets.Schema.SortSpec[] | null | undefined;
             }
             interface SortSpec {
-                backgroundColor?: Sheets.Schema.Color | undefined;
-                backgroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | undefined;
-                dimensionIndex?: number | undefined;
-                foregroundColor?: Sheets.Schema.Color | undefined;
-                foregroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                sortOrder?: "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING" | undefined;
+                backgroundColor?: Sheets.Schema.Color | null | undefined;
+                backgroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                dataSourceColumnReference?: Sheets.Schema.DataSourceColumnReference | null | undefined;
+                dimensionIndex?: number | null | undefined;
+                foregroundColor?: Sheets.Schema.Color | null | undefined;
+                foregroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                sortOrder?: "SORT_ORDER_UNSPECIFIED" | "ASCENDING" | "DESCENDING" | null | undefined;
             }
             interface SourceAndDestination {
-                dimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                fillLength?: number | undefined;
-                source?: Sheets.Schema.GridRange | undefined;
+                dimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                fillLength?: number | null | undefined;
+                source?: Sheets.Schema.GridRange | null | undefined;
             }
             interface Spreadsheet {
-                comments?: Sheets.Schema.CommentThread[] | undefined;
+                comments?: Sheets.Schema.CommentThread[] | null | undefined;
                 commentsViewMode?:
                     | "COMMENTS_VIEW_MODE_UNSPECIFIED"
                     | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
                     | "COMMENTS_VIEW_MODE_OMITTED"
                     | "COMMENTS_VIEW_MODE_INCLUDED"
+                    | null
                     | undefined;
-                dataSources?: Sheets.Schema.DataSource[] | undefined;
-                dataSourceSchedules?: Sheets.Schema.DataSourceRefreshSchedule[] | undefined;
-                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | undefined;
-                namedRanges?: Sheets.Schema.NamedRange[] | undefined;
-                properties?: Sheets.Schema.SpreadsheetProperties | undefined;
-                sheets?: Sheets.Schema.Sheet[] | undefined;
-                spreadsheetId?: string | undefined;
-                spreadsheetUrl?: string | undefined;
+                dataSources?: Sheets.Schema.DataSource[] | null | undefined;
+                dataSourceSchedules?: Sheets.Schema.DataSourceRefreshSchedule[] | null | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | null | undefined;
+                namedRanges?: Sheets.Schema.NamedRange[] | null | undefined;
+                properties?: Sheets.Schema.SpreadsheetProperties | null | undefined;
+                sheets?: Sheets.Schema.Sheet[] | null | undefined;
+                spreadsheetId?: string | null | undefined;
+                spreadsheetUrl?: string | null | undefined;
             }
             interface SpreadsheetProperties {
-                autoRecalc?: "RECALCULATION_INTERVAL_UNSPECIFIED" | "ON_CHANGE" | "MINUTE" | "HOUR" | undefined;
-                defaultFormat?: Sheets.Schema.CellFormat | undefined;
-                importFunctionsExternalUrlAccessAllowed?: boolean | undefined;
-                iterativeCalculationSettings?: Sheets.Schema.IterativeCalculationSettings | undefined;
-                locale?: string | undefined;
-                spreadsheetTheme?: Sheets.Schema.SpreadsheetTheme | undefined;
-                timeZone?: string | undefined;
-                title?: string | undefined;
+                autoRecalc?: "RECALCULATION_INTERVAL_UNSPECIFIED" | "ON_CHANGE" | "MINUTE" | "HOUR" | null | undefined;
+                defaultFormat?: Sheets.Schema.CellFormat | null | undefined;
+                importFunctionsExternalUrlAccessAllowed?: boolean | null | undefined;
+                iterativeCalculationSettings?:
+                    | Sheets.Schema.IterativeCalculationSettings
+                    | null
+                    | undefined;
+                locale?: string | null | undefined;
+                spreadsheetTheme?: Sheets.Schema.SpreadsheetTheme | null | undefined;
+                timeZone?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface SpreadsheetTheme {
-                primaryFontFamily?: string | undefined;
-                themeColors?: Sheets.Schema.ThemeColorPair[] | undefined;
+                primaryFontFamily?: string | null | undefined;
+                themeColors?: Sheets.Schema.ThemeColorPair[] | null | undefined;
             }
             interface Table {
-                columnProperties?: Sheets.Schema.TableColumnProperties[] | undefined;
-                name?: string | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                rowsProperties?: Sheets.Schema.TableRowsProperties | undefined;
-                tableId?: string | undefined;
+                columnProperties?: Sheets.Schema.TableColumnProperties[] | null | undefined;
+                name?: string | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                rowsProperties?: Sheets.Schema.TableRowsProperties | null | undefined;
+                tableId?: string | null | undefined;
             }
             interface TableColumnDataValidationRule {
-                condition?: Sheets.Schema.BooleanCondition | undefined;
+                condition?: Sheets.Schema.BooleanCondition | null | undefined;
             }
             interface TableColumnProperties {
-                columnIndex?: number | undefined;
-                columnName?: string | undefined;
+                columnIndex?: number | null | undefined;
+                columnName?: string | null | undefined;
                 columnType?:
                     | "COLUMN_TYPE_UNSPECIFIED"
                     | "DOUBLE"
@@ -1841,39 +1954,40 @@ declare namespace GoogleAppsScript {
                     | "FINANCE_CHIP"
                     | "PLACE_CHIP"
                     | "RATINGS_CHIP"
+                    | null
                     | undefined;
-                dataValidationRule?: Sheets.Schema.TableColumnDataValidationRule | undefined;
+                dataValidationRule?: Sheets.Schema.TableColumnDataValidationRule | null | undefined;
             }
             interface TableRowsProperties {
-                firstBandColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                footerColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                headerColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                secondBandColorStyle?: Sheets.Schema.ColorStyle | undefined;
+                firstBandColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                footerColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                headerColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                secondBandColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
             }
             interface TextFormat {
-                bold?: boolean | undefined;
-                fontFamily?: string | undefined;
-                fontSize?: number | undefined;
-                foregroundColor?: Sheets.Schema.Color | undefined;
-                foregroundColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                italic?: boolean | undefined;
-                link?: Sheets.Schema.Link | undefined;
-                strikethrough?: boolean | undefined;
-                underline?: boolean | undefined;
+                bold?: boolean | null | undefined;
+                fontFamily?: string | null | undefined;
+                fontSize?: number | null | undefined;
+                foregroundColor?: Sheets.Schema.Color | null | undefined;
+                foregroundColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                italic?: boolean | null | undefined;
+                link?: Sheets.Schema.Link | null | undefined;
+                strikethrough?: boolean | null | undefined;
+                underline?: boolean | null | undefined;
             }
             interface TextFormatRun {
-                format?: Sheets.Schema.TextFormat | undefined;
-                startIndex?: number | undefined;
+                format?: Sheets.Schema.TextFormat | null | undefined;
+                startIndex?: number | null | undefined;
             }
             interface TextPosition {
-                horizontalAlignment?: "HORIZONTAL_ALIGN_UNSPECIFIED" | "LEFT" | "CENTER" | "RIGHT" | undefined;
+                horizontalAlignment?: "HORIZONTAL_ALIGN_UNSPECIFIED" | "LEFT" | "CENTER" | "RIGHT" | null | undefined;
             }
             interface TextRotation {
-                angle?: number | undefined;
-                vertical?: boolean | undefined;
+                angle?: number | null | undefined;
+                vertical?: boolean | null | undefined;
             }
             interface TextToColumnsRequest {
-                delimiter?: string | undefined;
+                delimiter?: string | null | undefined;
                 delimiterType?:
                     | "DELIMITER_TYPE_UNSPECIFIED"
                     | "COMMA"
@@ -1882,11 +1996,12 @@ declare namespace GoogleAppsScript {
                     | "SPACE"
                     | "CUSTOM"
                     | "AUTODETECT"
+                    | null
                     | undefined;
-                source?: Sheets.Schema.GridRange | undefined;
+                source?: Sheets.Schema.GridRange | null | undefined;
             }
             interface ThemeColorPair {
-                color?: Sheets.Schema.ColorStyle | undefined;
+                color?: Sheets.Schema.ColorStyle | null | undefined;
                 colorType?:
                     | "THEME_COLOR_TYPE_UNSPECIFIED"
                     | "TEXT"
@@ -1898,208 +2013,209 @@ declare namespace GoogleAppsScript {
                     | "ACCENT5"
                     | "ACCENT6"
                     | "LINK"
+                    | null
                     | undefined;
             }
             interface TimeOfDay {
-                hours?: number | undefined;
-                minutes?: number | undefined;
-                nanos?: number | undefined;
-                seconds?: number | undefined;
+                hours?: number | null | undefined;
+                minutes?: number | null | undefined;
+                nanos?: number | null | undefined;
+                seconds?: number | null | undefined;
             }
             interface TreemapChartColorScale {
-                maxValueColor?: Sheets.Schema.Color | undefined;
-                maxValueColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                midValueColor?: Sheets.Schema.Color | undefined;
-                midValueColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                minValueColor?: Sheets.Schema.Color | undefined;
-                minValueColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                noDataColor?: Sheets.Schema.Color | undefined;
-                noDataColorStyle?: Sheets.Schema.ColorStyle | undefined;
+                maxValueColor?: Sheets.Schema.Color | null | undefined;
+                maxValueColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                midValueColor?: Sheets.Schema.Color | null | undefined;
+                midValueColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                minValueColor?: Sheets.Schema.Color | null | undefined;
+                minValueColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                noDataColor?: Sheets.Schema.Color | null | undefined;
+                noDataColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
             }
             interface TreemapChartSpec {
-                colorData?: Sheets.Schema.ChartData | undefined;
-                colorScale?: Sheets.Schema.TreemapChartColorScale | undefined;
-                headerColor?: Sheets.Schema.Color | undefined;
-                headerColorStyle?: Sheets.Schema.ColorStyle | undefined;
-                hideTooltips?: boolean | undefined;
-                hintedLevels?: number | undefined;
-                labels?: Sheets.Schema.ChartData | undefined;
-                levels?: number | undefined;
-                maxValue?: number | undefined;
-                minValue?: number | undefined;
-                parentLabels?: Sheets.Schema.ChartData | undefined;
-                sizeData?: Sheets.Schema.ChartData | undefined;
-                textFormat?: Sheets.Schema.TextFormat | undefined;
+                colorData?: Sheets.Schema.ChartData | null | undefined;
+                colorScale?: Sheets.Schema.TreemapChartColorScale | null | undefined;
+                headerColor?: Sheets.Schema.Color | null | undefined;
+                headerColorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                hideTooltips?: boolean | null | undefined;
+                hintedLevels?: number | null | undefined;
+                labels?: Sheets.Schema.ChartData | null | undefined;
+                levels?: number | null | undefined;
+                maxValue?: number | null | undefined;
+                minValue?: number | null | undefined;
+                parentLabels?: Sheets.Schema.ChartData | null | undefined;
+                sizeData?: Sheets.Schema.ChartData | null | undefined;
+                textFormat?: Sheets.Schema.TextFormat | null | undefined;
             }
             interface TrimWhitespaceRequest {
-                range?: Sheets.Schema.GridRange | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface TrimWhitespaceResponse {
-                cellsChangedCount?: number | undefined;
+                cellsChangedCount?: number | null | undefined;
             }
             interface UnmergeCellsRequest {
-                range?: Sheets.Schema.GridRange | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
             }
             interface UpdateBandingRequest {
-                bandedRange?: Sheets.Schema.BandedRange | undefined;
-                fields?: string | undefined;
+                bandedRange?: Sheets.Schema.BandedRange | null | undefined;
+                fields?: string | null | undefined;
             }
             interface UpdateBordersRequest {
-                bottom?: Sheets.Schema.Border | undefined;
-                innerHorizontal?: Sheets.Schema.Border | undefined;
-                innerVertical?: Sheets.Schema.Border | undefined;
-                left?: Sheets.Schema.Border | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                right?: Sheets.Schema.Border | undefined;
-                top?: Sheets.Schema.Border | undefined;
+                bottom?: Sheets.Schema.Border | null | undefined;
+                innerHorizontal?: Sheets.Schema.Border | null | undefined;
+                innerVertical?: Sheets.Schema.Border | null | undefined;
+                left?: Sheets.Schema.Border | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                right?: Sheets.Schema.Border | null | undefined;
+                top?: Sheets.Schema.Border | null | undefined;
             }
             interface UpdateCellsRequest {
-                fields?: string | undefined;
-                range?: Sheets.Schema.GridRange | undefined;
-                rows?: Sheets.Schema.RowData[] | undefined;
-                start?: Sheets.Schema.GridCoordinate | undefined;
+                fields?: string | null | undefined;
+                range?: Sheets.Schema.GridRange | null | undefined;
+                rows?: Sheets.Schema.RowData[] | null | undefined;
+                start?: Sheets.Schema.GridCoordinate | null | undefined;
             }
             interface UpdateChartSpecRequest {
-                chartId?: number | undefined;
-                spec?: Sheets.Schema.ChartSpec | undefined;
+                chartId?: number | null | undefined;
+                spec?: Sheets.Schema.ChartSpec | null | undefined;
             }
             interface UpdateCommentPostRequest {
-                commentId?: string | undefined;
-                content?: string | undefined;
-                postId?: string | undefined;
+                commentId?: string | null | undefined;
+                content?: string | null | undefined;
+                postId?: string | null | undefined;
             }
             interface UpdateConditionalFormatRuleRequest {
-                index?: number | undefined;
-                newIndex?: number | undefined;
-                rule?: Sheets.Schema.ConditionalFormatRule | undefined;
-                sheetId?: number | undefined;
+                index?: number | null | undefined;
+                newIndex?: number | null | undefined;
+                rule?: Sheets.Schema.ConditionalFormatRule | null | undefined;
+                sheetId?: number | null | undefined;
             }
             interface UpdateConditionalFormatRuleResponse {
-                newIndex?: number | undefined;
-                newRule?: Sheets.Schema.ConditionalFormatRule | undefined;
-                oldIndex?: number | undefined;
-                oldRule?: Sheets.Schema.ConditionalFormatRule | undefined;
+                newIndex?: number | null | undefined;
+                newRule?: Sheets.Schema.ConditionalFormatRule | null | undefined;
+                oldIndex?: number | null | undefined;
+                oldRule?: Sheets.Schema.ConditionalFormatRule | null | undefined;
             }
             interface UpdateDataSourceRequest {
-                dataSource?: Sheets.Schema.DataSource | undefined;
-                fields?: string | undefined;
+                dataSource?: Sheets.Schema.DataSource | null | undefined;
+                fields?: string | null | undefined;
             }
             interface UpdateDataSourceResponse {
-                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | undefined;
-                dataSource?: Sheets.Schema.DataSource | undefined;
+                dataExecutionStatus?: Sheets.Schema.DataExecutionStatus | null | undefined;
+                dataSource?: Sheets.Schema.DataSource | null | undefined;
             }
             interface UpdateDeveloperMetadataRequest {
-                dataFilters?: Sheets.Schema.DataFilter[] | undefined;
-                developerMetadata?: Sheets.Schema.DeveloperMetadata | undefined;
-                fields?: string | undefined;
+                dataFilters?: Sheets.Schema.DataFilter[] | null | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata | null | undefined;
+                fields?: string | null | undefined;
             }
             interface UpdateDeveloperMetadataResponse {
-                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | undefined;
+                developerMetadata?: Sheets.Schema.DeveloperMetadata[] | null | undefined;
             }
             interface UpdateDimensionGroupRequest {
-                dimensionGroup?: Sheets.Schema.DimensionGroup | undefined;
-                fields?: string | undefined;
+                dimensionGroup?: Sheets.Schema.DimensionGroup | null | undefined;
+                fields?: string | null | undefined;
             }
             interface UpdateDimensionPropertiesRequest {
-                dataSourceSheetRange?: Sheets.Schema.DataSourceSheetDimensionRange | undefined;
-                fields?: string | undefined;
-                properties?: Sheets.Schema.DimensionProperties | undefined;
-                range?: Sheets.Schema.DimensionRange | undefined;
+                dataSourceSheetRange?: Sheets.Schema.DataSourceSheetDimensionRange | null | undefined;
+                fields?: string | null | undefined;
+                properties?: Sheets.Schema.DimensionProperties | null | undefined;
+                range?: Sheets.Schema.DimensionRange | null | undefined;
             }
             interface UpdateEmbeddedObjectBorderRequest {
-                border?: Sheets.Schema.EmbeddedObjectBorder | undefined;
-                fields?: string | undefined;
-                objectId?: number | undefined;
+                border?: Sheets.Schema.EmbeddedObjectBorder | null | undefined;
+                fields?: string | null | undefined;
+                objectId?: number | null | undefined;
             }
             interface UpdateEmbeddedObjectPositionRequest {
-                fields?: string | undefined;
-                newPosition?: Sheets.Schema.EmbeddedObjectPosition | undefined;
-                objectId?: number | undefined;
+                fields?: string | null | undefined;
+                newPosition?: Sheets.Schema.EmbeddedObjectPosition | null | undefined;
+                objectId?: number | null | undefined;
             }
             interface UpdateEmbeddedObjectPositionResponse {
-                position?: Sheets.Schema.EmbeddedObjectPosition | undefined;
+                position?: Sheets.Schema.EmbeddedObjectPosition | null | undefined;
             }
             interface UpdateFilterViewRequest {
-                fields?: string | undefined;
-                filter?: Sheets.Schema.FilterView | undefined;
+                fields?: string | null | undefined;
+                filter?: Sheets.Schema.FilterView | null | undefined;
             }
             interface UpdateNamedRangeRequest {
-                fields?: string | undefined;
-                namedRange?: Sheets.Schema.NamedRange | undefined;
+                fields?: string | null | undefined;
+                namedRange?: Sheets.Schema.NamedRange | null | undefined;
             }
             interface UpdateProtectedRangeRequest {
-                fields?: string | undefined;
-                protectedRange?: Sheets.Schema.ProtectedRange | undefined;
+                fields?: string | null | undefined;
+                protectedRange?: Sheets.Schema.ProtectedRange | null | undefined;
             }
             interface UpdateSheetPropertiesRequest {
-                fields?: string | undefined;
-                properties?: Sheets.Schema.SheetProperties | undefined;
+                fields?: string | null | undefined;
+                properties?: Sheets.Schema.SheetProperties | null | undefined;
             }
             interface UpdateSlicerSpecRequest {
-                fields?: string | undefined;
-                slicerId?: number | undefined;
-                spec?: Sheets.Schema.SlicerSpec | undefined;
+                fields?: string | null | undefined;
+                slicerId?: number | null | undefined;
+                spec?: Sheets.Schema.SlicerSpec | null | undefined;
             }
             interface UpdateSpreadsheetPropertiesRequest {
-                fields?: string | undefined;
-                properties?: Sheets.Schema.SpreadsheetProperties | undefined;
+                fields?: string | null | undefined;
+                properties?: Sheets.Schema.SpreadsheetProperties | null | undefined;
             }
             interface UpdateTableRequest {
-                fields?: string | undefined;
-                table?: Sheets.Schema.Table | undefined;
+                fields?: string | null | undefined;
+                table?: Sheets.Schema.Table | null | undefined;
             }
             interface UpdateValuesByDataFilterResponse {
-                dataFilter?: Sheets.Schema.DataFilter | undefined;
-                updatedCells?: number | undefined;
-                updatedColumns?: number | undefined;
-                updatedData?: Sheets.Schema.ValueRange | undefined;
-                updatedRange?: string | undefined;
-                updatedRows?: number | undefined;
+                dataFilter?: Sheets.Schema.DataFilter | null | undefined;
+                updatedCells?: number | null | undefined;
+                updatedColumns?: number | null | undefined;
+                updatedData?: Sheets.Schema.ValueRange | null | undefined;
+                updatedRange?: string | null | undefined;
+                updatedRows?: number | null | undefined;
             }
             interface UpdateValuesResponse {
-                spreadsheetId?: string | undefined;
-                updatedCells?: number | undefined;
-                updatedColumns?: number | undefined;
-                updatedData?: Sheets.Schema.ValueRange | undefined;
-                updatedRange?: string | undefined;
-                updatedRows?: number | undefined;
+                spreadsheetId?: string | null | undefined;
+                updatedCells?: number | null | undefined;
+                updatedColumns?: number | null | undefined;
+                updatedData?: Sheets.Schema.ValueRange | null | undefined;
+                updatedRange?: string | null | undefined;
+                updatedRows?: number | null | undefined;
             }
             interface ValueRange {
-                majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | undefined;
-                range?: string | undefined;
-                values?: Array<Array<any>> | undefined;
+                majorDimension?: "DIMENSION_UNSPECIFIED" | "ROWS" | "COLUMNS" | null | undefined;
+                range?: string | null | undefined;
+                values?: Array<Array<any>> | null | undefined;
             }
             interface WaterfallChartColumnStyle {
-                color?: Sheets.Schema.Color | undefined;
-                colorStyle?: Sheets.Schema.ColorStyle | undefined;
-                label?: string | undefined;
+                color?: Sheets.Schema.Color | null | undefined;
+                colorStyle?: Sheets.Schema.ColorStyle | null | undefined;
+                label?: string | null | undefined;
             }
             interface WaterfallChartCustomSubtotal {
-                dataIsSubtotal?: boolean | undefined;
-                label?: string | undefined;
-                subtotalIndex?: number | undefined;
+                dataIsSubtotal?: boolean | null | undefined;
+                label?: string | null | undefined;
+                subtotalIndex?: number | null | undefined;
             }
             interface WaterfallChartDomain {
-                data?: Sheets.Schema.ChartData | undefined;
-                reversed?: boolean | undefined;
+                data?: Sheets.Schema.ChartData | null | undefined;
+                reversed?: boolean | null | undefined;
             }
             interface WaterfallChartSeries {
-                customSubtotals?: Sheets.Schema.WaterfallChartCustomSubtotal[] | undefined;
-                data?: Sheets.Schema.ChartData | undefined;
-                dataLabel?: Sheets.Schema.DataLabel | undefined;
-                hideTrailingSubtotal?: boolean | undefined;
-                negativeColumnsStyle?: Sheets.Schema.WaterfallChartColumnStyle | undefined;
-                positiveColumnsStyle?: Sheets.Schema.WaterfallChartColumnStyle | undefined;
-                subtotalColumnsStyle?: Sheets.Schema.WaterfallChartColumnStyle | undefined;
+                customSubtotals?: Sheets.Schema.WaterfallChartCustomSubtotal[] | null | undefined;
+                data?: Sheets.Schema.ChartData | null | undefined;
+                dataLabel?: Sheets.Schema.DataLabel | null | undefined;
+                hideTrailingSubtotal?: boolean | null | undefined;
+                negativeColumnsStyle?: Sheets.Schema.WaterfallChartColumnStyle | null | undefined;
+                positiveColumnsStyle?: Sheets.Schema.WaterfallChartColumnStyle | null | undefined;
+                subtotalColumnsStyle?: Sheets.Schema.WaterfallChartColumnStyle | null | undefined;
             }
             interface WaterfallChartSpec {
-                connectorLineStyle?: Sheets.Schema.LineStyle | undefined;
-                domain?: Sheets.Schema.WaterfallChartDomain | undefined;
-                firstValueIsTotal?: boolean | undefined;
-                hideConnectorLines?: boolean | undefined;
-                series?: Sheets.Schema.WaterfallChartSeries[] | undefined;
-                stackedType?: "WATERFALL_STACKED_TYPE_UNSPECIFIED" | "STACKED" | "SEQUENTIAL" | undefined;
-                totalDataLabel?: Sheets.Schema.DataLabel | undefined;
+                connectorLineStyle?: Sheets.Schema.LineStyle | null | undefined;
+                domain?: Sheets.Schema.WaterfallChartDomain | null | undefined;
+                firstValueIsTotal?: boolean | null | undefined;
+                hideConnectorLines?: boolean | null | undefined;
+                series?: Sheets.Schema.WaterfallChartSeries[] | null | undefined;
+                stackedType?: "WATERFALL_STACKED_TYPE_UNSPECIFIED" | "STACKED" | "SEQUENTIAL" | null | undefined;
+                totalDataLabel?: Sheets.Schema.DataLabel | null | undefined;
             }
         }
     }
