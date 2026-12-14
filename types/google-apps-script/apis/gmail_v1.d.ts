@@ -24,9 +24,9 @@ declare namespace GoogleAppsScript {
                             ): Gmail.Schema.CseIdentity;
                             list(
                                 userId: string,
-                                args?: {
-                                    pageSize?: number | undefined;
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageSize?: number | null | undefined;
+                                    pageToken?: string | null | undefined;
                                 },
                             ): Gmail.Schema.ListCseIdentitiesResponse;
                             patch(
@@ -43,8 +43,8 @@ declare namespace GoogleAppsScript {
                             create(
                                 $resource: Gmail.Schema.CseKeyPair,
                                 userId: string,
-                                args?: {
-                                    chainValidation?: "all" | "none" | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    chainValidation?: "all" | "none" | null | undefined;
                                 },
                             ): Gmail.Schema.CseKeyPair;
                             disable(
@@ -63,9 +63,9 @@ declare namespace GoogleAppsScript {
                             ): Gmail.Schema.CseKeyPair;
                             list(
                                 userId: string,
-                                args?: {
-                                    pageSize?: number | undefined;
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageSize?: number | null | undefined;
+                                    pageToken?: string | null | undefined;
                                 },
                             ): Gmail.Schema.ListCseKeyPairsResponse;
                             obliterate(
@@ -200,17 +200,17 @@ declare namespace GoogleAppsScript {
                     get(
                         userId: string,
                         id: string,
-                        args?: {
-                            format?: "minimal" | "full" | "raw" | "metadata" | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            format?: "minimal" | "full" | "raw" | "metadata" | null | undefined;
                         },
                     ): Gmail.Schema.Draft;
                     list(
                         userId: string,
-                        args?: {
-                            includeSpamTrash?: boolean | undefined;
-                            maxResults?: number | undefined;
-                            pageToken?: string | undefined;
-                            q?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            includeSpamTrash?: boolean | null | undefined;
+                            maxResults?: number | null | undefined;
+                            pageToken?: string | null | undefined;
+                            q?: string | null | undefined;
                         },
                     ): Gmail.Schema.ListDraftsResponse;
                     remove(
@@ -232,14 +232,15 @@ declare namespace GoogleAppsScript {
                 interface HistoryCollection {
                     list(
                         userId: string,
-                        args?: {
+                        args?: GoogleAppsScript.StandardParameters & {
                             historyTypes?:
                                 | Array<"messageAdded" | "messageDeleted" | "labelAdded" | "labelRemoved">
+                                | null
                                 | undefined;
-                            labelId?: string | undefined;
-                            maxResults?: number | undefined;
-                            pageToken?: string | undefined;
-                            startHistoryId?: string | undefined;
+                            labelId?: string | null | undefined;
+                            maxResults?: number | null | undefined;
+                            pageToken?: string | null | undefined;
+                            startHistoryId?: string | null | undefined;
                         },
                     ): Gmail.Schema.ListHistoryResponse;
                 }
@@ -283,39 +284,39 @@ declare namespace GoogleAppsScript {
                     get(
                         userId: string,
                         id: string,
-                        args?: {
-                            format?: "minimal" | "full" | "raw" | "metadata" | undefined;
-                            metadataHeaders?: Array<string> | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            format?: "minimal" | "full" | "raw" | "metadata" | null | undefined;
+                            metadataHeaders?: Array<string> | null | undefined;
                         },
                     ): Gmail.Schema.Message;
                     import(
                         $resource: Gmail.Schema.Message,
                         userId: string,
                         $mediaUpload?: Blob,
-                        args?: {
-                            deleted?: boolean | undefined;
-                            internalDateSource?: "receivedTime" | "dateHeader" | undefined;
-                            neverMarkSpam?: boolean | undefined;
-                            processForCalendar?: boolean | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            deleted?: boolean | null | undefined;
+                            internalDateSource?: "receivedTime" | "dateHeader" | null | undefined;
+                            neverMarkSpam?: boolean | null | undefined;
+                            processForCalendar?: boolean | null | undefined;
                         },
                     ): Gmail.Schema.Message;
                     insert(
                         $resource: Gmail.Schema.Message,
                         userId: string,
                         $mediaUpload?: Blob,
-                        args?: {
-                            deleted?: boolean | undefined;
-                            internalDateSource?: "receivedTime" | "dateHeader" | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            deleted?: boolean | null | undefined;
+                            internalDateSource?: "receivedTime" | "dateHeader" | null | undefined;
                         },
                     ): Gmail.Schema.Message;
                     list(
                         userId: string,
-                        args?: {
-                            includeSpamTrash?: boolean | undefined;
-                            labelIds?: Array<string> | undefined;
-                            maxResults?: number | undefined;
-                            pageToken?: string | undefined;
-                            q?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            includeSpamTrash?: boolean | null | undefined;
+                            labelIds?: Array<string> | null | undefined;
+                            maxResults?: number | null | undefined;
+                            pageToken?: string | null | undefined;
+                            q?: string | null | undefined;
                         },
                     ): Gmail.Schema.ListMessagesResponse;
                     modify(
@@ -387,19 +388,19 @@ declare namespace GoogleAppsScript {
                     get(
                         userId: string,
                         id: string,
-                        args?: {
-                            format?: "full" | "metadata" | "minimal" | undefined;
-                            metadataHeaders?: Array<string> | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            format?: "full" | "metadata" | "minimal" | null | undefined;
+                            metadataHeaders?: Array<string> | null | undefined;
                         },
                     ): Gmail.Schema.Thread;
                     list(
                         userId: string,
-                        args?: {
-                            includeSpamTrash?: boolean | undefined;
-                            labelIds?: Array<string> | undefined;
-                            maxResults?: number | undefined;
-                            pageToken?: string | undefined;
-                            q?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            includeSpamTrash?: boolean | null | undefined;
+                            labelIds?: Array<string> | null | undefined;
+                            maxResults?: number | null | undefined;
+                            pageToken?: string | null | undefined;
+                            q?: string | null | undefined;
                         },
                     ): Gmail.Schema.ListThreadsResponse;
                     modify(
@@ -440,302 +441,324 @@ declare namespace GoogleAppsScript {
                 ): Gmail.Schema.WatchResponse;
             }
         }
+
         namespace Schema {
             interface AutoForwarding {
-                disposition?: "dispositionUnspecified" | "leaveInInbox" | "archive" | "trash" | "markRead" | undefined;
-                emailAddress?: string | undefined;
-                enabled?: boolean | undefined;
+                disposition?:
+                    | "dispositionUnspecified"
+                    | "leaveInInbox"
+                    | "archive"
+                    | "trash"
+                    | "markRead"
+                    | null
+                    | undefined;
+                emailAddress?: string | null | undefined;
+                enabled?: boolean | null | undefined;
             }
             interface BatchDeleteMessagesRequest {
-                ids?: Array<string> | undefined;
+                ids?: Array<string> | null | undefined;
             }
             interface BatchModifyMessagesRequest {
-                addClassificationLabels?: Gmail.Schema.ClassificationLabelValue[] | undefined;
-                addLabelIds?: Array<string> | undefined;
-                ids?: Array<string> | undefined;
-                removeClassificationLabelIds?: Array<string> | undefined;
-                removeLabelIds?: Array<string> | undefined;
+                addClassificationLabels?: Gmail.Schema.ClassificationLabelValue[] | null | undefined;
+                addLabelIds?: Array<string> | null | undefined;
+                ids?: Array<string> | null | undefined;
+                removeClassificationLabelIds?: Array<string> | null | undefined;
+                removeLabelIds?: Array<string> | null | undefined;
             }
             interface ClassificationLabelFieldValue {
-                fieldId?: string | undefined;
-                selection?: string | undefined;
+                fieldId?: string | null | undefined;
+                selection?: string | null | undefined;
             }
             interface ClassificationLabelValue {
-                fields?: Gmail.Schema.ClassificationLabelFieldValue[] | undefined;
-                labelId?: string | undefined;
+                fields?: Gmail.Schema.ClassificationLabelFieldValue[] | null | undefined;
+                labelId?: string | null | undefined;
             }
             interface CseIdentity {
-                emailAddress?: string | undefined;
-                primaryKeyPairId?: string | undefined;
-                signAndEncryptKeyPairs?: Gmail.Schema.SignAndEncryptKeyPairs | undefined;
+                emailAddress?: string | null | undefined;
+                primaryKeyPairId?: string | null | undefined;
+                signAndEncryptKeyPairs?: Gmail.Schema.SignAndEncryptKeyPairs | null | undefined;
             }
             interface CseKeyPair {
-                disableTime?: string | undefined;
-                enablementState?: "stateUnspecified" | "enabled" | "disabled" | undefined;
-                keyPairId?: string | undefined;
-                pem?: string | undefined;
-                pkcs7?: string | undefined;
-                privateKeyMetadata?: Gmail.Schema.CsePrivateKeyMetadata[] | undefined;
-                subjectEmailAddresses?: Array<string> | undefined;
+                disableTime?: string | null | undefined;
+                enablementState?: "stateUnspecified" | "enabled" | "disabled" | null | undefined;
+                keyPairId?: string | null | undefined;
+                pem?: string | null | undefined;
+                pkcs7?: string | null | undefined;
+                privateKeyMetadata?: Gmail.Schema.CsePrivateKeyMetadata[] | null | undefined;
+                subjectEmailAddresses?: Array<string> | null | undefined;
             }
             interface CsePrivateKeyMetadata {
-                hardwareKeyMetadata?: Gmail.Schema.HardwareKeyMetadata | undefined;
-                kaclsKeyMetadata?: Gmail.Schema.KaclsKeyMetadata | undefined;
-                privateKeyMetadataId?: string | undefined;
+                hardwareKeyMetadata?: Gmail.Schema.HardwareKeyMetadata | null | undefined;
+                kaclsKeyMetadata?: Gmail.Schema.KaclsKeyMetadata | null | undefined;
+                privateKeyMetadataId?: string | null | undefined;
             }
             interface Delegate {
-                delegateEmail?: string | undefined;
+                delegateEmail?: string | null | undefined;
                 verificationStatus?:
                     | "verificationStatusUnspecified"
                     | "accepted"
                     | "pending"
                     | "rejected"
                     | "expired"
+                    | null
                     | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface DisableCseKeyPairRequest {
             }
             interface Draft {
-                id?: string | undefined;
-                message?: Gmail.Schema.Message | undefined;
+                id?: string | null | undefined;
+                message?: Gmail.Schema.Message | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface EnableCseKeyPairRequest {
             }
             interface Filter {
-                action?: Gmail.Schema.FilterAction | undefined;
-                criteria?: Gmail.Schema.FilterCriteria | undefined;
-                id?: string | undefined;
+                action?: Gmail.Schema.FilterAction | null | undefined;
+                criteria?: Gmail.Schema.FilterCriteria | null | undefined;
+                id?: string | null | undefined;
             }
             interface FilterAction {
-                addLabelIds?: Array<string> | undefined;
-                forward?: string | undefined;
-                removeLabelIds?: Array<string> | undefined;
+                addLabelIds?: Array<string> | null | undefined;
+                forward?: string | null | undefined;
+                removeLabelIds?: Array<string> | null | undefined;
             }
             interface FilterCriteria {
-                excludeChats?: boolean | undefined;
-                from?: string | undefined;
-                hasAttachment?: boolean | undefined;
-                negatedQuery?: string | undefined;
-                query?: string | undefined;
-                size?: number | undefined;
-                sizeComparison?: "unspecified" | "smaller" | "larger" | undefined;
-                subject?: string | undefined;
-                to?: string | undefined;
+                excludeChats?: boolean | null | undefined;
+                from?: string | null | undefined;
+                hasAttachment?: boolean | null | undefined;
+                negatedQuery?: string | null | undefined;
+                query?: string | null | undefined;
+                size?: number | null | undefined;
+                sizeComparison?: "unspecified" | "smaller" | "larger" | null | undefined;
+                subject?: string | null | undefined;
+                to?: string | null | undefined;
             }
             interface ForwardingAddress {
-                forwardingEmail?: string | undefined;
-                verificationStatus?: "verificationStatusUnspecified" | "accepted" | "pending" | undefined;
+                forwardingEmail?: string | null | undefined;
+                verificationStatus?: "verificationStatusUnspecified" | "accepted" | "pending" | null | undefined;
             }
             interface HardwareKeyMetadata {
-                description?: string | undefined;
+                description?: string | null | undefined;
             }
             interface History {
-                id?: string | undefined;
-                labelsAdded?: Gmail.Schema.HistoryLabelAdded[] | undefined;
-                labelsRemoved?: Gmail.Schema.HistoryLabelRemoved[] | undefined;
-                messages?: Gmail.Schema.Message[] | undefined;
-                messagesAdded?: Gmail.Schema.HistoryMessageAdded[] | undefined;
-                messagesDeleted?: Gmail.Schema.HistoryMessageDeleted[] | undefined;
+                id?: string | null | undefined;
+                labelsAdded?: Gmail.Schema.HistoryLabelAdded[] | null | undefined;
+                labelsRemoved?: Gmail.Schema.HistoryLabelRemoved[] | null | undefined;
+                messages?: Gmail.Schema.Message[] | null | undefined;
+                messagesAdded?: Gmail.Schema.HistoryMessageAdded[] | null | undefined;
+                messagesDeleted?: Gmail.Schema.HistoryMessageDeleted[] | null | undefined;
             }
             interface HistoryLabelAdded {
-                labelIds?: Array<string> | undefined;
-                message?: Gmail.Schema.Message | undefined;
+                labelIds?: Array<string> | null | undefined;
+                message?: Gmail.Schema.Message | null | undefined;
             }
             interface HistoryLabelRemoved {
-                labelIds?: Array<string> | undefined;
-                message?: Gmail.Schema.Message | undefined;
+                labelIds?: Array<string> | null | undefined;
+                message?: Gmail.Schema.Message | null | undefined;
             }
             interface HistoryMessageAdded {
-                message?: Gmail.Schema.Message | undefined;
+                message?: Gmail.Schema.Message | null | undefined;
             }
             interface HistoryMessageDeleted {
-                message?: Gmail.Schema.Message | undefined;
+                message?: Gmail.Schema.Message | null | undefined;
             }
             interface ImapSettings {
-                autoExpunge?: boolean | undefined;
-                enabled?: boolean | undefined;
-                expungeBehavior?: "expungeBehaviorUnspecified" | "archive" | "trash" | "deleteForever" | undefined;
-                maxFolderSize?: number | undefined;
+                autoExpunge?: boolean | null | undefined;
+                enabled?: boolean | null | undefined;
+                expungeBehavior?:
+                    | "expungeBehaviorUnspecified"
+                    | "archive"
+                    | "trash"
+                    | "deleteForever"
+                    | null
+                    | undefined;
+                maxFolderSize?: number | null | undefined;
             }
             interface KaclsKeyMetadata {
-                kaclsData?: string | undefined;
-                kaclsUri?: string | undefined;
+                kaclsData?: string | null | undefined;
+                kaclsUri?: string | null | undefined;
             }
             interface Label {
-                color?: Gmail.Schema.LabelColor | undefined;
-                id?: string | undefined;
-                labelListVisibility?: "labelShow" | "labelShowIfUnread" | "labelHide" | undefined;
-                messageListVisibility?: "show" | "hide" | undefined;
-                messagesTotal?: number | undefined;
-                messagesUnread?: number | undefined;
-                name?: string | undefined;
-                threadsTotal?: number | undefined;
-                threadsUnread?: number | undefined;
-                type?: "system" | "user" | undefined;
+                color?: Gmail.Schema.LabelColor | null | undefined;
+                id?: string | null | undefined;
+                labelListVisibility?: "labelShow" | "labelShowIfUnread" | "labelHide" | null | undefined;
+                messageListVisibility?: "show" | "hide" | null | undefined;
+                messagesTotal?: number | null | undefined;
+                messagesUnread?: number | null | undefined;
+                name?: string | null | undefined;
+                threadsTotal?: number | null | undefined;
+                threadsUnread?: number | null | undefined;
+                type?: "system" | "user" | null | undefined;
             }
             interface LabelColor {
-                backgroundColor?: string | undefined;
-                textColor?: string | undefined;
+                backgroundColor?: string | null | undefined;
+                textColor?: string | null | undefined;
             }
             interface LanguageSettings {
-                displayLanguage?: string | undefined;
+                displayLanguage?: string | null | undefined;
             }
             interface ListCseIdentitiesResponse {
-                cseIdentities?: Gmail.Schema.CseIdentity[] | undefined;
-                nextPageToken?: string | undefined;
+                cseIdentities?: Gmail.Schema.CseIdentity[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListCseKeyPairsResponse {
-                cseKeyPairs?: Gmail.Schema.CseKeyPair[] | undefined;
-                nextPageToken?: string | undefined;
+                cseKeyPairs?: Gmail.Schema.CseKeyPair[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListDelegatesResponse {
-                delegates?: Gmail.Schema.Delegate[] | undefined;
+                delegates?: Gmail.Schema.Delegate[] | null | undefined;
             }
             interface ListDraftsResponse {
-                drafts?: Gmail.Schema.Draft[] | undefined;
-                nextPageToken?: string | undefined;
-                resultSizeEstimate?: number | undefined;
+                drafts?: Gmail.Schema.Draft[] | null | undefined;
+                nextPageToken?: string | null | undefined;
+                resultSizeEstimate?: number | null | undefined;
             }
             interface ListFiltersResponse {
-                filter?: Gmail.Schema.Filter[] | undefined;
+                filter?: Gmail.Schema.Filter[] | null | undefined;
             }
             interface ListForwardingAddressesResponse {
-                forwardingAddresses?: Gmail.Schema.ForwardingAddress[] | undefined;
+                forwardingAddresses?: Gmail.Schema.ForwardingAddress[] | null | undefined;
             }
             interface ListHistoryResponse {
-                history?: Gmail.Schema.History[] | undefined;
-                historyId?: string | undefined;
-                nextPageToken?: string | undefined;
+                history?: Gmail.Schema.History[] | null | undefined;
+                historyId?: string | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListLabelsResponse {
-                labels?: Gmail.Schema.Label[] | undefined;
+                labels?: Gmail.Schema.Label[] | null | undefined;
             }
             interface ListMessagesResponse {
-                messages?: Gmail.Schema.Message[] | undefined;
-                nextPageToken?: string | undefined;
-                resultSizeEstimate?: number | undefined;
+                messages?: Gmail.Schema.Message[] | null | undefined;
+                nextPageToken?: string | null | undefined;
+                resultSizeEstimate?: number | null | undefined;
             }
             interface ListSendAsResponse {
-                sendAs?: Gmail.Schema.SendAs[] | undefined;
+                sendAs?: Gmail.Schema.SendAs[] | null | undefined;
             }
             interface ListSmimeInfoResponse {
-                smimeInfo?: Gmail.Schema.SmimeInfo[] | undefined;
+                smimeInfo?: Gmail.Schema.SmimeInfo[] | null | undefined;
             }
             interface ListThreadsResponse {
-                nextPageToken?: string | undefined;
-                resultSizeEstimate?: number | undefined;
-                threads?: Gmail.Schema.Thread[] | undefined;
+                nextPageToken?: string | null | undefined;
+                resultSizeEstimate?: number | null | undefined;
+                threads?: Gmail.Schema.Thread[] | null | undefined;
             }
             interface Message {
-                classificationLabelValues?: Gmail.Schema.ClassificationLabelValue[] | undefined;
-                historyId?: string | undefined;
-                id?: string | undefined;
-                internalDate?: string | undefined;
-                labelIds?: Array<string> | undefined;
-                payload?: Gmail.Schema.MessagePart | undefined;
-                raw?: string | undefined;
-                sizeEstimate?: number | undefined;
-                snippet?: string | undefined;
-                threadId?: string | undefined;
+                classificationLabelValues?: Gmail.Schema.ClassificationLabelValue[] | null | undefined;
+                historyId?: string | null | undefined;
+                id?: string | null | undefined;
+                internalDate?: string | null | undefined;
+                labelIds?: Array<string> | null | undefined;
+                payload?: Gmail.Schema.MessagePart | null | undefined;
+                raw?: string | null | undefined;
+                sizeEstimate?: number | null | undefined;
+                snippet?: string | null | undefined;
+                threadId?: string | null | undefined;
             }
             interface MessagePart {
-                body?: Gmail.Schema.MessagePartBody | undefined;
-                filename?: string | undefined;
-                headers?: Gmail.Schema.MessagePartHeader[] | undefined;
-                mimeType?: string | undefined;
-                partId?: string | undefined;
-                parts?: Gmail.Schema.MessagePart[] | undefined;
+                body?: Gmail.Schema.MessagePartBody | null | undefined;
+                filename?: string | null | undefined;
+                headers?: Gmail.Schema.MessagePartHeader[] | null | undefined;
+                mimeType?: string | null | undefined;
+                partId?: string | null | undefined;
+                parts?: Gmail.Schema.MessagePart[] | null | undefined;
             }
             interface MessagePartBody {
-                attachmentId?: string | undefined;
-                data?: string | undefined;
-                size?: number | undefined;
+                attachmentId?: string | null | undefined;
+                data?: string | null | undefined;
+                size?: number | null | undefined;
             }
             interface MessagePartHeader {
-                name?: string | undefined;
-                value?: string | undefined;
+                name?: string | null | undefined;
+                value?: string | null | undefined;
             }
             interface ModifyMessageRequest {
-                addClassificationLabels?: Gmail.Schema.ClassificationLabelValue[] | undefined;
-                addLabelIds?: Array<string> | undefined;
-                removeClassificationLabelIds?: Array<string> | undefined;
-                removeLabelIds?: Array<string> | undefined;
+                addClassificationLabels?: Gmail.Schema.ClassificationLabelValue[] | null | undefined;
+                addLabelIds?: Array<string> | null | undefined;
+                removeClassificationLabelIds?: Array<string> | null | undefined;
+                removeLabelIds?: Array<string> | null | undefined;
             }
             interface ModifyThreadRequest {
-                addLabelIds?: Array<string> | undefined;
-                removeLabelIds?: Array<string> | undefined;
+                addLabelIds?: Array<string> | null | undefined;
+                removeLabelIds?: Array<string> | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface ObliterateCseKeyPairRequest {
             }
             interface PopSettings {
-                accessWindow?: "accessWindowUnspecified" | "disabled" | "fromNowOn" | "allMail" | undefined;
-                disposition?: "dispositionUnspecified" | "leaveInInbox" | "archive" | "trash" | "markRead" | undefined;
+                accessWindow?: "accessWindowUnspecified" | "disabled" | "fromNowOn" | "allMail" | null | undefined;
+                disposition?:
+                    | "dispositionUnspecified"
+                    | "leaveInInbox"
+                    | "archive"
+                    | "trash"
+                    | "markRead"
+                    | null
+                    | undefined;
             }
             interface Profile {
-                emailAddress?: string | undefined;
-                historyId?: string | undefined;
-                messagesTotal?: number | undefined;
-                threadsTotal?: number | undefined;
+                emailAddress?: string | null | undefined;
+                historyId?: string | null | undefined;
+                messagesTotal?: number | null | undefined;
+                threadsTotal?: number | null | undefined;
             }
             interface SendAs {
-                displayName?: string | undefined;
-                isDefault?: boolean | undefined;
-                isPrimary?: boolean | undefined;
-                replyToAddress?: string | undefined;
-                sendAsEmail?: string | undefined;
-                signature?: string | undefined;
-                smtpMsa?: Gmail.Schema.SmtpMsa | undefined;
-                treatAsAlias?: boolean | undefined;
-                verificationStatus?: "verificationStatusUnspecified" | "accepted" | "pending" | undefined;
+                displayName?: string | null | undefined;
+                isDefault?: boolean | null | undefined;
+                isPrimary?: boolean | null | undefined;
+                replyToAddress?: string | null | undefined;
+                sendAsEmail?: string | null | undefined;
+                signature?: string | null | undefined;
+                smtpMsa?: Gmail.Schema.SmtpMsa | null | undefined;
+                treatAsAlias?: boolean | null | undefined;
+                verificationStatus?: "verificationStatusUnspecified" | "accepted" | "pending" | null | undefined;
             }
             interface SignAndEncryptKeyPairs {
-                encryptionKeyPairId?: string | undefined;
-                signingKeyPairId?: string | undefined;
+                encryptionKeyPairId?: string | null | undefined;
+                signingKeyPairId?: string | null | undefined;
             }
             interface SmimeInfo {
-                encryptedKeyPassword?: string | undefined;
-                expiration?: string | undefined;
-                id?: string | undefined;
-                isDefault?: boolean | undefined;
-                issuerCn?: string | undefined;
-                pem?: string | undefined;
-                pkcs12?: string | undefined;
+                encryptedKeyPassword?: string | null | undefined;
+                expiration?: string | null | undefined;
+                id?: string | null | undefined;
+                isDefault?: boolean | null | undefined;
+                issuerCn?: string | null | undefined;
+                pem?: string | null | undefined;
+                pkcs12?: string | null | undefined;
             }
             interface SmtpMsa {
-                host?: string | undefined;
-                password?: string | undefined;
-                port?: number | undefined;
-                securityMode?: "securityModeUnspecified" | "none" | "ssl" | "starttls" | undefined;
-                username?: string | undefined;
+                host?: string | null | undefined;
+                password?: string | null | undefined;
+                port?: number | null | undefined;
+                securityMode?: "securityModeUnspecified" | "none" | "ssl" | "starttls" | null | undefined;
+                username?: string | null | undefined;
             }
             interface Thread {
-                historyId?: string | undefined;
-                id?: string | undefined;
-                messages?: Gmail.Schema.Message[] | undefined;
-                snippet?: string | undefined;
+                historyId?: string | null | undefined;
+                id?: string | null | undefined;
+                messages?: Gmail.Schema.Message[] | null | undefined;
+                snippet?: string | null | undefined;
             }
             interface VacationSettings {
-                enableAutoReply?: boolean | undefined;
-                endTime?: string | undefined;
-                responseBodyHtml?: string | undefined;
-                responseBodyPlainText?: string | undefined;
-                responseSubject?: string | undefined;
-                restrictToContacts?: boolean | undefined;
-                restrictToDomain?: boolean | undefined;
-                startTime?: string | undefined;
+                enableAutoReply?: boolean | null | undefined;
+                endTime?: string | null | undefined;
+                responseBodyHtml?: string | null | undefined;
+                responseBodyPlainText?: string | null | undefined;
+                responseSubject?: string | null | undefined;
+                restrictToContacts?: boolean | null | undefined;
+                restrictToDomain?: boolean | null | undefined;
+                startTime?: string | null | undefined;
             }
             interface WatchRequest {
-                labelFilterAction?: "include" | "exclude" | undefined;
-                labelFilterBehavior?: "include" | "exclude" | undefined;
-                labelIds?: Array<string> | undefined;
-                topicName?: string | undefined;
+                labelFilterAction?: "include" | "exclude" | null | undefined;
+                labelFilterBehavior?: "include" | "exclude" | null | undefined;
+                labelIds?: Array<string> | null | undefined;
+                topicName?: string | null | undefined;
             }
             interface WatchResponse {
-                expiration?: string | undefined;
-                historyId?: string | undefined;
+                expiration?: string | null | undefined;
+                historyId?: string | null | undefined;
             }
         }
     }
