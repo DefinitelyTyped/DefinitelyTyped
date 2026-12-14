@@ -26,5 +26,9 @@
     "[markdown]": {
         "editor.defaultFormatter": "dprint.dprint",
         "editor.formatOnSave": true
+    },
+    "[yaml]": {
+        "editor.defaultFormatter": "dprint.dprint",
+        "editor.formatOnSave": true
     }
 }

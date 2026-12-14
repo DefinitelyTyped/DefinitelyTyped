@@ -38,6 +38,11 @@ jobs:
             ${{ runner.os }}-dprint-
 
       - run: pnpm dprint fmt
+        env:
+          # dprint stores its incremental cache in node_modules/.cache/dprint by default,
+          # but node_modules is installed fresh on every run. Keep it in ~/.cache/dprint
+          # so the cache step above restores it.
+          DPRINT_NODE_MODULES_CACHE: 0
 
       - uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
         with:
