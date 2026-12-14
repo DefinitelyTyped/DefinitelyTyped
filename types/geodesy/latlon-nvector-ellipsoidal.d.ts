@@ -2,9 +2,9 @@
  * @format
  */
 
-import { Datum } from ".";
+import { Datum } from "./index.js";
 
-import LatLonEllipsoidal, { Cartesian, Dms, Vector3d } from "./latlon-ellipsoidal";
+import LatLonEllipsoidal, { Cartesian, Dms, Vector3d } from "./latlon-ellipsoidal.js";
 
 declare class LatLon_NvectorEllipsoidal extends LatLonEllipsoidal {
     deltaTo(point: LatLon_NvectorEllipsoidal): Ned;

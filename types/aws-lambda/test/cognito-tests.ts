@@ -265,6 +265,13 @@ const preTokenGenerationv2: PreTokenGenerationV2TriggerHandler = async (event, _
     strArrayOrUndefined = response.claimsAndScopeOverrideDetails.accessTokenGeneration?.scopesToAdd;
     strArrayOrUndefined = response.claimsAndScopeOverrideDetails.accessTokenGeneration?.scopesToSuppress;
 
+    response.claimsAndScopeOverrideDetails.accessTokenGeneration!.claimsToAddOrOverride = {
+        cnf: { jkt: "thumbprint" },
+        roles: ["admin", "user"],
+        count: 1,
+        enabled: true,
+    };
+
     const groupOverrideDetails = response.claimsAndScopeOverrideDetails.groupOverrideDetails!;
     strArrayOrUndefined = groupOverrideDetails.groupsToOverride;
     strArrayOrUndefined = groupOverrideDetails.iamRolesToOverride;
@@ -304,6 +311,13 @@ const preTokenGenerationv3: PreTokenGenerationV3TriggerHandler = async (event, _
     strArrayOrUndefined = response.claimsAndScopeOverrideDetails.accessTokenGeneration?.claimsToSuppress;
     strArrayOrUndefined = response.claimsAndScopeOverrideDetails.accessTokenGeneration?.scopesToAdd;
     strArrayOrUndefined = response.claimsAndScopeOverrideDetails.accessTokenGeneration?.scopesToSuppress;
+
+    response.claimsAndScopeOverrideDetails.accessTokenGeneration!.claimsToAddOrOverride = {
+        cnf: { jkt: "thumbprint" },
+        roles: ["admin", "user"],
+        count: 1,
+        enabled: true,
+    };
 
     const groupOverrideDetails = response.claimsAndScopeOverrideDetails.groupOverrideDetails!;
     strArrayOrUndefined = groupOverrideDetails.groupsToOverride;

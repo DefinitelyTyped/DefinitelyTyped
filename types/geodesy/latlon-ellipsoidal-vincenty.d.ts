@@ -2,12 +2,14 @@
  * @format
  */
 
-import LatLonEllipsoidal, { Dms } from "./latlon-ellipsoidal";
+import LatLonEllipsoidal, { Dms } from "./latlon-ellipsoidal.js";
 
 declare class LatLonEllipsoidal_Vincenty extends LatLonEllipsoidal {
     distanceTo(point: LatLonEllipsoidal_Vincenty): number;
     initialBearingTo(point: LatLonEllipsoidal_Vincenty): number;
     finalBearingTo(point: LatLonEllipsoidal_Vincenty): number;
+    intermediatePointTo(point: LatLonEllipsoidal_Vincenty, fraction: number): LatLonEllipsoidal_Vincenty;
+    intermediatePointTo(point: LatLonEllipsoidal, fraction: number): LatLonEllipsoidal;
     destinationPoint(distance: number, initialBearing: number): LatLonEllipsoidal_Vincenty;
     finalBearingOn(distance: number, initialBearing: number): number;
     direct(
