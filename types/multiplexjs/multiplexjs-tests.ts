@@ -363,10 +363,10 @@ namespace MxTests {
                 "Object literal without equality-comparer!",
             );
             assert.ok(
-                mx(_arr4).contains({ name: "n5", inner: null }, {
-                    hash: o => mx.hash(o.name),
-                    equals: (a, b) => a.name === b.name,
-                }) === true,
+                mx(_arr4).contains(
+                    { name: "n5", inner: null },
+                    { hash: o => mx.hash(o.name), equals: (a, b) => a.name === b.name },
+                ) === true,
                 "Object literal with equality-comparer!",
             );
         });
@@ -2175,10 +2175,12 @@ namespace MxTests {
                 _hash3 = CreateNumericHashSet();
 
             _hash1.unionWith([5, 6, 7, 8]);
-            _hash2.unionWith([{ name: "A", value: 5 }, { name: "B", value: 6 }, { name: "C", value: 7 }, {
-                name: "D",
-                value: 8,
-            }]);
+            _hash2.unionWith([
+                { name: "A", value: 5 },
+                { name: "B", value: 6 },
+                { name: "C", value: 7 },
+                { name: "D", value: 8 },
+            ]);
             _hash3.unionWith(CreateNumericHashSet());
 
             assert.ok(_hash1.count() === 8, "HashSet of numbers union with another collection, get count!");
@@ -2218,10 +2220,12 @@ namespace MxTests {
         }
 
         function CreateObjectHashSet(): HashSet<SimpleObject> {
-            var _items: SimpleObject[] = [{ name: "A", value: 1 }, { name: "A", value: 2 }, { name: "B", value: 3 }, {
-                    name: "B",
-                    value: 4,
-                }],
+            var _items: SimpleObject[] = [
+                    { name: "A", value: 1 },
+                    { name: "A", value: 2 },
+                    { name: "B", value: 3 },
+                    { name: "B", value: 4 },
+                ],
                 _comparer = EqualityComparer.create<SimpleObject>(
                     obj => mx.hash(obj.name),
                     (a, b) => a.name === b.name,

@@ -6,8 +6,7 @@ export default class ReactVerticalTimelineComponentTests extends React.Component
         return (
             <VerticalTimeline animate={false} className="vertical-timeline--red" layout="2-columns" lineColor="black">
                 <VerticalTimelineElement
-                    iconOnClick={() =>
-                        console.info("icon has been clicked")}
+                    iconOnClick={() => console.info("icon has been clicked")}
                     className="vertical-timeline-element--work"
                     date="2012 - present"
                     contentStyle={{ background: "rgb(33, 150, 243)", color: "#fff" }}

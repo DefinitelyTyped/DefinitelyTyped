@@ -3369,9 +3369,9 @@ declare namespace React {
     type AutoFillSection = `section-${string}`;
     type AutoFill =
         | AutoFillBase
-        | `${OptionalPrefixToken<AutoFillSection>}${OptionalPrefixToken<
-            AutoFillAddressKind
-        >}${AutoFillField}${OptionalPostfixToken<AutoFillCredentialField>}`;
+        | `${OptionalPrefixToken<AutoFillSection>}${OptionalPrefixToken<AutoFillAddressKind>}${AutoFillField}${
+            OptionalPostfixToken<AutoFillCredentialField>
+        }`;
     type HTMLInputAutoCompleteAttribute = AutoFill | (string & {});
 
     interface InputHTMLAttributes<T> extends HTMLAttributes<T> {
@@ -4312,9 +4312,9 @@ type MergePropTypes<P, T> =
     P extends any
         // If props is type any, use propTypes definitions
         ? IsExactlyAny<P> extends true ? T
-            // If declared props have indexed properties, ignore inferred props entirely as keyof gets widened
+        // If declared props have indexed properties, ignore inferred props entirely as keyof gets widened
         : string extends keyof P ? P
-            // Prefer declared types which are not exactly any
+        // Prefer declared types which are not exactly any
         :
             & Pick<P, NotExactlyAnyPropertyKeys<P>>
             // For props which are exactly any, use the type inferred from propTypes if present

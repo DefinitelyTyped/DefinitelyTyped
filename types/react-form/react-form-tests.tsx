@@ -220,12 +220,10 @@ const InputFieldThird = React.forwardRef((props: InputFieldThirdProps, ref) => {
         <>
             <input {...getInputProps({ ref, ...rest })} />
 
-            {
-                /*
+            {/*
         Let's inline some validation and error information
         for our field
-      */
-            }
+      */}
 
             {isValidating
                 ? <em>Validating...</em>

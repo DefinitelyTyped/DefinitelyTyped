@@ -73,10 +73,13 @@ const syncAction1: ReduxAction.Action<string> = dispatch(syncActionCreator1(1));
 interface State {
     name: string;
 }
-const reducer = ReduxAction.createReducer<State>({ name: "name" }, {
-    "get items": () => {
-        return { name: "new name" };
+const reducer = ReduxAction.createReducer<State>(
+    { name: "name" },
+    {
+        "get items": () => {
+            return { name: "new name" };
+        },
     },
-});
+);
 
 const combinedReducer: Redux.Reducer<{ reducer: State }> = Redux.combineReducers<{ reducer: State }>({ reducer });

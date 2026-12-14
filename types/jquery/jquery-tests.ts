@@ -6175,10 +6175,15 @@ function JQuery() {
 
         function prepend() {
             // $ExpectType JQuery<HTMLElement>
-            $("p").prepend("<p></p>", new Element(), new Text(), $("p").contents(), [new Element(), new Text()], [
+            $("p").prepend(
+                "<p></p>",
                 new Element(),
+                new Text(),
                 $("p").contents(),
-            ], document.createDocumentFragment());
+                [new Element(), new Text()],
+                [new Element(), $("p").contents()],
+                document.createDocumentFragment(),
+            );
 
             // $ExpectType JQuery<HTMLElement>
             $("p").prepend(function(index, html) {

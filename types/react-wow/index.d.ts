@@ -22,20 +22,20 @@ export interface ReactWOWProps {
         | "tada"
         | "wobble"
         | "jello"
-        | // Bouncing Entrances
-        "bounceIn"
+        // Bouncing Entrances
+        | "bounceIn"
         | "bounceInDown"
         | "bounceInLeft"
         | "bounceInRight"
         | "bounceInUp"
-        | // Bouncing Exits
-        "bounceOut"
+        // Bouncing Exits
+        | "bounceOut"
         | "bounceOutDown"
         | "bounceOutLeft"
         | "bounceOutRight"
         | "bounceOutUp"
-        | // Fading Entrances
-        "fadeIn"
+        // Fading Entrances
+        | "fadeIn"
         | "fadeInDown"
         | "fadeInDownBig"
         | "fadeInLeft"
@@ -44,8 +44,8 @@ export interface ReactWOWProps {
         | "fadeInRightBig"
         | "fadeInUp"
         | "fadeInUpBig"
-        | // Fading Exits
-        "fadeOut"
+        // Fading Exits
+        | "fadeOut"
         | "fadeOutDown"
         | "fadeOutDownBig"
         | "fadeOutLeft"
@@ -54,51 +54,51 @@ export interface ReactWOWProps {
         | "fadeOutRightBig"
         | "fadeOutUp"
         | "fadeOutUpBig"
-        | // Flippers
-        "flip"
+        // Flippers
+        | "flip"
         | "flipInX"
         | "flipInY"
         | "flipOutX"
         | "flipOutY"
-        | // Lightspeed
-        "lightSpeedIn"
+        // Lightspeed
+        | "lightSpeedIn"
         | "lightSpeedOut"
-        | // Rotating Entrances
-        "rotateIn"
+        // Rotating Entrances
+        | "rotateIn"
         | "rotateInDownLeft"
         | "rotateInDownRight"
         | "rotateInUpLeft"
         | "rotateInUpRight"
-        | // Rotating Exits
-        "rotateOut"
+        // Rotating Exits
+        | "rotateOut"
         | "rotateOutDownLeft"
         | "rotateOutDownRight"
         | "rotateOutUpLeft"
         | "rotateOutUpRight"
-        | // Sliding Entrances
-        "slideInUp"
+        // Sliding Entrances
+        | "slideInUp"
         | "slideInDown"
         | "slideInLeft"
         | "slideInRight"
-        | // Sliding Exits
-        "slideOutUp"
+        // Sliding Exits
+        | "slideOutUp"
         | "slideOutDown"
         | "slideOutLeft"
         | "slideOutRight"
-        | // Zoom Entrances
-        "zoomIn"
+        // Zoom Entrances
+        | "zoomIn"
         | "zoomInDown"
         | "zoomInLeft"
         | "zoomInRight"
         | "zoomInUp"
-        | // Zoom Exits
-        "zoomOut"
+        // Zoom Exits
+        | "zoomOut"
         | "zoomOutDown"
         | "zoomOutLeft"
         | "zoomOutRight"
         | "zoomOutUp"
-        | // Specials
-        "hinge"
+        // Specials
+        | "hinge"
         | "jackInTheBox"
         | "rollIn"
         | "rollOut";

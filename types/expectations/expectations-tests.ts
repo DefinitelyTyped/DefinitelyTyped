@@ -356,7 +356,7 @@ describe("expect", () => {
             } catch (err: any) {
                 if (
                     err.message
-                        !== "expected {\"abc\": \"def\", \"obj\": {\"abc\": \"def\", \"obj\": [Circular]}} not to be defined"
+                    !== "expected {\"abc\": \"def\", \"obj\": {\"abc\": \"def\", \"obj\": [Circular]}} not to be defined"
                 ) {
                     throw new Error("Expected error message is not correct: " + err.message);
                 }
@@ -379,7 +379,7 @@ describe("expect", () => {
             } catch (err: any) {
                 if (
                     err.message
-                        !== "expected {\"a\": {\"b\": {\"c\": {\"d\": {\"e\": [object Object]}}}}} not to be defined"
+                    !== "expected {\"a\": {\"b\": {\"c\": {\"d\": {\"e\": [object Object]}}}}} not to be defined"
                 ) {
                     throw new Error("Expected error message is not correct: " + err.message);
                 }
@@ -402,7 +402,7 @@ describe("expect", () => {
             } catch (err: any) {
                 if (
                     err.message
-                        !== "expected {\"a\": {\"b\": {\"c\": {\"d\": {\"e\": [[object Object]]}}}}} not to be defined"
+                    !== "expected {\"a\": {\"b\": {\"c\": {\"d\": {\"e\": [[object Object]]}}}}} not to be defined"
                 ) {
                     throw new Error("Expected error message is not correct: " + err.message);
                 }

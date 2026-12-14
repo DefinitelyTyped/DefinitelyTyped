@@ -302,7 +302,7 @@ const enum Enum { // eslint-disable-line no-const-enum
 >
 > ```tsx
 > // component.d.ts
-> declare class Component {​​​​​}​​​​​
+> declare class Component {}
 > // CJS 导出，相当于 JS 中的 `module.exports = Component`
 > export = Component;
 >

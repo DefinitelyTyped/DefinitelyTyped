@@ -5,18 +5,21 @@ import { CSS, default as reactCSS, hover, HoverProps, loop, LoopableProps } from
 interface TestHoverProps extends HoverProps<any> {}
 
 const TestHover: FC<TestHoverProps> = ({ hover }) => {
-    const styles = reactCSS<{ title: CSS }>({
-        default: {
-            title: {
-                color: "black",
+    const styles = reactCSS<{ title: CSS }>(
+        {
+            default: {
+                title: {
+                    color: "black",
+                },
+            },
+            hover: {
+                title: {
+                    color: "blue",
+                },
             },
         },
-        hover: {
-            title: {
-                color: "blue",
-            },
-        },
-    }, { hover });
+        { hover },
+    );
 
     const list = ["First!", "Second!", "Third!"];
 

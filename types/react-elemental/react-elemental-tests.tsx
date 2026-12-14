@@ -74,8 +74,7 @@ class App extends React.Component {
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                         </Text>
                     </Toast>
-                    <Modal size="beta">
-                    </Modal>
+                    <Modal size="beta"></Modal>
                     <Tooltip
                         contents={
                             <Text color="gray10" size="kilo" center>

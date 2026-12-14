@@ -2570,8 +2570,7 @@ namespace App {
 
                 ctx.executeQueryAsync(() => {
                     const result: SP.List[] = [];
-                    for (const e = lists.getEnumerator(); e.moveNext();/* nothing */
-                    ) {
+                    for (const e = lists.getEnumerator(); e.moveNext(); /* nothing */) {
                         result.push(e.get_current());
                     }
                     promise.resolve(result);

@@ -85,9 +85,7 @@ type ExtendedDoneFn = (error: unknown, user: unknown, options?: ExtraOptions) =>
 
 passport.use(
     new httpBearer.Strategy((token: string, done: ExtendedDoneFn) => {
-        done(null, {}, {
-            arbitraryData: "can go here",
-        });
+        done(null, {}, { arbitraryData: "can go here" });
     }),
 );
 

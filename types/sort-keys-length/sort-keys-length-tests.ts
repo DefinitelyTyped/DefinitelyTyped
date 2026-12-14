@@ -11,13 +11,16 @@ const deepAsc = asc({ ab: "x", a: "y" }, { deep: true });
 const deepDesc = desc({ ab: "x", a: "y" }, { deep: false });
 
 // Test with nested objects
-const nested = asc({
-    longKey: {
-        short: 1,
-        longerKey: 2,
+const nested = asc(
+    {
+        longKey: {
+            short: 1,
+            longerKey: 2,
+        },
+        a: "value",
     },
-    a: "value",
-}, { deep: true });
+    { deep: true },
+);
 
 // Type preservation
 interface MyObject {

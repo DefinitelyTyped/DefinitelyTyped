@@ -24,10 +24,14 @@ app.websocket().message((m: WebsocketEventMessage) => {
 
 // @ts-expect-error
 app.websocket().send({});
-app.websocket().send("channel", {}, {
-    retry: { factor: 10 },
-    result: (r: WebsocketSendResult) => {
-        r.api;
+app.websocket().send(
+    "channel",
+    {},
+    {
+        retry: { factor: 10 },
+        result: (r: WebsocketSendResult) => {
+            r.api;
+        },
     },
-});
+);
 app.websocket().api("title").send("channel", {});

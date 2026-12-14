@@ -96,10 +96,10 @@ iTypedArray = d3Interpolate.interpolate(Float64Array.from([0, 1]), Float64Array.
 iArrayNum = d3Interpolate.interpolate(["1", "2"], [4, 8]);
 iArrayStr = d3Interpolate.interpolate(["1", "2"], ["4", "8"]);
 // two element array with first element date and second element string
-iArrayMixed = d3Interpolate.interpolate<[Date, string]>([new Date(2016, 6, 1), "b: 2"], [
-    new Date(2016, 6, 31),
-    "b: 8",
-]);
+iArrayMixed = d3Interpolate.interpolate<[Date, string]>(
+    [new Date(2016, 6, 1), "b: 2"],
+    [new Date(2016, 6, 31), "b: 8"],
+);
 
 // Coercible to number
 
@@ -151,10 +151,10 @@ iArrayStr = d3Interpolate.interpolateArray([1, 2], ["4", "8"]); // inferred typi
 arrStr = iArrayStr(0.5);
 
 // two element array with first element date and second element string
-iArrayMixed = d3Interpolate.interpolateArray<[Date, string]>([new Date(2016, 6, 1), "b: 1"], [
-    new Date(2016, 6, 31),
-    "b: 8",
-]);
+iArrayMixed = d3Interpolate.interpolateArray<[Date, string]>(
+    [new Date(2016, 6, 1), "b: 1"],
+    [new Date(2016, 6, 31), "b: 8"],
+);
 
 iTypedArray = d3Interpolate.interpolateArray([0, 1], Float64Array.from([0, 1]));
 

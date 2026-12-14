@@ -6,15 +6,18 @@ import { CountQueuingStrategy, ReadableStream, ReadableStreamDefaultReader } fro
 new ReadableStream();
 new ReadableStream({}, {});
 new ReadableStream({}, new CountQueuingStrategy());
-new ReadableStream({
-    start: _ => {
+new ReadableStream(
+    {
+        start: _ => {
+        },
+        pull: _ => {
+        },
+        cancel: _ => {
+        },
+        type: "default",
     },
-    pull: _ => {
-    },
-    cancel: _ => {
-    },
-    type: "default",
-}, {});
+    {},
+);
 new ReadableStream({
     start: _ => {
     },
@@ -29,15 +32,21 @@ new ReadableStream({
         return 1;
     },
 });
-new ReadableStream({
-    // @ts-expect-error
-    type: "byob",
-}, {});
-new ReadableStream({}, {
-    // @ts-expect-error
-    size: _ => {
+new ReadableStream(
+    {
+        // @ts-expect-error
+        type: "byob",
     },
-});
+    {},
+);
+new ReadableStream(
+    {},
+    {
+        // @ts-expect-error
+        size: _ => {
+        },
+    },
+);
 
 const rs = new ReadableStream();
 

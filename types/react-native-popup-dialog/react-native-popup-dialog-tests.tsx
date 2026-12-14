@@ -103,8 +103,7 @@ class Test extends React.Component<any> {
                     }}
                     onHardwareBackPress={() => true}
                 >
-                    <DialogContent>
-                    </DialogContent>
+                    <DialogContent></DialogContent>
                 </Dialog>
             </View>
         );

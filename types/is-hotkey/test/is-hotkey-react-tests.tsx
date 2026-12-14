@@ -9,6 +9,5 @@ const component = (
             isKeyHotkey("ctrl+a")(event); // $ExpectType boolean
             compareHotkey(parseHotkey("cmd+s"), event); // $ExpectType boolean
         }}
-    >
-    </button>
+    ></button>
 );

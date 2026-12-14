@@ -121,14 +121,17 @@ NRF.setServices({
     // more services allowed
 });
 
-NRF.setServices({
-    0x180D: { // heart_rate
-        0x2A37: { // heart_rate_measurement
-            notify: true,
-            value: [0x06],
+NRF.setServices(
+    {
+        0x180D: { // heart_rate
+            0x2A37: { // heart_rate_measurement
+                notify: true,
+                value: [0x06],
+            },
         },
     },
-}, { advertise: ["180D"] });
+    { advertise: ["180D"] },
+);
 
 NRF.setScanResponse([
     0x07, // Length of Data

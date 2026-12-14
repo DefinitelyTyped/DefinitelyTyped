@@ -174,10 +174,10 @@ function $_set_test() {
                     },
                 },
             },
-            contents: [{ tag: "li", contents: { tag: "a", href: "index.html", textContent: "Home" } }, {
-                tag: "li",
-                contents: { tag: "a", href: "docs.html", textContent: "Docs" },
-            }],
+            contents: [
+                { tag: "li", contents: { tag: "a", href: "index.html", textContent: "Home" } },
+                { tag: "li", contents: { tag: "a", href: "docs.html", textContent: "Docs" } },
+            ],
         }],
         inside: $("body > header"),
     });
@@ -196,10 +196,10 @@ function $_contents_test() {
                 },
             },
         },
-        contents: [{ tag: "li", contents: { tag: "a", href: "index.html", textContent: "Home" } }, {
-            tag: "li",
-            contents: { tag: "a", href: "docs.html", textContent: "Docs" },
-        }],
+        contents: [
+            { tag: "li", contents: { tag: "a", href: "index.html", textContent: "Home" } },
+            { tag: "li", contents: { tag: "a", href: "docs.html", textContent: "Docs" } },
+        ],
     }]);
 }
 

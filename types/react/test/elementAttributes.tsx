@@ -151,8 +151,7 @@ const testCases = [
                 // $ExpectType 'open' | 'closed'
                 event.oldState;
             }}
-        >
-        </div>
+        ></div>
         <div popover="auto" />
         <div popover="manual" />
         <div popover="hint" />

@@ -588,12 +588,10 @@ const runApp = () => {
     chrome.app.window.create("test.html", options, (theWindow) => {
         // Test setShape as provided by the permission 'app.window.shape'
         theWindow.setShape([{ left: 100, top: 50, width: 50, height: 100 }]);
-        theWindow.setShape([{ left: 100, top: 50, width: 50, height: 100 }, {
-            left: 200,
-            top: 100,
-            width: 50,
-            height: 50,
-        }]);
+        theWindow.setShape([
+            { left: 100, top: 50, width: 50, height: 100 },
+            { left: 200, top: 100, width: 50, height: 50 },
+        ]);
         theWindow.onClosed.addListener(() => {
             if (serviceId) {
                 console.log("Unregistering service: " + serviceId);

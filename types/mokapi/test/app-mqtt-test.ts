@@ -4,11 +4,14 @@ const topic: MqttTopicRouter = app.mqtt().topic("foo");
 topic.publish({ data: 123 });
 topic.publish({ value: {} });
 topic.publish({ value: "foo" });
-topic.publish({}, {
-    result: (r: MqttPublishResult): void => {
-        const s: string = r.api;
+topic.publish(
+    {},
+    {
+        result: (r: MqttPublishResult): void => {
+            const s: string = r.api;
+        },
     },
-});
+);
 topic.publish({ data: 123 }, { retry: { initialRetryTime: 1000 } });
 topic.message((m: MqttEventMessage) => {
     m.value = "foo";

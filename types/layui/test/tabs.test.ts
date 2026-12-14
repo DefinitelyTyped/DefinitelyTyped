@@ -15,10 +15,11 @@ function tabsTest() {
             elem: "#demo1",
             id: "tabs1",
             headerMode: "scroll",
-            header: [{ title: "Tab 1", layId: "tab1" }, { title: "Tab 2", layId: "tab2" }, {
-                title: "Tab 3",
-                layId: "tab3",
-            }],
+            header: [
+                { title: "Tab 1", layId: "tab1" },
+                { title: "Tab 2", layId: "tab2" },
+                { title: "Tab 3", layId: "tab3" },
+            ],
             body: [{ content: "内容 1" }, { content: "内容 2" }, { content: "内容 3" }],
         });
         ret.reload();

@@ -199,10 +199,7 @@ bot.editMessageCaption({
     inlineMsgId: 9999,
 }, "caption");
 
-bot.editMessageReplyMarkup({
-    chatId: 33,
-    messageId: 2,
-}, {});
+bot.editMessageReplyMarkup({ chatId: 33, messageId: 2 }, {});
 
 bot.answerCallbackQuery("callback_query_id");
 

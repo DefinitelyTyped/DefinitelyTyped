@@ -6,7 +6,4 @@ const normalStruct = StructType({
     v: ref.types.long,
 });
 
-const packedStruct = StructType({
-    t: ref.types.uint8,
-    v: ref.types.long,
-}, { packed: true });
+const packedStruct = StructType({ t: ref.types.uint8, v: ref.types.long }, { packed: true });

@@ -4,11 +4,14 @@ const topic: KafkaTopic = app.kafka().topic("foo");
 topic.produce({ data: 123 });
 topic.produce({ value: {} });
 topic.produce([{ key: "foo" }, { key: "bar" }]);
-topic.produce({}, {
-    result: (r: KafkaProduceResult): void => {
-        r.messages[0].offset;
+topic.produce(
+    {},
+    {
+        result: (r: KafkaProduceResult): void => {
+            r.messages[0].offset;
+        },
     },
-});
+);
 topic.produce({ data: 123 }, { retry: { initialRetryTime: 1000 } });
 topic.message((m: KafkaEventMessage) => {
     m.key = "foo";

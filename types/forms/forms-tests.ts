@@ -85,8 +85,11 @@ const simpleForm = create({
 
 const boundSimpleForm: FormBound<{ name: Field<string>; email: Field<string> }> = simpleForm.bind({ foo: 123 });
 
-simpleForm.handle({ name: "foo" }, {
-    success: (form: FormBound<{ name: Field<string>; email: Field<string> }>) => {
-        const name: string = form.data.name;
+simpleForm.handle(
+    { name: "foo" },
+    {
+        success: (form: FormBound<{ name: Field<string>; email: Field<string> }>) => {
+            const name: string = form.data.name;
+        },
     },
-});
+);

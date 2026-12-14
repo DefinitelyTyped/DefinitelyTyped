@@ -52,10 +52,13 @@ map.on(L.Draw.Event.CREATED, (e: L.DrawEvents.Created) => {
     drawnItems.addLayer(layer);
 });
 
-const examplePolygon: L.LatLngLiteral[] = [{ lng: 0, lat: 0 }, { lng: 10, lat: 0 }, { lng: 10, lat: 10 }, {
-    lng: 0,
-    lat: 10,
-}, { lng: 0, lat: 0 }];
+const examplePolygon: L.LatLngLiteral[] = [
+    { lng: 0, lat: 0 },
+    { lng: 10, lat: 0 },
+    { lng: 10, lat: 10 },
+    { lng: 0, lat: 10 },
+    { lng: 0, lat: 0 },
+];
 const examplePolygonArea: number = L.GeometryUtil.geodesicArea(examplePolygon);
 L.GeometryUtil.readableArea(examplePolygonArea, true);
 

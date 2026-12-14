@@ -63,23 +63,29 @@ function isImg<T>(
 
     Image.eleventyImagePlugin({});
 
-    Image.eleventyImagePlugin({}, {
-        formats: ["webp", "jpeg"],
-        urlPath: "/img/",
-        defaultAttributes: {
-            loading: "lazy",
-            decoding: "async",
+    Image.eleventyImagePlugin(
+        {},
+        {
+            formats: ["webp", "jpeg"],
+            urlPath: "/img/",
+            defaultAttributes: {
+                loading: "lazy",
+                decoding: "async",
+            },
         },
-    });
+    );
 
-    Image.eleventyImageTransformPlugin({}, {
-        extensions: "html",
-        formats: ["webp", "jpeg"],
-        defaultAttributes: {
-            loading: "lazy",
-            decoding: "async",
+    Image.eleventyImageTransformPlugin(
+        {},
+        {
+            extensions: "html",
+            formats: ["webp", "jpeg"],
+            defaultAttributes: {
+                loading: "lazy",
+                decoding: "async",
+            },
         },
-    });
+    );
 
     return Image.generateHTML(
         stats,

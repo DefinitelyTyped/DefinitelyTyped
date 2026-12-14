@@ -265,7 +265,7 @@ All problems reported by `attw` have documentation linked in the output. Some ru
           },
           "./subpath": {
               "import": "./subpath.d.ts",
-               "require": "./subpath.d.cts"
+              "require": "./subpath.d.cts"
           }
       }
   }
@@ -396,7 +396,7 @@ TL;DR: `esModuleInterop` and `allowSyntheticDefaultImports` are _not allowed_ in
 >
 > ```tsx
 > // component.d.ts
-> declare class Component {​​​​​}​​​​​
+> declare class Component {}
 > // CJS export, modeling `module.exports = Component` in JS
 > export = Component;
 >

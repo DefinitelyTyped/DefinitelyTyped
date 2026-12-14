@@ -48,10 +48,14 @@ function test_form() {
         prompt: "prompt",
     }]);
     // $ExpectType JQuery<HTMLElement>
-    $(selector).form("remove rules", ["field1", "field2"], [{
-        type: "type",
-        prompt: "prompt",
-    }]);
+    $(selector).form(
+        "remove rules",
+        ["field1", "field2"],
+        [{
+            type: "type",
+            prompt: "prompt",
+        }],
+    );
     $(selector).form("remove fields", ["field1", "field2"]); // $ExpectType JQuery<HTMLElement>
     $(selector).form("add prompt", "identifier", "error"); // $ExpectType JQuery<HTMLElement>
     $(selector).form("add prompt", "identifier", ["error1", "error2"]); // $ExpectType JQuery<HTMLElement>

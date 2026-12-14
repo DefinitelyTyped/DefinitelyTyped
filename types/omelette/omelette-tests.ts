@@ -98,10 +98,10 @@ omelette`
       ${({ reply }) => fetch("http://api.example.com/lazy-commands").then(reply) /* Fetch when argument <tab>bed */}
       ${() => fs.readdirSync("/Users/") /* Access filesystem via Node */}
       ${({ before }) => [
-    /* Use parameters like `before`, `line`, `fragment` or `reply` */
-    `${before}/helloworld`,
-    `${before}/blabla`,
-]}
+          /* Use parameters like `before`, `line`, `fragment` or `reply` */
+          `${before}/helloworld`,
+          `${before}/blabla`,
+      ]}
   `.init();
 
 // No extra configuration required.

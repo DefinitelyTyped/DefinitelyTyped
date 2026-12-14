@@ -118,8 +118,7 @@ const Container = (): React.JSX.Element => {
                     <ButtonLink
                         href=""
                         target="_blank"
-                        onClick={(e) =>
-                            e.currentTarget.id}
+                        onClick={(e) => e.currentTarget.id}
                     >
                         ButtonLink
                     </ButtonLink>
@@ -143,8 +142,7 @@ const Container = (): React.JSX.Element => {
                     checked={true}
                     size="md"
                     alignItems="self-start"
-                    onChange={(e) =>
-                        e.target.checked}
+                    onChange={(e) => e.target.checked}
                 >
                     Check
                 </Checkbox>

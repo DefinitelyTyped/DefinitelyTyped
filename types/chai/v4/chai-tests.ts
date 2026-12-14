@@ -2362,12 +2362,14 @@ suite("assert", () => {
 
     test("hasAnyDeepKeys", () => {
         assert.hasAnyDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [1, 2]]), { one: "one" });
-        assert.hasAnyDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [1, 2]]), [{ one: "one" }, {
-            two: "two",
-        }]);
-        assert.hasAnyDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [{ two: "two" }, "valueTwo"]]), [{
-            one: "one",
-        }, { two: "two" }]);
+        assert.hasAnyDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [1, 2]]), [
+            { one: "one" },
+            { two: "two" },
+        ]);
+        assert.hasAnyDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [{ two: "two" }, "valueTwo"]]), [
+            { one: "one" },
+            { two: "two" },
+        ]);
         assert.hasAnyDeepKeys(new Set([{ one: "one" }, { two: "two" }]), { one: "one" });
         assert.hasAnyDeepKeys(new Set([{ one: "one" }, { two: "two" }]), [{ one: "one" }, { three: "three" }]);
         assert.hasAnyDeepKeys(new Set([{ one: "one" }, { two: "two" }]), [{ one: "one" }, { two: "two" }]);
@@ -2375,18 +2377,20 @@ suite("assert", () => {
 
     test("hasAllDeepKeys", () => {
         assert.hasAllDeepKeys(new Map([[{ one: "one" }, "valueOne"]]), { one: "one" });
-        assert.hasAllDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [{ two: "two" }, "valueTwo"]]), [{
-            one: "one",
-        }, { two: "two" }]);
+        assert.hasAllDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [{ two: "two" }, "valueTwo"]]), [
+            { one: "one" },
+            { two: "two" },
+        ]);
         assert.hasAllDeepKeys(new Set([{ one: "one" }]), { one: "one" });
         assert.hasAllDeepKeys(new Set([{ one: "one" }, { two: "two" }]), [{ one: "one" }, { two: "two" }]);
     });
 
     test("containsAllDeepKeys", () => {
         assert.containsAllDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [1, 2]]), { one: "one" });
-        assert.containsAllDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [{ two: "two" }, "valueTwo"]]), [{
-            one: "one",
-        }, { two: "two" }]);
+        assert.containsAllDeepKeys(new Map<any, any>([[{ one: "one" }, "valueOne"], [{ two: "two" }, "valueTwo"]]), [
+            { one: "one" },
+            { two: "two" },
+        ]);
         assert.containsAllDeepKeys(new Set([{ one: "one" }, { two: "two" }]), { one: "one" });
         assert.containsAllDeepKeys(new Set([{ one: "one" }, { two: "two" }]), [{ one: "one" }, { two: "two" }]);
     });
@@ -2400,9 +2404,10 @@ suite("assert", () => {
             { fifty: "fifty" },
         ]);
         assert.doesNotHaveAnyDeepKeys(new Set([{ one: "one" }, { two: "two" }]), { twenty: "twenty" });
-        assert.doesNotHaveAnyDeepKeys(new Set([{ one: "one" }, { two: "two" }]), [{ twenty: "twenty" }, {
-            fifty: "fifty",
-        }]);
+        assert.doesNotHaveAnyDeepKeys(new Set([{ one: "one" }, { two: "two" }]), [
+            { twenty: "twenty" },
+            { fifty: "fifty" },
+        ]);
     });
 
     test("doesNotHaveAllDeepKeys", () => {

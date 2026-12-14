@@ -216,17 +216,18 @@ import Alpine, {
     // inspired by
     // https://github.com/alpinejs/alpine/blob/8d4f1266b25a550d9bd777b8aeb632a6857e89d1/packages/alpinejs/src/directives/x-bind.js
 
-    const startingWith = (s: string, r: string) =>
-    <T>(attribute: {
-        name: string;
-        value: T;
-    }): {
-        name: string;
-        value: T;
-    } => ({
-        name: attribute.name.replace(s, r),
-        value: attribute.value,
-    });
+    const startingWith =
+        (s: string, r: string) =>
+        <T>(attribute: {
+            name: string;
+            value: T;
+        }): {
+            name: string;
+            value: T;
+        } => ({
+            name: attribute.name.replace(s, r),
+            value: attribute.value,
+        });
     const into = (i: string) => i;
 
     // $ExpectType void
@@ -252,12 +253,13 @@ import Alpine, {
     // Alpine.setEvaluator
     // inspired by
     // https://github.com/alpinejs/alpine/blob/b46c41fa240cd8af2dcaa29fb60fb1db0389c95a/packages/alpinejs/src/index.js
-    const justExpressionEvaluator = <T>( // eslint-disable-line @definitelytyped/no-unnecessary-generics
-        el: ElementWithXAttributes,
-        expression?: string | (() => T),
-    ) =>
-    (resultCallback: (result: T) => void) =>
-        resultCallback(typeof expression === "function" ? expression() : Alpine.evaluate<T>(el, expression ?? ""));
+    const justExpressionEvaluator =
+        <T>( // eslint-disable-line @definitelytyped/no-unnecessary-generics
+            el: ElementWithXAttributes,
+            expression?: string | (() => T),
+        ) =>
+        (resultCallback: (result: T) => void) =>
+            resultCallback(typeof expression === "function" ? expression() : Alpine.evaluate<T>(el, expression ?? ""));
 
     Alpine.setEvaluator(justExpressionEvaluator);
 }

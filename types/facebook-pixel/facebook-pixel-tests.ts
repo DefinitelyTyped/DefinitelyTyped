@@ -68,12 +68,12 @@ fbq("track", "Purchase", {
 // https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
 fbq("track", "PageView", {}, { eventID: "my-event-id" });
 
-fbq("track", "ViewContent", {
-    content_name: "The Avengers Trailer",
-    content_category: "Entertainment",
-    value: 1.50,
-    currency: "USD",
-}, { eventID: "my-event-id" });
+fbq(
+    "track",
+    "ViewContent",
+    { content_name: "The Avengers Trailer", content_category: "Entertainment", value: 1.50, currency: "USD" },
+    { eventID: "my-event-id" },
+);
 
 fbq("trackSingle", "<FB_PIXEL_ID>", "ViewContent", viewContentParam, { eventID: "my-event-id" });
 

@@ -1914,7 +1914,8 @@ declare namespace Component {
                 | `tap_${"a_surface" | "ground" | "ground_to_place" | "surface_to_place"}`
                 | `try_${"friend" | "rear_camera"}`
                 | "turn_around"
-                | "walk_through_the_door"}`,
+                | "walk_through_the_door"
+            }`,
             time: number,
         ): boolean;
     }
@@ -3171,7 +3172,8 @@ type Expressions = {
             | `${
                 | `Lips${"Funnel" | "Pucker"}`
                 | `LowerLip${`Down${"Left" | "Right"}` | "Raise"}`
-                | `UpperLip${"Close" | "Raise" | `Up${"Left" | "Right"}`}`}`
+                | `UpperLip${"Close" | "Raise" | `Up${"Left" | "Right"}`}`
+            }`
             | `Mouth${`Close` | `${"Dimple" | "Frown" | "" | "Smile" | "Stretch" | "Up"}${"Left" | "Right"}`}`
             | "Puff"
             | `Sneer${"Left" | "Right"}`

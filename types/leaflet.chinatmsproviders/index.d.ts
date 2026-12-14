@@ -14,33 +14,33 @@ declare module "leaflet" {
         | "TianDiTu.Satellite.Annotion"
         | "TianDiTu.Terrain.Map"
         | "TianDiTu.Terrain.Annotion"
-        | // 高德
-        "GaoDe.Normal.Map"
-        | // (include Annotion)
-        "GaoDe.Satellite.Map"
+        // 高德
+        | "GaoDe.Normal.Map"
+        // (include Annotion)
+        | "GaoDe.Satellite.Map"
         | "GaoDe.Satellite.Annotion"
-        | // 谷歌
-        "Google.Normal.Map"
-        | // (include Annotion)
-        "Google.Satellite.Map"
-        | // (exclude Annotion)
-        "Google.Satellite.Map"
-        | // (include Annotion)
+        // 谷歌
+        | "Google.Normal.Map"
+        // (include Annotion)
+        | "Google.Satellite.Map"
+        // (exclude Annotion)
+        | "Google.Satellite.Map"
+        // (include Annotion)
         // Geoq
-        "Geoq.Normal.Map"
+        | "Geoq.Normal.Map"
         | "Geoq.Normal.PurplishBlue"
         | "Geoq.Normal.Gray"
         | "Geoq.Normal.Warm"
         | "Geoq.Normal.Hydro"
-        | // OSM
-        "OSM.Normal.Map"
-        | // 百度
-        "Baidu.Normal.Map"
+        // OSM
+        | "OSM.Normal.Map"
+        // 百度
+        | "Baidu.Normal.Map"
         | "Baidu.Satellite.Map"
-        | // (exclude Annotion)
-        "Baidu.Satellite.Annotion"
-        | // 腾讯
-        "Tencent.Normal.Map"
+        // (exclude Annotion)
+        | "Baidu.Satellite.Annotion"
+        // 腾讯
+        | "Tencent.Normal.Map"
         | "Tencent.Satellite.Map"
         | "Tencent.Terrain.Map";
 

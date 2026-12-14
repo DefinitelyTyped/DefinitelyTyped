@@ -38,15 +38,18 @@ pack([
 ], { json: false });
 
 // $ExpectType string
-pack({
-    type: 48,
-    children: [
-        { type: 2, value: "01" },
-        { type: 4, value: "2c 89 96" },
-        { type: 160, children: [] },
-        { type: 161, children: [] },
-    ],
-}, { json: true });
+pack(
+    {
+        type: 48,
+        children: [
+            { type: 2, value: "01" },
+            { type: 4, value: "2c 89 96" },
+            { type: 160, children: [] },
+            { type: 161, children: [] },
+        ],
+    },
+    { json: true },
+);
 
 // $ExpectType string
 Any("30", UInt("01"), Any("04", "07CAD7"), Any("A0", "06082A"), Any("A1", BitStr("04BDD8")));

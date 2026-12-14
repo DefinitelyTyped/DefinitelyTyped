@@ -1009,25 +1009,13 @@ describe("d3kit.helper", function() {
 
     describe("#deepExtend(target, src1, src2, ...)", function() {
         it("should copy fields from sources into target", function() {
-            expect(d3kit.helper.deepExtend({}, {
-                a: 1,
-                b: 2,
-            }, {
-                b: 3,
-                c: 4,
-            })).to.deep.equal({
+            expect(d3kit.helper.deepExtend({}, { a: 1, b: 2 }, { b: 3, c: 4 })).to.deep.equal({
                 a: 1,
                 b: 3,
                 c: 4,
             });
 
-            expect(d3kit.helper.deepExtend({}, {
-                a: 1,
-                b: 2,
-            }, {
-                b: 3,
-                c: 4,
-            }, null)).to.deep.equal({
+            expect(d3kit.helper.deepExtend({}, { a: 1, b: 2 }, { b: 3, c: 4 }, null)).to.deep.equal({
                 a: 1,
                 b: 3,
                 c: 4,
@@ -1041,13 +1029,7 @@ describe("d3kit.helper", function() {
             var fn2 = function(d: number) {
                 return d + 2;
             };
-            expect(d3kit.helper.deepExtend({}, {
-                a: fn1,
-                b: [1, 2],
-            }, {
-                b: [3, 4],
-                c: fn2,
-            })).to.deep.equal({
+            expect(d3kit.helper.deepExtend({}, { a: fn1, b: [1, 2] }, { b: [3, 4], c: fn2 })).to.deep.equal({
                 a: fn1,
                 b: [3, 4],
                 c: fn2,
@@ -1061,17 +1043,13 @@ describe("d3kit.helper", function() {
             var fn2 = function(d: number) {
                 return d + 2;
             };
-            expect(d3kit.helper.deepExtend({}, {
-                a: { d: fn1 },
-                b: [1, 2],
-                c: { f: 3 },
-                h: { i: [1, 2, 3], j: [3, 4, 5] },
-            }, {
-                a: { e: 2 },
-                b: [3, 4],
-                c: { f: 4, g: fn2 },
-                h: { i: [2, 3, 4], k: [3, 4, 5], l: { m: 2 } },
-            })).to.deep.equal({
+            expect(
+                d3kit.helper.deepExtend(
+                    {},
+                    { a: { d: fn1 }, b: [1, 2], c: { f: 3 }, h: { i: [1, 2, 3], j: [3, 4, 5] } },
+                    { a: { e: 2 }, b: [3, 4], c: { f: 4, g: fn2 }, h: { i: [2, 3, 4], k: [3, 4, 5], l: { m: 2 } } },
+                ),
+            ).to.deep.equal({
                 a: { d: fn1, e: 2 },
                 b: [3, 4],
                 c: { f: 4, g: fn2 },
@@ -1082,25 +1060,13 @@ describe("d3kit.helper", function() {
 
     describe("#extend(target, src1, src2, ...)", function() {
         it("should copy fields from sources into target", function() {
-            expect(d3kit.helper.extend({}, {
-                a: 1,
-                b: 2,
-            }, {
-                b: 3,
-                c: 4,
-            })).to.deep.equal({
+            expect(d3kit.helper.extend({}, { a: 1, b: 2 }, { b: 3, c: 4 })).to.deep.equal({
                 a: 1,
                 b: 3,
                 c: 4,
             });
 
-            expect(d3kit.helper.extend({}, {
-                a: 1,
-                b: 2,
-            }, {
-                b: 3,
-                c: 4,
-            }, null)).to.deep.equal({
+            expect(d3kit.helper.extend({}, { a: 1, b: 2 }, { b: 3, c: 4 }, null)).to.deep.equal({
                 a: 1,
                 b: 3,
                 c: 4,
@@ -1114,13 +1080,7 @@ describe("d3kit.helper", function() {
             var fn2 = function(d: number) {
                 return d + 2;
             };
-            expect(d3kit.helper.extend({}, {
-                a: fn1,
-                b: [1, 2],
-            }, {
-                b: [3, 4],
-                c: fn2,
-            })).to.deep.equal({
+            expect(d3kit.helper.extend({}, { a: fn1, b: [1, 2] }, { b: [3, 4], c: fn2 })).to.deep.equal({
                 a: fn1,
                 b: [3, 4],
                 c: fn2,
@@ -1134,17 +1094,13 @@ describe("d3kit.helper", function() {
             var fn2 = function(d: number) {
                 return d + 2;
             };
-            expect(d3kit.helper.extend({}, {
-                a: { d: fn1 },
-                b: [1, 2],
-                c: { f: 3 },
-                h: { i: [1, 2, 3], j: [3, 4, 5] },
-            }, {
-                a: { e: 2 },
-                b: [3, 4],
-                c: { f: 4, g: fn2 },
-                h: { i: [2, 3, 4], k: [3, 4, 5], l: { m: 2 } },
-            })).to.deep.equal({
+            expect(
+                d3kit.helper.extend(
+                    {},
+                    { a: { d: fn1 }, b: [1, 2], c: { f: 3 }, h: { i: [1, 2, 3], j: [3, 4, 5] } },
+                    { a: { e: 2 }, b: [3, 4], c: { f: 4, g: fn2 }, h: { i: [2, 3, 4], k: [3, 4, 5], l: { m: 2 } } },
+                ),
+            ).to.deep.equal({
                 a: { e: 2 },
                 b: [3, 4],
                 c: { f: 4, g: fn2 },

@@ -73,8 +73,7 @@ function HTML() {
                 {helmet.link.toComponent()}
             </head>
             <body {...bodyAttrs}>
-                <div id="content">
-                </div>
+                <div id="content"></div>
             </body>
         </html>
     );

@@ -1011,16 +1011,16 @@ async function test() {
     // $ExpectType Promise<void>
     page.setInputFiles("foo", { name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) });
     // $ExpectType Promise<void>
-    page.setInputFiles("foo", [{ name: "file1.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) }, {
-        name: "file2.txt",
-        mimeType: "text/plain",
-        buffer: new ArrayBuffer(0),
-    }]);
+    page.setInputFiles("foo", [
+        { name: "file1.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+        { name: "file2.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+    ]);
     // $ExpectType Promise<void>
-    page.setInputFiles("foo", { name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) }, {
-        noWaitAfter: true,
-        timeout: 1000,
-    });
+    page.setInputFiles(
+        "foo",
+        { name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+        { noWaitAfter: true, timeout: 1000 },
+    );
 
     // @ts-expect-error
     page.setViewportSize();
@@ -2193,16 +2193,15 @@ async function test() {
     // $ExpectType Promise<void>
     elementHandle.setInputFiles({ name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) });
     // $ExpectType Promise<void>
-    elementHandle.setInputFiles([{ name: "file1.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) }, {
-        name: "file2.txt",
-        mimeType: "text/plain",
-        buffer: new ArrayBuffer(0),
-    }]);
+    elementHandle.setInputFiles([
+        { name: "file1.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+        { name: "file2.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+    ]);
     // $ExpectType Promise<void>
-    elementHandle.setInputFiles({ name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) }, {
-        noWaitAfter: true,
-        timeout: 1000,
-    });
+    elementHandle.setInputFiles(
+        { name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+        { noWaitAfter: true, timeout: 1000 },
+    );
 
     // $ExpectType Promise<void>
     elementHandle.tap();
@@ -2718,16 +2717,16 @@ async function test() {
     // $ExpectType Promise<void>
     frame.setInputFiles("foo", { name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) });
     // $ExpectType Promise<void>
-    frame.setInputFiles("foo", [{ name: "file1.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) }, {
-        name: "file2.txt",
-        mimeType: "text/plain",
-        buffer: new ArrayBuffer(0),
-    }]);
+    frame.setInputFiles("foo", [
+        { name: "file1.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+        { name: "file2.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+    ]);
     // $ExpectType Promise<void>
-    frame.setInputFiles("foo", { name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) }, {
-        noWaitAfter: true,
-        timeout: 1000,
-    });
+    frame.setInputFiles(
+        "foo",
+        { name: "file.txt", mimeType: "text/plain", buffer: new ArrayBuffer(0) },
+        { noWaitAfter: true, timeout: 1000 },
+    );
 
     // @ts-expect-error
     frame.waitForFunction();

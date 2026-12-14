@@ -65,13 +65,19 @@ ws.publish("user.logged.in");
 ws.publish("chat.message.received", "user message");
 ws.publish("chat.message.received", ["user message1", "user message2"]);
 ws.publish("user.modified", { field1: "field1", field2: true, field3: 123 });
-ws.publish("user.modified", { field1: "field1", field2: true, field3: 123 }, {
-    onSuccess: () => console.log("User successfully modified"),
-});
-ws.publish("user.modified", { field1: "field1", field2: true, field3: 123 }, {
-    onSuccess: () => console.log("User successfully modified"),
-    onError: (args: ErrorArgs) => console.log("User modification failed", args.error),
-});
+ws.publish(
+    "user.modified",
+    { field1: "field1", field2: true, field3: 123 },
+    { onSuccess: () => console.log("User successfully modified") },
+);
+ws.publish(
+    "user.modified",
+    { field1: "field1", field2: true, field3: 123 },
+    {
+        onSuccess: () => console.log("User successfully modified"),
+        onError: (args: ErrorArgs) => console.log("User modification failed", args.error),
+    },
+);
 ws.publish("chat.message.received", ["Private message"], null, { eligible: 123456789 });
 ws.publish("user.logged.in", { argsList: [1, 2, 3], argsDict: { first: 1, second: 2, third: 3 } });
 
@@ -83,10 +89,14 @@ ws.call("start.migration", null, {
     onError: (args: ErrorArgs) => console.log("RPC call failed!", args.error),
 });
 
-ws.call("restore.backup", { backupFile: "backup.zip" }, {
-    onSuccess: (args: DataArgs) => console.log("Backup successfully restored"),
-    onError: (args: ErrorArgs) => console.log("Restore failed!", args.error),
-});
+ws.call(
+    "restore.backup",
+    { backupFile: "backup.zip" },
+    {
+        onSuccess: (args: DataArgs) => console.log("Backup successfully restored"),
+        onError: (args: ErrorArgs) => console.log("Restore failed!", args.error),
+    },
+);
 
 ws.call("start.migration", null, {
     onSuccess: (args: DataArgs) => console.log("RPC successfully called"),

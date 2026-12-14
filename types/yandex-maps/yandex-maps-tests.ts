@@ -80,23 +80,27 @@ const balloonLayout = ymaps.templateLayoutFactory.createClass(
     },
 );
 
-const mapMarker = new ymaps.Placemark([55.76, 37.64], {}, {
-    balloonContent: "test",
-    balloonAutoPan: true,
-    balloonCloseButton: false,
-    balloonZIndex: "10",
-    balloonLayout,
-    balloonPanelMaxMapArea: 0,
-    iconLayout: "default#image",
-    iconImageHref: "./test/icon.png",
-    iconImageSize: [26, 26],
-    iconImageOffset: [13, 13],
-    hasBalloon: true,
-    hasHint: false,
-    hideIconOnBalloonOpen: true,
-    openBalloonOnClick: false,
-    zIndex: 1,
-});
+const mapMarker = new ymaps.Placemark(
+    [55.76, 37.64],
+    {},
+    {
+        balloonContent: "test",
+        balloonAutoPan: true,
+        balloonCloseButton: false,
+        balloonZIndex: "10",
+        balloonLayout,
+        balloonPanelMaxMapArea: 0,
+        iconLayout: "default#image",
+        iconImageHref: "./test/icon.png",
+        iconImageSize: [26, 26],
+        iconImageOffset: [13, 13],
+        hasBalloon: true,
+        hasHint: false,
+        hideIconOnBalloonOpen: true,
+        openBalloonOnClick: false,
+        zIndex: 1,
+    },
+);
 
 mapMarker.events.add("click", (event) => {
     console.log(event);

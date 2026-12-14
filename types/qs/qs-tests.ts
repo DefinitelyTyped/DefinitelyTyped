@@ -179,14 +179,17 @@ qs.parse("a=b&c=d", { delimiter: "&" });
 
 (() => {
     var toBeCalled = new Set(["key", "value"]);
-    var encoded = qs.stringify({ a: 12 }, {
-        encoder: function(str, defaultEncoder, charset, type) {
-            assert.ok(toBeCalled.has(type));
-            toBeCalled.delete(type);
-            if (typeof str === "number") return "Number(" + str + ")";
-            return defaultEncoder(str, defaultEncoder, charset);
+    var encoded = qs.stringify(
+        { a: 12 },
+        {
+            encoder: function(str, defaultEncoder, charset, type) {
+                assert.ok(toBeCalled.has(type));
+                toBeCalled.delete(type);
+                if (typeof str === "number") return "Number(" + str + ")";
+                return defaultEncoder(str, defaultEncoder, charset);
+            },
         },
-    });
+    );
     assert.equal(toBeCalled.size, 0);
     assert.equal(encoded, "a=Number(12)");
 });
@@ -239,21 +242,24 @@ qs.parse("a=b&c=d", { delimiter: "&" });
 });
 
 (() => {
-    qs.stringify({ a: "b", c: "d", e: { f: new Date(123), g: [2] } }, {
-        filter: function(prefix, value) {
-            if (prefix == "b") {
-                // Return an `undefined` value to omit a property.
-                return;
-            }
-            if (prefix == "e[f]") {
-                return value.getTime();
-            }
-            if (prefix == "e[g][0]") {
-                return value * 2;
-            }
-            return value;
+    qs.stringify(
+        { a: "b", c: "d", e: { f: new Date(123), g: [2] } },
+        {
+            filter: function(prefix, value) {
+                if (prefix == "b") {
+                    // Return an `undefined` value to omit a property.
+                    return;
+                }
+                if (prefix == "e[f]") {
+                    return value.getTime();
+                }
+                if (prefix == "e[g][0]") {
+                    return value * 2;
+                }
+                return value;
+            },
         },
-    });
+    );
     // 'a=b&c=d&e[f]=123&e[g][0]=4'
     qs.stringify({ a: "b", c: "d", e: "f" }, { filter: ["a", "e"] });
     // 'a=b&e=f'
@@ -313,11 +319,14 @@ qs.parse("a=b&c=d", { delimiter: "&" });
 (() => {
     var date = new Date(7);
     assert.equal(
-        qs.stringify({ a: date }, {
-            serializeDate: function(d) {
-                return d.getTime().toString();
+        qs.stringify(
+            { a: date },
+            {
+                serializeDate: function(d) {
+                    return d.getTime().toString();
+                },
             },
-        }),
+        ),
         "a=7",
     );
 });
@@ -379,20 +388,18 @@ qs.parse("a=b&c=d", { delimiter: "&" });
 });
 
 (() => {
-    var withDots = qs.stringify({ "name.obj": { "first": "John", "last": "Doe" } }, {
-        allowDots: true,
-        encodeDotInKeys: true,
-    });
+    var withDots = qs.stringify(
+        { "name.obj": { "first": "John", "last": "Doe" } },
+        { allowDots: true, encodeDotInKeys: true },
+    );
     assert.equal(withDots, "name%252Eobj.first=John&name%252Eobj.last=Doe");
 });
 
 (() => {
-    var singleValueArray = qs.stringify({ foo: [null], bar: "baz" }, {
-        arrayFormat: "comma",
-        commaRoundTrip: true,
-        encode: false,
-        strictNullHandling: true,
-    });
+    var singleValueArray = qs.stringify(
+        { foo: [null], bar: "baz" },
+        { arrayFormat: "comma", commaRoundTrip: true, encode: false, strictNullHandling: true },
+    );
     assert.deepEqual(singleValueArray, "foo[]&bar=baz");
 });
 

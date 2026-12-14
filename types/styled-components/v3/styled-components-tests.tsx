@@ -269,15 +269,15 @@ const functionReturningStyleObject = (props: ObjectStyleProps) => ({
 
 const ObjectStylesBox = styled.div`
     ${functionReturningStyleObject} ${{
-    backgroundColor: "red",
+        backgroundColor: "red",
 
-    // Supports nested objects (pseudo selectors, media queries, etc)
-    "@media screen and (min-width: 800px)": {
-        backgroundColor: "blue",
-    },
+        // Supports nested objects (pseudo selectors, media queries, etc)
+        "@media screen and (min-width: 800px)": {
+            backgroundColor: "blue",
+        },
 
-    fontSize: 2,
-}};
+        fontSize: 2,
+    }};
 `;
 
 <ObjectStylesBox size="big" />;

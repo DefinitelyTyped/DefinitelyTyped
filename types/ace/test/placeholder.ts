@@ -33,10 +33,10 @@ const acePlaceholderTests = {
         var session = new AceAjax.EditSession("var a = 10;\nconsole.log(a, a);", mode);
         var editor = new AceAjax.Editor(renderer, session);
 
-        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [{ row: 1, column: 12 }, {
-            row: 1,
-            column: 15,
-        }]);
+        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [
+            { row: 1, column: 12 },
+            { row: 1, column: 15 },
+        ]);
 
         editor.moveCursorTo(0, 4);
         editor.insert("$");
@@ -54,10 +54,10 @@ const acePlaceholderTests = {
         var session = new AceAjax.EditSession("var a = 10;\nconsole.log(a, a);", mode);
         var editor = new AceAjax.Editor(renderer, session);
 
-        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [{ row: 1, column: 12 }, {
-            row: 1,
-            column: 15,
-        }]);
+        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [
+            { row: 1, column: 12 },
+            { row: 1, column: 15 },
+        ]);
 
         editor.moveCursorTo(0, 5);
         editor.insert("b");
@@ -71,10 +71,10 @@ const acePlaceholderTests = {
         var session = new AceAjax.EditSession("var a = 10;\nconsole.log(a, a);", mode);
         var editor = new AceAjax.Editor(renderer, session);
 
-        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [{ row: 1, column: 12 }, {
-            row: 1,
-            column: 15,
-        }]);
+        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [
+            { row: 1, column: 12 },
+            { row: 1, column: 15 },
+        ]);
         var entered = false;
         var left = false;
         p.on("cursorEnter", function() {
@@ -97,10 +97,10 @@ const acePlaceholderTests = {
         var session = new AceAjax.EditSession("var a = 10;\nconsole.log(a, a);", mode);
         session.setUndoManager(new AceAjax.UndoManager());
         var editor = new AceAjax.Editor(renderer, session);
-        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [{ row: 1, column: 12 }, {
-            row: 1,
-            column: 15,
-        }]);
+        var p = new AceAjax.PlaceHolder(session, 1, { row: 0, column: 4 }, [
+            { row: 1, column: 12 },
+            { row: 1, column: 15 },
+        ]);
 
         editor.moveCursorTo(0, 5);
         editor.insert("b");

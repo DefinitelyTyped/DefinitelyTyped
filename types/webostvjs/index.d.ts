@@ -1066,34 +1066,34 @@ export interface MediaOptions {
         "3dMode"?:
             // This format displays content with the 2 Dimensional mode.
             | "2D"
-            | // This format divides the screen lengthwise and puts two different frames for the left and right eyes top and down to create a single 3D frame image.
-            "top_bottom"
-            | // This format works in the same way as top_bottom, but the positions of the top and bottom frames are switched.
-            "bottom_top"
-            | // This format divides the screen widthwise and puts two different frames for the left and right eyes side by side to create a single 3D frame image.
-            "side_by_side_LR"
-            | // This format works in the same way as side_by_side_LR, but positions of the left and right frames are switched.
-            "side_by_side_RL"
-            | // In this format, a 3D frame image is created by arranging the left and right eye frames in a mosaic pattern like a checkerboard.
-            "check_board"
-            | // Left and right frames are sent alternately to the display and by diverse systems like shuttered glasses or polarized glasses are then shown to each eye.
-            "frame-sequential"
-            | // This format interleaves the left and right eye views on every other vertical column in the display window
-            "column_interleave"
-            | // Frame Packing refers to the combination of two frames,
+            // This format divides the screen lengthwise and puts two different frames for the left and right eyes top and down to create a single 3D frame image.
+            | "top_bottom"
+            // This format works in the same way as top_bottom, but the positions of the top and bottom frames are switched.
+            | "bottom_top"
+            // This format divides the screen widthwise and puts two different frames for the left and right eyes side by side to create a single 3D frame image.
+            | "side_by_side_LR"
+            // This format works in the same way as side_by_side_LR, but positions of the left and right frames are switched.
+            | "side_by_side_RL"
+            // In this format, a 3D frame image is created by arranging the left and right eye frames in a mosaic pattern like a checkerboard.
+            | "check_board"
+            // Left and right frames are sent alternately to the display and by diverse systems like shuttered glasses or polarized glasses are then shown to each eye.
+            | "frame-sequential"
+            // This format interleaves the left and right eye views on every other vertical column in the display window
+            | "column_interleave"
+            // Frame Packing refers to the combination of two frames,
             // one for the left eye and the other for the right eye,
             // into a single “packed” frame that consists of these two individual sub-frames.
             // The key difference of a Frame Packing signal is that each sub-frame for each eye is still at full resolution, i.e., 1920×1080 for a 1080p Frame Packing signal,
             // and 1280×720 for 720p Frame Packing 3D content.
-            "frame_packing"
-            | // Field Alternative is similar to Frame packing type. However, this type refers to the combination of more than 4 frames. This type breaks down each eye's frame to several field frames.
-            "field_alternative"
-            | // Line Alternative breaks down each eye's frame to the line by line.
-            "line_alternative"
-            | // This format encodes the screen framewise(L to R) and puts two different frames into each frame. for the left and right eyes side by side to create each frame.
-            "side_by_side_full_LR"
-            | // This format encodes the screen framewise(R to L) and puts two different frames into each frame. for the left and right eyes side by side to create each frame.
-            "side_by_side_full_RL";
+            | "frame_packing"
+            // Field Alternative is similar to Frame packing type. However, this type refers to the combination of more than 4 frames. This type breaks down each eye's frame to several field frames.
+            | "field_alternative"
+            // Line Alternative breaks down each eye's frame to the line by line.
+            | "line_alternative"
+            // This format encodes the screen framewise(L to R) and puts two different frames into each frame. for the left and right eyes side by side to create each frame.
+            | "side_by_side_full_LR"
+            // This format encodes the screen framewise(R to L) and puts two different frames into each frame. for the left and right eyes side by side to create each frame.
+            | "side_by_side_full_RL";
     };
 }
 

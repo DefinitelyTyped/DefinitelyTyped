@@ -84,10 +84,11 @@ function testDiffCleanupMerge() {
 }
 
 function testDiffCleanupSemanticLossless() {
-    const diffs: DiffMatchPatch.Diff[] = [[DIFF_EQUAL, "AAA\r\n\r\nBBB"], [DIFF_INSERT, "\r\nDDD\r\n\r\nBBB"], [
-        DIFF_EQUAL,
-        "\r\nEEE",
-    ]];
+    const diffs: DiffMatchPatch.Diff[] = [
+        [DIFF_EQUAL, "AAA\r\n\r\nBBB"],
+        [DIFF_INSERT, "\r\nDDD\r\n\r\nBBB"],
+        [DIFF_EQUAL, "\r\nEEE"],
+    ];
     dmp.diff_cleanupSemanticLossless(diffs);
     assertEquivalent(
         [[DIFF_EQUAL, "AAA\r\n\r\n"], [DIFF_INSERT, "BBB\r\nDDD\r\n\r\n"], [DIFF_EQUAL, "BBB\r\nEEE"]],
@@ -96,10 +97,12 @@ function testDiffCleanupSemanticLossless() {
 }
 
 function testDiffCleanupSemantic() {
-    const diffs: DiffMatchPatch.Diff[] = [[DIFF_DELETE, "ab"], [DIFF_INSERT, "cd"], [DIFF_EQUAL, "12"], [
-        DIFF_DELETE,
-        "e",
-    ]];
+    const diffs: DiffMatchPatch.Diff[] = [
+        [DIFF_DELETE, "ab"],
+        [DIFF_INSERT, "cd"],
+        [DIFF_EQUAL, "12"],
+        [DIFF_DELETE, "e"],
+    ];
     dmp.diff_cleanupSemantic(diffs);
     assertEquivalent([[DIFF_DELETE, "ab"], [DIFF_INSERT, "cd"], [DIFF_EQUAL, "12"], [DIFF_DELETE, "e"]], diffs);
 }
@@ -107,15 +110,21 @@ function testDiffCleanupSemantic() {
 function testDiffCleanupEfficiency() {
     dmp.Diff_EditCost = 4;
 
-    const diffs: DiffMatchPatch.Diff[] = [[DIFF_DELETE, "ab"], [DIFF_INSERT, "12"], [DIFF_EQUAL, "wxyz"], [
-        DIFF_DELETE,
-        "cd",
-    ], [DIFF_INSERT, "34"]];
+    const diffs: DiffMatchPatch.Diff[] = [
+        [DIFF_DELETE, "ab"],
+        [DIFF_INSERT, "12"],
+        [DIFF_EQUAL, "wxyz"],
+        [DIFF_DELETE, "cd"],
+        [DIFF_INSERT, "34"],
+    ];
     dmp.diff_cleanupEfficiency(diffs);
-    assertEquivalent([[DIFF_DELETE, "ab"], [DIFF_INSERT, "12"], [DIFF_EQUAL, "wxyz"], [DIFF_DELETE, "cd"], [
-        DIFF_INSERT,
-        "34",
-    ]], diffs);
+    assertEquivalent([
+        [DIFF_DELETE, "ab"],
+        [DIFF_INSERT, "12"],
+        [DIFF_EQUAL, "wxyz"],
+        [DIFF_DELETE, "cd"],
+        [DIFF_INSERT, "34"],
+    ], diffs);
 }
 
 function testDiffPrettyHtml() {
@@ -172,10 +181,13 @@ function testDiffLevenshtein() {
 function testDiffBisect() {
     const a = "cat";
     const b = "map";
-    assertEquivalent([[DIFF_DELETE, "c"], [DIFF_INSERT, "m"], [DIFF_EQUAL, "a"], [DIFF_DELETE, "t"], [
-        DIFF_INSERT,
-        "p",
-    ]], dmp.diff_bisect_(a, b, Number.MAX_VALUE));
+    assertEquivalent([
+        [DIFF_DELETE, "c"],
+        [DIFF_INSERT, "m"],
+        [DIFF_EQUAL, "a"],
+        [DIFF_DELETE, "t"],
+        [DIFF_INSERT, "p"],
+    ], dmp.diff_bisect_(a, b, Number.MAX_VALUE));
 }
 
 function testDiffMain() {

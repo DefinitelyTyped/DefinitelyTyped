@@ -289,15 +289,15 @@ const functionReturningStyleObject = (props: ObjectStyleProps) => ({
 
 const ObjectStylesBox = styled.div`
     ${functionReturningStyleObject} ${{
-    backgroundColor: "red",
+        backgroundColor: "red",
 
-    // Supports nested objects (pseudo selectors, media queries, etc)
-    "@media screen and (min-width: 800px)": {
-        backgroundColor: "blue",
-    },
+        // Supports nested objects (pseudo selectors, media queries, etc)
+        "@media screen and (min-width: 800px)": {
+            backgroundColor: "blue",
+        },
 
-    fontSize: 2,
-}};
+        fontSize: 2,
+    }};
 `;
 <ObjectStylesBox size="big" />;
 
@@ -357,15 +357,15 @@ styled("div").withConfig<{ myProp: boolean }>({
 })<{ otherProp: string }>`
     color: red;
     ${p => {
-    // $ExpectType boolean
-    p.myProp;
-    return css``;
-}}
+        // $ExpectType boolean
+        p.myProp;
+        return css``;
+    }}
     ${p => {
-    // $ExpectType string
-    p.otherProp;
-    return css``;
-}}
+        // $ExpectType string
+        p.otherProp;
+        return css``;
+    }}
 `;
 
 styled("input").withConfig({
@@ -393,8 +393,9 @@ styled("div").withConfig<{ test: boolean }>({
     color: red;
     ${p => p.test && css``}
     ${
-    // @ts-expect-error
-    p => p.invalidProp && css``}
+        // @ts-expect-error
+        p => p.invalidProp && css``
+    }
 `;
 
 /**
@@ -809,12 +810,12 @@ async function typedThemes() {
 
     const ThemedDiv = styled.div`
         background: ${props => {
-        // $ExpectType string
-        props.theme.color;
-        // $ExpectType number | undefined
-        props.tabIndex;
-        return props.theme.color;
-    }};
+            // $ExpectType string
+            props.theme.color;
+            // $ExpectType number | undefined
+            props.tabIndex;
+            return props.theme.color;
+        }};
     `;
     const ThemedDiv2 = styled.div(props => {
         // $ExpectType string
@@ -838,12 +839,12 @@ async function typedThemes() {
     });
     const themedCss = css`
         background: ${props => {
-        // $ExpectType string
-        props.theme.color;
-        // $ExpectType "theme"
-        type Keys = keyof typeof props;
-        return props.theme.color;
-    }};
+            // $ExpectType string
+            props.theme.color;
+            // $ExpectType "theme"
+            type Keys = keyof typeof props;
+            return props.theme.color;
+        }};
     `;
     //  can't use a FlattenInterpolation as the first argument, would make broken css
     // @ts-expect-error
@@ -862,16 +863,16 @@ async function typedThemes() {
 
     const WithProp = styled.div`
         ${({ ok, theme: { color } }: { ok: boolean; theme: typeof theme }) =>
-        ok
-        && css`
+            ok
+            && css`
                 color: ${color};
             `}
     `;
 
     const WithPropNested = styled.div`
         ${({ ok }: { ok: boolean }) =>
-        ok
-        && css`
+            ok
+            && css`
                 color: ${({ theme: { color } }) => color};
             `}
     `;
@@ -997,11 +998,11 @@ function cssProp() {
             <div
                 css={css`
                     background: ${props => {
-                    // This requires the DefaultTheme augmentation
-                    // // $ExpectType string
-                    // props.theme.background;
-                    return props.theme.background;
-                }};
+                        // This requires the DefaultTheme augmentation
+                        // // $ExpectType string
+                        // props.theme.background;
+                        return props.theme.background;
+                    }};
                 `}
             />
             <Custom css="background: blue;" />
@@ -1019,11 +1020,11 @@ function cssProp() {
             <Custom
                 css={css`
                     background: ${props => {
-                    // This requires the DefaultTheme augmentation
-                    // // $ExpectType string
-                    // props.theme.background;
-                    return props.theme.background;
-                }};
+                        // This requires the DefaultTheme augmentation
+                        // // $ExpectType string
+                        // props.theme.background;
+                        return props.theme.background;
+                    }};
                 `}
             />
         </>
@@ -1046,8 +1047,7 @@ function validateArgumentsAndReturns() {
         `,
         css(() => ({ color: "blue" })),
         css(
-            () =>
-                css`
+            () => css`
                     color: 'blue';
                 `,
         ),

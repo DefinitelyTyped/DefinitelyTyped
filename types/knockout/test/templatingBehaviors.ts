@@ -621,9 +621,11 @@ describe("Templating", function() {
 
     it("Data binding 'foreach' option should update DOM nodes when a dependency of their mapping function changes", function() {
         var myObservable = ko.observable("Steve");
-        var myArray = ko.observableArray([{ personName: "Bob" }, { personName: myObservable }, {
-            personName: "Another",
-        }]);
+        var myArray = ko.observableArray([
+            { personName: "Bob" },
+            { personName: myObservable },
+            { personName: "Another" },
+        ]);
         ko.setTemplateEngine(
             new dummyTemplateEngine({
                 itemTemplate: "<div>The item is [js: ko.utils.unwrapObservable(personName)]</div>",
@@ -726,9 +728,11 @@ describe("Templating", function() {
     });
 
     it("Data binding syntax should include any items whose '_destroy' flag is set if you use includeDestroyed", function() {
-        var myArray = ko.observableArray([{ someProp: 1 }, { someProp: 2, _destroy: "evals to true" }, {
-            someProp: 3,
-        }]);
+        var myArray = ko.observableArray([
+            { someProp: 1 },
+            { someProp: 2, _destroy: "evals to true" },
+            { someProp: 3 },
+        ]);
         ko.setTemplateEngine(new dummyTemplateEngine({ itemTemplate: "<div>someProp=[js: someProp]</div>" }));
         testNode.innerHTML =
             "<div data-bind='template: { name: \"itemTemplate\", foreach: myCollection, includeDestroyed: true }'></div>";

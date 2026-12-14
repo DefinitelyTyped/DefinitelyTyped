@@ -5,7 +5,7 @@ type AppendNullIfNothrow<TOptions, TRet> = TOptions extends { nothrow: infer TVa
     ? TVal extends false
         // TVal is false
         ? TRet
-        // TVal is boolean or true
+    // TVal is boolean or true
     : TRet | null
     // nothrow not specified
     : TRet;
@@ -18,7 +18,7 @@ type TransformToArrayIfAll<TOptions, TRet> = TOptions extends { all: infer TVal 
     : TVal extends false
         // TVal is false
         ? TRet
-        // TVal is boolean
+    // TVal is boolean
     : readonly TRet[] | TRet
     // all not specified
     : TRet;

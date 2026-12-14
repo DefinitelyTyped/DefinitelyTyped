@@ -478,8 +478,7 @@ const t5 = (
                         >
                             <DataTable.TableToolbarAction
                                 primaryFocus
-                                onClick={() =>
-                                    alert("Alert 1")}
+                                onClick={() => alert("Alert 1")}
                             >
                                 Action 1
                             </DataTable.TableToolbarAction>

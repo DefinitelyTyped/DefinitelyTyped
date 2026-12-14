@@ -3164,9 +3164,9 @@ type MergePropTypes<P, T> =
     P extends any
         // If props is type any, use propTypes definitions
         ? IsExactlyAny<P> extends true ? T
-            // If declared props have indexed properties, ignore inferred props entirely as keyof gets widened
+        // If declared props have indexed properties, ignore inferred props entirely as keyof gets widened
         : string extends keyof P ? P
-            // Prefer declared types which are not exactly any
+        // Prefer declared types which are not exactly any
         :
             & Pick<P, NotExactlyAnyPropertyKeys<P>>
             // For props which are exactly any, use the type inferred from propTypes if present

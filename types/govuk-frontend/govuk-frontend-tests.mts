@@ -417,23 +417,27 @@ createAll(MyComponent3, { anOption: "overridden" }, undefined);
 createAll(MyComponent3, { anOption: "overridden" }, document);
 createAll(MyComponent3, { anOption: "overridden" }, document.body);
 createAll(MyComponent3, { anOption: "overridden" }, console.error);
-createAll(MyComponent3, { anOption: "overridden" }, {
-    scope: document.body,
-    onError(error, context) {
-        error instanceof Error;
-        context.element;
-        context.component?.defaults;
-        context.component?.moduleName;
-        context.component instanceof MyComponent3;
-        context.config;
-        context.config?.anOption;
-        context.config?.aNumberOption;
-        context.config?.aBooleanOption;
-        context.config?.anOptionWithNesting;
-        context.config?.anOptionWithNesting?.aNestedOption;
-        context.config?.anOptionWithNesting?.anotherLevel;
+createAll(
+    MyComponent3,
+    { anOption: "overridden" },
+    {
+        scope: document.body,
+        onError(error, context) {
+            error instanceof Error;
+            context.element;
+            context.component?.defaults;
+            context.component?.moduleName;
+            context.component instanceof MyComponent3;
+            context.config;
+            context.config?.anOption;
+            context.config?.aNumberOption;
+            context.config?.aBooleanOption;
+            context.config?.anOptionWithNesting;
+            context.config?.anOptionWithNesting?.aNestedOption;
+            context.config?.anOptionWithNesting?.anotherLevel;
+        },
     },
-});
+);
 
 createAll(MyComponent3);
 createAll(MyComponent3, MyComponent3.defaults);

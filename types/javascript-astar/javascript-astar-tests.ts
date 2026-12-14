@@ -16,13 +16,19 @@ function test_search_returns_nodes() {
 }
 
 function test_search_alternative_heuristic() {
-    let nodes: GridNode[] = astar.search(new Graph([]), { x: 1, y: 1 }, { x: 2, y: 2 }, {
-        heuristic: astar.heuristics.manhattan,
-    });
+    let nodes: GridNode[] = astar.search(
+        new Graph([]),
+        { x: 1, y: 1 },
+        { x: 2, y: 2 },
+        { heuristic: astar.heuristics.manhattan },
+    );
 }
 
 function test_search_or_closest() {
-    let nodes: GridNode[] = astar.search(new Graph([], { diagonal: true }), { x: 1, y: 1 }, { x: 2, y: 2 }, {
-        closest: true,
-    });
+    let nodes: GridNode[] = astar.search(
+        new Graph([], { diagonal: true }),
+        { x: 1, y: 1 },
+        { x: 2, y: 2 },
+        { closest: true },
+    );
 }

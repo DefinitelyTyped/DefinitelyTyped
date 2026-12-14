@@ -57,12 +57,12 @@ declare namespace gapi.client.calendar {
         // The public scope. This is the default value.
         // Note: The permissions granted to the "default", or public, scope apply to any user, authenticated or not.
         | "default"
-        | // Limits the scope to a single user.
-        "user"
-        | // Limits the scope to a group.
-        "group"
-        | // Limits the scope to a domain.
-        "domain";
+        // Limits the scope to a single user.
+        | "user"
+        // Limits the scope to a group.
+        | "group"
+        // Limits the scope to a domain.
+        | "domain";
 
     interface Acl {
         kind: "calendar#aclRule";
@@ -106,12 +106,12 @@ declare namespace gapi.client.calendar {
     type AccessRoleWithoutNone =
         // The user has read access to free/busy information.
         | "freeBusyReader"
-        | // The user has read access to the calendar. Private events will appear to users with reader access, but event details will be hidden.
-        "reader"
-        | // The user has read and write access to the calendar. Private events will appear to users with writer access, and event details will be visible.
-        "writer"
-        | // The user has ownership of the calendar. This role has all of the permissions of the writer role with the additional ability to see and manipulate ACLs.
-        "owner";
+        // The user has read access to the calendar. Private events will appear to users with reader access, but event details will be hidden.
+        | "reader"
+        // The user has read and write access to the calendar. Private events will appear to users with writer access, and event details will be visible.
+        | "writer"
+        // The user has ownership of the calendar. This role has all of the permissions of the writer role with the additional ability to see and manipulate ACLs.
+        | "owner";
 
     // The user's access role for this calendar. Read-only. Possible values are:
     type AccessRole =
@@ -186,14 +186,14 @@ declare namespace gapi.client.calendar {
     type NotificationType =
         // Notification sent when a new event is put on the calendar.
         | "eventCreation"
-        | // Notification sent when an event is changed.
-        "eventChange"
-        | // Notification sent when an event is cancelled.
-        "eventCancellation"
-        | // Notification sent when an event is changed.
-        "eventResponse"
-        | // An agenda with the events of the day (sent out in the morning).
-        "agenda";
+        // Notification sent when an event is changed.
+        | "eventChange"
+        // Notification sent when an event is cancelled.
+        | "eventCancellation"
+        // Notification sent when an event is changed.
+        | "eventResponse"
+        // An agenda with the events of the day (sent out in the morning).
+        | "agenda";
 
     interface CalendarListEntry {
         kind: "calendar#calendarListEntry";
@@ -403,8 +403,8 @@ declare namespace gapi.client.calendar {
     type EventsOrder =
         // Order by the start date/time (ascending). This is only available when querying single events (i.e. the parameter singleEvents is True)
         | "startTime"
-        | // Order by last modification time (ascending).
-        "updated";
+        // Order by last modification time (ascending).
+        | "updated";
 
     // Token obtained from the nextSyncToken field returned on the last page of results from the previous list request.
     // It makes the result of this list request contain only entries that have changed since then.
@@ -469,55 +469,55 @@ declare namespace gapi.client.calendar {
     type AttendeeResponseStatus =
         // The attendee has not responded to the invitation.
         | "needsAction"
-        | // The attendee has declined the invitation.
-        "declined"
-        | // The attendee has tentatively accepted the invitation.
-        "tentative"
-        | // The attendee has accepted the invitation.
-        "accepted";
+        // The attendee has declined the invitation.
+        | "declined"
+        // The attendee has tentatively accepted the invitation.
+        | "tentative"
+        // The attendee has accepted the invitation.
+        | "accepted";
 
     // The gadget's display mode. Optional. Possible values are:
     type GadgetDisplayMode =
         // The gadget displays next to the event's title in the calendar view.
         | "icon"
-        | // The gadget displays when the event is clicked.
-        "chip";
+        // The gadget displays when the event is clicked.
+        | "chip";
 
     // The method used by this reminder. Possible values are:
     type ReminderMethod =
         // Reminders are sent via email.
         | "email"
-        | // Reminders are sent via SMS. These are only available for Google Apps for Work, Education, and Government customers. Requests to set SMS reminders for other account types are ignored.
-        "sms"
-        | // Reminders are sent via a UI popup.
-        "popup";
+        // Reminders are sent via SMS. These are only available for Google Apps for Work, Education, and Government customers. Requests to set SMS reminders for other account types are ignored.
+        | "sms"
+        // Reminders are sent via a UI popup.
+        | "popup";
 
     // Status of the event. Optional. Possible values are:
     type EventStatus =
         // The event is confirmed. This is the default status.
         | "confirmed"
-        | // The event is tentatively confirmed.
-        "tentative"
-        | // The event is cancelled.
-        "cancelled";
+        // The event is tentatively confirmed.
+        | "tentative"
+        // The event is cancelled.
+        | "cancelled";
 
     // Whether the event blocks time on the calendar. Optional. Possible values are:
     type EventTransparency =
         // The event blocks time on the calendar. This is the default value.
         | "opaque"
-        | // The event does not block time on the calendar.
-        "transparent";
+        // The event does not block time on the calendar.
+        | "transparent";
 
     // Visibility of the event. Optional. Possible values are:
     type EventVisibility =
         // Uses the default visibility for events on the calendar. This is the default value.
         | "default"
-        | // The event is public and event details are visible to all readers of the calendar.
-        "public"
-        | // The event is private and only event attendees may view event details.
-        "private"
-        | // The event is private. This value is provided for compatibility reasons.
-        "confidential";
+        // The event is public and event details are visible to all readers of the calendar.
+        | "public"
+        // The event is private and only event attendees may view event details.
+        | "private"
+        // The event is private. This value is provided for compatibility reasons.
+        | "confidential";
 
     class Event {
         kind: "calendar#event";

@@ -52,10 +52,10 @@ var url2: string = OAuth.addToURL("http://example.org/?name1=value1", [["name1",
 var url3: string = OAuth.addToURL("http://example.org/", { name1: "value1" });
 var url4: string = OAuth.addToURL("http://example.org/?name1=value1", { name1: "value1" });
 
-var authorizationHeader1: string = OAuth.getAuthorizationHeader("realm", [["name1", "value1"], [
-    "oauth_param1",
-    "oauth_value1",
-]]);
+var authorizationHeader1: string = OAuth.getAuthorizationHeader("realm", [
+    ["name1", "value1"],
+    ["oauth_param1", "oauth_value1"],
+]);
 var authorizationHeader2: string = OAuth.getAuthorizationHeader("realm", {
     name1: "value1",
     oauth_param1: "oauth_value1",
@@ -80,10 +80,10 @@ var normalizedUrl: string = OAuth.SignatureMethod.normalizeUrl("http://example.o
 
 var uri: OAuth.Uri = OAuth.SignatureMethod.parseUri("http://example.org:80/3?name1=value1&name2=value2");
 
-var normalizedParameters1: string = OAuth.SignatureMethod.normalizeParameters([["name1", "value1"], [
-    "name2",
-    "value2",
-]]);
+var normalizedParameters1: string = OAuth.SignatureMethod.normalizeParameters([
+    ["name1", "value1"],
+    ["name2", "value2"],
+]);
 var normalizedParameters2: string = OAuth.SignatureMethod.normalizeParameters({ name1: "value1", name2: "value2" });
 
 var message10: OAuth.Message = { action: "http://example.org/", method: "GET", parameters: [["name1", "value1"]] };

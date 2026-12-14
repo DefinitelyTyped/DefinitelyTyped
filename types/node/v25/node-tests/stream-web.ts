@@ -1,6 +1,6 @@
 import assert from "node:assert";
-import { ReadableStream, TransformStream, WritableStream } from "node:stream/web";
 import type { QueuingStrategySize } from "node:stream/web";
+import { ReadableStream, TransformStream, WritableStream } from "node:stream/web";
 
 async function readResultHasRequiredValueProperty() {
     const stream = ReadableStream.from(["test"]);

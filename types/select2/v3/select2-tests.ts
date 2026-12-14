@@ -37,16 +37,22 @@ $("#e5").select2({
 
 $("#e19").select2({ maximumSelectionSize: 3 });
 $("#e10").select2({
-    data: [{ id: 0, text: "enhancement" }, { id: 1, text: "bug" }, { id: 2, text: "duplicate" }, {
-        id: 3,
-        text: "invalid",
-    }, { id: 4, text: "wontfix" }],
+    data: [
+        { id: 0, text: "enhancement" },
+        { id: 1, text: "bug" },
+        { id: 2, text: "duplicate" },
+        { id: 3, text: "invalid" },
+        { id: 4, text: "wontfix" },
+    ],
 });
 
-const data = [{ id: 0, tag: "enhancement" }, { id: 1, tag: "bug" }, { id: 2, tag: "duplicate" }, {
-    id: 3,
-    tag: "invalid",
-}, { id: 4, tag: "wontfix" }];
+const data = [
+    { id: 0, tag: "enhancement" },
+    { id: 1, tag: "bug" },
+    { id: 2, tag: "duplicate" },
+    { id: 3, tag: "invalid" },
+    { id: 4, tag: "wontfix" },
+];
 
 $("#e10_2").select2({
     data: { results: data, text: "tag" },

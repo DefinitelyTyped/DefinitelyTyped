@@ -179,10 +179,10 @@ interface NonDeepMutableExtendedUser {
     const concat: Immutable.Immutable<User[]> = array
         .concat({ firstName: "Happy", lastName: "Cat" }, { firstName: "Silly", lastName: "Cat" })
         .concat([{ firstName: "saucy", lastName: "Cat" }], { firstName: "Fussy", lastName: "Cat" })
-        .concat([
-            { firstName: "Fancy", lastName: "Cat" },
-            { firstName: "Sassy", lastName: "Cat" },
-        ], [{ firstName: "Bossy", lastName: "Cat" }]);
+        .concat(
+            [{ firstName: "Fancy", lastName: "Cat" }, { firstName: "Sassy", lastName: "Cat" }],
+            [{ firstName: "Bossy", lastName: "Cat" }],
+        );
     concat.asMutable();
 
     Immutable.from([1, 2, 3])
@@ -306,10 +306,10 @@ interface NonDeepMutableExtendedUser {
         firstName: "Jack",
     });
     // accepts merge config
-    const mergedUser2: Immutable.Immutable<User> = immutableUserEx.merge({
-        address: { line1: "Small house" },
-        firstName: "Jack",
-    }, { mode: "merge", deep: true });
+    const mergedUser2: Immutable.Immutable<User> = immutableUserEx.merge(
+        { address: { line1: "Small house" }, firstName: "Jack" },
+        { mode: "merge", deep: true },
+    );
 
     // update: property name is strongly checked
     const updatedUser41: Immutable.Immutable<User> = immutableUser.update(

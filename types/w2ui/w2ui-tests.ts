@@ -112,11 +112,11 @@ $(function() {
                 text: "Level 1",
                 img: "icon-folder",
                 expanded: true,
-                nodes: [{ id: "level-1-1", text: "Level 1.1", img: "icon-page" }, {
-                    id: "level-1-2",
-                    text: "Level 1.2",
-                    img: "icon-page",
-                }, { id: "level-1-3", text: "Level 1.3", img: "icon-page" }],
+                nodes: [
+                    { id: "level-1-1", text: "Level 1.1", img: "icon-page" },
+                    { id: "level-1-2", text: "Level 1.2", img: "icon-page" },
+                    { id: "level-1-3", text: "Level 1.3", img: "icon-page" },
+                ],
             },
             {
                 id: "level-2",
@@ -141,11 +141,11 @@ $(function() {
                 id: "level-3",
                 text: "Level 3",
                 img: "icon-folder",
-                nodes: [{ id: "level-3-1", text: "Level 3.1", img: "icon-page" }, {
-                    id: "level-3-2",
-                    text: "Level 3.2",
-                    img: "icon-page",
-                }, { id: "level-3-3", text: "Level 3.3", img: "icon-page" }],
+                nodes: [
+                    { id: "level-3-1", text: "Level 3.1", img: "icon-page" },
+                    { id: "level-3-2", text: "Level 3.2", img: "icon-page" },
+                    { id: "level-3-3", text: "Level 3.3", img: "icon-page" },
+                ],
             },
         ],
         onClick: function(id: string, data: W2UI.W2Event) {

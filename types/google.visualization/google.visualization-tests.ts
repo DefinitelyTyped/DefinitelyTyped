@@ -1070,11 +1070,15 @@ function test_dataNamespace() {
     dt.addColumn("number", "x");
     dt.addColumn("number", "y");
 
-    dt = google.visualization.data.group(dt, [0], [{
-        column: 1,
-        aggregation: google.visualization.data.sum,
-        type: "number",
-    }]);
+    dt = google.visualization.data.group(
+        dt,
+        [0],
+        [{
+            column: 1,
+            aggregation: google.visualization.data.sum,
+            type: "number",
+        }],
+    );
 
     dt = google.visualization.data.join(dt, dt, "inner", [["x", 0]], [1], ["y"]);
 }

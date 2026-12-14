@@ -41,22 +41,18 @@ interface buttonProps {
 
 const button = theme.variants("mode", "kind", {
     primary: {
-        light: (props: buttonProps) =>
-            css`
+        light: (props: buttonProps) => css`
                 background: ${props.hidden ? "transparent" : "blue"};
             `,
-        dark: (props: buttonProps) =>
-            css`
+        dark: (props: buttonProps) => css`
                 background: ${props.hidden ? "transparent" : "black"};
             `,
     },
     secondary: {
-        light: (props: buttonProps) =>
-            css`
+        light: (props: buttonProps) => css`
                 background: ${props.hidden ? "transparent" : "skyblue"};
             `,
-        dark: (props: buttonProps) =>
-            css`
+        dark: (props: buttonProps) => css`
                 background: ${props.hidden ? "transparent" : "grey"};
             `,
     },

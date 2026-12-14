@@ -154,9 +154,7 @@ const mapStateToProps = (state: any) => ({
 } as { initialValues?: Partial<DataShape> | undefined });
 const ConnectedDecoratedInitializeFromStateFormClass = connect(mapStateToProps)(DecoratedInitializeFromStateFormClass);
 
-reducer({}, {
-    type: "ACTION",
-});
+reducer({}, { type: "ACTION" });
 
 reducer.plugin({
     myform: (state: any, action: FormAction) => {

@@ -158,10 +158,10 @@ console.log(
     query`
         FOR u IN users
         ${
-        aql.literal(
-            Math.random() < 0.5 ? "FILTER u.admin" : "FILTER !u.admin",
-        )
-    }
+            aql.literal(
+                Math.random() < 0.5 ? "FILTER u.admin" : "FILTER !u.admin",
+            )
+        }
         RETURN u
     `.toArray(),
 );

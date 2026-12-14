@@ -51,8 +51,7 @@ class FormApiMethods extends React.Component {
                             <button type="submit">Submit</button>
                         </form>
                     )}
-                >
-                </Form>
+                ></Form>
 
                 <Form>
                     <FormContent />
@@ -245,8 +244,7 @@ class DynamicForm extends React.Component {
                                             <label htmlFor={`sibling-name-${i}`}>Name</label>
                                             <Text field={["siblings", i]} id={`sibling-name-${i}`} />
                                             <button
-                                                onClick={() =>
-                                                    formApi.removeValue("siblings", i)}
+                                                onClick={() => formApi.removeValue("siblings", i)}
                                                 type="button"
                                                 className="mb-4 btn btn-danger"
                                             >

@@ -1529,10 +1529,7 @@ function testOrderBy() {
     filtered = $filter("orderBy")([1, 2, 3], ["prop1", "prop2"]);
     filtered = $filter("orderBy")([1, 2, 3], (val: number) => 1);
     let filtered2: string[] = $filter("orderBy")(["1", "2", "3"], (val: string) => 1);
-    filtered2 = $filter("orderBy")(["1", "2", "3"], [
-        (val: string) => 1,
-        (val: string) => 2,
-    ]);
+    filtered2 = $filter("orderBy")(["1", "2", "3"], [(val: string) => 1, (val: string) => 2]);
 }
 
 function testDynamicFilter() {

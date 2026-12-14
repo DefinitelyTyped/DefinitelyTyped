@@ -300,8 +300,7 @@ function testWithState() {
         title: string;
     }
     const InnerComponent: React.FunctionComponent<InnerProps> = (props) => (
-        <div onClick={() => props.setCount(0)}>
-        </div>
+        <div onClick={() => props.setCount(0)}></div>
     );
 
     // We can't infer types for TOutter with this form because

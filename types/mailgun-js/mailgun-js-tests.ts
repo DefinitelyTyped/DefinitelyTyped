@@ -156,10 +156,10 @@ list.members().create({ address: "simple@example.net", name: "Simple Example", s
 
 // Adding multiple members to a list
 list.members().add({
-    members: [{ address: "Jane Doe <janedoe@example.net>", subscribed: true }, {
-        address: "John Doe <johndoe@example.net>",
-        subscribed: false,
-    }],
+    members: [
+        { address: "Jane Doe <janedoe@example.net>", subscribed: true },
+        { address: "John Doe <johndoe@example.net>", subscribed: false },
+    ],
 }, (error, data) => {});
 
 // Listing members of a list

@@ -356,9 +356,7 @@ const Test = reduxForm<TestFormData>({
     },
 );
 
-reducer({}, {
-    type: "ACTION",
-});
+reducer({}, { type: "ACTION" });
 
 reducer.plugin({
     myForm: (state: any, action: FormAction) => {
@@ -393,9 +391,7 @@ const DefaultField = (
     />
 );
 
-libReducer({}, {
-    type: "ACTION",
-});
+libReducer({}, { type: "ACTION" });
 
 const DefaultFormSection = <LibFormSection name="defaultformsection" />;
 

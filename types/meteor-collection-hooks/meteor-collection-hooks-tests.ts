@@ -91,14 +91,10 @@ Collection.after.upsert(
     ) => {},
 );
 
-cursor = Collection.direct.find({ _id: doc._id }, {
-    sort: { createdAt: -1 },
-    skip: 5,
-    limit: 5,
-    fields: { createdAt: 1 },
-    reactive: true,
-    transform: () => {},
-});
+cursor = Collection.direct.find(
+    { _id: doc._id },
+    { sort: { createdAt: -1 }, skip: 5, limit: 5, fields: { createdAt: 1 }, reactive: true, transform: () => {} },
+);
 cursor = Collection.direct.find(doc._id, {
     sort: { createdAt: -1 },
     skip: 5,
@@ -108,13 +104,10 @@ cursor = Collection.direct.find(doc._id, {
     transform: () => {},
 });
 
-doc = Collection.direct.findOne({ _id: doc._id }, {
-    sort: { createdAt: -1 },
-    skip: 5,
-    fields: { createdAt: 1 },
-    reactive: true,
-    transform: () => {},
-});
+doc = Collection.direct.findOne(
+    { _id: doc._id },
+    { sort: { createdAt: -1 }, skip: 5, fields: { createdAt: 1 }, reactive: true, transform: () => {} },
+);
 doc = Collection.direct.findOne(doc._id, {
     sort: { createdAt: -1 },
     skip: 5,

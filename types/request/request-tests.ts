@@ -642,13 +642,16 @@ request(
     {
         method: "PUT",
         uri: "http://mikeal.iriscouch.com/testjs/" + rand,
-        multipart: [{
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({
-                foo: "bar",
-                _attachments: { "message.txt": { follows: true, length: 18, content_type: "text/plain" } },
-            }),
-        }, { body: "I am an attachment" }],
+        multipart: [
+            {
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                    foo: "bar",
+                    _attachments: { "message.txt": { follows: true, length: 18, content_type: "text/plain" } },
+                }),
+            },
+            { body: "I am an attachment" },
+        ],
     },
     (error, response, body) => {
         if (response.statusCode === 201) {

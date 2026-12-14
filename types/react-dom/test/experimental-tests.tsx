@@ -33,8 +33,7 @@ function swipeTransitionTest() {
             // $ExpectType ViewTransitionPseudoElement
             instance.group;
         }}
-    >
-    </React.ViewTransition>;
+    ></React.ViewTransition>;
 }
 
 // @enableSrcObject

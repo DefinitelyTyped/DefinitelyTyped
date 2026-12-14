@@ -484,10 +484,10 @@ To unregister, type:
 
 Available device ids:
 ${
-            collectionToArray(dm.DeviceInfos)
-                .map(device => `${device.DeviceID} '${device.Properties("Name").Value}'`)
-                .join("\n")
-        }
+    collectionToArray(dm.DeviceInfos)
+        .map(device => `${device.DeviceID} '${device.Properties("Name").Value}'`)
+        .join("\n")
+}
             `.trim();
 
         WScript.Echo(usage);

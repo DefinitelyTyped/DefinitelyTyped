@@ -92,17 +92,23 @@ describe("node-expat", () => {
         expectParsed("<r foo='bar'/>", [["startElement", "r", { foo: "bar" }], ["endElement", "r"]]);
     });
     it("should parse single element with differently quoted attributes", () => {
-        expectParsed("<r foo='bar' baz=\"quux\" test=\"tset\"/>", [["startElement", "r", {
-            foo: "bar",
-            baz: "quux",
-            test: "tset",
-        }], ["endElement", "r"]]);
+        expectParsed("<r foo='bar' baz=\"quux\" test=\"tset\"/>", [
+            ["startElement", "r", {
+                foo: "bar",
+                baz: "quux",
+                test: "tset",
+            }],
+            ["endElement", "r"],
+        ]);
     });
     it("should parse single element with namespaces", () => {
-        expectParsed("<r xmlns='http://localhost/' xmlns:x=\"http://example.com/\"></r>", [["startElement", "r", {
-            xmlns: "http://localhost/",
-            "xmlns:x": "http://example.com/",
-        }], ["endElement", "r"]]);
+        expectParsed("<r xmlns='http://localhost/' xmlns:x=\"http://example.com/\"></r>", [
+            ["startElement", "r", {
+                xmlns: "http://localhost/",
+                "xmlns:x": "http://example.com/",
+            }],
+            ["endElement", "r"],
+        ]);
     });
     it("should parse single element with text content", () => {
         expectParsed("<r>foo</r>", [["startElement", "r", {}], ["text", "foo"], ["endElement", "r"]]);
@@ -126,10 +132,11 @@ describe("node-expat", () => {
         expectParsed("<r>ß</r>", [["startElement", "r", {}], ["text", "ß"], ["endElement", "r"]]);
     });
     it("should parse from buffer", () => {
-        expectParsed(Buffer.from("<foo>bar</foo>"), [["startElement", "foo", {}], ["text", "bar"], [
-            "endElement",
-            "foo",
-        ]]);
+        expectParsed(Buffer.from("<foo>bar</foo>"), [
+            ["startElement", "foo", {}],
+            ["text", "bar"],
+            ["endElement", "foo"],
+        ]);
     });
 
     // entity declaration

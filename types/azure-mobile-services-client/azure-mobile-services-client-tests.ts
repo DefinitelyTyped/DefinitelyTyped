@@ -66,7 +66,9 @@ query.where(function(len?: number) {
 // function that printout the query result in JSON
 function printOut(ret: any[]) {
     if (!ret) console.log("NO DATA FOUND!");
-    else {for (var i = 0; i < ret.length; i++) {
+    else {
+        for (var i = 0; i < ret.length; i++) {
             console.log(JSON.stringify(ret[i]));
-        }}
+        }
+    }
 }

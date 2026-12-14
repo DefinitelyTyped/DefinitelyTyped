@@ -157,21 +157,28 @@ function utilTest() {
         util.event("lay-on", { t: () => {} });
         util.on("lay-on", { t: () => {} }, "click");
         util.on("lay-on", { t: () => {} });
-        var onRet = util.on("lay-on", {
-            e1: (el, e) => {
+        var onRet = util.on(
+            "lay-on",
+            {
+                e1: (el, e) => {
+                },
+                e2: function(el, e) {
+                },
             },
-            e2: function(el, e) {
-            },
-        }, { trigger: "dblclick" });
+            { trigger: "dblclick" },
+        );
 
         util.on({ t: () => {} }, "dblclick");
         util.on({ t: () => {} });
-        util.on({
-            e1: (el, e) => {
+        util.on(
+            {
+                e1: (el, e) => {
+                },
+                e2: function(el, e) {
+                },
             },
-            e2: function(el, e) {
-            },
-        }, { trigger: "dblclick", elem: document });
+            { trigger: "dblclick", elem: document },
+        );
 
         util.openWin({
             target: "",

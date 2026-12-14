@@ -12,21 +12,13 @@ const dateStr: string = format(new Date());
 const regexStr: string = format(/test/g);
 
 // Test with options
-const withOptions: string = format({ a: 1 }, {
-    maxLineLength: 80,
-    propSep: ";",
-    isUTCdate: true,
-});
+const withOptions: string = format({ a: 1 }, { maxLineLength: 80, propSep: ";", isUTCdate: true });
 
 // Test with keysFunc option
-const withKeysFunc: string = format({ a: 1, b: 2 }, {
-    keysFunc: (obj) => Object.keys(obj).reverse(),
-});
+const withKeysFunc: string = format({ a: 1, b: 2 }, { keysFunc: (obj) => Object.keys(obj).reverse() });
 
 // Test with keys: false option
-const withAllKeys: string = format({ a: 1 }, {
-    keys: false,
-});
+const withAllKeys: string = format({ a: 1 }, { keys: false });
 
 // Test Formatter class
 const formatter = new format.Formatter();

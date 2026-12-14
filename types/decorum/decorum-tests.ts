@@ -1,3 +1,4 @@
+import * as decorum from "decorum";
 import { Required } from "decorum";
 import { Email } from "decorum";
 import { MinLength } from "decorum";
@@ -12,7 +13,6 @@ import { Validator } from "decorum";
 import { BaseValidator } from "decorum";
 import { IMessageOpts } from "decorum";
 import { MessageHandlers } from "decorum";
-import * as decorum from "decorum";
 
 class MyModel {
     @FieldName("User name")

@@ -1,5 +1,5 @@
-import { Component, ReactElement } from "react";
 import * as React from "react";
+import { Component, ReactElement } from "react";
 import { Connect, connect, createProvider, DispatchProp, MapStateToProps, Options, Provider } from "react-redux";
 import { ActionCreator, ActionCreatorsMapObject, bindActionCreators, createStore, Dispatch, Store } from "redux";
 import objectAssign = require("object-assign");

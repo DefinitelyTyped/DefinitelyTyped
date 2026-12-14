@@ -100,11 +100,11 @@ const app3 = new Reef("#app", {
         return `<h1>${props.heading}</h1>
         <ul>
 			${
-            props.todos
-                .map((todo: string) => {
-                    return `<li>${todo}</li>`;
-                }).join("")
-        }
+                props.todos
+                    .map((todo: string) => {
+                        return `<li>${todo}</li>`;
+                    }).join("")
+            }
 		</ul>`;
     },
 });

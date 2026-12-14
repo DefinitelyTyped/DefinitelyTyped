@@ -296,7 +296,7 @@ Riassunto: `esModuleInterop` e `allowSyntheticDefaultImports` _non sono permessi
 >
 > ```tsx
 > // component.d.ts
-> declare class Component {​​​​​}​​​​​
+> declare class Component {}
 > // CJS export, modeling `module.exports = Component` in JS
 > export = Component;
 >
@@ -510,7 +510,7 @@ Quando smetterà di essere una bozza, potremo rimuoverlo da Definitely Typed e d
 _NOTA: Questa sezione assume familiarità con [Versioni semantiche](https://semver.org/)_
 
 Ogni pacchetto Definitly Typed è versionato quando viene pubblicato su npm.
-Il [DefinitelyTyped-tools](https://github.com/microsoft/DefinitelyTyped-tools/tree/master/packages/publisher), che è lo strumento che pubblica i pacchetti `@types` su npm) metterà la versione al pacchetto '@types`usando la versione`major.minor`scritta nella prima riga del suo file`index.d.ts`. Ad esempio, queste sono le prime righe delle [dichiarazioni di tipi di Node](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/1253faabf5e0d2c5470db6ea87795d7f96fef7e2/types/node/index.d.ts) for version`10.12.x` at the time of writing:
+Il [DefinitelyTyped-tools](https://github.com/microsoft/DefinitelyTyped-tools/tree/master/packages/publisher), che è lo strumento che pubblica i pacchetti ``@types`` su npm) metterà la versione al pacchetto '@types``usando la versione``major.minor``scritta nella prima riga del suo file``index.d.ts``. Ad esempio, queste sono le prime righe delle [dichiarazioni di tipi di Node](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/1253faabf5e0d2c5470db6ea87795d7f96fef7e2/types/node/index.d.ts) for version``10.12.x` at the time of writing:
 
 ```js
 // Type definitions for Node.js 10.12

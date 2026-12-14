@@ -260,7 +260,7 @@ dtslint には、[@arethetypeswrong/cli](https://github.com/arethetypeswrong/are
           },
           "./subpath": {
               "import": "./subpath.d.ts",
-               "require": "./subpath.d.cts"
+              "require": "./subpath.d.cts"
           }
       }
   }
@@ -390,7 +390,7 @@ const enum Enum { // eslint-disable-line no-const-enum
 >
 > ```tsx
 > // component.d.ts
-> declare class Component {​​​​​}​​​​​
+> declare class Component {}
 > // CJS export, JSでの `module.exports = Component` をモデル化
 > export = Component;
 >

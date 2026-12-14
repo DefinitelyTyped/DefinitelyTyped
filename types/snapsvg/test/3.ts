@@ -250,15 +250,15 @@ window.onload = () => {
             { animation: { transform: "s1,1" }, dur: 1000 },
         ];
 
-        var rectAnim = [{
-            animation: { fill: "green", transform: "r1180,150,150" },
-            dur: 1500,
-        }, { animation: { fill: "silver", transform: "r360,150,150" }, dur: 1500 }];
+        var rectAnim = [
+            { animation: { fill: "green", transform: "r1180,150,150" }, dur: 1500 },
+            { animation: { fill: "silver", transform: "r360,150,150" }, dur: 1500 },
+        ];
 
-        var circleAnim = [{ animation: { transform: "s0,1" }, dur: 1500 }, {
-            animation: { transform: "s1,1" },
-            dur: 1500,
-        }];
+        var circleAnim = [
+            { animation: { transform: "s0,1" }, dur: 1500 },
+            { animation: { transform: "s1,1" }, dur: 1500 },
+        ];
 
         function nextFrame(el: Snap.Element, frameArray: any[], whichFrame: number) {
             if (whichFrame >= frameArray.length) return;

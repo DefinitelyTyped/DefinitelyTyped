@@ -64,8 +64,8 @@ declare var Trio:
         {},
         {}
     >
-    & // eslint-disable-next-line @definitelytyped/no-single-element-tuple-type
-    ElmInstance<{}, {}, ["Foo"]>
+    // eslint-disable-next-line @definitelytyped/no-single-element-tuple-type
+    & ElmInstance<{}, {}, ["Foo"]>
     & ElmInstance<{}, {}, ["Foo", "Bar"]>;
 
 Trio.Main.init();

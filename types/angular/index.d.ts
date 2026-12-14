@@ -2157,8 +2157,8 @@ declare namespace angular {
 
     type IControllerConstructor =
         | (new(...args: any[]) => IController)
-        | // Instead of classes, plain functions are often used as controller constructors, especially in examples.
-        ((...args: any[]) => void | IController);
+        // Instead of classes, plain functions are often used as controller constructors, especially in examples.
+        | ((...args: any[]) => void | IController);
 
     /**
      * Directive controllers have a well-defined lifecycle. Each controller can implement "lifecycle hooks". These are methods that

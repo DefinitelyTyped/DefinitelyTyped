@@ -56,21 +56,32 @@ function assign4(): Result4 {
 }
 
 function assign5(): Result5 {
-    return simpleAssign({ hellow: "world" }, { source1: "U" }, { source2: "V" }, { source3: "W" }, { source4: "Q" }, {
-        source5: "R",
-    });
+    return simpleAssign(
+        { hellow: "world" },
+        { source1: "U" },
+        { source2: "V" },
+        { source3: "W" },
+        { source4: "Q" },
+        { source5: "R" },
+    );
 }
 
 function assign() {
-    return simpleAssign({ hellow: "world" }, { source1: "U" }, { source2: "V" }, { source3: "W" }, { source4: "Q" }, {
-        source5: "R",
-    }, {
-        hellow: "hellow",
-        source1: "source1",
-        source2: "source2",
-        source3: "source3",
-        source4: "source4",
-        source5: "source5",
-        generic: "any",
-    });
+    return simpleAssign(
+        { hellow: "world" },
+        { source1: "U" },
+        { source2: "V" },
+        { source3: "W" },
+        { source4: "Q" },
+        { source5: "R" },
+        {
+            hellow: "hellow",
+            source1: "source1",
+            source2: "source2",
+            source3: "source3",
+            source4: "source4",
+            source5: "source5",
+            generic: "any",
+        },
+    );
 }

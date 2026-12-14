@@ -50,22 +50,22 @@ export interface WindowHiddenEvent<Topic, Type> extends WindowEvent<Topic, Type>
 export interface PreloadScriptInfoRunning {
     state:
         | "load-started"
-        | // started loading preload script
-        "load-failed"
-        | // preload script failed to load
-        "load-succeeded"
-        | // preload script is loaded and ready to be eval'ed
-        "failed"
-        | // preload script failed to eval
-        "succeeded";
+        // started loading preload script
+        | "load-failed"
+        // preload script failed to load
+        | "load-succeeded"
+        // preload script is loaded and ready to be eval'ed
+        | "failed"
+        // preload script failed to eval
+        | "succeeded";
 }
 export interface PreloadScriptInfo {
     state:
         | "load-failed"
-        | // preload script failed to load
-        "failed"
-        | // preload script failed to eval
-        "succeeded";
+        // preload script failed to load
+        | "failed"
+        // preload script failed to eval
+        | "succeeded";
 }
 export interface WindowPreloadScriptsStateChangeEvent<Topic, Type> extends WindowEvent<Topic, Type> {
     preloadScripts: Array<PreloadScriptInfoRunning & any>;

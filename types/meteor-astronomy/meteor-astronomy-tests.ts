@@ -194,6 +194,4 @@ post1.name = "New name";
 post1.getModifier(); // {$set: {name: 'New name'}} - it will not override tags
 post1.save();
 
-const user1 = User.findOne({}, {
-    disableEvents: true,
-});
+const user1 = User.findOne({}, { disableEvents: true });

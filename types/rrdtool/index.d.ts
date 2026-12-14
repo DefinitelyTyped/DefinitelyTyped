@@ -44,12 +44,14 @@ type RoundRobinArchive_ = `RRA:${ConsolidationFunction}:${number}:${Duration}:${
 // RRA:{HWPREDICT | MHWPREDICT}:rows:alpha:beta:seasonal period[:rra-num]
 type RoundRobinArchiveHWPredict = `RRA:${"HWPREDICT" | "MHWPREDICT"}:${Duration}:${number}:${number}:${Duration}${
     | ""
-    | `:${number}`}`;
+    | `:${number}`
+}`;
 
 // RRA:{SEASONAL | DEVSEASONAL}:seasonal period:gamma:rra-num[:smoothing-window]
 type RoundRobinArchiveSeasonal = `RRA:${"SEASONAL" | "DEVSEASONAL"}:${Duration}:${number}:${number}${
     | ""
-    | `:${number}`}`;
+    | `:${number}`
+}`;
 
 // RRA:DEVPREDICT:rows:rra-num
 type RoundRobinArchiveDevPredict = `RRA:DEVPREDICT:${Duration}:${number}`;

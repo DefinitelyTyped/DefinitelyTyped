@@ -206,10 +206,11 @@ table19.push(
 // multi-line content will flow across rows in rowSpan cells - (complex layout)
 const table20 = new Table({ style: { head: [], border: [] } }) as Table.HorizontalTable;
 table20.push(
-    [{ content: "hello", colSpan: 2 }, { rowSpan: 2, colSpan: 2, content: "sup\nman\nhey" }, {
-        rowSpan: 3,
-        content: "hi\nyo",
-    }],
+    [
+        { content: "hello", colSpan: 2 },
+        { rowSpan: 2, colSpan: 2, content: "sup\nman\nhey" },
+        { rowSpan: 3, content: "hi\nyo" },
+    ],
     [{ content: "howdy", colSpan: 2 }],
     ["o", "k", "", ""],
 );

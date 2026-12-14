@@ -506,10 +506,7 @@ function test_animate() {
         left: 50,
         opacity: 1,
     }, 500);
-    $("p").animate({
-        left: "50px",
-        opacity: 1,
-    }, { duration: 500, queue: false });
+    $("p").animate({ left: "50px", opacity: 1 }, { duration: 500, queue: false });
     $("p").animate(
         {
             opacity: "show",
@@ -517,13 +514,8 @@ function test_animate() {
         "slow",
         "easein",
     );
-    $("p").animate({
-        height: "toggle",
-        opacity: "toggle",
-    }, { duration: "slow" });
-    $("p").animate({
-        opacity: "show",
-    }, { duration: "slow", easing: "easein" });
+    $("p").animate({ height: "toggle", opacity: "toggle" }, { duration: "slow" });
+    $("p").animate({ opacity: "show" }, { duration: "slow", easing: "easein" });
     $("p").animate(
         {
             height: 200,

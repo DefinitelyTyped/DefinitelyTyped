@@ -3,8 +3,8 @@
 import * as crypto from "node:crypto";
 
 import KeyGrip from "keygrip";
-import Provider from "oidc-provider";
 import * as oidc from "oidc-provider";
+import Provider from "oidc-provider";
 import * as grantHelpers from "oidc-provider/lib/helpers/grants.js";
 
 oidc.errors.AccessDenied.name;

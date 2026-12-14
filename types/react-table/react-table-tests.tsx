@@ -542,12 +542,10 @@ function Table({ columns, data, updateMyData, skipPageReset = false }: Table<Dat
                     })}
                 </tfoot>
             </table>
-            {
-                /*
+            {/*
         Pagination can be built however you'd like.
         This is just a very basic UI implementation:
-      */
-            }
+      */}
             <div className="pagination">
                 <button onClick={() => gotoPage(0)} disabled={!canPreviousPage}>
                     {"<<"}

@@ -488,11 +488,7 @@ picker.set({
 picker.set("disable", "flip", { muted: true });
 
 // Multiple at once
-picker.set({
-    select: [1988, 7, 14],
-    view: new Date(1988, 7, 14),
-    max: 4,
-}, { muted: true });
+picker.set({ select: [1988, 7, 14], view: new Date(1988, 7, 14), max: 4 }, { muted: true });
 
 // Clear the value in the picker’s input element.
 picker.set("clear");

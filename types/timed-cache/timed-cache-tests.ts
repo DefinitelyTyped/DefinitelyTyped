@@ -25,25 +25,33 @@ import Cache, { CacheOptions } from "timed-cache";
     cache.get({ key: "val" });
 
     // $ExpectType void
-    cache.put("key", { thing: "foo" }, {
-        ttl: 50,
-        callback: (key, value) => {
-            // $ExpectType Key
-            key;
-            // $ExpectType Foo
-            value;
+    cache.put(
+        "key",
+        { thing: "foo" },
+        {
+            ttl: 50,
+            callback: (key, value) => {
+                // $ExpectType Key
+                key;
+                // $ExpectType Foo
+                value;
+            },
         },
-    });
+    );
     // $ExpectType void
-    cache.put({ key: "val" }, { thing: "foo" }, {
-        ttl: 50,
-        callback: (key, value) => {
-            // $ExpectType Key
-            key;
-            // $ExpectType Foo
-            value;
+    cache.put(
+        { key: "val" },
+        { thing: "foo" },
+        {
+            ttl: 50,
+            callback: (key, value) => {
+                // $ExpectType Key
+                key;
+                // $ExpectType Foo
+                value;
+            },
         },
-    });
+    );
 
     // $Expect Type void
     cache.remove("key");

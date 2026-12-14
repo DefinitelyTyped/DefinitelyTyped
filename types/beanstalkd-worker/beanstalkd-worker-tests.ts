@@ -8,13 +8,17 @@ const worker = new BeanstalkdWorker(host, port);
 
 // Spawning Jobs
 
-worker.spawn(tube, {
-    // job payload/values
-}, {
-    delay: 0,
-    priority: 1000,
-    timeout: 10 * 60 * 1000, // ms
-}).then(job => {
+worker.spawn(
+    tube,
+    {
+        // job payload/values
+    },
+    {
+        delay: 0,
+        priority: 1000,
+        timeout: 10 * 60 * 1000, // ms
+    },
+).then(job => {
     console.log(job.id);
 });
 

@@ -9112,9 +9112,9 @@ declare namespace Deno {
                     node: Extract<Node, { type: P }>,
                 ) => void;
             }
-            & // Custom selectors which cannot be typed by us
+            // Custom selectors which cannot be typed by us
             // deno-lint-ignore no-explicit-any
-            Partial<{ [key: string]: (node: any) => void }>;
+            & Partial<{ [key: string]: (node: any) => void }>;
 
         /**
          * @category Linter

@@ -7,19 +7,14 @@ const plugin2: WebpackPluginInstance = new WebpackReactComponentNamePlugin(undef
 
 const plugin3: WebpackPluginInstance = new WebpackReactComponentNamePlugin({});
 
-const manyOptions: Options[] = [{}, {
-    parseDependencies: undefined,
-    include: undefined,
-    exclude: undefined,
-}, {
-    parseDependencies: false,
-}, {
-    parseDependencies: true,
-}, {
-    include: [],
-}, {
-    exclude: [],
-}];
+const manyOptions: Options[] = [
+    {},
+    { parseDependencies: undefined, include: undefined, exclude: undefined },
+    { parseDependencies: false },
+    { parseDependencies: true },
+    { include: [] },
+    { exclude: [] },
+];
 
 const pathMatches: PathMatch[] = ["test", /test/, (path: string) => path === "test"];
 

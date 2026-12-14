@@ -262,7 +262,7 @@ Tous les problèmes signalés par `attw` ont une documentation liée dans la sor
           },
           "./subpath": {
               "import": "./subpath.d.ts",
-               "require": "./subpath.d.cts"
+              "require": "./subpath.d.cts"
           }
       }
   }
@@ -393,7 +393,7 @@ TL;DR : `esModuleInterop` et `allowSyntheticDefaultImports` ne sont _pas autoris
 >
 > ```tsx
 > // component.d.ts
-> declare class Component {​​​​​}​​​​​
+> declare class Component {}
 > // CJS export, modeling `module.exports = Component` in JS
 > export = Component;
 >

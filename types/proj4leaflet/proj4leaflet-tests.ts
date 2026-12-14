@@ -58,10 +58,10 @@ L.Proj.geoJson(geojson).addTo(map);
 new L.Proj.GeoJSON(geojson).addTo(map);
 
 // imageOverlay
-const imageBounds: LatLngBoundsExpression = [[145323.20011251318, 475418.56045463786], [
-    175428.80013969325,
-    499072.9604685671,
-]];
+const imageBounds: LatLngBoundsExpression = [
+    [145323.20011251318, 475418.56045463786],
+    [175428.80013969325, 499072.9604685671],
+];
 
 L.Proj.imageOverlay(
     "http://geo.flevoland.nl/arcgis/rest/services/Groen_Natuur/Agrarische_Natuur/MapServer/export?"

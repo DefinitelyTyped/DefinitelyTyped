@@ -1,8 +1,8 @@
 // tslint:disable:no-duplicate-imports
 
-import { sparkline } from "@fnando/sparkline";
 import * as sparkline2 from "@fnando/sparkline";
 import sparkline3 from "@fnando/sparkline";
+import { sparkline } from "@fnando/sparkline";
 
 const svg = (document.createElement("svg") as any) as SVGSVGElement;
 
