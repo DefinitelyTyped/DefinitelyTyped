@@ -8,26 +8,26 @@ declare namespace GoogleAppsScript {
                             $resource: Classroom.Schema.AddOnAttachment,
                             courseId: string,
                             itemId: string,
-                            args?: {
-                                addOnToken?: string | undefined;
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                addOnToken?: string | null | undefined;
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         get(
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         list(
                             courseId: string,
                             itemId: string,
-                            args?: {
-                                pageSize?: number | undefined;
-                                pageToken?: string | undefined;
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                pageSize?: number | null | undefined;
+                                pageToken?: string | null | undefined;
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.ListAddOnAttachmentsResponse;
                         patch(
@@ -35,17 +35,17 @@ declare namespace GoogleAppsScript {
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
-                                updateMask?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
+                                updateMask?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         remove(
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.Empty;
                     }
@@ -58,17 +58,17 @@ declare namespace GoogleAppsScript {
                                 itemId: string,
                                 attachmentId: string,
                                 submissionId: string,
-                                args?: {
-                                    postId?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    postId?: string | null | undefined;
                                 },
                             ): Classroom.Schema.AddOnAttachmentStudentSubmission;
                             list(
                                 courseId: string,
                                 itemId: string,
                                 attachmentId: string,
-                                args?: {
-                                    pageSize?: number | undefined;
-                                    pageToken?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    pageSize?: number | null | undefined;
+                                    pageToken?: string | null | undefined;
                                 },
                             ): Classroom.Schema.ListAddOnAttachmentStudentSubmissionsResponse;
                             patch(
@@ -77,9 +77,9 @@ declare namespace GoogleAppsScript {
                                 itemId: string,
                                 attachmentId: string,
                                 submissionId: string,
-                                args?: {
-                                    postId?: string | undefined;
-                                    updateMask?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    postId?: string | null | undefined;
+                                    updateMask?: string | null | undefined;
                                 },
                             ): Classroom.Schema.AddOnAttachmentStudentSubmission;
                         }
@@ -90,26 +90,26 @@ declare namespace GoogleAppsScript {
                             $resource: Classroom.Schema.AddOnAttachment,
                             courseId: string,
                             itemId: string,
-                            args?: {
-                                addOnToken?: string | undefined;
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                addOnToken?: string | null | undefined;
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         get(
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         list(
                             courseId: string,
                             itemId: string,
-                            args?: {
-                                pageSize?: number | undefined;
-                                pageToken?: string | undefined;
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                pageSize?: number | null | undefined;
+                                pageToken?: string | null | undefined;
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.ListAddOnAttachmentsResponse;
                         patch(
@@ -117,17 +117,17 @@ declare namespace GoogleAppsScript {
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
-                                updateMask?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
+                                updateMask?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         remove(
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.Empty;
                     }
@@ -145,9 +145,9 @@ declare namespace GoogleAppsScript {
                         list(
                             courseId: string,
                             courseWorkId: string,
-                            args?: {
-                                pageSize?: number | undefined;
-                                pageToken?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                pageSize?: number | null | undefined;
+                                pageToken?: string | null | undefined;
                             },
                         ): Classroom.Schema.ListRubricsResponse;
                         patch(
@@ -155,8 +155,8 @@ declare namespace GoogleAppsScript {
                             courseId: string,
                             courseWorkId: string,
                             id: string,
-                            args?: {
-                                updateMask?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                updateMask?: string | null | undefined;
                             },
                         ): Classroom.Schema.Rubric;
                         remove(
@@ -174,10 +174,10 @@ declare namespace GoogleAppsScript {
                         list(
                             courseId: string,
                             courseWorkId: string,
-                            args?: {
-                                late?: "LATE_VALUES_UNSPECIFIED" | "LATE_ONLY" | "NOT_LATE_ONLY" | undefined;
-                                pageSize?: number | undefined;
-                                pageToken?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                late?: "LATE_VALUES_UNSPECIFIED" | "LATE_ONLY" | "NOT_LATE_ONLY" | null | undefined;
+                                pageSize?: number | null | undefined;
+                                pageToken?: string | null | undefined;
                                 states?:
                                     | Array<
                                         | "SUBMISSION_STATE_UNSPECIFIED"
@@ -187,8 +187,9 @@ declare namespace GoogleAppsScript {
                                         | "RETURNED"
                                         | "RECLAIMED_BY_STUDENT"
                                     >
+                                    | null
                                     | undefined;
-                                userId?: string | undefined;
+                                userId?: string | null | undefined;
                             },
                         ): Classroom.Schema.ListStudentSubmissionsResponse;
                         modifyAttachments(
@@ -202,8 +203,8 @@ declare namespace GoogleAppsScript {
                             courseId: string,
                             courseWorkId: string,
                             id: string,
-                            args?: {
-                                updateMask?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                updateMask?: string | null | undefined;
                             },
                         ): Classroom.Schema.StudentSubmission;
                         reclaim(
@@ -232,26 +233,26 @@ declare namespace GoogleAppsScript {
                             $resource: Classroom.Schema.AddOnAttachment,
                             courseId: string,
                             itemId: string,
-                            args?: {
-                                addOnToken?: string | undefined;
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                addOnToken?: string | null | undefined;
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         get(
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         list(
                             courseId: string,
                             itemId: string,
-                            args?: {
-                                pageSize?: number | undefined;
-                                pageToken?: string | undefined;
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                pageSize?: number | null | undefined;
+                                pageToken?: string | null | undefined;
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.ListAddOnAttachmentsResponse;
                         patch(
@@ -259,17 +260,17 @@ declare namespace GoogleAppsScript {
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
-                                updateMask?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
+                                updateMask?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         remove(
                             courseId: string,
                             itemId: string,
                             attachmentId: string,
-                            args?: {
-                                postId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                postId?: string | null | undefined;
                             },
                         ): Classroom.Schema.Empty;
                     }
@@ -282,8 +283,8 @@ declare namespace GoogleAppsScript {
                                 postId: string,
                                 attachmentId: string,
                                 submissionId: string,
-                                args?: {
-                                    itemId?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    itemId?: string | null | undefined;
                                 },
                             ): Classroom.Schema.AddOnAttachmentStudentSubmission;
                             patch(
@@ -292,9 +293,9 @@ declare namespace GoogleAppsScript {
                                 postId: string,
                                 attachmentId: string,
                                 submissionId: string,
-                                args?: {
-                                    itemId?: string | undefined;
-                                    updateMask?: string | undefined;
+                                args?: GoogleAppsScript.StandardParameters & {
+                                    itemId?: string | null | undefined;
+                                    updateMask?: string | null | undefined;
                                 },
                             ): Classroom.Schema.AddOnAttachmentStudentSubmission;
                         }
@@ -305,26 +306,26 @@ declare namespace GoogleAppsScript {
                             $resource: Classroom.Schema.AddOnAttachment,
                             courseId: string,
                             postId: string,
-                            args?: {
-                                addOnToken?: string | undefined;
-                                itemId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                addOnToken?: string | null | undefined;
+                                itemId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         get(
                             courseId: string,
                             postId: string,
                             attachmentId: string,
-                            args?: {
-                                itemId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                itemId?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         list(
                             courseId: string,
                             postId: string,
-                            args?: {
-                                itemId?: string | undefined;
-                                pageSize?: number | undefined;
-                                pageToken?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                itemId?: string | null | undefined;
+                                pageSize?: number | null | undefined;
+                                pageToken?: string | null | undefined;
                             },
                         ): Classroom.Schema.ListAddOnAttachmentsResponse;
                         patch(
@@ -332,17 +333,17 @@ declare namespace GoogleAppsScript {
                             courseId: string,
                             postId: string,
                             attachmentId: string,
-                            args?: {
-                                itemId?: string | undefined;
-                                updateMask?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                itemId?: string | null | undefined;
+                                updateMask?: string | null | undefined;
                             },
                         ): Classroom.Schema.AddOnAttachment;
                         remove(
                             courseId: string,
                             postId: string,
                             attachmentId: string,
-                            args?: {
-                                itemId?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                itemId?: string | null | undefined;
                             },
                         ): Classroom.Schema.Empty;
                     }
@@ -357,9 +358,9 @@ declare namespace GoogleAppsScript {
                         list(
                             courseId: string,
                             studentGroupId: string,
-                            args?: {
-                                pageSize?: number | undefined;
-                                pageToken?: string | undefined;
+                            args?: GoogleAppsScript.StandardParameters & {
+                                pageSize?: number | null | undefined;
+                                pageToken?: string | null | undefined;
                             },
                         ): Classroom.Schema.ListStudentGroupMembersResponse;
                         remove(
@@ -376,9 +377,9 @@ declare namespace GoogleAppsScript {
                     ): Classroom.Schema.CourseAlias;
                     list(
                         courseId: string,
-                        args?: {
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListCourseAliasesResponse;
                     remove(
@@ -399,21 +400,22 @@ declare namespace GoogleAppsScript {
                     getAddOnContext(
                         courseId: string,
                         itemId: string,
-                        args?: {
-                            addOnToken?: string | undefined;
-                            attachmentId?: string | undefined;
-                            postId?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            addOnToken?: string | null | undefined;
+                            attachmentId?: string | null | undefined;
+                            postId?: string | null | undefined;
                         },
                     ): Classroom.Schema.AddOnContext;
                     list(
                         courseId: string,
-                        args?: {
+                        args?: GoogleAppsScript.StandardParameters & {
                             announcementStates?:
                                 | Array<"ANNOUNCEMENT_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED">
+                                | null
                                 | undefined;
-                            orderBy?: string | undefined;
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                            orderBy?: string | null | undefined;
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListAnnouncementsResponse;
                     modifyAssignees(
@@ -425,8 +427,8 @@ declare namespace GoogleAppsScript {
                         $resource: Classroom.Schema.Announcement,
                         courseId: string,
                         id: string,
-                        args?: {
-                            updateMask?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            updateMask?: string | null | undefined;
                         },
                     ): Classroom.Schema.Announcement;
                     remove(
@@ -449,21 +451,22 @@ declare namespace GoogleAppsScript {
                     getAddOnContext(
                         courseId: string,
                         itemId: string,
-                        args?: {
-                            addOnToken?: string | undefined;
-                            attachmentId?: string | undefined;
-                            postId?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            addOnToken?: string | null | undefined;
+                            attachmentId?: string | null | undefined;
+                            postId?: string | null | undefined;
                         },
                     ): Classroom.Schema.AddOnContext;
                     list(
                         courseId: string,
-                        args?: {
+                        args?: GoogleAppsScript.StandardParameters & {
                             courseWorkStates?:
                                 | Array<"COURSE_WORK_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED">
+                                | null
                                 | undefined;
-                            orderBy?: string | undefined;
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                            orderBy?: string | null | undefined;
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListCourseWorkResponse;
                     modifyAssignees(
@@ -475,8 +478,8 @@ declare namespace GoogleAppsScript {
                         $resource: Classroom.Schema.CourseWork,
                         courseId: string,
                         id: string,
-                        args?: {
-                            updateMask?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            updateMask?: string | null | undefined;
                         },
                     ): Classroom.Schema.CourseWork;
                     remove(
@@ -487,9 +490,9 @@ declare namespace GoogleAppsScript {
                         $resource: Classroom.Schema.Rubric,
                         courseId: string,
                         courseWorkId: string,
-                        args?: {
-                            id?: string | undefined;
-                            updateMask?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            id?: string | null | undefined;
+                            updateMask?: string | null | undefined;
                         },
                     ): Classroom.Schema.Rubric;
                 }
@@ -506,31 +509,32 @@ declare namespace GoogleAppsScript {
                     getAddOnContext(
                         courseId: string,
                         itemId: string,
-                        args?: {
-                            addOnToken?: string | undefined;
-                            attachmentId?: string | undefined;
-                            postId?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            addOnToken?: string | null | undefined;
+                            attachmentId?: string | null | undefined;
+                            postId?: string | null | undefined;
                         },
                     ): Classroom.Schema.AddOnContext;
                     list(
                         courseId: string,
-                        args?: {
+                        args?: GoogleAppsScript.StandardParameters & {
                             courseWorkMaterialStates?:
                                 | Array<"COURSEWORK_MATERIAL_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED">
+                                | null
                                 | undefined;
-                            materialDriveId?: string | undefined;
-                            materialLink?: string | undefined;
-                            orderBy?: string | undefined;
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                            materialDriveId?: string | null | undefined;
+                            materialLink?: string | null | undefined;
+                            orderBy?: string | null | undefined;
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListCourseWorkMaterialResponse;
                     patch(
                         $resource: Classroom.Schema.CourseWorkMaterial,
                         courseId: string,
                         id: string,
-                        args?: {
-                            updateMask?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            updateMask?: string | null | undefined;
                         },
                     ): Classroom.Schema.CourseWorkMaterial;
                     remove(
@@ -543,10 +547,10 @@ declare namespace GoogleAppsScript {
                     getAddOnContext(
                         courseId: string,
                         postId: string,
-                        args?: {
-                            addOnToken?: string | undefined;
-                            attachmentId?: string | undefined;
-                            itemId?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            addOnToken?: string | null | undefined;
+                            attachmentId?: string | null | undefined;
+                            itemId?: string | null | undefined;
                         },
                     ): Classroom.Schema.AddOnContext;
                 }
@@ -558,17 +562,17 @@ declare namespace GoogleAppsScript {
                     ): Classroom.Schema.StudentGroup;
                     list(
                         courseId: string,
-                        args?: {
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListStudentGroupsResponse;
                     patch(
                         $resource: Classroom.Schema.StudentGroup,
                         courseId: string,
                         id: string,
-                        args?: {
-                            updateMask?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            updateMask?: string | null | undefined;
                         },
                     ): Classroom.Schema.StudentGroup;
                     remove(
@@ -580,8 +584,8 @@ declare namespace GoogleAppsScript {
                     create(
                         $resource: Classroom.Schema.Student,
                         courseId: string,
-                        args?: {
-                            enrollmentCode?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            enrollmentCode?: string | null | undefined;
                         },
                     ): Classroom.Schema.Student;
                     get(
@@ -590,9 +594,9 @@ declare namespace GoogleAppsScript {
                     ): Classroom.Schema.Student;
                     list(
                         courseId: string,
-                        args?: {
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListStudentsResponse;
                     remove(
@@ -611,9 +615,9 @@ declare namespace GoogleAppsScript {
                     ): Classroom.Schema.Teacher;
                     list(
                         courseId: string,
-                        args?: {
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListTeachersResponse;
                     remove(
@@ -632,17 +636,17 @@ declare namespace GoogleAppsScript {
                     ): Classroom.Schema.Topic;
                     list(
                         courseId: string,
-                        args?: {
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListTopicResponse;
                     patch(
                         $resource: Classroom.Schema.Topic,
                         courseId: string,
                         id: string,
-                        args?: {
-                            updateMask?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            updateMask?: string | null | undefined;
                         },
                     ): Classroom.Schema.Topic;
                     remove(
@@ -663,12 +667,13 @@ declare namespace GoogleAppsScript {
                     ): Classroom.Schema.GuardianInvitation;
                     list(
                         studentId: string,
-                        args?: {
-                            invitedEmailAddress?: string | undefined;
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            invitedEmailAddress?: string | null | undefined;
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                             states?:
                                 | Array<"GUARDIAN_INVITATION_STATE_UNSPECIFIED" | "PENDING" | "COMPLETE">
+                                | null
                                 | undefined;
                         },
                     ): Classroom.Schema.ListGuardianInvitationsResponse;
@@ -676,8 +681,8 @@ declare namespace GoogleAppsScript {
                         $resource: Classroom.Schema.GuardianInvitation,
                         studentId: string,
                         invitationId: string,
-                        args?: {
-                            updateMask?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            updateMask?: string | null | undefined;
                         },
                     ): Classroom.Schema.GuardianInvitation;
                 }
@@ -688,10 +693,10 @@ declare namespace GoogleAppsScript {
                     ): Classroom.Schema.Guardian;
                     list(
                         studentId: string,
-                        args?: {
-                            invitedEmailAddress?: string | undefined;
-                            pageSize?: number | undefined;
-                            pageToken?: string | undefined;
+                        args?: GoogleAppsScript.StandardParameters & {
+                            invitedEmailAddress?: string | null | undefined;
+                            pageSize?: number | null | undefined;
+                            pageToken?: string | null | undefined;
                         },
                     ): Classroom.Schema.ListGuardiansResponse;
                     remove(
@@ -720,7 +725,7 @@ declare namespace GoogleAppsScript {
                     courseId: string,
                 ): Classroom.Schema.GradingPeriodSettings;
                 list(
-                    args?: {
+                    args?: GoogleAppsScript.StandardParameters & {
                         courseStates?:
                             | Array<
                                 | "COURSE_STATE_UNSPECIFIED"
@@ -730,18 +735,19 @@ declare namespace GoogleAppsScript {
                                 | "DECLINED"
                                 | "SUSPENDED"
                             >
+                            | null
                             | undefined;
-                        pageSize?: number | undefined;
-                        pageToken?: string | undefined;
-                        studentId?: string | undefined;
-                        teacherId?: string | undefined;
+                        pageSize?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        studentId?: string | null | undefined;
+                        teacherId?: string | null | undefined;
                     },
                 ): Classroom.Schema.ListCoursesResponse;
                 patch(
                     $resource: Classroom.Schema.Course,
                     id: string,
-                    args?: {
-                        updateMask?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        updateMask?: string | null | undefined;
                     },
                 ): Classroom.Schema.Course;
                 remove(
@@ -754,8 +760,8 @@ declare namespace GoogleAppsScript {
                 updateGradingPeriodSettings(
                     $resource: Classroom.Schema.GradingPeriodSettings,
                     courseId: string,
-                    args?: {
-                        updateMask?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        updateMask?: string | null | undefined;
                     },
                 ): Classroom.Schema.GradingPeriodSettings;
             }
@@ -770,11 +776,11 @@ declare namespace GoogleAppsScript {
                     id: string,
                 ): Classroom.Schema.Invitation;
                 list(
-                    args?: {
-                        courseId?: string | undefined;
-                        pageSize?: number | undefined;
-                        pageToken?: string | undefined;
-                        userId?: string | undefined;
+                    args?: GoogleAppsScript.StandardParameters & {
+                        courseId?: string | null | undefined;
+                        pageSize?: number | null | undefined;
+                        pageToken?: string | null | undefined;
+                        userId?: string | null | undefined;
                     },
                 ): Classroom.Schema.ListInvitationsResponse;
                 remove(
@@ -799,24 +805,24 @@ declare namespace GoogleAppsScript {
         }
         namespace Schema {
             interface AddOnAttachment {
-                copyHistory?: Classroom.Schema.CopyHistory[] | undefined;
-                courseId?: string | undefined;
-                dueDate?: Classroom.Schema.Date | undefined;
-                dueTime?: Classroom.Schema.TimeOfDay | undefined;
-                gradeSyncEnabled?: boolean | undefined;
-                id?: string | undefined;
-                itemId?: string | undefined;
-                maxPoints?: number | undefined;
-                postId?: string | undefined;
-                studentViewUri?: Classroom.Schema.EmbedUri | undefined;
-                studentWorkReviewUri?: Classroom.Schema.EmbedUri | undefined;
-                teacherViewUri?: Classroom.Schema.EmbedUri | undefined;
-                title?: string | undefined;
+                copyHistory?: Classroom.Schema.CopyHistory[] | null | undefined;
+                courseId?: string | null | undefined;
+                dueDate?: Classroom.Schema.Date | null | undefined;
+                dueTime?: Classroom.Schema.TimeOfDay | null | undefined;
+                gradeSyncEnabled?: boolean | null | undefined;
+                id?: string | null | undefined;
+                itemId?: string | null | undefined;
+                maxPoints?: number | null | undefined;
+                postId?: string | null | undefined;
+                studentViewUri?: Classroom.Schema.EmbedUri | null | undefined;
+                studentWorkReviewUri?: Classroom.Schema.EmbedUri | null | undefined;
+                teacherViewUri?: Classroom.Schema.EmbedUri | null | undefined;
+                title?: string | null | undefined;
             }
             interface AddOnAttachmentStudentSubmission {
-                courseWorkSubmissionId?: string | undefined;
-                id?: string | undefined;
-                pointsEarned?: number | undefined;
+                courseWorkSubmissionId?: string | null | undefined;
+                id?: string | null | undefined;
+                pointsEarned?: number | null | undefined;
                 postSubmissionState?:
                     | "SUBMISSION_STATE_UNSPECIFIED"
                     | "NEW"
@@ -824,57 +830,58 @@ declare namespace GoogleAppsScript {
                     | "TURNED_IN"
                     | "RETURNED"
                     | "RECLAIMED_BY_STUDENT"
+                    | null
                     | undefined;
-                userId?: string | undefined;
+                userId?: string | null | undefined;
             }
             interface AddOnContext {
-                courseId?: string | undefined;
-                itemId?: string | undefined;
-                postId?: string | undefined;
-                studentContext?: Classroom.Schema.StudentContext | undefined;
-                supportsStudentWork?: boolean | undefined;
-                teacherContext?: Classroom.Schema.TeacherContext | undefined;
+                courseId?: string | null | undefined;
+                itemId?: string | null | undefined;
+                postId?: string | null | undefined;
+                studentContext?: Classroom.Schema.StudentContext | null | undefined;
+                supportsStudentWork?: boolean | null | undefined;
+                teacherContext?: Classroom.Schema.TeacherContext | null | undefined;
             }
             interface Announcement {
-                alternateLink?: string | undefined;
-                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | undefined;
-                courseId?: string | undefined;
-                creationTime?: string | undefined;
-                creatorUserId?: string | undefined;
-                id?: string | undefined;
-                individualStudentsOptions?: Classroom.Schema.IndividualStudentsOptions | undefined;
-                materials?: Classroom.Schema.Material[] | undefined;
-                scheduledTime?: string | undefined;
-                state?: "ANNOUNCEMENT_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED" | undefined;
-                text?: string | undefined;
-                updateTime?: string | undefined;
+                alternateLink?: string | null | undefined;
+                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | null | undefined;
+                courseId?: string | null | undefined;
+                creationTime?: string | null | undefined;
+                creatorUserId?: string | null | undefined;
+                id?: string | null | undefined;
+                individualStudentsOptions?: Classroom.Schema.IndividualStudentsOptions | null | undefined;
+                materials?: Classroom.Schema.Material[] | null | undefined;
+                scheduledTime?: string | null | undefined;
+                state?: "ANNOUNCEMENT_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED" | null | undefined;
+                text?: string | null | undefined;
+                updateTime?: string | null | undefined;
             }
             interface Assignment {
-                studentWorkFolder?: Classroom.Schema.DriveFolder | undefined;
+                studentWorkFolder?: Classroom.Schema.DriveFolder | null | undefined;
             }
             interface AssignmentSubmission {
-                attachments?: Classroom.Schema.Attachment[] | undefined;
+                attachments?: Classroom.Schema.Attachment[] | null | undefined;
             }
             interface Attachment {
-                driveFile?: Classroom.Schema.DriveFile | undefined;
-                form?: Classroom.Schema.Form | undefined;
-                link?: Classroom.Schema.Link | undefined;
-                youTubeVideo?: Classroom.Schema.YouTubeVideo | undefined;
+                driveFile?: Classroom.Schema.DriveFile | null | undefined;
+                form?: Classroom.Schema.Form | null | undefined;
+                link?: Classroom.Schema.Link | null | undefined;
+                youTubeVideo?: Classroom.Schema.YouTubeVideo | null | undefined;
             }
             interface CloudPubsubTopic {
-                topicName?: string | undefined;
+                topicName?: string | null | undefined;
             }
             interface CopyHistory {
-                attachmentId?: string | undefined;
-                courseId?: string | undefined;
-                itemId?: string | undefined;
-                postId?: string | undefined;
+                attachmentId?: string | null | undefined;
+                courseId?: string | null | undefined;
+                itemId?: string | null | undefined;
+                postId?: string | null | undefined;
             }
             interface Course {
-                alternateLink?: string | undefined;
-                calendarId?: string | undefined;
-                courseGroupEmail?: string | undefined;
-                courseMaterialSets?: Classroom.Schema.CourseMaterialSet[] | undefined;
+                alternateLink?: string | null | undefined;
+                calendarId?: string | null | undefined;
+                courseGroupEmail?: string | null | undefined;
+                courseMaterialSets?: Classroom.Schema.CourseMaterialSet[] | null | undefined;
                 courseState?:
                     | "COURSE_STATE_UNSPECIFIED"
                     | "ACTIVE"
@@ -882,365 +889,379 @@ declare namespace GoogleAppsScript {
                     | "PROVISIONED"
                     | "DECLINED"
                     | "SUSPENDED"
+                    | null
                     | undefined;
-                creationTime?: string | undefined;
-                description?: string | undefined;
-                descriptionHeading?: string | undefined;
-                enrollmentCode?: string | undefined;
-                gradebookSettings?: Classroom.Schema.GradebookSettings | undefined;
-                guardiansEnabled?: boolean | undefined;
-                id?: string | undefined;
-                levels?: string | undefined;
-                name?: string | undefined;
-                ownerId?: string | undefined;
-                room?: string | undefined;
-                section?: string | undefined;
-                subject?: string | undefined;
-                teacherFolder?: Classroom.Schema.DriveFolder | undefined;
-                teacherGroupEmail?: string | undefined;
-                updateTime?: string | undefined;
+                creationTime?: string | null | undefined;
+                description?: string | null | undefined;
+                descriptionHeading?: string | null | undefined;
+                enrollmentCode?: string | null | undefined;
+                gradebookSettings?: Classroom.Schema.GradebookSettings | null | undefined;
+                guardiansEnabled?: boolean | null | undefined;
+                id?: string | null | undefined;
+                levels?: string | null | undefined;
+                name?: string | null | undefined;
+                ownerId?: string | null | undefined;
+                room?: string | null | undefined;
+                section?: string | null | undefined;
+                subject?: string | null | undefined;
+                teacherFolder?: Classroom.Schema.DriveFolder | null | undefined;
+                teacherGroupEmail?: string | null | undefined;
+                updateTime?: string | null | undefined;
             }
             interface CourseAlias {
-                alias?: string | undefined;
+                alias?: string | null | undefined;
             }
             interface CourseMaterial {
-                driveFile?: Classroom.Schema.DriveFile | undefined;
-                form?: Classroom.Schema.Form | undefined;
-                link?: Classroom.Schema.Link | undefined;
-                youTubeVideo?: Classroom.Schema.YouTubeVideo | undefined;
+                driveFile?: Classroom.Schema.DriveFile | null | undefined;
+                form?: Classroom.Schema.Form | null | undefined;
+                link?: Classroom.Schema.Link | null | undefined;
+                youTubeVideo?: Classroom.Schema.YouTubeVideo | null | undefined;
             }
             interface CourseMaterialSet {
-                materials?: Classroom.Schema.CourseMaterial[] | undefined;
-                title?: string | undefined;
+                materials?: Classroom.Schema.CourseMaterial[] | null | undefined;
+                title?: string | null | undefined;
             }
             interface CourseRosterChangesInfo {
-                courseId?: string | undefined;
+                courseId?: string | null | undefined;
             }
             interface CourseWork {
-                alternateLink?: string | undefined;
-                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | undefined;
-                assignment?: Classroom.Schema.Assignment | undefined;
-                associatedWithDeveloper?: boolean | undefined;
-                courseId?: string | undefined;
-                creationTime?: string | undefined;
-                creatorUserId?: string | undefined;
-                description?: string | undefined;
-                dueDate?: Classroom.Schema.Date | undefined;
-                dueTime?: Classroom.Schema.TimeOfDay | undefined;
-                gradeCategory?: Classroom.Schema.GradeCategory | undefined;
-                gradingPeriodId?: string | undefined;
-                id?: string | undefined;
-                individualStudentsOptions?: Classroom.Schema.IndividualStudentsOptions | undefined;
-                materials?: Classroom.Schema.Material[] | undefined;
-                maxPoints?: number | undefined;
-                multipleChoiceQuestion?: Classroom.Schema.MultipleChoiceQuestion | undefined;
-                scheduledTime?: string | undefined;
-                state?: "COURSE_WORK_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED" | undefined;
+                alternateLink?: string | null | undefined;
+                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | null | undefined;
+                assignment?: Classroom.Schema.Assignment | null | undefined;
+                associatedWithDeveloper?: boolean | null | undefined;
+                courseId?: string | null | undefined;
+                creationTime?: string | null | undefined;
+                creatorUserId?: string | null | undefined;
+                description?: string | null | undefined;
+                dueDate?: Classroom.Schema.Date | null | undefined;
+                dueTime?: Classroom.Schema.TimeOfDay | null | undefined;
+                gradeCategory?: Classroom.Schema.GradeCategory | null | undefined;
+                gradingPeriodId?: string | null | undefined;
+                id?: string | null | undefined;
+                individualStudentsOptions?: Classroom.Schema.IndividualStudentsOptions | null | undefined;
+                materials?: Classroom.Schema.Material[] | null | undefined;
+                maxPoints?: number | null | undefined;
+                multipleChoiceQuestion?: Classroom.Schema.MultipleChoiceQuestion | null | undefined;
+                scheduledTime?: string | null | undefined;
+                state?: "COURSE_WORK_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED" | null | undefined;
                 submissionModificationMode?:
                     | "SUBMISSION_MODIFICATION_MODE_UNSPECIFIED"
                     | "MODIFIABLE_UNTIL_TURNED_IN"
                     | "MODIFIABLE"
+                    | null
                     | undefined;
-                title?: string | undefined;
-                topicId?: string | undefined;
-                updateTime?: string | undefined;
+                title?: string | null | undefined;
+                topicId?: string | null | undefined;
+                updateTime?: string | null | undefined;
                 workType?:
                     | "COURSE_WORK_TYPE_UNSPECIFIED"
                     | "ASSIGNMENT"
                     | "SHORT_ANSWER_QUESTION"
                     | "MULTIPLE_CHOICE_QUESTION"
+                    | null
                     | undefined;
             }
             interface CourseWorkChangesInfo {
-                courseId?: string | undefined;
+                courseId?: string | null | undefined;
             }
             interface CourseWorkMaterial {
-                alternateLink?: string | undefined;
-                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | undefined;
-                courseId?: string | undefined;
-                creationTime?: string | undefined;
-                creatorUserId?: string | undefined;
-                description?: string | undefined;
-                id?: string | undefined;
-                individualStudentsOptions?: Classroom.Schema.IndividualStudentsOptions | undefined;
-                materials?: Classroom.Schema.Material[] | undefined;
-                scheduledTime?: string | undefined;
-                state?: "COURSEWORK_MATERIAL_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED" | undefined;
-                title?: string | undefined;
-                topicId?: string | undefined;
-                updateTime?: string | undefined;
+                alternateLink?: string | null | undefined;
+                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | null | undefined;
+                courseId?: string | null | undefined;
+                creationTime?: string | null | undefined;
+                creatorUserId?: string | null | undefined;
+                description?: string | null | undefined;
+                id?: string | null | undefined;
+                individualStudentsOptions?: Classroom.Schema.IndividualStudentsOptions | null | undefined;
+                materials?: Classroom.Schema.Material[] | null | undefined;
+                scheduledTime?: string | null | undefined;
+                state?: "COURSEWORK_MATERIAL_STATE_UNSPECIFIED" | "PUBLISHED" | "DRAFT" | "DELETED" | null | undefined;
+                title?: string | null | undefined;
+                topicId?: string | null | undefined;
+                updateTime?: string | null | undefined;
             }
             interface Criterion {
-                description?: string | undefined;
-                id?: string | undefined;
-                levels?: Classroom.Schema.Level[] | undefined;
-                title?: string | undefined;
+                description?: string | null | undefined;
+                id?: string | null | undefined;
+                levels?: Classroom.Schema.Level[] | null | undefined;
+                title?: string | null | undefined;
             }
             interface Date {
-                day?: number | undefined;
-                month?: number | undefined;
-                year?: number | undefined;
+                day?: number | null | undefined;
+                month?: number | null | undefined;
+                year?: number | null | undefined;
             }
             interface DriveFile {
-                alternateLink?: string | undefined;
-                id?: string | undefined;
-                thumbnailUrl?: string | undefined;
-                title?: string | undefined;
+                alternateLink?: string | null | undefined;
+                id?: string | null | undefined;
+                thumbnailUrl?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface DriveFolder {
-                alternateLink?: string | undefined;
-                id?: string | undefined;
-                title?: string | undefined;
+                alternateLink?: string | null | undefined;
+                id?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface EmbedUri {
-                uri?: string | undefined;
+                uri?: string | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface Empty {
             }
             interface Feed {
-                courseRosterChangesInfo?: Classroom.Schema.CourseRosterChangesInfo | undefined;
-                courseWorkChangesInfo?: Classroom.Schema.CourseWorkChangesInfo | undefined;
+                courseRosterChangesInfo?: Classroom.Schema.CourseRosterChangesInfo | null | undefined;
+                courseWorkChangesInfo?: Classroom.Schema.CourseWorkChangesInfo | null | undefined;
                 feedType?:
                     | "FEED_TYPE_UNSPECIFIED"
                     | "DOMAIN_ROSTER_CHANGES"
                     | "COURSE_ROSTER_CHANGES"
                     | "COURSE_WORK_CHANGES"
+                    | null
                     | undefined;
             }
             interface Form {
-                formUrl?: string | undefined;
-                responseUrl?: string | undefined;
-                thumbnailUrl?: string | undefined;
-                title?: string | undefined;
+                formUrl?: string | null | undefined;
+                responseUrl?: string | null | undefined;
+                thumbnailUrl?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface GeminiGem {
-                id?: string | undefined;
-                title?: string | undefined;
-                url?: string | undefined;
+                id?: string | null | undefined;
+                title?: string | null | undefined;
+                url?: string | null | undefined;
             }
             interface GlobalPermission {
-                permission?: "PERMISSION_UNSPECIFIED" | "CREATE_COURSE" | undefined;
+                permission?: "PERMISSION_UNSPECIFIED" | "CREATE_COURSE" | null | undefined;
             }
             interface GradebookSettings {
-                calculationType?: "CALCULATION_TYPE_UNSPECIFIED" | "TOTAL_POINTS" | "WEIGHTED_CATEGORIES" | undefined;
+                calculationType?:
+                    | "CALCULATION_TYPE_UNSPECIFIED"
+                    | "TOTAL_POINTS"
+                    | "WEIGHTED_CATEGORIES"
+                    | null
+                    | undefined;
                 displaySetting?:
                     | "DISPLAY_SETTING_UNSPECIFIED"
                     | "SHOW_OVERALL_GRADE"
                     | "HIDE_OVERALL_GRADE"
                     | "SHOW_TEACHERS_ONLY"
+                    | null
                     | undefined;
-                gradeCategories?: Classroom.Schema.GradeCategory[] | undefined;
+                gradeCategories?: Classroom.Schema.GradeCategory[] | null | undefined;
             }
             interface GradeCategory {
-                defaultGradeDenominator?: number | undefined;
-                id?: string | undefined;
-                name?: string | undefined;
-                weight?: number | undefined;
+                defaultGradeDenominator?: number | null | undefined;
+                id?: string | null | undefined;
+                name?: string | null | undefined;
+                weight?: number | null | undefined;
             }
             interface GradeHistory {
-                actorUserId?: string | undefined;
+                actorUserId?: string | null | undefined;
                 gradeChangeType?:
                     | "UNKNOWN_GRADE_CHANGE_TYPE"
                     | "DRAFT_GRADE_POINTS_EARNED_CHANGE"
                     | "ASSIGNED_GRADE_POINTS_EARNED_CHANGE"
                     | "MAX_POINTS_CHANGE"
+                    | null
                     | undefined;
-                gradeTimestamp?: string | undefined;
-                maxPoints?: number | undefined;
-                pointsEarned?: number | undefined;
+                gradeTimestamp?: string | null | undefined;
+                maxPoints?: number | null | undefined;
+                pointsEarned?: number | null | undefined;
             }
             interface GradingPeriod {
-                endDate?: Classroom.Schema.Date | undefined;
-                id?: string | undefined;
-                startDate?: Classroom.Schema.Date | undefined;
-                title?: string | undefined;
+                endDate?: Classroom.Schema.Date | null | undefined;
+                id?: string | null | undefined;
+                startDate?: Classroom.Schema.Date | null | undefined;
+                title?: string | null | undefined;
             }
             interface GradingPeriodSettings {
-                applyToExistingCoursework?: boolean | undefined;
-                gradingPeriods?: Classroom.Schema.GradingPeriod[] | undefined;
+                applyToExistingCoursework?: boolean | null | undefined;
+                gradingPeriods?: Classroom.Schema.GradingPeriod[] | null | undefined;
             }
             interface Guardian {
-                guardianId?: string | undefined;
-                guardianProfile?: Classroom.Schema.UserProfile | undefined;
-                invitedEmailAddress?: string | undefined;
-                studentId?: string | undefined;
+                guardianId?: string | null | undefined;
+                guardianProfile?: Classroom.Schema.UserProfile | null | undefined;
+                invitedEmailAddress?: string | null | undefined;
+                studentId?: string | null | undefined;
             }
             interface GuardianInvitation {
-                creationTime?: string | undefined;
-                invitationId?: string | undefined;
-                invitedEmailAddress?: string | undefined;
-                state?: "GUARDIAN_INVITATION_STATE_UNSPECIFIED" | "PENDING" | "COMPLETE" | undefined;
-                studentId?: string | undefined;
+                creationTime?: string | null | undefined;
+                invitationId?: string | null | undefined;
+                invitedEmailAddress?: string | null | undefined;
+                state?: "GUARDIAN_INVITATION_STATE_UNSPECIFIED" | "PENDING" | "COMPLETE" | null | undefined;
+                studentId?: string | null | undefined;
             }
             interface IndividualStudentsOptions {
-                studentIds?: Array<string> | undefined;
+                studentIds?: Array<string> | null | undefined;
             }
             interface Invitation {
-                courseId?: string | undefined;
-                id?: string | undefined;
-                role?: "COURSE_ROLE_UNSPECIFIED" | "STUDENT" | "TEACHER" | "OWNER" | undefined;
-                userId?: string | undefined;
+                courseId?: string | null | undefined;
+                id?: string | null | undefined;
+                role?: "COURSE_ROLE_UNSPECIFIED" | "STUDENT" | "TEACHER" | "OWNER" | null | undefined;
+                userId?: string | null | undefined;
             }
             interface Level {
-                description?: string | undefined;
-                id?: string | undefined;
-                points?: number | undefined;
-                title?: string | undefined;
+                description?: string | null | undefined;
+                id?: string | null | undefined;
+                points?: number | null | undefined;
+                title?: string | null | undefined;
             }
             interface Link {
-                thumbnailUrl?: string | undefined;
-                title?: string | undefined;
-                url?: string | undefined;
+                thumbnailUrl?: string | null | undefined;
+                title?: string | null | undefined;
+                url?: string | null | undefined;
             }
             interface ListAddOnAttachmentsResponse {
-                addOnAttachments?: Classroom.Schema.AddOnAttachment[] | undefined;
-                nextPageToken?: string | undefined;
+                addOnAttachments?: Classroom.Schema.AddOnAttachment[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListAddOnAttachmentStudentSubmissionsResponse {
                 addOnAttachmentStudentSubmissions?:
                     | Classroom.Schema.AddOnAttachmentStudentSubmission[]
+                    | null
                     | undefined;
-                nextPageToken?: string | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListAnnouncementsResponse {
-                announcements?: Classroom.Schema.Announcement[] | undefined;
-                nextPageToken?: string | undefined;
+                announcements?: Classroom.Schema.Announcement[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListCourseAliasesResponse {
-                aliases?: Classroom.Schema.CourseAlias[] | undefined;
-                nextPageToken?: string | undefined;
+                aliases?: Classroom.Schema.CourseAlias[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListCoursesResponse {
-                courses?: Classroom.Schema.Course[] | undefined;
-                nextPageToken?: string | undefined;
+                courses?: Classroom.Schema.Course[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListCourseWorkMaterialResponse {
-                courseWorkMaterial?: Classroom.Schema.CourseWorkMaterial[] | undefined;
-                nextPageToken?: string | undefined;
+                courseWorkMaterial?: Classroom.Schema.CourseWorkMaterial[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListCourseWorkResponse {
-                courseWork?: Classroom.Schema.CourseWork[] | undefined;
-                nextPageToken?: string | undefined;
+                courseWork?: Classroom.Schema.CourseWork[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListGuardianInvitationsResponse {
-                guardianInvitations?: Classroom.Schema.GuardianInvitation[] | undefined;
-                nextPageToken?: string | undefined;
+                guardianInvitations?: Classroom.Schema.GuardianInvitation[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListGuardiansResponse {
-                guardians?: Classroom.Schema.Guardian[] | undefined;
-                nextPageToken?: string | undefined;
+                guardians?: Classroom.Schema.Guardian[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListInvitationsResponse {
-                invitations?: Classroom.Schema.Invitation[] | undefined;
-                nextPageToken?: string | undefined;
+                invitations?: Classroom.Schema.Invitation[] | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface ListRubricsResponse {
-                nextPageToken?: string | undefined;
-                rubrics?: Classroom.Schema.Rubric[] | undefined;
+                nextPageToken?: string | null | undefined;
+                rubrics?: Classroom.Schema.Rubric[] | null | undefined;
             }
             interface ListStudentGroupMembersResponse {
-                nextPageToken?: string | undefined;
-                studentGroupMembers?: Classroom.Schema.StudentGroupMember[] | undefined;
+                nextPageToken?: string | null | undefined;
+                studentGroupMembers?: Classroom.Schema.StudentGroupMember[] | null | undefined;
             }
             interface ListStudentGroupsResponse {
-                nextPageToken?: string | undefined;
-                studentGroups?: Classroom.Schema.StudentGroup[] | undefined;
+                nextPageToken?: string | null | undefined;
+                studentGroups?: Classroom.Schema.StudentGroup[] | null | undefined;
             }
             interface ListStudentsResponse {
-                nextPageToken?: string | undefined;
-                students?: Classroom.Schema.Student[] | undefined;
+                nextPageToken?: string | null | undefined;
+                students?: Classroom.Schema.Student[] | null | undefined;
             }
             interface ListStudentSubmissionsResponse {
-                nextPageToken?: string | undefined;
-                studentSubmissions?: Classroom.Schema.StudentSubmission[] | undefined;
+                nextPageToken?: string | null | undefined;
+                studentSubmissions?: Classroom.Schema.StudentSubmission[] | null | undefined;
             }
             interface ListTeachersResponse {
-                nextPageToken?: string | undefined;
-                teachers?: Classroom.Schema.Teacher[] | undefined;
+                nextPageToken?: string | null | undefined;
+                teachers?: Classroom.Schema.Teacher[] | null | undefined;
             }
             interface ListTopicResponse {
-                nextPageToken?: string | undefined;
-                topic?: Classroom.Schema.Topic[] | undefined;
+                nextPageToken?: string | null | undefined;
+                topic?: Classroom.Schema.Topic[] | null | undefined;
             }
             interface Material {
-                driveFile?: Classroom.Schema.SharedDriveFile | undefined;
-                form?: Classroom.Schema.Form | undefined;
-                gem?: Classroom.Schema.GeminiGem | undefined;
-                link?: Classroom.Schema.Link | undefined;
-                notebook?: Classroom.Schema.NotebookLmNotebook | undefined;
-                youtubeVideo?: Classroom.Schema.YouTubeVideo | undefined;
+                driveFile?: Classroom.Schema.SharedDriveFile | null | undefined;
+                form?: Classroom.Schema.Form | null | undefined;
+                gem?: Classroom.Schema.GeminiGem | null | undefined;
+                link?: Classroom.Schema.Link | null | undefined;
+                notebook?: Classroom.Schema.NotebookLmNotebook | null | undefined;
+                youtubeVideo?: Classroom.Schema.YouTubeVideo | null | undefined;
             }
             interface ModifyAnnouncementAssigneesRequest {
-                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | undefined;
+                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | null | undefined;
                 modifyIndividualStudentsOptions?:
                     | Classroom.Schema.ModifyIndividualStudentsOptions
+                    | null
                     | undefined;
             }
             interface ModifyAttachmentsRequest {
-                addAttachments?: Classroom.Schema.Attachment[] | undefined;
+                addAttachments?: Classroom.Schema.Attachment[] | null | undefined;
             }
             interface ModifyCourseWorkAssigneesRequest {
-                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | undefined;
+                assigneeMode?: "ASSIGNEE_MODE_UNSPECIFIED" | "ALL_STUDENTS" | "INDIVIDUAL_STUDENTS" | null | undefined;
                 modifyIndividualStudentsOptions?:
                     | Classroom.Schema.ModifyIndividualStudentsOptions
+                    | null
                     | undefined;
             }
             interface ModifyIndividualStudentsOptions {
-                addStudentIds?: Array<string> | undefined;
-                removeStudentIds?: Array<string> | undefined;
+                addStudentIds?: Array<string> | null | undefined;
+                removeStudentIds?: Array<string> | null | undefined;
             }
             interface MultipleChoiceQuestion {
-                choices?: Array<string> | undefined;
+                choices?: Array<string> | null | undefined;
             }
             interface MultipleChoiceSubmission {
-                answer?: string | undefined;
+                answer?: string | null | undefined;
             }
             interface Name {
-                familyName?: string | undefined;
-                fullName?: string | undefined;
-                givenName?: string | undefined;
+                familyName?: string | null | undefined;
+                fullName?: string | null | undefined;
+                givenName?: string | null | undefined;
             }
             interface NotebookLmNotebook {
-                id?: string | undefined;
-                title?: string | undefined;
-                url?: string | undefined;
+                id?: string | null | undefined;
+                title?: string | null | undefined;
+                url?: string | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface ReclaimStudentSubmissionRequest {
             }
             interface Registration {
-                cloudPubsubTopic?: Classroom.Schema.CloudPubsubTopic | undefined;
-                expiryTime?: string | undefined;
-                feed?: Classroom.Schema.Feed | undefined;
-                registrationId?: string | undefined;
+                cloudPubsubTopic?: Classroom.Schema.CloudPubsubTopic | null | undefined;
+                expiryTime?: string | null | undefined;
+                feed?: Classroom.Schema.Feed | null | undefined;
+                registrationId?: string | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface ReturnStudentSubmissionRequest {
             }
             interface Rubric {
-                courseId?: string | undefined;
-                courseWorkId?: string | undefined;
-                creationTime?: string | undefined;
-                criteria?: Classroom.Schema.Criterion[] | undefined;
-                id?: string | undefined;
-                sourceSpreadsheetId?: string | undefined;
-                updateTime?: string | undefined;
+                courseId?: string | null | undefined;
+                courseWorkId?: string | null | undefined;
+                creationTime?: string | null | undefined;
+                criteria?: Classroom.Schema.Criterion[] | null | undefined;
+                id?: string | null | undefined;
+                sourceSpreadsheetId?: string | null | undefined;
+                updateTime?: string | null | undefined;
             }
             interface RubricGrade {
-                criterionId?: string | undefined;
-                levelId?: string | undefined;
-                points?: number | undefined;
+                criterionId?: string | null | undefined;
+                levelId?: string | null | undefined;
+                points?: number | null | undefined;
             }
             interface SharedDriveFile {
-                driveFile?: Classroom.Schema.DriveFile | undefined;
-                shareMode?: "UNKNOWN_SHARE_MODE" | "VIEW" | "EDIT" | "STUDENT_COPY" | undefined;
+                driveFile?: Classroom.Schema.DriveFile | null | undefined;
+                shareMode?: "UNKNOWN_SHARE_MODE" | "VIEW" | "EDIT" | "STUDENT_COPY" | null | undefined;
             }
             interface ShortAnswerSubmission {
-                answer?: string | undefined;
+                answer?: string | null | undefined;
             }
             interface StateHistory {
-                actorUserId?: string | undefined;
+                actorUserId?: string | null | undefined;
                 state?:
                     | "STATE_UNSPECIFIED"
                     | "CREATED"
@@ -1248,49 +1269,51 @@ declare namespace GoogleAppsScript {
                     | "RETURNED"
                     | "RECLAIMED_BY_STUDENT"
                     | "STUDENT_EDITED_AFTER_TURN_IN"
+                    | null
                     | undefined;
-                stateTimestamp?: string | undefined;
+                stateTimestamp?: string | null | undefined;
             }
             interface Student {
-                courseId?: string | undefined;
-                profile?: Classroom.Schema.UserProfile | undefined;
-                studentWorkFolder?: Classroom.Schema.DriveFolder | undefined;
-                userId?: string | undefined;
+                courseId?: string | null | undefined;
+                profile?: Classroom.Schema.UserProfile | null | undefined;
+                studentWorkFolder?: Classroom.Schema.DriveFolder | null | undefined;
+                userId?: string | null | undefined;
             }
             interface StudentContext {
-                submissionId?: string | undefined;
+                submissionId?: string | null | undefined;
             }
             interface StudentGroup {
-                courseId?: string | undefined;
-                id?: string | undefined;
-                title?: string | undefined;
+                courseId?: string | null | undefined;
+                id?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface StudentGroupMember {
-                courseId?: string | undefined;
-                studentGroupId?: string | undefined;
-                userId?: string | undefined;
+                courseId?: string | null | undefined;
+                studentGroupId?: string | null | undefined;
+                userId?: string | null | undefined;
             }
             interface StudentSubmission {
-                alternateLink?: string | undefined;
-                assignedGrade?: number | undefined;
-                assignedRubricGrades?: Record<string, Classroom.Schema.RubricGrade> | undefined;
-                assignmentSubmission?: Classroom.Schema.AssignmentSubmission | undefined;
-                associatedWithDeveloper?: boolean | undefined;
-                courseId?: string | undefined;
-                courseWorkId?: string | undefined;
+                alternateLink?: string | null | undefined;
+                assignedGrade?: number | null | undefined;
+                assignedRubricGrades?: Record<string, Classroom.Schema.RubricGrade> | null | undefined;
+                assignmentSubmission?: Classroom.Schema.AssignmentSubmission | null | undefined;
+                associatedWithDeveloper?: boolean | null | undefined;
+                courseId?: string | null | undefined;
+                courseWorkId?: string | null | undefined;
                 courseWorkType?:
                     | "COURSE_WORK_TYPE_UNSPECIFIED"
                     | "ASSIGNMENT"
                     | "SHORT_ANSWER_QUESTION"
                     | "MULTIPLE_CHOICE_QUESTION"
+                    | null
                     | undefined;
-                creationTime?: string | undefined;
-                draftGrade?: number | undefined;
-                draftRubricGrades?: Record<string, Classroom.Schema.RubricGrade> | undefined;
-                id?: string | undefined;
-                late?: boolean | undefined;
-                multipleChoiceSubmission?: Classroom.Schema.MultipleChoiceSubmission | undefined;
-                shortAnswerSubmission?: Classroom.Schema.ShortAnswerSubmission | undefined;
+                creationTime?: string | null | undefined;
+                draftGrade?: number | null | undefined;
+                draftRubricGrades?: Record<string, Classroom.Schema.RubricGrade> | null | undefined;
+                id?: string | null | undefined;
+                late?: boolean | null | undefined;
+                multipleChoiceSubmission?: Classroom.Schema.MultipleChoiceSubmission | null | undefined;
+                shortAnswerSubmission?: Classroom.Schema.ShortAnswerSubmission | null | undefined;
                 state?:
                     | "SUBMISSION_STATE_UNSPECIFIED"
                     | "NEW"
@@ -1298,51 +1321,52 @@ declare namespace GoogleAppsScript {
                     | "TURNED_IN"
                     | "RETURNED"
                     | "RECLAIMED_BY_STUDENT"
+                    | null
                     | undefined;
-                submissionHistory?: Classroom.Schema.SubmissionHistory[] | undefined;
-                updateTime?: string | undefined;
-                userId?: string | undefined;
+                submissionHistory?: Classroom.Schema.SubmissionHistory[] | null | undefined;
+                updateTime?: string | null | undefined;
+                userId?: string | null | undefined;
             }
             interface SubmissionHistory {
-                gradeHistory?: Classroom.Schema.GradeHistory | undefined;
-                stateHistory?: Classroom.Schema.StateHistory | undefined;
+                gradeHistory?: Classroom.Schema.GradeHistory | null | undefined;
+                stateHistory?: Classroom.Schema.StateHistory | null | undefined;
             }
             interface Teacher {
-                courseId?: string | undefined;
-                profile?: Classroom.Schema.UserProfile | undefined;
-                userId?: string | undefined;
+                courseId?: string | null | undefined;
+                profile?: Classroom.Schema.UserProfile | null | undefined;
+                userId?: string | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface TeacherContext {
             }
             interface TimeOfDay {
-                hours?: number | undefined;
-                minutes?: number | undefined;
-                nanos?: number | undefined;
-                seconds?: number | undefined;
+                hours?: number | null | undefined;
+                minutes?: number | null | undefined;
+                nanos?: number | null | undefined;
+                seconds?: number | null | undefined;
             }
             interface Topic {
-                courseId?: string | undefined;
-                name?: string | undefined;
-                topicId?: string | undefined;
-                updateTime?: string | undefined;
+                courseId?: string | null | undefined;
+                name?: string | null | undefined;
+                topicId?: string | null | undefined;
+                updateTime?: string | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface TurnInStudentSubmissionRequest {
             }
             interface UserProfile {
-                emailAddress?: string | undefined;
-                id?: string | undefined;
-                name?: Classroom.Schema.Name | undefined;
-                permissions?: Classroom.Schema.GlobalPermission[] | undefined;
-                photoUrl?: string | undefined;
-                verifiedTeacher?: boolean | undefined;
+                emailAddress?: string | null | undefined;
+                id?: string | null | undefined;
+                name?: Classroom.Schema.Name | null | undefined;
+                permissions?: Classroom.Schema.GlobalPermission[] | null | undefined;
+                photoUrl?: string | null | undefined;
+                verifiedTeacher?: boolean | null | undefined;
             }
             interface YouTubeVideo {
-                alternateLink?: string | undefined;
-                id?: string | undefined;
-                thumbnailUrl?: string | undefined;
-                title?: string | undefined;
+                alternateLink?: string | null | undefined;
+                id?: string | null | undefined;
+                thumbnailUrl?: string | null | undefined;
+                title?: string | null | undefined;
             }
         }
     }
