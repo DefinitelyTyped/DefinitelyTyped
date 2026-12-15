@@ -669,6 +669,22 @@ Xrm.Navigation.navigateTo({
     },
 );
 
+// Demonstrate Navigating to a centered webresource dialog using values
+Xrm.Navigation.navigateTo({
+    pageType: "webresource",
+    webresourceName: "new_sample_webresource.html",
+}, {
+    target: 2,
+    position: 1,
+}).then(
+    (success) => {
+        console.log("Webresource opened");
+    },
+    (error) => {
+        console.log(error.message);
+    },
+);
+
 // Demonstrate formContext.ui.headerSection methods
 function onChangeHeaderField(executionContext: Xrm.Events.EventContext): void {
     const formContext = executionContext.getFormContext();
