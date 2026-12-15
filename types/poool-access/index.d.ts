@@ -694,6 +694,14 @@ export namespace Poool {
          */
         sophi_page_section?: string;
         /**
+         * Identifier of the current article in your own system. Required when the release signature is enabled: the signature is bound to this article
+         *
+         * Default: `null`
+         *
+         * More infos: https://poool.dev/docs/access/javascript/configuration
+         */
+        item_id?: string;
+        /**
          * Visitor type that will be sent to Sophi.io.
          *
          * Default: `null`

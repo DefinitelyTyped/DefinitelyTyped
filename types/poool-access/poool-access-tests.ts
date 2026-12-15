@@ -83,6 +83,14 @@ access.config(
 // $ExpectType AccessFactory
 access.config(
     {
+        item_id: "itemId",
+    },
+    true,
+);
+
+// $ExpectType AccessFactory
+access.config(
+    {
         debug: false,
         skip_audit_loader: false,
     },
