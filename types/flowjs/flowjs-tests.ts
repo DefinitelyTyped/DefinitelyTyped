@@ -84,3 +84,23 @@ num = flowFile.sizeUploaded();
 num = flowFile.timeRemaining();
 str = flowFile.getExtension();
 str = flowFile.getType();
+
+// A target may be selected separately for chunk checks and uploads.
+new flowjs.Flow({
+    target: (file, chunk, isTest) => {
+        file; // $ExpectType FlowFile
+        chunk; // $ExpectType FlowChunk
+        isTest; // $ExpectType boolean
+        return isTest ? `/check/${file.uniqueIdentifier}` : `/upload/${chunk.startByte}`;
+    },
+});
+flowOptions.target = (file, chunk, isTest) => isTest ? `/check/${file.name}` : `/upload/${chunk.startByte}`;
+flowOptions.target = () => "/upload";
+flowOptions.target = "/upload";
+flowOptions.target = undefined;
+// @ts-expect-error A target callback must return a URL string.
+flowOptions.target = () => 123;
+// @ts-expect-error The third argument indicates whether this is a test request.
+flowOptions.target = (_file: flowjs.FlowFile, _chunk: flowjs.FlowChunk, isTest: string) => isTest;
+// @ts-expect-error A target must be a string or a callback.
+flowOptions.target = 123;
