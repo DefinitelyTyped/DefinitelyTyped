@@ -6,9 +6,14 @@ declare namespace url {
     type CustomTransformFunction = (
         asset: {
             /**
-             * Original URL.
+             * Current URL, including any earlier rewrites.
              */
             url: string;
+
+            /**
+             * Original URL before any rewrites.
+             */
+            originUrl: string;
 
             /**
              * URL pathname.
@@ -67,6 +72,13 @@ declare namespace url {
          * Specify the maximum file size to inline (in kilobytes).
          */
         maxSize?: number | undefined;
+
+        /**
+         * Encoding to use when inlining a file.
+         *
+         * @default `encodeURIComponent` for SVG files and `base64` otherwise.
+         */
+        encodeType?: "base64" | "encodeURI" | "encodeURIComponent" | undefined;
 
         /**
          * Do not warn when an SVG URL with a fragment is inlined.
