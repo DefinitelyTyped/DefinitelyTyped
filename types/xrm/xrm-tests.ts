@@ -653,6 +653,22 @@ Xrm.Navigation.navigateTo({
     },
 );
 
+// Demonstrate Navigating to a centered webresource dialog using enums
+Xrm.Navigation.navigateTo({
+    pageType: "webresource",
+    webresourceName: "new_sample_webresource.html",
+}, {
+    target: XrmEnum.NavigationTarget.Dialog,
+    position: XrmEnum.WindowPositions.Center,
+}).then(
+    (success) => {
+        console.log("Webresource opened");
+    },
+    (error) => {
+        console.log(error.message);
+    },
+);
+
 // Demonstrate formContext.ui.headerSection methods
 function onChangeHeaderField(executionContext: Xrm.Events.EventContext): void {
     const formContext = executionContext.getFormContext();
