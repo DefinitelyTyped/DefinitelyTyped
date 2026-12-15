@@ -5633,7 +5633,7 @@ declare namespace Xrm {
              * Specify 1 to open the page inline; 2 to open the page in a dialog.
              * Entity lists can only be opened inline; web resources can be opened either inline or in a dialog.
              */
-            target: 1 | 2;
+            target: XrmEnum.NavigationTarget;
             /**
              * The width of dialog. To specify the width in pixels, just type a numeric value. To specify the width in percentage, specify an object of type
              */
@@ -5645,7 +5645,7 @@ declare namespace Xrm {
             /**
              * Specify 1 to open the dialog in center; 2 to open the dialog on the side. Default is 1 (center).
              */
-            position?: 1 | 2 | undefined;
+            position?: XrmEnum.WindowPositions | undefined;
             /*
              * The dialog title on top of the center or side dialog.
              */
@@ -6544,6 +6544,14 @@ declare namespace XrmEnum {
     const enum OpenFileOptions {
         Open = 1,
         Save = 2,
+    }
+
+    /**
+     * An enumeration for ways to open a new page
+     */
+    const enum NavigationTarget {
+        Inline = 1,
+        Dialog = 2,
     }
 
     /**
