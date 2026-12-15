@@ -126,10 +126,6 @@ export interface IRouterMatcher<
     T,
     Method extends "all" | "get" | "post" | "put" | "delete" | "patch" | "options" | "head" | "query" | "use" = any,
 > {
-    <Route extends string>(
-        path: Route,
-        ...handlers: Array<RequestHandler<RouteParameters<Route>>>
-    ): T;
     <
         Route extends string | RegExp,
         P = RouteParameters<Route>,
