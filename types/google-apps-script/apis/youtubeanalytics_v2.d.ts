@@ -2,117 +2,150 @@ declare namespace GoogleAppsScript {
     namespace YouTubeAnalytics {
         namespace Collection {
             interface GroupItemsCollection {
-                // Creates a group item.
-                insert(resource: Schema.GroupItem): YouTubeAnalytics.Schema.GroupItem;
-                // Creates a group item.
-                insert(resource: Schema.GroupItem, optionalArgs: object): YouTubeAnalytics.Schema.GroupItem;
-                // Returns a collection of group items that match the API request parameters.
-                list(): YouTubeAnalytics.Schema.ListGroupItemsResponse;
-                // Returns a collection of group items that match the API request parameters.
-                list(optionalArgs: object): YouTubeAnalytics.Schema.ListGroupItemsResponse;
-                // Removes an item from a group.
-                remove(): YouTubeAnalytics.Schema.EmptyResponse;
-                // Removes an item from a group.
-                remove(optionalArgs: object): YouTubeAnalytics.Schema.EmptyResponse;
+                insert(
+                    $resource: YouTubeAnalytics.Schema.GroupItem,
+                    args?: GoogleAppsScript.StandardParameters & {
+                        onBehalfOfContentOwner?: string | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.GroupItem;
+                list(
+                    args?: GoogleAppsScript.StandardParameters & {
+                        groupId?: string | null | undefined;
+                        onBehalfOfContentOwner?: string | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.ListGroupItemsResponse;
+                remove(
+                    args?: GoogleAppsScript.StandardParameters & {
+                        id?: string | null | undefined;
+                        onBehalfOfContentOwner?: string | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.EmptyResponse;
             }
             interface GroupsCollection {
-                // Creates a group.
-                insert(resource: Schema.Group): YouTubeAnalytics.Schema.Group;
-                // Creates a group.
-                insert(resource: Schema.Group, optionalArgs: object): YouTubeAnalytics.Schema.Group;
-                // Returns a collection of groups that match the API request parameters. For
-                // example, you can retrieve all groups that the authenticated user owns,
-                // or you can retrieve one or more groups by their unique IDs.
-                list(): YouTubeAnalytics.Schema.ListGroupsResponse;
-                // Returns a collection of groups that match the API request parameters. For
-                // example, you can retrieve all groups that the authenticated user owns,
-                // or you can retrieve one or more groups by their unique IDs.
-                list(optionalArgs: object): YouTubeAnalytics.Schema.ListGroupsResponse;
-                // Deletes a group.
-                remove(): YouTubeAnalytics.Schema.EmptyResponse;
-                // Deletes a group.
-                remove(optionalArgs: object): YouTubeAnalytics.Schema.EmptyResponse;
-                // Modifies a group. For example, you could change a group's title.
-                update(resource: Schema.Group): YouTubeAnalytics.Schema.Group;
-                // Modifies a group. For example, you could change a group's title.
-                update(resource: Schema.Group, optionalArgs: object): YouTubeAnalytics.Schema.Group;
+                insert(
+                    $resource: YouTubeAnalytics.Schema.Group,
+                    args?: GoogleAppsScript.StandardParameters & {
+                        onBehalfOfContentOwner?: string | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.Group;
+                list(
+                    args?: GoogleAppsScript.StandardParameters & {
+                        id?: string | null | undefined;
+                        mine?: boolean | null | undefined;
+                        onBehalfOfContentOwner?: string | null | undefined;
+                        pageToken?: string | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.ListGroupsResponse;
+                remove(
+                    args?: GoogleAppsScript.StandardParameters & {
+                        id?: string | null | undefined;
+                        onBehalfOfContentOwner?: string | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.EmptyResponse;
+                update(
+                    $resource: YouTubeAnalytics.Schema.Group,
+                    args?: GoogleAppsScript.StandardParameters & {
+                        onBehalfOfContentOwner?: string | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.Group;
             }
             interface ReportsCollection {
-                // Retrieve your YouTube Analytics reports.
-                query(): YouTubeAnalytics.Schema.QueryResponse;
-                // Retrieve your YouTube Analytics reports.
-                query(optionalArgs: object): YouTubeAnalytics.Schema.QueryResponse;
+                query(
+                    args?: GoogleAppsScript.StandardParameters & {
+                        currency?: string | null | undefined;
+                        dimensions?: string | null | undefined;
+                        endDate?: string | null | undefined;
+                        filters?: string | null | undefined;
+                        ids?: string | null | undefined;
+                        includeHistoricalChannelData?: boolean | null | undefined;
+                        maxResults?: number | null | undefined;
+                        metrics?: string | null | undefined;
+                        sort?: string | null | undefined;
+                        startDate?: string | null | undefined;
+                        startIndex?: number | null | undefined;
+                    },
+                ): YouTubeAnalytics.Schema.QueryResponse;
             }
         }
         namespace Schema {
             interface EmptyResponse {
-                errors?: YouTubeAnalytics.Schema.Errors | undefined;
+                errors?: YouTubeAnalytics.Schema.Errors | null | undefined;
             }
             interface ErrorProto {
-                argument?: string[] | undefined;
-                code?: string | undefined;
-                debugInfo?: string | undefined;
-                domain?: string | undefined;
-                externalErrorMessage?: string | undefined;
-                location?: string | undefined;
-                locationType?: string | undefined;
+                argument?: Array<string> | null | undefined;
+                code?: string | null | undefined;
+                debugInfo?: string | null | undefined;
+                domain?: string | null | undefined;
+                externalErrorMessage?: string | null | undefined;
+                location?: string | null | undefined;
+                locationType?: "PATH" | "OTHER" | "PARAMETER" | null | undefined;
             }
             interface Errors {
-                code?: string | undefined;
-                error?: YouTubeAnalytics.Schema.ErrorProto[] | undefined;
-                requestId?: string | undefined;
+                code?:
+                    | "BAD_REQUEST"
+                    | "FORBIDDEN"
+                    | "NOT_FOUND"
+                    | "CONFLICT"
+                    | "GONE"
+                    | "PRECONDITION_FAILED"
+                    | "INTERNAL_ERROR"
+                    | "SERVICE_UNAVAILABLE"
+                    | null
+                    | undefined;
+                error?: YouTubeAnalytics.Schema.ErrorProto[] | null | undefined;
+                requestId?: string | null | undefined;
             }
             interface Group {
-                contentDetails?: YouTubeAnalytics.Schema.GroupContentDetails | undefined;
-                errors?: YouTubeAnalytics.Schema.Errors | undefined;
-                etag?: string | undefined;
-                id?: string | undefined;
-                kind?: string | undefined;
-                snippet?: YouTubeAnalytics.Schema.GroupSnippet | undefined;
+                contentDetails?: YouTubeAnalytics.Schema.GroupContentDetails | null | undefined;
+                errors?: YouTubeAnalytics.Schema.Errors | null | undefined;
+                etag?: string | null | undefined;
+                id?: string | null | undefined;
+                kind?: string | null | undefined;
+                snippet?: YouTubeAnalytics.Schema.GroupSnippet | null | undefined;
             }
             interface GroupContentDetails {
-                itemCount?: string | undefined;
-                itemType?: string | undefined;
+                itemCount?: string | null | undefined;
+                itemType?: string | null | undefined;
             }
             interface GroupItem {
-                errors?: YouTubeAnalytics.Schema.Errors | undefined;
-                etag?: string | undefined;
-                groupId?: string | undefined;
-                id?: string | undefined;
-                kind?: string | undefined;
-                resource?: YouTubeAnalytics.Schema.GroupItemResource | undefined;
+                errors?: YouTubeAnalytics.Schema.Errors | null | undefined;
+                etag?: string | null | undefined;
+                groupId?: string | null | undefined;
+                id?: string | null | undefined;
+                kind?: string | null | undefined;
+                resource?: YouTubeAnalytics.Schema.GroupItemResource | null | undefined;
             }
             interface GroupItemResource {
-                id?: string | undefined;
-                kind?: string | undefined;
+                id?: string | null | undefined;
+                kind?: string | null | undefined;
             }
             interface GroupSnippet {
-                publishedAt?: string | undefined;
-                title?: string | undefined;
+                publishedAt?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface ListGroupItemsResponse {
-                errors?: YouTubeAnalytics.Schema.Errors | undefined;
-                etag?: string | undefined;
-                items?: YouTubeAnalytics.Schema.GroupItem[] | undefined;
-                kind?: string | undefined;
+                errors?: YouTubeAnalytics.Schema.Errors | null | undefined;
+                etag?: string | null | undefined;
+                items?: YouTubeAnalytics.Schema.GroupItem[] | null | undefined;
+                kind?: string | null | undefined;
             }
             interface ListGroupsResponse {
-                errors?: YouTubeAnalytics.Schema.Errors | undefined;
-                etag?: string | undefined;
-                items?: YouTubeAnalytics.Schema.Group[] | undefined;
-                kind?: string | undefined;
-                nextPageToken?: string | undefined;
+                errors?: YouTubeAnalytics.Schema.Errors | null | undefined;
+                etag?: string | null | undefined;
+                items?: YouTubeAnalytics.Schema.Group[] | null | undefined;
+                kind?: string | null | undefined;
+                nextPageToken?: string | null | undefined;
             }
             interface QueryResponse {
-                columnHeaders?: YouTubeAnalytics.Schema.ResultTableColumnHeader[] | undefined;
-                errors?: YouTubeAnalytics.Schema.Errors | undefined;
-                kind?: string | undefined;
-                rows?: any[][] | undefined;
+                columnHeaders?: YouTubeAnalytics.Schema.ResultTableColumnHeader[] | null | undefined;
+                errors?: YouTubeAnalytics.Schema.Errors | null | undefined;
+                kind?: string | null | undefined;
+                rows?: Array<Array<any>> | null | undefined;
             }
             interface ResultTableColumnHeader {
-                columnType?: string | undefined;
-                dataType?: string | undefined;
-                name?: string | undefined;
+                columnType?: string | null | undefined;
+                dataType?: string | null | undefined;
+                name?: string | null | undefined;
             }
         }
     }
