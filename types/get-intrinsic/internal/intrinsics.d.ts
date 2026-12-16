@@ -43,6 +43,7 @@ export interface Intrinsics {
     '%eval%': typeof eval;
     '%EvalError%': EvalErrorConstructor;
     '%EvalErrorPrototype%': EvalError;
+    '%FinalizationRegistry%': FinalizationRegistryConstructor;
     '%Float32Array%': Float32ArrayConstructor;
     '%Float32ArrayPrototype%': Float32Array;
     '%Float64Array%': Float64ArrayConstructor;
@@ -118,6 +119,7 @@ export interface Intrinsics {
     '%URIErrorPrototype%': URIError;
     '%WeakMap%': WeakMapConstructor;
     '%WeakMapPrototype%': typeof WeakMap.prototype;
+    '%WeakRef%': WeakRefConstructor;
     '%WeakSet%': WeakSetConstructor;
     '%WeakSetPrototype%': typeof WeakSet.prototype;
 }
@@ -282,6 +284,9 @@ export interface Intrinsics {
     '%EvalError.prototype%': EvalError;
     '%EvalError.prototype.name%': typeof EvalError.prototype.name;
     '%EvalError.prototype.message%': typeof EvalError.prototype.message;
+    '%FinalizationRegistry.prototype%': typeof FinalizationRegistry.prototype;
+    '%FinalizationRegistry.prototype.register%': typeof FinalizationRegistry.prototype.register;
+    '%FinalizationRegistry.prototype.unregister%': typeof FinalizationRegistry.prototype.unregister;
     '%Float32Array.prototype%': Float32Array;
     '%Float32Array.prototype.BYTES_PER_ELEMENT%': typeof Float32Array.prototype.BYTES_PER_ELEMENT;
     '%Float32Array.BYTES_PER_ELEMENT%': typeof Float32Array.BYTES_PER_ELEMENT;
@@ -600,6 +605,8 @@ export interface Intrinsics {
     '%WeakMap.prototype.get%': typeof WeakMap.prototype.get;
     '%WeakMap.prototype.set%': typeof WeakMap.prototype.set;
     '%WeakMap.prototype.has%': typeof WeakMap.prototype.has;
+    '%WeakRef.prototype%': typeof WeakRef.prototype;
+    '%WeakRef.prototype.deref%': typeof WeakRef.prototype.deref;
     '%WeakSet.prototype%': typeof WeakSet.prototype;
     '%WeakSet.prototype.delete%': typeof WeakSet.prototype.delete;
     '%WeakSet.prototype.has%': typeof WeakSet.prototype.has;

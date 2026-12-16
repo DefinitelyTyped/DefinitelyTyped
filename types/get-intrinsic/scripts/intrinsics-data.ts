@@ -83,6 +83,7 @@ export const BASE_INTRINSICS: { [intrinsic: string]: unknown } = {
     '%eval%': eval, // eslint-disable-line @definitelytyped/no-eval
     '%EvalError%': EvalError,
     '%EvalErrorPrototype%': EvalError.prototype,
+    '%FinalizationRegistry%': typeof FinalizationRegistry === 'undefined' ? undefined : FinalizationRegistry,
     '%Float32Array%': typeof Float32Array === 'undefined' ? undefined : Float32Array,
     '%Float32ArrayPrototype%': typeof Float32Array === 'undefined' ? undefined : Float32Array.prototype,
     '%Float64Array%': typeof Float64Array === 'undefined' ? undefined : Float64Array,
@@ -158,6 +159,7 @@ export const BASE_INTRINSICS: { [intrinsic: string]: unknown } = {
     '%URIErrorPrototype%': URIError.prototype,
     '%WeakMap%': typeof WeakMap === 'undefined' ? undefined : WeakMap,
     '%WeakMapPrototype%': typeof WeakMap === 'undefined' ? undefined : WeakMap.prototype,
+    '%WeakRef%': typeof WeakRef === 'undefined' ? undefined : WeakRef,
     '%WeakSet%': typeof WeakSet === 'undefined' ? undefined : WeakSet,
     '%WeakSetPrototype%': typeof WeakSet === 'undefined' ? undefined : WeakSet.prototype,
 };
@@ -308,6 +310,7 @@ export const BASE_INTRINSIC_DATA: { [intrinsic: string]: string | Intrinsic } = 
             prototype: { type: 'EvalError', get: 'typeof EvalError.prototype' },
         },
     },
+    FinalizationRegistry: { type: 'FinalizationRegistryConstructor', get: 'typeof FinalizationRegistry' },
     Float32Array: {
         type: 'Float32ArrayConstructor',
         get: 'typeof Float32Array',
@@ -522,6 +525,7 @@ export const BASE_INTRINSIC_DATA: { [intrinsic: string]: string | Intrinsic } = 
         },
     },
     WeakMap: { type: 'WeakMapConstructor', get: 'typeof WeakMap' },
+    WeakRef: { type: 'WeakRefConstructor', get: 'typeof WeakRef' },
     WeakSet: { type: 'WeakSetConstructor', get: 'typeof WeakSet' },
 };
 setProto(BASE_INTRINSIC_DATA, null);

@@ -81,6 +81,11 @@ declare const boolean: boolean;
     GetIntrinsic('%EvalError.prototype%'); // $ExpectType EvalError
     GetIntrinsic('%EvalErrorPrototype%'); // $ExpectType EvalError
 
+    expectType<typeof FinalizationRegistry>(GetIntrinsic('%FinalizationRegistry%'));
+    expectType<typeof FinalizationRegistry.prototype>(GetIntrinsic('%FinalizationRegistry.prototype%'));
+    expectType<typeof FinalizationRegistry.prototype.register>(GetIntrinsic('%FinalizationRegistry.prototype.register%'));
+    expectType<typeof FinalizationRegistry.prototype.unregister>(GetIntrinsic('%FinalizationRegistry.prototype.unregister%'));
+
     GetIntrinsic('%Float32Array%'); // $ExpectType Float32ArrayConstructor
     GetIntrinsic('%Float32Array.prototype%'); // $ExpectType Float32Array || Float32Array<ArrayBufferLike>
     GetIntrinsic('%Float32ArrayPrototype%'); // $ExpectType Float32Array || Float32Array<ArrayBufferLike>
@@ -221,6 +226,10 @@ declare const boolean: boolean;
     GetIntrinsic('%WeakMap%'); // $ExpectType WeakMapConstructor
     GetIntrinsic('%WeakMap.prototype%'); // $ExpectType WeakMap<object, any> || WeakMap<WeakKey, any>
     GetIntrinsic('%WeakMapPrototype%'); // $ExpectType WeakMap<object, any> || WeakMap<WeakKey, any>
+
+    expectType<typeof WeakRef>(GetIntrinsic('%WeakRef%'));
+    expectType<typeof WeakRef.prototype>(GetIntrinsic('%WeakRef.prototype%'));
+    expectType<typeof WeakRef.prototype.deref>(GetIntrinsic('%WeakRef.prototype.deref%'));
 
     GetIntrinsic('%WeakSet%'); // $ExpectType WeakSetConstructor
     GetIntrinsic('%WeakSet.prototype%'); // $ExpectType WeakSet<object> || WeakSet<WeakKey>
