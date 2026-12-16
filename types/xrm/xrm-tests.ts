@@ -685,6 +685,82 @@ Xrm.Navigation.navigateTo({
     },
 );
 
+// Demonstrate opening an alert dialog with specified height and width
+Xrm.Navigation.openAlertDialog({
+    title: "Alert dialog title",
+    text: "Alert dialog text",
+}, {
+    height: 500,
+    width: 500,
+}).then(
+    (success) => {
+        console.log("Alert dialog opened");
+    },
+    (error) => {
+        console.log(error.message);
+    },
+);
+
+// Demonstrate opening an alert dialog without specified height and width
+Xrm.Navigation.openAlertDialog({
+    title: "Alert dialog title",
+    text: "Alert dialog text",
+}, {
+    height: undefined,
+    width: undefined,
+}).then(
+    (success) => {
+        console.log("Alert dialog opened");
+    },
+    (error) => {
+        console.log(error.message);
+    },
+);
+
+// Demonstrate opening a confirm dialog with specified height and width
+Xrm.Navigation.openConfirmDialog({
+    title: "Confirm dialog title",
+    text: "Confirm dialog text",
+}, {
+    height: 500,
+    width: 500,
+}).then(
+    (success) => {
+        console.log("Alert dialog opened");
+    },
+    (error) => {
+        console.log(error.message);
+    },
+);
+
+// Demonstrate opening a confirm dialog without specified height and width
+Xrm.Navigation.openConfirmDialog({
+    title: "Confirm dialog title",
+    text: "Confirm dialog text",
+}, {
+    height: undefined,
+    width: undefined,
+}).then(
+    (success) => {
+        console.log("Alert dialog opened");
+    },
+    (error) => {
+        console.log(error.message);
+    },
+);
+
+// Demonstrate opening an url with specified height and width
+Xrm.Navigation.openUrl("https://github.com/DefinitelyTyped", {
+    height: 500,
+    width: 500,
+});
+
+// Demonstrate opening an url without specified height and width
+Xrm.Navigation.openUrl("https://github.com/DefinitelyTyped", {
+    height: undefined,
+    width: undefined,
+});
+
 // Demonstrate formContext.ui.headerSection methods
 function onChangeHeaderField(executionContext: Xrm.Events.EventContext): void {
     const formContext = executionContext.getFormContext();
