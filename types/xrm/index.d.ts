@@ -5324,11 +5324,11 @@ declare namespace Xrm {
             /**
              * Height of the alert dialog in pixels.
              */
-            height: number;
+            height?: number | undefined;
             /**
              * Width of the alert dialog pixels.
              */
-            width: number;
+            width?: number | undefined;
         }
 
         interface OpenWebresourceOptions extends DialogSizeOptions {
