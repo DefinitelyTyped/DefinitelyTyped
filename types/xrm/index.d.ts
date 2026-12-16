@@ -5331,13 +5331,6 @@ declare namespace Xrm {
             width?: number | undefined;
         }
 
-        interface OpenWebresourceOptions extends DialogSizeOptions {
-            /**
-             * Indicates whether to open the web resource in a new window.
-             */
-            openInNewWindow: boolean;
-        }
-
         /**
          * An object with the confirmed (Boolean) attribute is passed that indicates whether the confirm button was clicked to close the dialog.
          */
@@ -5740,7 +5733,7 @@ declare namespace Xrm {
          */
         openWebResource(
             webResourceName: string,
-            windowOptions?: Navigation.OpenWebresourceOptions,
+            windowOptions?: Navigation.DialogSizeOptions,
             data?: string,
         ): void;
     }
