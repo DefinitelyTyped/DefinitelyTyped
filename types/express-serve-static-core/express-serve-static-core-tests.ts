@@ -418,3 +418,9 @@ app.use<{ userId: number }>("/users/:userId", (req, res, next) => {
     req.params.other;
     next(); // $ExpectType void
 });
+
+declare const typedBodyMiddleware: express.RequestHandler<{}, any, { items: string[] }>;
+app.post("/", typedBodyMiddleware, (req) => {
+    req.body.items; // $ExpectType string[]
+    req.body.items.map(item => item); // $ExpectType string[]
+});
