@@ -749,6 +749,18 @@ Xrm.Navigation.openConfirmDialog({
     },
 );
 
+// Demonstrate opening a web resource with specified height and width
+Xrm.Navigation.openWebResource("new_sample_webresource.html", {
+    height: 500,
+    width: 500,
+});
+
+// Demonstrate opening a web resource without specified height and width
+Xrm.Navigation.openWebResource("new_sample_webresource.html", {
+    height: undefined,
+    width: undefined,
+});
+
 // Demonstrate opening an url with specified height and width
 Xrm.Navigation.openUrl("https://github.com/DefinitelyTyped", {
     height: 500,
