@@ -847,6 +847,11 @@ declare namespace validator {
          * @default false
          */
         allow_primitives?: boolean | undefined;
+        /**
+         * If true, any string that passes JSON.parse is considered valid.
+         * @default false
+         */
+        allow_any_value?: boolean | undefined;
     }
     /**
      * Check if the string is valid JSON (note: uses `JSON.parse`).
