@@ -2,7 +2,8 @@ interface JasmineAjaxResponse {
     status?: number | undefined;
     statusText?: string | undefined;
     responseText?: string | undefined;
-    response?: string | undefined;
+    response?: unknown;
+    responseType?: XMLHttpRequestResponseType | undefined;
     responseURL?: string | undefined;
     responseJSON?: any;
     contentType?: string | undefined;

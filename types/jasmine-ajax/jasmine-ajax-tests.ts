@@ -7,6 +7,14 @@
 
 declare function getJasmineRequireObj();
 
+function respondWithNonText(request: JasmineAjaxRequest, binary: boolean) {
+    if (binary) {
+        request.respondWith({ response: new ArrayBuffer(8), responseType: "arraybuffer" });
+    } else {
+        request.respondWith({ response: { ok: true }, responseType: "json" });
+    }
+}
+
 describe("StubTracker", () => {
     beforeEach(() => {
         const Constructor = getJasmineRequireObj().AjaxStubTracker();
