@@ -5324,18 +5324,11 @@ declare namespace Xrm {
             /**
              * Height of the alert dialog in pixels.
              */
-            height: number;
+            height?: number | undefined;
             /**
              * Width of the alert dialog pixels.
              */
-            width: number;
-        }
-
-        interface OpenWebresourceOptions extends DialogSizeOptions {
-            /**
-             * Indicates whether to open the web resource in a new window.
-             */
-            openInNewWindow: boolean;
+            width?: number | undefined;
         }
 
         /**
@@ -5740,7 +5733,7 @@ declare namespace Xrm {
          */
         openWebResource(
             webResourceName: string,
-            windowOptions?: Navigation.OpenWebresourceOptions,
+            windowOptions?: Navigation.DialogSizeOptions,
             data?: string,
         ): void;
     }
