@@ -2724,7 +2724,7 @@ export interface EventCallBackMethods {
     cellMouseOver: (event: UIEvent, cell: CellComponent) => void;
     cellMouseOut: (event: UIEvent, cell: CellComponent) => void;
     cellMouseMove: (event: UIEvent, cell: CellComponent) => void;
-    popupOpen: (cell: CellComponent) => void;
+    popupOpened: (component: CellComponent | ColumnComponent | RowComponent | GroupComponent) => void;
     popupClosed: (cell: CellComponent) => void;
     menuClosed: (cell: CellComponent) => void;
     menuOpened: (cell: CellComponent) => void;
