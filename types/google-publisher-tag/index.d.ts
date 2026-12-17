@@ -1194,8 +1194,8 @@ declare namespace googletag {
          *   unregister();
          *
          * @param hook A function that takes an object containing the list of
-         *     requested slots and returns a promise that resolves once all
-         *     asynchronous actions are complete.
+         *     requested slots and the resolved timeout in milliseconds, and returns
+         *     a promise that resolves once all asynchronous actions are complete.
          * @param hookId An ID to label the hook for improved diagnostics.
          * @return A function to unregister the hook.
          */
@@ -1220,6 +1220,8 @@ declare namespace googletag {
     interface RequestHookInput {
         /** The slots included in the ad request. */
         slots: Slot[];
+        /** The resolved timeout in milliseconds for request hook execution. */
+        timeoutMs: number;
     }
 
     /**
@@ -2325,7 +2327,8 @@ declare namespace googletag {
             adYield?: "DISABLED" | "ENABLED_ALL_SLOTS" | null;
 
             /**
-             * Setting to geo-target line items to geographic locations.
+             * Setting to geo-target line items to geographic locations if enabled
+             * on your Google Ad Manager account.
              *
              * @example
              *   // Geo-target line items to US postal code 10001.
@@ -2637,7 +2640,7 @@ declare namespace googletag {
              * Supported values:
              *  - `'auto'` (default): GPT uses an optimized default timeout.
              *  - Positive number in milliseconds: The customized waiting period.
-             *  - `null`: Disable timeouts (GPT waits indefinitely for hooks to complete).
+             *  - `null`: Reset to the default (`'auto'`) timeout.
              *
              * @experimental
              * @example
@@ -2647,7 +2650,7 @@ declare namespace googletag {
              *   // Use an optimized default timeout for request hooks.
              *   googletag.setConfig({requestHookTimeoutMs: 'auto'});
              *
-             *   // Clear the timeout.
+             *   // Reset to the default timeout.
              *   googletag.setConfig({requestHookTimeoutMs: null});
              */
             requestHookTimeoutMs?: number | "auto" | null;
