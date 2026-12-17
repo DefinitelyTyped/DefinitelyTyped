@@ -1,11 +1,14 @@
 // This file exists solely to test whether or not the typings actually work.
-// After working on your changes, make sure to run `npm run compile` to build
-// the declarations before opening this file.
+// After working on your changes, run `npm test` to build declarations, run `tsc`
+// over it, and lint it, which will check the `$ExpectType` assertions.
+//
+// For a quick build & type-check: `npm run build && npm run typecheck:dist`.
+// To verify `$ExpectType` markers only: `npm run lint`.
 //
 // If you open this file and see no red squiggly lines, then you're good!
 // Feel free to add more test cases in the form of a sample code.
 
-// `$ExpectType` is supported by the linter, you can use it to check the type of an expression or a variable.
+// `$ExpectType` comments are enforced by `npm run lint` (and `npm test` for a full build & check).
 // See https://github.com/JoshuaKGoldberg/eslint-plugin-expect-type for more details.
 
 // TODO: add more test cases.
@@ -316,7 +319,8 @@ function resources(o: GenericStore): ResourceConstant[] {
             const parsed = /^[WE]([0-9]+)[NS]([0-9]+)$/.exec(roomName);
             if (parsed !== null) {
                 const isHighway = parseInt(parsed[1], 10) % 10 === 0 || parseInt(parsed[2], 10) % 10 === 0;
-                const isMyRoom = Game.rooms[roomName] && Game.rooms[roomName].controller
+                const isMyRoom = Game.rooms[roomName]
+                    && Game.rooms[roomName].controller
                     && Game.rooms[roomName].controller?.my;
                 if (isHighway || isMyRoom) {
                     return 1;
@@ -419,7 +423,8 @@ function resources(o: GenericStore): ResourceConstant[] {
 
     const amountToBuy = 2000;
     const maxTransferEnergyCost = 500;
-    const orders = Game.market.getAllOrders({ type: ORDER_SELL, resourceType: RESOURCE_GHODIUM });
+    const globalOrders = Game.market.getAllOrders({ type: ORDER_SELL, resourceType: RESOURCE_GHODIUM });
+    const orders = Game.market.getAllOrders({ type: ORDER_SELL, resourceType: RESOURCE_GHODIUM }, "W1N1");
 
     for (const i of orders) {
         if (i.roomName) {
@@ -542,7 +547,7 @@ function resources(o: GenericStore): ResourceConstant[] {
     RawMemory.setActiveSegments([0, 3]);
     // on the next tick
     const segmentZero = RawMemory.segments[0];
-    RawMemory.segments[3] = "{\"foo\": \"bar\", \"counter\": 15}";
+    RawMemory.segments[3] = `{"foo": "bar", "counter": 15}`;
 
     // RawMemory.foreignSegment
 
@@ -1086,6 +1091,31 @@ function resources(o: GenericStore): ResourceConstant[] {
     }
 }
 
+// StructureTerminalNode
+
+{
+    const nodes: StructureTerminalNode[] = room.find(FIND_STRUCTURES, {
+        filter: (s): s is StructureTerminalNode => s.structureType === STRUCTURE_TERMINAL_NODE,
+    });
+
+    const node = nodes[0];
+    if (node && !node.isActive()) {
+        const ticksToActivate: number = Math.ceil((node.hitsMax - node.hits) / TERMINAL_NODE_REPAIR_PER_TICK);
+    }
+
+    room.find(FIND_RUINS, {
+        filter: (ruin) => ruin.structure.structureType === STRUCTURE_TERMINAL_NODE,
+    });
+
+    const connected: boolean = Game.map.hasTerminalConnection("W1N1", "W5N3");
+    if (connected) {
+        Game.rooms["W1N1"].terminal?.send(RESOURCE_UTRIUM, 100, "W5N3");
+    }
+
+    const hits: 2000000 = TERMINAL_NODE_HITS;
+    const repair: 400 = TERMINAL_NODE_REPAIR_PER_TICK;
+}
+
 // StructurePortal
 
 {
@@ -1307,11 +1337,11 @@ function atackPower(creep: Creep) {
     const point3 = new RoomPosition(1, 1, "E8N8");
     const point4 = new RoomPosition(1, 1, "E1N8");
 
-    mapVis.line(point1, point2).circle(point3, { fill: "#f2f2f2" }).poly([point1, point2, point3, point4]).rect(
-        point3,
-        50,
-        50,
-    );
+    mapVis
+        .line(point1, point2)
+        .circle(point3, { fill: "#f2f2f2" })
+        .poly([point1, point2, point3, point4])
+        .rect(point3, 50, 50);
 
     const size: number = mapVis.getSize();
 
@@ -1322,7 +1352,7 @@ function atackPower(creep: Creep) {
 
 // Store
 {
-    // Store definitions of structures are well typed with their capable resources
+    // Store definitions of structures are well typed with their acceptable resources
     {
         const energyOnlyStores = [
             new StructureSpawn("" as Id<StructureSpawn>).store,
@@ -1332,12 +1362,12 @@ function atackPower(creep: Creep) {
         ];
 
         for (const store of energyOnlyStores) {
-            // should be number for capabale resources
+            // should be number for acceptable resources
             const shouldBeNumber = store.getCapacity(RESOURCE_ENERGY); // $ExpectType number
             const shouldBeNumber2 = store.getFreeCapacity(RESOURCE_ENERGY); // $ExpectType number
             const shouldBeNumber3 = store.getUsedCapacity(RESOURCE_ENERGY); // $ExpectType number
 
-            // should be null for non-capabale resources
+            // should be null for unacceptable resources
             const shouldBeNull1 = store.getCapacity(RESOURCE_HYDROGEN); // $ExpectType null
             const shouldBeNull2 = store.getFreeCapacity(RESOURCE_HYDROGEN); // $ExpectType null
             const shouldBeNull3 = store.getUsedCapacity(RESOURCE_HYDROGEN); // $ExpectType null
@@ -1347,7 +1377,7 @@ function atackPower(creep: Creep) {
 
         const nukerStore = new StructureNuker("" as Id<StructureNuker>).store;
 
-        // should be number for capabale resources
+        // should be number for acceptable resources
         const shouldBeNumber = nukerStore.getCapacity(RESOURCE_ENERGY); // $ExpectType number
         const shouldBeNumber2 = nukerStore.getFreeCapacity(RESOURCE_ENERGY); // $ExpectType number
         const shouldBeNumber3 = nukerStore.getUsedCapacity(RESOURCE_ENERGY); // $ExpectType number
@@ -1356,13 +1386,13 @@ function atackPower(creep: Creep) {
         const shouldBeNumber5 = nukerStore.getFreeCapacity(RESOURCE_GHODIUM); // $ExpectType number
         const shouldBeNumber6 = nukerStore.getUsedCapacity(RESOURCE_GHODIUM); // $ExpectType number
 
-        // should be null for non-capabale resources
+        // should be null for unacceptable resources
         const shouldBeNull1 = nukerStore.getCapacity(RESOURCE_HYDROGEN); // $ExpectType null
         const shouldBeNull2 = nukerStore.getFreeCapacity(RESOURCE_HYDROGEN); // $ExpectType null
         const shouldBeNull3 = nukerStore.getUsedCapacity(RESOURCE_HYDROGEN); // $ExpectType null
     }
 
-    // Unlimited store have no notion of capacity and free capacity
+    // Unlimited stores have no notion of capacity and free capacity
     {
         const ruinStore = new Ruin("" as Id<Ruin>).store;
 
@@ -1468,4 +1498,27 @@ function atackPower(creep: Creep) {
 {
     Game.shard.access;
     Game.shard.activateAccess?.();
+}
+
+// Console
+{
+    // should be available in global scope and provide log function
+    {
+        console.log("Hello, world!");
+    }
+    // should not provide standard console functions that are not in the Screeps environment
+    {
+        // @ts-expect-error
+        console.error("This should not be allowed");
+        // @ts-expect-error
+        console.warn("This should not be allowed");
+        // @ts-expect-error
+        console.info("This should not be allowed");
+        // @ts-expect-error
+        console.debug("This should not be allowed");
+    }
+    // provide logUnsafe function that allows logging of unescaped HTML tags
+    {
+        console.logUnsafe("<p>This is an unsafe log message</p>");
+    }
 }

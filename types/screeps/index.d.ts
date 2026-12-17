@@ -1,5 +1,37 @@
 // Please contribute types to https://github.com/screepers/typed-screeps
 
+/**
+ * The Console API defined by
+ * [screeps/engine](https://github.com/screeps/engine/blob/master/src/game/console.js#L10).
+ *
+ * Notes:
+ * - `console` is not defined until the first tick. Any messages you log on init will not be emitted to the client.
+ */
+interface Console {
+    /**
+     * The **`console.log()`** static method outputs a message to the console.
+     *
+     * [MDN Reference](https://developer.mozilla.org/docs/Web/API/console/log_static).
+     *
+     * Unlike the DOM implementation, HTML special characters are escaped to mitigate XSS attacks.
+     * To log HTML to the console, use {@link logUnsafe} instead.
+     * For more context, see [screeps/engine issue 162](https://github.com/screeps/screeps/issues/162).
+     */
+    log(...data: any[]): void;
+
+    /**
+     * The **`console.logUnsafe()`** static method outputs a message to the console.
+     *
+     * `logUnsafe()` is a new addition that may not be present on older servers.
+     * When defined, it is identical to the DOM implementation of {@link log}.
+     * When undefined, {@link log} will not escape HTML characters.
+     *
+     * To safely log unescaped messages on any environment, use `(console.logUnsafe ?? console.log)(...)`.
+     */
+    logUnsafe(...data: any[]): void;
+}
+
+declare var console: Console;
 // Game Constants
 
 declare const OK: OK;
@@ -214,6 +246,7 @@ declare const STRUCTURE_NUKER: STRUCTURE_NUKER;
 declare const STRUCTURE_FACTORY: STRUCTURE_FACTORY;
 declare const STRUCTURE_INVADER_CORE: STRUCTURE_INVADER_CORE;
 declare const STRUCTURE_PORTAL: STRUCTURE_PORTAL;
+declare const STRUCTURE_TERMINAL_NODE: STRUCTURE_TERMINAL_NODE;
 
 declare const RESOURCE_ENERGY: RESOURCE_ENERGY;
 declare const RESOURCE_POWER: RESOURCE_POWER;
@@ -419,6 +452,9 @@ declare const TERMINAL_COOLDOWN: number;
 declare const TERMINAL_HITS: number;
 declare const TERMINAL_SEND_COST: number;
 declare const TERMINAL_MIN_SEND: number;
+
+declare const TERMINAL_NODE_HITS: 2000000;
+declare const TERMINAL_NODE_REPAIR_PER_TICK: 400;
 
 declare const CONTAINER_HITS: number;
 declare const CONTAINER_CAPACITY: number;
@@ -764,6 +800,8 @@ declare const INVADERS_ENERGY_GOAL: number;
 
 declare const SYSTEM_USERNAME: string;
 
+declare const SIGN_PLANNED_AREA: string;
+
 declare const TOMBSTONE_DECAY_PER_PART: 5;
 declare const TOMBSTONE_DECAY_POWER_CREEP: 500;
 
@@ -865,6 +903,7 @@ declare const POWER_INFO: {
         effect?: number[];
         range?: number;
         ops?: number | number[];
+        energy?: number;
         duration?: number | number[];
     };
     [PWR_GENERATE_OPS]: {
@@ -1067,9 +1106,8 @@ interface ConstructionSite<T extends BuildableStructureConstant = BuildableStruc
     structureType: T;
     /**
      * Remove the construction site.
-     * @returns Result Code: OK, ERR_NOT_OWNER
      */
-    remove(): number;
+    remove(): OK | ERR_NOT_OWNER;
 }
 
 interface ConstructionSiteConstructor extends _Constructor<ConstructionSite>, _ConstructorById<ConstructionSite> {}
@@ -2671,7 +2709,8 @@ type StructureConstant =
     | STRUCTURE_CONTROLLER
     | STRUCTURE_POWER_BANK
     | STRUCTURE_PORTAL
-    | STRUCTURE_INVADER_CORE;
+    | STRUCTURE_INVADER_CORE
+    | STRUCTURE_TERMINAL_NODE;
 
 type STRUCTURE_EXTENSION = "extension";
 type STRUCTURE_RAMPART = "rampart";
@@ -2694,6 +2733,7 @@ type STRUCTURE_NUKER = "nuker";
 type STRUCTURE_FACTORY = "factory";
 type STRUCTURE_INVADER_CORE = "invaderCore";
 type STRUCTURE_PORTAL = "portal";
+type STRUCTURE_TERMINAL_NODE = "terminalNode";
 
 // Terrain mask constants
 type TERRAIN_MASK_WALL = 1;
@@ -3210,8 +3250,8 @@ interface GameMap {
      * You can use this function to estimate the energy cost of sending resources through terminals, or using observers and nukes.
      * @param roomName1 The name of the first room.
      * @param roomName2 The name of the second room.
-     * @param continuous Whether to treat the world map continuous on borders. Set to true if you
-     *                   want to calculate the trade or terminal send cost. Default is false.
+     * @param continuous Deprecated and will be removed. Whether to treat the world map continuous on borders. Default is false.
+     *                   No game mechanic uses the wrapped distance. Terminal transfer costs use the distance without it.
      */
     getRoomLinearDistance(roomName1: string, roomName2: string, continuous?: boolean): number;
     /**
@@ -3245,6 +3285,18 @@ interface GameMap {
      * For example, for a world with rooms from W50N50 to E50S50 this method will return 102.
      */
     getWorldSize(): number;
+
+    /**
+     * Check whether terminals in the two rooms can trade with each other in the current tick.
+     *
+     * A room is connected to itself and to the rooms that share a side with it. Other rooms are connected when each of them shares a side with a room that has an active {@link StructureTerminalNode}, and those nodes belong to one chain of active nodes in rooms that share sides. Rooms that only meet at a corner are not joined. Neither room needs vision or a terminal.
+     *
+     * The result is fixed for the tick. It uses the nodes that were active at the start of the tick.
+     * @param roomName1 The name of the first room.
+     * @param roomName2 The name of the second room.
+     * @returns Whether the rooms are connected. `false` when a room name is invalid or the room lies outside the world.
+     */
+    hasTerminalConnection(roomName1: string, roomName2: string): boolean;
 
     /**
      * Check if the room is available to move into.
@@ -3568,6 +3620,8 @@ interface Market {
      *
      * You cannot execute more than 10 deals during one tick.
      *
+     * For orders of room resources, the order's room has to be connected to `yourRoomName` in the current tick. See {@link Game.map.hasTerminalConnection}.
+     *
      * @param orderId The order ID as provided in Game.market.orders
      * @param amount The amount of resources to transfer.
      * @param yourRoomName The name of your room which has to contain an active Terminal with enough amount of energy.
@@ -3576,6 +3630,7 @@ interface Market {
      * @returns One of the following error codes:
      * - OK: The operation has been scheduled successfully.
      * - ERR_NOT_OWNER: You don't have a terminal in the target room.
+     * - ERR_NO_PATH: The order's room is not connected to your room in this tick.
      * - ERR_NOT_ENOUGH_RESOURCES: You don't have enough credits or resource units.
      * - ERR_FULL: You cannot execute more than 10 deals during one tick.
      * - ERR_INVALID_ARGS: The arguments provided are invalid.
@@ -3599,9 +3654,13 @@ interface Market {
     /**
      * Get other players' orders currently active on the market.
      * @param filter (optional) An object or function that will filter the resulting list using the lodash.filter method.
+     * @param roomName (optional) If specified, only orders of room resources in rooms connected to this room in the current tick are returned. See {@link Game.map.hasTerminalConnection}.
+     * Orders in this room itself are always returned. The room needs neither vision nor a terminal.
+     * Orders of account-bound resources are returned regardless of the room.
+     * If the room name is invalid or lies outside the world, no orders of room resources are returned.
      * @returns An array of objects containing order information.
      */
-    getAllOrders(filter?: OrderFilter | ((o: Order) => boolean)): Order[];
+    getAllOrders(filter?: OrderFilter | ((o: Order) => boolean), roomName?: string): Order[];
     /**
      * Get daily price history of the specified resource on the market for the last 14 days.
      * @param resource One of the {@link MarketResourceConstant RESOURCE_*} constants. If undefined, returns history data for all resources. Optional
@@ -4386,21 +4445,23 @@ interface PowerCreepConstructor extends _Constructor<PowerCreep>, _ConstructorBy
 declare const PowerCreep: PowerCreepConstructor;
 
 /**
- * Available powers, an object with power ID as a key, and the following properties
+ * Available powers, an object with power ID as a key, and the following properties.
+ *
+ * If a PowerCreep does not have at least level 1 for a given power, undefined is returned.
  */
 interface PowerCreepPowers {
-    [powerID: number]: {
-        /**
-         * Current level of the power
-         */
-        level: number;
-        /**
-         * Cooldown ticks remaining
-         *
-         * Will be undefined if the power creep is not spawned in the world.
-         */
-        cooldown: number | undefined;
-    };
+    [powerID: number]:
+        | {
+            /**
+             * Current level of the power
+             */
+            level: number;
+            /**
+             * Cooldown ticks remaining
+             */
+            cooldown: number;
+        }
+        | undefined;
 }
 /**
  * RawMemory object allows to implement your own memory stringifier instead of built-in serializer based on JSON.stringify.
@@ -5217,7 +5278,10 @@ interface Room {
      * - ERR_INVALID_ARGS: The location is incorrect.
      * - ERR_RCL_NOT_ENOUGH: Room Controller Level insufficient.
      */
-    createConstructionSite(pos: RoomPosition | _HasRoomPosition, structureType: StructureConstant): ScreepsReturnCode;
+    createConstructionSite(
+        pos: RoomPosition | _HasRoomPosition,
+        structureType: BuildableStructureConstant,
+    ): ScreepsReturnCode;
     /**
      * Create new {@link ConstructionSite} at the specified location.
      * @param x The X position
@@ -6541,6 +6605,8 @@ declare const StructureLab: StructureLabConstructor;
 
 /**
  * Sends any resources to a Terminal in another room.
+ *
+ * Terminals in rooms that share a side can always trade. Transfers and market deals between other rooms need a chain of active {@link StructureTerminalNode}s. Use {@link Game.map.hasTerminalConnection} to check it. Connectivity is fixed at the start of each tick. The route of the node chain does not affect the transfer cost.
  */
 interface StructureTerminal extends OwnedStructure<STRUCTURE_TERMINAL> {
     readonly prototype: StructureTerminal;
@@ -6559,6 +6625,8 @@ interface StructureTerminal extends OwnedStructure<STRUCTURE_TERMINAL> {
     storeCapacity: number;
     /**
      * Sends resource to a Terminal in another room with the specified name.
+     *
+     * The destination room has to be connected to this terminal's room in the current tick. See {@link Game.map.hasTerminalConnection}. The destination terminal is not checked when the method is called. If the destination room has no terminal, nothing is sent.
      * @param resourceType One of the {@link ResourceConstant RESOURCE_*} constants.
      * @param amount The amount of resources to be sent.
      * @param destination The name of the target room. You don't have to gain visibility in this room.
@@ -6566,12 +6634,35 @@ interface StructureTerminal extends OwnedStructure<STRUCTURE_TERMINAL> {
      * @returns One of the following codes:
      * - OK: The operation has been scheduled successfully.
      * - ERR_NOT_OWNER: You are not the owner of this structure.
+     * - ERR_NO_PATH: The destination room is not connected to this terminal's room in this tick.
      * - ERR_NOT_ENOUGH_RESOURCES: The structure does not have the required amount of resources.
      * - ERR_INVALID_ARGS: The arguments provided are incorrect.
      * - ERR_TIRED: The terminal is still cooling down.
      */
     send(resourceType: ResourceConstant, amount: number, destination: string, description?: string): ScreepsReturnCode;
 }
+
+/**
+ * A non-player structure that relays terminal transfers.
+ *
+ * Every room has one, placed in a wall tile. It repairs itself by {@link TERMINAL_NODE_REPAIR_PER_TICK} hits every tick, up to {@link TERMINAL_NODE_HITS}, and stays active while damaged. Players cannot repair, dismantle, or destroy it. A destroyed node leaves a ruin. When a tick begins with neither a node nor its ruin, a new inactive node appears and becomes active when it reaches full hits.
+ */
+interface StructureTerminalNode extends Structure<STRUCTURE_TERMINAL_NODE> {
+    readonly prototype: StructureTerminalNode;
+
+    /**
+     * Whether this node relays terminal transfers.
+     *
+     * Returns false while the node regrows after a respawn, and true once it is active. {@link Game.map.hasTerminalConnection} uses the nodes that were active at the start of the tick, so a node that activates or is destroyed during the tick does not change connectivity until the next tick.
+     */
+    isActive(): boolean;
+}
+
+interface StructureTerminalNodeConstructor
+    extends _Constructor<StructureTerminalNode>, _ConstructorById<StructureTerminalNode>
+{}
+
+declare const StructureTerminalNode: StructureTerminalNodeConstructor;
 
 interface StructureTerminalConstructor extends _Constructor<StructureTerminal>, _ConstructorById<StructureTerminal> {}
 
@@ -6800,7 +6891,13 @@ type AnyStoreStructure =
 /**
  * A discriminated union on {@link Structure.structureType} of all structure types
  */
-type AnyStructure = AnyOwnedStructure | StructureContainer | StructurePortal | StructureRoad | StructureWall;
+type AnyStructure =
+    | AnyOwnedStructure
+    | StructureContainer
+    | StructurePortal
+    | StructureRoad
+    | StructureTerminalNode
+    | StructureWall;
 
 /**
  * Map of structure constant to the concrete structure class
@@ -6827,6 +6924,7 @@ interface ConcreteStructureMap {
     [STRUCTURE_POWER_BANK]: StructurePowerBank;
     [STRUCTURE_PORTAL]: StructurePortal;
     [STRUCTURE_INVADER_CORE]: StructureInvaderCore;
+    [STRUCTURE_TERMINAL_NODE]: StructureTerminalNode;
 }
 
 /**
