@@ -1371,7 +1371,11 @@ table.on("cellMouseDown", (e, cell) => {});
 
 // Testing popup event and menu event
 table.on("popupClosed", component => {});
-table.on("popupOpen", component => {});
+table.on("popupOpened", component => {
+    const source: CellComponent | ColumnComponent | RowComponent | GroupComponent = component;
+    console.log(source.getElement());
+});
+table.off("popupOpened");
 table.on("menuOpened", component => {});
 table.on("menuClosed", component => {});
 table.on("TooltipOpened", component => {});
