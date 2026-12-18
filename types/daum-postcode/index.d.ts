@@ -1,11 +1,20 @@
-/** @see [Daum Postcode](https://postcode.map.daum.net/guide) */
+/**
+ * 우편번호 검색 기능을 새로 구현하거나 수정할 때는 `kakao.Postcode` 사용을 권장합니다. \
+ * `kakao.Postcode`의 타입 정의는 `@types/kakao.postcode` 패키지에서 제공합니다.
+ *
+ * 카카오 우편번호 서비스는 기존 코드와의 호환성을 유지하기 위해 `daum.Postcode`도 지원합니다.
+ *
+ * @see [카카오 우편번호 서비스 가이드](https://postcode.map.kakao.com/guide)
+ * @see [우편번호 서비스 도메인 및 API 네임스페이스 변경 안내](https://github.com/kakao-postcode/kakao-postcode-QnA/issues/1498)
+ */
 declare namespace daum {
     /**
      * 우편번호 서비스
-     * @see [예제](https://postcode.map.daum.net/guide#sample)
+     *
+     * @see [예제](https://postcode.map.kakao.com/guide#sample)
      * @example
      * ```html
-     * <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+     * <script src="//t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
      * <script>
      *   new daum.Postcode({
      *     oncomplete: function (data) {
@@ -21,13 +30,13 @@ declare namespace daum {
 
         /**
          * 우편번호 찾기 화면을 iframe으로 삽입합니다.
-         * @see [함수](https://postcode.map.daum.net/guide#methods)
+         * @see [함수](https://postcode.map.kakao.com/guide#methods)
          */
         embed(element?: HTMLElement, options?: PostcodeEmbedOptions): void;
 
         /**
          * 우편번호 찾기 화면을 팝업으로 띄웁니다.
-         * @see [함수](https://postcode.map.daum.net/guide#methods)
+         * @see [함수](https://postcode.map.kakao.com/guide#methods)
          */
         open(options?: PostcodeOpenOptions): void;
     }
@@ -60,8 +69,8 @@ declare namespace daum {
         popupKey?: string;
 
         /**
-         * 팝업창의 타이틀
-         * @default 'Daum Postcode Service'
+         * 팝업 창 제목
+         * @default 'Kakao Postcode Service'
          */
         popupTitle?: string;
 
@@ -85,6 +94,12 @@ declare namespace daum {
          * @default false
          */
         animation?: boolean;
+
+        /**
+         * autoMappingRoad와 autoMappingJibun 두 옵션을 같은 값으로 한 번에 설정하는 단축 옵션입니다.
+         * @default true
+         */
+        autoMapping?: boolean;
 
         /**
          * @default true
@@ -147,7 +162,7 @@ declare namespace daum {
         /**
          * 우편번호 검색 결과 목록에서 특정 항목을 클릭한 경우, 해당 정보를 받아서 처리할 콜백 함수를 정의하는 부분입니다.
          */
-        oncomplete?: PostcodeCompleteHandler;
+        oncomplete?: PostcodeCompleteHandler | null;
 
         /**
          * 검색 결과로 인해 우편번호 서비스의 화면 크기가 변한 경우, 화면 크기 정보를 받아서 처리할 콜백 함수를 정의하는 부분입니다.
@@ -187,6 +202,20 @@ declare namespace daum {
         shorthand?: boolean;
 
         /**
+         * true로 설정하면 행정동으로 검색되어 입력한 지역과 법정동이 다른 주소가 검색 결과에 나온 경우, 해당 결과 상단에 "※ 입력하신 'XX동'과 'OO동'은 다른 주소이니 확인해 주세요." 안내 문구를 표시합니다. 이때 주소 옆의 행정동 표시는 감춰지며 "자세히"를 눌러 검색된 이유와 함께 확인할 수 있습니다. 단, 검색어에 법정동명을 직접 입력한 경우에는 표시하지 않습니다. \
+         * false로 설정하면 안내 문구 없이 기존과 같이 행정동을 주소 옆에 표시합니다. showMoreHName이 true인 경우에는 동작하지 않으며, 선택 시 전달되는 데이터(hname 등)에는 영향을 주지 않습니다. 안내 문구의 색상은 테마 설정에 맞춰 자동으로 변경됩니다.
+         * @default false
+         */
+        showHNameGuide?: boolean;
+
+        /**
+         * 행정동 안내 문구 옆에 "자세히" 버튼을 표시합니다. 버튼을 누르면 해당 주소가 검색된 이유와 주소 옆의 행정동이 함께 표시됩니다. \
+         * false로 설정하면 버튼 없이 안내 문구만 표시하며, 주소 옆의 행정동도 표시하지 않습니다. showHNameGuide가 false인 경우에는 동작하지 않습니다.
+         * @default true
+         */
+        showHNameGuideDetail?: boolean;
+
+        /**
          * 기존보다 행정동 정보를 좀 더 많이 보여주게 하는 옵션입니다.
          * @default false
          */
@@ -222,10 +251,21 @@ declare namespace daum {
         zonecodeOnly?: boolean;
     }
 
-    type PostcodeCompleteHandler = (data: PostcodeData) => void;
-    type PostcodeCloseHandler = (state: PostcodeState) => void;
-    type PostcodeResizeHandler = (size: PostcodeSize) => void;
-    type PostcodeSearchHandler = (data: PostcodeSearchData) => void;
+    interface PostcodeCompleteHandler {
+        (data: PostcodeData): void;
+    }
+
+    interface PostcodeCloseHandler {
+        (state: PostcodeState): void;
+    }
+
+    interface PostcodeResizeHandler {
+        (size: PostcodeSize): void;
+    }
+
+    interface PostcodeSearchHandler {
+        (data: PostcodeSearchData): void;
+    }
 
     interface PostcodeData {
         /**
@@ -457,7 +497,7 @@ declare namespace daum {
     }
 
     /**
-     * @see [테마](https://postcode.map.daum.net/guide#themeWizard)
+     * @see [테마](https://postcode.map.kakao.com/guide#themeWizard)
      */
     interface PostcodeTheme {
         /** 바탕 배경색 */
