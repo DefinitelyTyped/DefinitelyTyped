@@ -1101,6 +1101,32 @@ function Interval_isValidNarrowsFactoryResult() {
     interval.toISO(); // $ExpectType "Invalid Interval"
 }
 
+function Zone_isValidNarrowsFactoryResult() {
+    const zone = IANAZone.create("Europe/London");
+
+    if (zone.isValid) {
+        zone; // $ExpectType IANAZone<true>
+        zone.type; // $ExpectType string
+        return;
+    }
+
+    zone; // $ExpectType IANAZone<false>
+    zone.type; // $ExpectType "invalid"
+}
+
+function DateTime_zoneValidity() {
+    const dt = DateTime.fromISO("2016-05-25", { zone: "Maybe/Valid" });
+
+    if (dt.isValid) {
+        dt.zone; // $ExpectType Zone<true>
+        dt.zone.isValid; // $ExpectType true
+        return;
+    }
+
+    dt.zone; // $ExpectType Zone<true> | Zone<false>
+    dt.zone.isValid; // $ExpectType boolean
+}
+
 function Validity_helperTypes(
     canBeInvalid: CanBeInvalid,
     valid: DateTime<true>,
