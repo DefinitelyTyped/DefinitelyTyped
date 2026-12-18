@@ -129,7 +129,7 @@ declare global {
 
             // Partials of functions on ChaiUtils:
             addProperty(name: string, getter: (this: AssertionStatic) => any): void;
-            addMethod(name: string, method: (this: AssertionStatic, ...args: any[]) => any): void;
+            addMethod<Args extends any[]>(name: string, method: (this: AssertionStatic, ...args: Args) => any): void;
             addChainableMethod(
                 name: string,
                 method: (this: AssertionStatic, ...args: any[]) => void,
