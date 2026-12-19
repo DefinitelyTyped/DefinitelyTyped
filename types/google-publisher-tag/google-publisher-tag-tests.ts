@@ -1,5 +1,5 @@
-// Tests for Google Publisher Tag 1.20261109
-// Synced from: https://github.com/googleads/google-publisher-tag-types/commit/7d51cc3510fbf5e9c87e94b9c3b8fdd640dbe41e
+// Tests for Google Publisher Tag 1.20261214
+// Synced from: https://github.com/googleads/google-publisher-tag-types/commit/0ecfeb9977e711e59fc1ab9b33554710a30d5760
 
 // Test for googletag.cmd
 function test_googletag_cmd() {
@@ -1025,7 +1025,7 @@ function test_googletag_config_pageSettingsConfig_requestHookTimeoutMs() {
     // Use an optimized default timeout for request hooks.
     googletag.setConfig({ requestHookTimeoutMs: "auto" });
 
-    // Clear the timeout.
+    // Reset to the default timeout.
     googletag.setConfig({ requestHookTimeoutMs: null });
 }
 
