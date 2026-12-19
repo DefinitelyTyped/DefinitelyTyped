@@ -11,6 +11,12 @@ const sound1 = new Howl({
 
 sound1.play();
 
+new Howl({ src: "sound.mp3", stereo: -0.5 });
+new Howl({ src: "sound.mp3", pos: [1, 0, -1], orientation: [0, 0, 1] });
+
+// @ts-expect-error A spatial position needs three coordinates.
+new Howl({ src: "sound.mp3", pos: [1, 0] });
+
 const sound2 = new Howl({
     src: ["sound.webm", "sound.mp3", "sound.wav"],
     autoplay: true,
