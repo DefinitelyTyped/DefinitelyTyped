@@ -1,4 +1,4 @@
-import validator from "../";
+import validator = require("../");
 export type MobilePhoneLocale = validator.MobilePhoneLocale;
 export type IsMobilePhoneOptions = validator.IsMobilePhoneOptions;
 export const locales: MobilePhoneLocale[];
