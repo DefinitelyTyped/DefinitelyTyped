@@ -38,7 +38,7 @@ import isFullWidthFunc from "validator/lib/isFullWidth";
 import isHalfWidthFunc from "validator/lib/isHalfWidth";
 import isHashFunc from "validator/lib/isHash";
 import isHexadecimalFunc from "validator/lib/isHexadecimal";
-import isHexColorFunc from "validator/lib/isHexColor";
+import isHexColorFunc, { IsHexColorOptions } from "validator/lib/isHexColor";
 import isHSLFunc from "validator/lib/isHSL";
 import isIBANFunc, { IBANLocale, IsIBANOptions, locales as isIBANLocales } from "validator/lib/isIBAN";
 import isIMEIFunc from "validator/lib/isIMEI";
@@ -450,7 +450,7 @@ import isFullWidthFuncEs from "validator/es/lib/isFullWidth";
 import isHalfWidthFuncEs from "validator/es/lib/isHalfWidth";
 import isHashFuncEs from "validator/es/lib/isHash";
 import isHexadecimalFuncEs from "validator/es/lib/isHexadecimal";
-import isHexColorFuncEs from "validator/es/lib/isHexColor";
+import isHexColorFuncEs, { IsHexColorOptions as IsHexColorOptionsEs } from "validator/es/lib/isHexColor";
 import isHSLFuncEs from "validator/es/lib/isHSL";
 import isIBANFuncEs, {
     IBANLocale as IBANLocaleEs,
@@ -923,6 +923,8 @@ const any: any = null;
     result = validator.isHash("sample", "crc32b");
 
     result = validator.isHexColor("sample");
+    result = validator.isHexColor("sample", {});
+    result = validator.isHexColor("sample", { require_hashtag: true });
 
     result = validator.isHSL("sample");
 
