@@ -4,7 +4,7 @@ export = GitHost;
 
 declare class GitHost {
     constructor(
-        type: GitHost.Hosts,
+        type: GitHost.Hosts | (string & {}),
         user: string | null,
         auth: string | null,
         project: string,
@@ -13,7 +13,7 @@ declare class GitHost {
         opts?: GitHost.FillOptions,
     );
 
-    type: GitHost.Hosts;
+    type: GitHost.Hosts | (string & {});
     user: string | null;
     auth: string | null;
     project: string;
@@ -126,12 +126,12 @@ declare namespace GitHost {
         /** The domain for git protocol use. */
         domain: string;
         /** The protocols that may be used to match urls for this host. */
-        protocols?: string[] | undefined;
+        protocols: string[];
         treepath?: string | undefined;
         blobpath?: string | undefined;
         editpath?: string | undefined;
         /** Extracts `user`, `project` and `committish` from a parsed url. */
-        extract?: ((url: URL) => HostSegments | undefined) | undefined;
+        extract: ((url: URL) => HostSegments | undefined);
         sshtemplate?: Template | undefined;
         sshurltemplate?: Template | undefined;
         edittemplate?: Template | undefined;
@@ -152,7 +152,7 @@ declare namespace GitHost {
     interface HostSegments {
         user: string | null;
         project: string;
-        committish: string | null;
+        committish: string; // https://github.com/npm/hosted-git-info/blob/v10.1.1/lib/from-url.js#L109
     }
 
     type Hosts = "github" | "bitbucket" | "gitlab" | "gist" | "sourcehut";

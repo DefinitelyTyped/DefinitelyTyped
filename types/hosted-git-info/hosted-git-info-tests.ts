@@ -16,7 +16,7 @@ GitHost.parseUrl("git@github.com:npm/hosted-git-info.git"); // $ExpectType URL |
 GitHost.addHost("example", {
     domain: "example.com",
     protocols: ["git+ssh:", "https:"],
-    extract: url => ({ user: "npm", project: "hosted-git-info", committish: null }),
+    extract: url => ({ user: "npm", project: "hosted-git-info", committish: "" }),
     sshtemplate: options => `git@example.com:${options.user ?? "-"}/${options.project}.git`,
 });
 
