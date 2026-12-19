@@ -1588,6 +1588,10 @@
             "libraryName": "csrf",
             "asOfVersion": "3.1.0"
         },
+        "css-declaration-sorter": {
+            "libraryName": "css-declaration-sorter",
+            "asOfVersion": "7.4.0"
+        },
         "css-minimizer-webpack-plugin": {
             "libraryName": "css-minimizer-webpack-plugin",
             "asOfVersion": "3.2.0"
