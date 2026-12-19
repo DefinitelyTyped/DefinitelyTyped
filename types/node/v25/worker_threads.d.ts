@@ -663,7 +663,6 @@ declare module "node:worker_threads" {
         new(): MessagePort;
     };
     var locks: LockManager;
-    export import structuredClone = globalThis.structuredClone;
     // #endregion
 }
 declare module "worker_threads" {
