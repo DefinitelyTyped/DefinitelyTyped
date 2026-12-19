@@ -55,6 +55,7 @@ export class Environment {
     };
 
     constructor(loader?: ILoaderAny | ILoaderAny[] | null, opts?: ConfigureOptions);
+    constructor(loader?: AnySourceLoader | AnySourceLoader[] | null, opts?: ConfigureOptions);
     render(name: string, context?: object): string;
     render(name: string, context?: object, callback?: TemplateCallback<string>): void;
 
@@ -94,9 +95,16 @@ export interface Extension {
 export function installJinjaCompat(): void;
 
 /** A synchronous or an asynchronous loader. */
-export type ILoaderAny = ILoader | ILoaderAsync | WebLoader | PrecompiledLoader;
+export type ILoaderAny<Source extends LoaderSource | PrecompiledSource = LoaderSource> =
+    | ILoader
+    | IPrecompiledLoader
+    | ILoaderAsync<Source>
+    | WebLoader
+    | PrecompiledLoader;
 // WebLoader is part of the union because it can be both sync or async depending
 // on its constructor arguments, which possibly could only be known on runtime.
+
+type AnySourceLoader = ILoaderAny<LoaderSource | PrecompiledSource>;
 
 /** A synchronous loader. */
 export interface ILoader {
@@ -106,10 +114,17 @@ export interface ILoader {
 }
 
 /** An asynchronous loader. */
-export interface ILoaderAsync {
+export interface ILoaderAsync<Source extends LoaderSource | PrecompiledSource = LoaderSource> {
     async: true;
 
-    getSource: (name: string, callback: Callback<Error, LoaderSource>) => void;
+    getSource: (name: string, callback: Callback<Error, Source>) => void;
+}
+
+/** A synchronous precompiled loader. */
+export interface IPrecompiledLoader {
+    async?: false | undefined;
+
+    getSource: (name: string) => PrecompiledSource | null;
 }
 
 // Needs both Loader and ILoader since nunjucks uses a custom object system
@@ -120,6 +135,7 @@ export class Loader {
     resolve(from: string, to: string): string;
     isRelative(filename: string): boolean;
     static extend<LoaderClass extends typeof Loader>(this: LoaderClass, toExtend: ILoaderAny): LoaderClass;
+    static extend<LoaderClass extends typeof Loader>(this: LoaderClass, toExtend: AnySourceLoader): LoaderClass;
 }
 
 export interface LoaderSource {
