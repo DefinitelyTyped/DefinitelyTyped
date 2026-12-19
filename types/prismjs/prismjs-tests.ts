@@ -1,6 +1,7 @@
 import Prism = require("prismjs");
 import * as components from "prismjs/components";
 import loadLanguages = require("prismjs/components/index");
+import PrismCore = require("prismjs/components/prism-core");
 
 const myGrammar: Prism.Grammar = {
     "my-sub-grammar": {
@@ -109,3 +110,6 @@ loadLanguages();
 loadLanguages("typescript");
 loadLanguages(["javascript", "typescript"]);
 loadLanguages.silent = true;
+
+// $ExpectType string
+PrismCore.highlight("const a = 1;", PrismCore.languages.plain, "plain");
