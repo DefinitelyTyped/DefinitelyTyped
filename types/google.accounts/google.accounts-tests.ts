@@ -64,7 +64,7 @@ google.accounts.oauth2.initCodeClient({
 });
 
 // $ExpectType TokenClient
-google.accounts.oauth2.initTokenClient({
+const tokenClient = google.accounts.oauth2.initTokenClient({
     client_id: "",
     callback: response => {
         // $ExpectType string
@@ -98,6 +98,11 @@ google.accounts.oauth2.initTokenClient({
         error.type;
     },
 });
+
+tokenClient.callback = response => {
+    // $ExpectType string
+    response.access_token;
+};
 
 // all options
 // $ExpectType TokenClient
