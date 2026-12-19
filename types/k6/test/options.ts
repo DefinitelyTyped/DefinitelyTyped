@@ -1,4 +1,4 @@
-import { Options, Scenario } from "k6/options";
+import { BaseScenario, Options, Scenario } from "k6/options";
 
 const options: Options = {
     vus: 10,
@@ -148,3 +148,7 @@ const optionsWithCloud: Options = {
         name: "My cloud test",
     },
 };
+
+// k6 has no "k6/options" module at runtime: a scenario is a plain object, and BaseScenario only a type
+// @ts-expect-error
+const isScenario = (value: unknown) => value instanceof BaseScenario;

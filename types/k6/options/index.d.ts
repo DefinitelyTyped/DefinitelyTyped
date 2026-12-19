@@ -228,7 +228,7 @@ export type ExecutorOptions =
  *
  * https://grafana.com/docs/k6/latest/using-k6/scenarios/
  */
-export abstract class BaseScenario {
+export interface BaseScenario {
     /**
      * Executor type.  Options available:
      * - `shared-iterations`
