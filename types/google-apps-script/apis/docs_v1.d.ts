@@ -11,19 +11,21 @@ declare namespace GoogleAppsScript {
                 ): Docs.Schema.Document;
                 get(
                     documentId: string,
-                    args?: {
+                    args?: GoogleAppsScript.StandardParameters & {
                         commentsViewMode?:
                             | "COMMENTS_VIEW_MODE_UNSPECIFIED"
                             | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
                             | "COMMENTS_VIEW_MODE_OMITTED"
                             | "COMMENTS_VIEW_MODE_INCLUDED"
+                            | null
                             | undefined;
-                        includeTabsContent?: boolean | undefined;
+                        includeTabsContent?: boolean | null | undefined;
                         suggestionsViewMode?:
                             | "DEFAULT_FOR_CURRENT_ACCESS"
                             | "SUGGESTIONS_INLINE"
                             | "PREVIEW_SUGGESTIONS_ACCEPTED"
                             | "PREVIEW_WITHOUT_SUGGESTIONS"
+                            | null
                             | undefined;
                     },
                 ): Docs.Schema.Document;
@@ -31,38 +33,41 @@ declare namespace GoogleAppsScript {
         }
         namespace Schema {
             interface AcceptSuggestionRequest {
-                suggestionId?: string | undefined;
+                suggestionId?: string | null | undefined;
             }
             interface AddCommentReplyRequest {
-                commentId?: string | undefined;
-                post?: Docs.Schema.Post | undefined;
-                suggestionId?: string | undefined;
+                commentId?: string | null | undefined;
+                post?: Docs.Schema.Post | null | undefined;
+                suggestionId?: string | null | undefined;
             }
             interface AddCommentReplyResponse {
-                post?: Docs.Schema.Post | undefined;
+                post?: Docs.Schema.Post | null | undefined;
             }
             interface AddDocumentTabRequest {
-                tabProperties?: Docs.Schema.TabProperties | undefined;
+                tabProperties?: Docs.Schema.TabProperties | null | undefined;
             }
             interface AddDocumentTabResponse {
-                tabProperties?: Docs.Schema.TabProperties | undefined;
+                tabProperties?: Docs.Schema.TabProperties | null | undefined;
             }
             interface AutoText {
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
-                type?: "TYPE_UNSPECIFIED" | "PAGE_NUMBER" | "PAGE_COUNT" | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
+                type?: "TYPE_UNSPECIFIED" | "PAGE_NUMBER" | "PAGE_COUNT" | null | undefined;
             }
             interface Background {
-                color?: Docs.Schema.OptionalColor | undefined;
+                color?: Docs.Schema.OptionalColor | null | undefined;
             }
             interface BackgroundSuggestionState {
-                backgroundColorSuggested?: boolean | undefined;
+                backgroundColorSuggested?: boolean | null | undefined;
             }
             interface BatchUpdateDocumentRequest {
-                requests?: Docs.Schema.Request[] | undefined;
-                writeControl?: Docs.Schema.WriteControl | undefined;
+                requests?: Docs.Schema.Request[] | null | undefined;
+                writeControl?: Docs.Schema.WriteControl | null | undefined;
             }
             interface BatchUpdateDocumentResponse {
                 commentUpdateState?:
@@ -70,84 +75,88 @@ declare namespace GoogleAppsScript {
                     | "NO_UPDATES_REQUESTED"
                     | "ALL_SAVED"
                     | "ALL_FAILED_UNKNOWN_REASON"
+                    | null
                     | undefined;
-                documentId?: string | undefined;
-                replies?: Docs.Schema.Response[] | undefined;
-                suggestionResponses?: Docs.Schema.SuggestionResponse[] | undefined;
-                writeControl?: Docs.Schema.WriteControl | undefined;
+                documentId?: string | null | undefined;
+                replies?: Docs.Schema.Response[] | null | undefined;
+                suggestionResponses?: Docs.Schema.SuggestionResponse[] | null | undefined;
+                writeControl?: Docs.Schema.WriteControl | null | undefined;
             }
             interface Body {
-                content?: Docs.Schema.StructuralElement[] | undefined;
+                content?: Docs.Schema.StructuralElement[] | null | undefined;
             }
             interface BookmarkLink {
-                id?: string | undefined;
-                tabId?: string | undefined;
+                id?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface Bullet {
-                listId?: string | undefined;
-                nestingLevel?: number | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                listId?: string | null | undefined;
+                nestingLevel?: number | null | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface BulletSuggestionState {
-                listIdSuggested?: boolean | undefined;
-                nestingLevelSuggested?: boolean | undefined;
-                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | undefined;
+                listIdSuggested?: boolean | null | undefined;
+                nestingLevelSuggested?: boolean | null | undefined;
+                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | null | undefined;
             }
             interface Color {
-                rgbColor?: Docs.Schema.RgbColor | undefined;
+                rgbColor?: Docs.Schema.RgbColor | null | undefined;
             }
             interface ColumnBreak {
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface CommentAnchor {
-                anchorId?: string | undefined;
-                ranges?: Docs.Schema.Range[] | undefined;
+                anchorId?: string | null | undefined;
+                ranges?: Docs.Schema.Range[] | null | undefined;
             }
             interface CommentThread {
-                anchorId?: string | undefined;
-                commentId?: string | undefined;
-                headPost?: Docs.Schema.Post | undefined;
-                plainTextQuote?: string | undefined;
-                replies?: Docs.Schema.Post[] | undefined;
-                status?: "STATUS_UNSPECIFIED" | "OPEN" | "RESOLVED" | undefined;
+                anchorId?: string | null | undefined;
+                commentId?: string | null | undefined;
+                headPost?: Docs.Schema.Post | null | undefined;
+                plainTextQuote?: string | null | undefined;
+                replies?: Docs.Schema.Post[] | null | undefined;
+                status?: "STATUS_UNSPECIFIED" | "OPEN" | "RESOLVED" | null | undefined;
             }
             interface CreateDropdownDefinitionRequest {
-                dropdownDefinition?: Docs.Schema.DropdownDefinition | undefined;
-                tabId?: string | undefined;
+                dropdownDefinition?: Docs.Schema.DropdownDefinition | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface CreateDropdownDefinitionResponse {
-                dropdownDefinition?: Docs.Schema.DropdownDefinition | undefined;
+                dropdownDefinition?: Docs.Schema.DropdownDefinition | null | undefined;
             }
             interface CreateFooterRequest {
-                sectionBreakLocation?: Docs.Schema.Location | undefined;
-                type?: "HEADER_FOOTER_TYPE_UNSPECIFIED" | "DEFAULT" | undefined;
+                sectionBreakLocation?: Docs.Schema.Location | null | undefined;
+                type?: "HEADER_FOOTER_TYPE_UNSPECIFIED" | "DEFAULT" | null | undefined;
             }
             interface CreateFooterResponse {
-                footerId?: string | undefined;
+                footerId?: string | null | undefined;
             }
             interface CreateFootnoteRequest {
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
             }
             interface CreateFootnoteResponse {
-                footnoteId?: string | undefined;
+                footnoteId?: string | null | undefined;
             }
             interface CreateHeaderRequest {
-                sectionBreakLocation?: Docs.Schema.Location | undefined;
-                type?: "HEADER_FOOTER_TYPE_UNSPECIFIED" | "DEFAULT" | undefined;
+                sectionBreakLocation?: Docs.Schema.Location | null | undefined;
+                type?: "HEADER_FOOTER_TYPE_UNSPECIFIED" | "DEFAULT" | null | undefined;
             }
             interface CreateHeaderResponse {
-                headerId?: string | undefined;
+                headerId?: string | null | undefined;
             }
             interface CreateNamedRangeRequest {
-                name?: string | undefined;
-                range?: Docs.Schema.Range | undefined;
+                name?: string | null | undefined;
+                range?: Docs.Schema.Range | null | undefined;
             }
             interface CreateNamedRangeResponse {
-                namedRangeId?: string | undefined;
+                namedRangeId?: string | null | undefined;
             }
             interface CreateParagraphBulletsRequest {
                 bulletPreset?:
@@ -167,33 +176,38 @@ declare namespace GoogleAppsScript {
                     | "NUMBERED_UPPERALPHA_ALPHA_ROMAN"
                     | "NUMBERED_UPPERROMAN_UPPERALPHA_DECIMAL"
                     | "NUMBERED_ZERODECIMAL_ALPHA_ROMAN"
+                    | null
                     | undefined;
-                range?: Docs.Schema.Range | undefined;
+                range?: Docs.Schema.Range | null | undefined;
             }
             interface CropProperties {
-                angle?: number | undefined;
-                offsetBottom?: number | undefined;
-                offsetLeft?: number | undefined;
-                offsetRight?: number | undefined;
-                offsetTop?: number | undefined;
+                angle?: number | null | undefined;
+                offsetBottom?: number | null | undefined;
+                offsetLeft?: number | null | undefined;
+                offsetRight?: number | null | undefined;
+                offsetTop?: number | null | undefined;
             }
             interface CropPropertiesSuggestionState {
-                angleSuggested?: boolean | undefined;
-                offsetBottomSuggested?: boolean | undefined;
-                offsetLeftSuggested?: boolean | undefined;
-                offsetRightSuggested?: boolean | undefined;
-                offsetTopSuggested?: boolean | undefined;
+                angleSuggested?: boolean | null | undefined;
+                offsetBottomSuggested?: boolean | null | undefined;
+                offsetLeftSuggested?: boolean | null | undefined;
+                offsetRightSuggested?: boolean | null | undefined;
+                offsetTopSuggested?: boolean | null | undefined;
             }
             interface DateElement {
-                dateElementProperties?: Docs.Schema.DateElementProperties | undefined;
-                dateId?: string | undefined;
+                dateElementProperties?: Docs.Schema.DateElementProperties | null | undefined;
+                dateId?: string | null | undefined;
                 suggestedDateElementPropertiesChanges?:
                     | Record<string, Docs.Schema.SuggestedDateElementProperties>
+                    | null
                     | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface DateElementProperties {
                 dateFormat?:
@@ -203,214 +217,231 @@ declare namespace GoogleAppsScript {
                     | "DATE_FORMAT_MONTH_DAY_FULL"
                     | "DATE_FORMAT_MONTH_DAY_YEAR_ABBREVIATED"
                     | "DATE_FORMAT_ISO8601"
+                    | null
                     | undefined;
-                displayText?: string | undefined;
-                locale?: string | undefined;
+                displayText?: string | null | undefined;
+                locale?: string | null | undefined;
                 timeFormat?:
                     | "TIME_FORMAT_UNSPECIFIED"
                     | "TIME_FORMAT_DISABLED"
                     | "TIME_FORMAT_HOUR_MINUTE"
                     | "TIME_FORMAT_HOUR_MINUTE_TIMEZONE"
+                    | null
                     | undefined;
-                timestamp?: string | undefined;
-                timeZoneId?: string | undefined;
+                timestamp?: string | null | undefined;
+                timeZoneId?: string | null | undefined;
             }
             interface DateElementPropertiesSuggestionState {
-                dateFormatSuggested?: boolean | undefined;
-                localeSuggested?: boolean | undefined;
-                timeFormatSuggested?: boolean | undefined;
-                timestampSuggested?: boolean | undefined;
-                timeZoneIdSuggested?: boolean | undefined;
+                dateFormatSuggested?: boolean | null | undefined;
+                localeSuggested?: boolean | null | undefined;
+                timeFormatSuggested?: boolean | null | undefined;
+                timestampSuggested?: boolean | null | undefined;
+                timeZoneIdSuggested?: boolean | null | undefined;
             }
             interface DeleteCommentReplyRequest {
-                commentId?: string | undefined;
-                postId?: string | undefined;
-                suggestionId?: string | undefined;
+                commentId?: string | null | undefined;
+                postId?: string | null | undefined;
+                suggestionId?: string | null | undefined;
             }
             interface DeleteCommentRequest {
-                commentId?: string | undefined;
+                commentId?: string | null | undefined;
             }
             interface DeleteContentRangeRequest {
-                range?: Docs.Schema.Range | undefined;
+                range?: Docs.Schema.Range | null | undefined;
             }
             interface DeleteDropdownDefinitionRequest {
-                dropdownDefinitionId?: string | undefined;
-                tabId?: string | undefined;
+                dropdownDefinitionId?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface DeleteFooterRequest {
-                footerId?: string | undefined;
-                tabId?: string | undefined;
+                footerId?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface DeleteHeaderRequest {
-                headerId?: string | undefined;
-                tabId?: string | undefined;
+                headerId?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface DeleteNamedRangeRequest {
-                name?: string | undefined;
-                namedRangeId?: string | undefined;
-                tabsCriteria?: Docs.Schema.TabsCriteria | undefined;
+                name?: string | null | undefined;
+                namedRangeId?: string | null | undefined;
+                tabsCriteria?: Docs.Schema.TabsCriteria | null | undefined;
             }
             interface DeleteParagraphBulletsRequest {
-                range?: Docs.Schema.Range | undefined;
+                range?: Docs.Schema.Range | null | undefined;
             }
             interface DeletePositionedObjectRequest {
-                objectId?: string | undefined;
-                tabId?: string | undefined;
+                objectId?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface DeleteSuggestionRequest {
-                suggestionId?: string | undefined;
+                suggestionId?: string | null | undefined;
             }
             interface DeleteTableColumnRequest {
-                tableCellLocation?: Docs.Schema.TableCellLocation | undefined;
+                tableCellLocation?: Docs.Schema.TableCellLocation | null | undefined;
             }
             interface DeleteTableRowRequest {
-                tableCellLocation?: Docs.Schema.TableCellLocation | undefined;
+                tableCellLocation?: Docs.Schema.TableCellLocation | null | undefined;
             }
             interface DeleteTabRequest {
-                tabId?: string | undefined;
+                tabId?: string | null | undefined;
             }
             interface Dimension {
-                magnitude?: number | undefined;
-                unit?: "UNIT_UNSPECIFIED" | "PT" | undefined;
+                magnitude?: number | null | undefined;
+                unit?: "UNIT_UNSPECIFIED" | "PT" | null | undefined;
             }
             interface Document {
-                body?: Docs.Schema.Body | undefined;
-                comments?: Docs.Schema.CommentThread[] | undefined;
+                body?: Docs.Schema.Body | null | undefined;
+                comments?: Docs.Schema.CommentThread[] | null | undefined;
                 commentsViewMode?:
                     | "COMMENTS_VIEW_MODE_UNSPECIFIED"
                     | "COMMENTS_VIEW_MODE_DEFAULT_FOR_CURRENT_ACCESS"
                     | "COMMENTS_VIEW_MODE_OMITTED"
                     | "COMMENTS_VIEW_MODE_INCLUDED"
+                    | null
                     | undefined;
-                documentId?: string | undefined;
-                documentStyle?: Docs.Schema.DocumentStyle | undefined;
-                footers?: Record<string, Docs.Schema.Footer> | undefined;
-                footnotes?: Record<string, Docs.Schema.Footnote> | undefined;
-                headers?: Record<string, Docs.Schema.Header> | undefined;
-                inlineObjects?: Record<string, Docs.Schema.InlineObject> | undefined;
-                lists?: Record<string, Docs.Schema.List> | undefined;
-                namedRanges?: Record<string, Docs.Schema.NamedRanges> | undefined;
-                namedStyles?: Docs.Schema.NamedStyles | undefined;
-                positionedObjects?: Record<string, Docs.Schema.PositionedObject> | undefined;
-                revisionId?: string | undefined;
+                documentId?: string | null | undefined;
+                documentStyle?: Docs.Schema.DocumentStyle | null | undefined;
+                footers?: Record<string, Docs.Schema.Footer> | null | undefined;
+                footnotes?: Record<string, Docs.Schema.Footnote> | null | undefined;
+                headers?: Record<string, Docs.Schema.Header> | null | undefined;
+                inlineObjects?: Record<string, Docs.Schema.InlineObject> | null | undefined;
+                lists?: Record<string, Docs.Schema.List> | null | undefined;
+                namedRanges?: Record<string, Docs.Schema.NamedRanges> | null | undefined;
+                namedStyles?: Docs.Schema.NamedStyles | null | undefined;
+                positionedObjects?: Record<string, Docs.Schema.PositionedObject> | null | undefined;
+                revisionId?: string | null | undefined;
                 suggestedDocumentStyleChanges?:
                     | Record<string, Docs.Schema.SuggestedDocumentStyle>
+                    | null
                     | undefined;
-                suggestedNamedStylesChanges?: Record<string, Docs.Schema.SuggestedNamedStyles> | undefined;
-                suggestions?: Docs.Schema.SuggestionThread[] | undefined;
+                suggestedNamedStylesChanges?:
+                    | Record<string, Docs.Schema.SuggestedNamedStyles>
+                    | null
+                    | undefined;
+                suggestions?: Docs.Schema.SuggestionThread[] | null | undefined;
                 suggestionsViewMode?:
                     | "DEFAULT_FOR_CURRENT_ACCESS"
                     | "SUGGESTIONS_INLINE"
                     | "PREVIEW_SUGGESTIONS_ACCEPTED"
                     | "PREVIEW_WITHOUT_SUGGESTIONS"
+                    | null
                     | undefined;
-                tabs?: Docs.Schema.Tab[] | undefined;
-                title?: string | undefined;
+                tabs?: Docs.Schema.Tab[] | null | undefined;
+                title?: string | null | undefined;
             }
             interface DocumentFormat {
-                documentMode?: "DOCUMENT_MODE_UNSPECIFIED" | "PAGES" | "PAGELESS" | undefined;
+                documentMode?: "DOCUMENT_MODE_UNSPECIFIED" | "PAGES" | "PAGELESS" | null | undefined;
             }
             interface DocumentStyle {
-                background?: Docs.Schema.Background | undefined;
-                defaultFooterId?: string | undefined;
-                defaultHeaderId?: string | undefined;
-                documentFormat?: Docs.Schema.DocumentFormat | undefined;
-                evenPageFooterId?: string | undefined;
-                evenPageHeaderId?: string | undefined;
-                firstPageFooterId?: string | undefined;
-                firstPageHeaderId?: string | undefined;
-                flipPageOrientation?: boolean | undefined;
-                marginBottom?: Docs.Schema.Dimension | undefined;
-                marginFooter?: Docs.Schema.Dimension | undefined;
-                marginHeader?: Docs.Schema.Dimension | undefined;
-                marginLeft?: Docs.Schema.Dimension | undefined;
-                marginRight?: Docs.Schema.Dimension | undefined;
-                marginTop?: Docs.Schema.Dimension | undefined;
-                pageNumberStart?: number | undefined;
-                pageSize?: Docs.Schema.Size | undefined;
-                useCustomHeaderFooterMargins?: boolean | undefined;
-                useEvenPageHeaderFooter?: boolean | undefined;
-                useFirstPageHeaderFooter?: boolean | undefined;
+                background?: Docs.Schema.Background | null | undefined;
+                defaultFooterId?: string | null | undefined;
+                defaultHeaderId?: string | null | undefined;
+                documentFormat?: Docs.Schema.DocumentFormat | null | undefined;
+                evenPageFooterId?: string | null | undefined;
+                evenPageHeaderId?: string | null | undefined;
+                firstPageFooterId?: string | null | undefined;
+                firstPageHeaderId?: string | null | undefined;
+                flipPageOrientation?: boolean | null | undefined;
+                marginBottom?: Docs.Schema.Dimension | null | undefined;
+                marginFooter?: Docs.Schema.Dimension | null | undefined;
+                marginHeader?: Docs.Schema.Dimension | null | undefined;
+                marginLeft?: Docs.Schema.Dimension | null | undefined;
+                marginRight?: Docs.Schema.Dimension | null | undefined;
+                marginTop?: Docs.Schema.Dimension | null | undefined;
+                pageNumberStart?: number | null | undefined;
+                pageSize?: Docs.Schema.Size | null | undefined;
+                useCustomHeaderFooterMargins?: boolean | null | undefined;
+                useEvenPageHeaderFooter?: boolean | null | undefined;
+                useFirstPageHeaderFooter?: boolean | null | undefined;
             }
             interface DocumentStyleSuggestionState {
-                backgroundSuggestionState?: Docs.Schema.BackgroundSuggestionState | undefined;
-                defaultFooterIdSuggested?: boolean | undefined;
-                defaultHeaderIdSuggested?: boolean | undefined;
-                evenPageFooterIdSuggested?: boolean | undefined;
-                evenPageHeaderIdSuggested?: boolean | undefined;
-                firstPageFooterIdSuggested?: boolean | undefined;
-                firstPageHeaderIdSuggested?: boolean | undefined;
-                flipPageOrientationSuggested?: boolean | undefined;
-                marginBottomSuggested?: boolean | undefined;
-                marginFooterSuggested?: boolean | undefined;
-                marginHeaderSuggested?: boolean | undefined;
-                marginLeftSuggested?: boolean | undefined;
-                marginRightSuggested?: boolean | undefined;
-                marginTopSuggested?: boolean | undefined;
-                pageNumberStartSuggested?: boolean | undefined;
-                pageSizeSuggestionState?: Docs.Schema.SizeSuggestionState | undefined;
-                useCustomHeaderFooterMarginsSuggested?: boolean | undefined;
-                useEvenPageHeaderFooterSuggested?: boolean | undefined;
-                useFirstPageHeaderFooterSuggested?: boolean | undefined;
+                backgroundSuggestionState?: Docs.Schema.BackgroundSuggestionState | null | undefined;
+                defaultFooterIdSuggested?: boolean | null | undefined;
+                defaultHeaderIdSuggested?: boolean | null | undefined;
+                evenPageFooterIdSuggested?: boolean | null | undefined;
+                evenPageHeaderIdSuggested?: boolean | null | undefined;
+                firstPageFooterIdSuggested?: boolean | null | undefined;
+                firstPageHeaderIdSuggested?: boolean | null | undefined;
+                flipPageOrientationSuggested?: boolean | null | undefined;
+                marginBottomSuggested?: boolean | null | undefined;
+                marginFooterSuggested?: boolean | null | undefined;
+                marginHeaderSuggested?: boolean | null | undefined;
+                marginLeftSuggested?: boolean | null | undefined;
+                marginRightSuggested?: boolean | null | undefined;
+                marginTopSuggested?: boolean | null | undefined;
+                pageNumberStartSuggested?: boolean | null | undefined;
+                pageSizeSuggestionState?: Docs.Schema.SizeSuggestionState | null | undefined;
+                useCustomHeaderFooterMarginsSuggested?: boolean | null | undefined;
+                useEvenPageHeaderFooterSuggested?: boolean | null | undefined;
+                useFirstPageHeaderFooterSuggested?: boolean | null | undefined;
             }
             interface DocumentTab {
-                body?: Docs.Schema.Body | undefined;
-                commentAnchors?: Record<string, Docs.Schema.CommentAnchor> | undefined;
-                documentStyle?: Docs.Schema.DocumentStyle | undefined;
-                dropdownDefinitions?: Record<string, Docs.Schema.DropdownDefinition> | undefined;
-                footers?: Record<string, Docs.Schema.Footer> | undefined;
-                footnotes?: Record<string, Docs.Schema.Footnote> | undefined;
-                headers?: Record<string, Docs.Schema.Header> | undefined;
-                inlineObjects?: Record<string, Docs.Schema.InlineObject> | undefined;
-                lists?: Record<string, Docs.Schema.List> | undefined;
-                namedRanges?: Record<string, Docs.Schema.NamedRanges> | undefined;
-                namedStyles?: Docs.Schema.NamedStyles | undefined;
-                positionedObjects?: Record<string, Docs.Schema.PositionedObject> | undefined;
+                body?: Docs.Schema.Body | null | undefined;
+                commentAnchors?: Record<string, Docs.Schema.CommentAnchor> | null | undefined;
+                documentStyle?: Docs.Schema.DocumentStyle | null | undefined;
+                dropdownDefinitions?: Record<string, Docs.Schema.DropdownDefinition> | null | undefined;
+                footers?: Record<string, Docs.Schema.Footer> | null | undefined;
+                footnotes?: Record<string, Docs.Schema.Footnote> | null | undefined;
+                headers?: Record<string, Docs.Schema.Header> | null | undefined;
+                inlineObjects?: Record<string, Docs.Schema.InlineObject> | null | undefined;
+                lists?: Record<string, Docs.Schema.List> | null | undefined;
+                namedRanges?: Record<string, Docs.Schema.NamedRanges> | null | undefined;
+                namedStyles?: Docs.Schema.NamedStyles | null | undefined;
+                positionedObjects?: Record<string, Docs.Schema.PositionedObject> | null | undefined;
                 suggestedDocumentStyleChanges?:
                     | Record<string, Docs.Schema.SuggestedDocumentStyle>
+                    | null
                     | undefined;
-                suggestedNamedStylesChanges?: Record<string, Docs.Schema.SuggestedNamedStyles> | undefined;
+                suggestedNamedStylesChanges?:
+                    | Record<string, Docs.Schema.SuggestedNamedStyles>
+                    | null
+                    | undefined;
             }
             interface Dropdown {
-                dropdownId?: string | undefined;
-                dropdownProperties?: Docs.Schema.DropdownProperties | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
+                dropdownId?: string | null | undefined;
+                dropdownProperties?: Docs.Schema.DropdownProperties | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
                 suggestedDropdownPropertiesChanges?:
                     | Record<string, Docs.Schema.SuggestedDropdownProperties>
+                    | null
                     | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface DropdownDefinition {
-                dropdownDefinitionId?: string | undefined;
-                dropdownDefinitionProperties?: Docs.Schema.DropdownDefinitionProperties | undefined;
-                suggestedDeletionId?: string | undefined;
+                dropdownDefinitionId?: string | null | undefined;
+                dropdownDefinitionProperties?: Docs.Schema.DropdownDefinitionProperties | null | undefined;
+                suggestedDeletionId?: string | null | undefined;
                 suggestedDropdownDefinitionPropertiesChanges?:
                     | Record<string, Docs.Schema.SuggestedDropdownDefinitionProperties>
+                    | null
                     | undefined;
-                suggestedInsertionId?: string | undefined;
+                suggestedInsertionId?: string | null | undefined;
             }
             interface DropdownDefinitionProperties {
-                options?: Docs.Schema.DropdownOption[] | undefined;
-                title?: string | undefined;
+                options?: Docs.Schema.DropdownOption[] | null | undefined;
+                title?: string | null | undefined;
             }
             interface DropdownDefinitionPropertiesSuggestionState {
-                optionsSuggested?: boolean | undefined;
-                titleSuggested?: boolean | undefined;
+                optionsSuggested?: boolean | null | undefined;
+                titleSuggested?: boolean | null | undefined;
             }
             interface DropdownOption {
-                displayValue?: string | undefined;
-                optionId?: string | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                displayValue?: string | null | undefined;
+                optionId?: string | null | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface DropdownProperties {
-                displayValue?: string | undefined;
-                dropdownDefinitionId?: string | undefined;
-                selectedOptionId?: string | undefined;
+                displayValue?: string | null | undefined;
+                dropdownDefinitionId?: string | null | undefined;
+                selectedOptionId?: string | null | undefined;
             }
             interface DropdownPropertiesSuggestionState {
-                selectedOptionIdSuggested?: boolean | undefined;
+                selectedOptionIdSuggested?: boolean | null | undefined;
             }
             // eslint-disable-next-line @typescript-eslint/no-empty-interface
             interface EmbeddedDrawingProperties {
@@ -419,245 +450,272 @@ declare namespace GoogleAppsScript {
             interface EmbeddedDrawingPropertiesSuggestionState {
             }
             interface EmbeddedObject {
-                description?: string | undefined;
-                embeddedDrawingProperties?: Docs.Schema.EmbeddedDrawingProperties | undefined;
-                embeddedObjectBorder?: Docs.Schema.EmbeddedObjectBorder | undefined;
-                imageProperties?: Docs.Schema.ImageProperties | undefined;
-                linkedContentReference?: Docs.Schema.LinkedContentReference | undefined;
-                marginBottom?: Docs.Schema.Dimension | undefined;
-                marginLeft?: Docs.Schema.Dimension | undefined;
-                marginRight?: Docs.Schema.Dimension | undefined;
-                marginTop?: Docs.Schema.Dimension | undefined;
-                size?: Docs.Schema.Size | undefined;
-                title?: string | undefined;
+                description?: string | null | undefined;
+                embeddedDrawingProperties?: Docs.Schema.EmbeddedDrawingProperties | null | undefined;
+                embeddedObjectBorder?: Docs.Schema.EmbeddedObjectBorder | null | undefined;
+                imageProperties?: Docs.Schema.ImageProperties | null | undefined;
+                linkedContentReference?: Docs.Schema.LinkedContentReference | null | undefined;
+                marginBottom?: Docs.Schema.Dimension | null | undefined;
+                marginLeft?: Docs.Schema.Dimension | null | undefined;
+                marginRight?: Docs.Schema.Dimension | null | undefined;
+                marginTop?: Docs.Schema.Dimension | null | undefined;
+                size?: Docs.Schema.Size | null | undefined;
+                title?: string | null | undefined;
             }
             interface EmbeddedObjectBorder {
-                color?: Docs.Schema.OptionalColor | undefined;
-                dashStyle?: "DASH_STYLE_UNSPECIFIED" | "SOLID" | "DOT" | "DASH" | undefined;
-                propertyState?: "RENDERED" | "NOT_RENDERED" | undefined;
-                width?: Docs.Schema.Dimension | undefined;
+                color?: Docs.Schema.OptionalColor | null | undefined;
+                dashStyle?: "DASH_STYLE_UNSPECIFIED" | "SOLID" | "DOT" | "DASH" | null | undefined;
+                propertyState?: "RENDERED" | "NOT_RENDERED" | null | undefined;
+                width?: Docs.Schema.Dimension | null | undefined;
             }
             interface EmbeddedObjectBorderSuggestionState {
-                colorSuggested?: boolean | undefined;
-                dashStyleSuggested?: boolean | undefined;
-                propertyStateSuggested?: boolean | undefined;
-                widthSuggested?: boolean | undefined;
+                colorSuggested?: boolean | null | undefined;
+                dashStyleSuggested?: boolean | null | undefined;
+                propertyStateSuggested?: boolean | null | undefined;
+                widthSuggested?: boolean | null | undefined;
             }
             interface EmbeddedObjectSuggestionState {
-                descriptionSuggested?: boolean | undefined;
+                descriptionSuggested?: boolean | null | undefined;
                 embeddedDrawingPropertiesSuggestionState?:
                     | Docs.Schema.EmbeddedDrawingPropertiesSuggestionState
+                    | null
                     | undefined;
                 embeddedObjectBorderSuggestionState?:
                     | Docs.Schema.EmbeddedObjectBorderSuggestionState
+                    | null
                     | undefined;
-                imagePropertiesSuggestionState?: Docs.Schema.ImagePropertiesSuggestionState | undefined;
+                imagePropertiesSuggestionState?:
+                    | Docs.Schema.ImagePropertiesSuggestionState
+                    | null
+                    | undefined;
                 linkedContentReferenceSuggestionState?:
                     | Docs.Schema.LinkedContentReferenceSuggestionState
+                    | null
                     | undefined;
-                marginBottomSuggested?: boolean | undefined;
-                marginLeftSuggested?: boolean | undefined;
-                marginRightSuggested?: boolean | undefined;
-                marginTopSuggested?: boolean | undefined;
-                sizeSuggestionState?: Docs.Schema.SizeSuggestionState | undefined;
-                titleSuggested?: boolean | undefined;
+                marginBottomSuggested?: boolean | null | undefined;
+                marginLeftSuggested?: boolean | null | undefined;
+                marginRightSuggested?: boolean | null | undefined;
+                marginTopSuggested?: boolean | null | undefined;
+                sizeSuggestionState?: Docs.Schema.SizeSuggestionState | null | undefined;
+                titleSuggested?: boolean | null | undefined;
             }
             interface EndOfSegmentLocation {
-                segmentId?: string | undefined;
-                tabId?: string | undefined;
+                segmentId?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface Equation {
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
             }
             interface Footer {
-                content?: Docs.Schema.StructuralElement[] | undefined;
-                footerId?: string | undefined;
+                content?: Docs.Schema.StructuralElement[] | null | undefined;
+                footerId?: string | null | undefined;
             }
             interface Footnote {
-                content?: Docs.Schema.StructuralElement[] | undefined;
-                footnoteId?: string | undefined;
+                content?: Docs.Schema.StructuralElement[] | null | undefined;
+                footnoteId?: string | null | undefined;
             }
             interface FootnoteReference {
-                footnoteId?: string | undefined;
-                footnoteNumber?: string | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                footnoteId?: string | null | undefined;
+                footnoteNumber?: string | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface Header {
-                content?: Docs.Schema.StructuralElement[] | undefined;
-                headerId?: string | undefined;
+                content?: Docs.Schema.StructuralElement[] | null | undefined;
+                headerId?: string | null | undefined;
             }
             interface HeadingLink {
-                id?: string | undefined;
-                tabId?: string | undefined;
+                id?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface HorizontalRule {
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface ImageProperties {
-                angle?: number | undefined;
-                brightness?: number | undefined;
-                contentUri?: string | undefined;
-                contrast?: number | undefined;
-                cropProperties?: Docs.Schema.CropProperties | undefined;
-                sourceUri?: string | undefined;
-                transparency?: number | undefined;
+                angle?: number | null | undefined;
+                brightness?: number | null | undefined;
+                contentUri?: string | null | undefined;
+                contrast?: number | null | undefined;
+                cropProperties?: Docs.Schema.CropProperties | null | undefined;
+                sourceUri?: string | null | undefined;
+                transparency?: number | null | undefined;
             }
             interface ImagePropertiesSuggestionState {
-                angleSuggested?: boolean | undefined;
-                brightnessSuggested?: boolean | undefined;
-                contentUriSuggested?: boolean | undefined;
-                contrastSuggested?: boolean | undefined;
-                cropPropertiesSuggestionState?: Docs.Schema.CropPropertiesSuggestionState | undefined;
-                sourceUriSuggested?: boolean | undefined;
-                transparencySuggested?: boolean | undefined;
+                angleSuggested?: boolean | null | undefined;
+                brightnessSuggested?: boolean | null | undefined;
+                contentUriSuggested?: boolean | null | undefined;
+                contrastSuggested?: boolean | null | undefined;
+                cropPropertiesSuggestionState?:
+                    | Docs.Schema.CropPropertiesSuggestionState
+                    | null
+                    | undefined;
+                sourceUriSuggested?: boolean | null | undefined;
+                transparencySuggested?: boolean | null | undefined;
             }
             interface InlineObject {
-                inlineObjectProperties?: Docs.Schema.InlineObjectProperties | undefined;
-                objectId?: string | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
+                inlineObjectProperties?: Docs.Schema.InlineObjectProperties | null | undefined;
+                objectId?: string | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
                 suggestedInlineObjectPropertiesChanges?:
                     | Record<string, Docs.Schema.SuggestedInlineObjectProperties>
+                    | null
                     | undefined;
-                suggestedInsertionId?: string | undefined;
+                suggestedInsertionId?: string | null | undefined;
             }
             interface InlineObjectElement {
-                inlineObjectId?: string | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                inlineObjectId?: string | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface InlineObjectProperties {
-                embeddedObject?: Docs.Schema.EmbeddedObject | undefined;
+                embeddedObject?: Docs.Schema.EmbeddedObject | null | undefined;
             }
             interface InlineObjectPropertiesSuggestionState {
-                embeddedObjectSuggestionState?: Docs.Schema.EmbeddedObjectSuggestionState | undefined;
+                embeddedObjectSuggestionState?:
+                    | Docs.Schema.EmbeddedObjectSuggestionState
+                    | null
+                    | undefined;
             }
             interface InsertCommentRequest {
-                assigneeEmailAddress?: string | undefined;
-                content?: string | undefined;
-                range?: Docs.Schema.Range | undefined;
+                assigneeEmailAddress?: string | null | undefined;
+                content?: string | null | undefined;
+                range?: Docs.Schema.Range | null | undefined;
             }
             interface InsertCommentResponse {
-                commentThread?: Docs.Schema.CommentThread | undefined;
+                commentThread?: Docs.Schema.CommentThread | null | undefined;
             }
             interface InsertDateRequest {
-                dateElementProperties?: Docs.Schema.DateElementProperties | undefined;
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
+                dateElementProperties?: Docs.Schema.DateElementProperties | null | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
             }
             interface InsertDropdownRequest {
-                dropdownDefinitionId?: string | undefined;
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
-                selectedOptionId?: string | undefined;
+                dropdownDefinitionId?: string | null | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
+                selectedOptionId?: string | null | undefined;
             }
             interface InsertDropdownResponse {
-                dropdown?: Docs.Schema.Dropdown | undefined;
+                dropdown?: Docs.Schema.Dropdown | null | undefined;
             }
             interface InsertInlineImageRequest {
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
-                objectSize?: Docs.Schema.Size | undefined;
-                uri?: string | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
+                objectSize?: Docs.Schema.Size | null | undefined;
+                uri?: string | null | undefined;
             }
             interface InsertInlineImageResponse {
-                objectId?: string | undefined;
+                objectId?: string | null | undefined;
             }
             interface InsertInlineSheetsChartResponse {
-                objectId?: string | undefined;
+                objectId?: string | null | undefined;
             }
             interface InsertPageBreakRequest {
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
             }
             interface InsertPersonRequest {
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
-                personProperties?: Docs.Schema.PersonProperties | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
+                personProperties?: Docs.Schema.PersonProperties | null | undefined;
             }
             interface InsertRichLinkRequest {
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
-                richLinkProperties?: Docs.Schema.RichLinkProperties | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
+                richLinkProperties?: Docs.Schema.RichLinkProperties | null | undefined;
             }
             interface InsertSectionBreakRequest {
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
-                sectionType?: "SECTION_TYPE_UNSPECIFIED" | "CONTINUOUS" | "NEXT_PAGE" | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
+                sectionType?: "SECTION_TYPE_UNSPECIFIED" | "CONTINUOUS" | "NEXT_PAGE" | null | undefined;
             }
             interface InsertTableColumnRequest {
-                insertRight?: boolean | undefined;
-                tableCellLocation?: Docs.Schema.TableCellLocation | undefined;
+                insertRight?: boolean | null | undefined;
+                tableCellLocation?: Docs.Schema.TableCellLocation | null | undefined;
             }
             interface InsertTableRequest {
-                columns?: number | undefined;
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
-                rows?: number | undefined;
+                columns?: number | null | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
+                rows?: number | null | undefined;
             }
             interface InsertTableRowRequest {
-                insertBelow?: boolean | undefined;
-                tableCellLocation?: Docs.Schema.TableCellLocation | undefined;
+                insertBelow?: boolean | null | undefined;
+                tableCellLocation?: Docs.Schema.TableCellLocation | null | undefined;
             }
             interface InsertTextRequest {
-                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | undefined;
-                location?: Docs.Schema.Location | undefined;
-                text?: string | undefined;
+                endOfSegmentLocation?: Docs.Schema.EndOfSegmentLocation | null | undefined;
+                location?: Docs.Schema.Location | null | undefined;
+                text?: string | null | undefined;
             }
             interface Link {
-                bookmark?: Docs.Schema.BookmarkLink | undefined;
-                bookmarkId?: string | undefined;
-                heading?: Docs.Schema.HeadingLink | undefined;
-                headingId?: string | undefined;
-                tabId?: string | undefined;
-                url?: string | undefined;
+                bookmark?: Docs.Schema.BookmarkLink | null | undefined;
+                bookmarkId?: string | null | undefined;
+                heading?: Docs.Schema.HeadingLink | null | undefined;
+                headingId?: string | null | undefined;
+                tabId?: string | null | undefined;
+                url?: string | null | undefined;
             }
             interface LinkedContentReference {
-                sheetsChartReference?: Docs.Schema.SheetsChartReference | undefined;
+                sheetsChartReference?: Docs.Schema.SheetsChartReference | null | undefined;
             }
             interface LinkedContentReferenceSuggestionState {
                 sheetsChartReferenceSuggestionState?:
                     | Docs.Schema.SheetsChartReferenceSuggestionState
+                    | null
                     | undefined;
             }
             interface List {
-                listProperties?: Docs.Schema.ListProperties | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionId?: string | undefined;
+                listProperties?: Docs.Schema.ListProperties | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionId?: string | null | undefined;
                 suggestedListPropertiesChanges?:
                     | Record<string, Docs.Schema.SuggestedListProperties>
+                    | null
                     | undefined;
             }
             interface ListProperties {
-                nestingLevels?: Docs.Schema.NestingLevel[] | undefined;
+                nestingLevels?: Docs.Schema.NestingLevel[] | null | undefined;
             }
             interface ListPropertiesSuggestionState {
-                nestingLevelsSuggestionStates?: Docs.Schema.NestingLevelSuggestionState[] | undefined;
+                nestingLevelsSuggestionStates?:
+                    | Docs.Schema.NestingLevelSuggestionState[]
+                    | null
+                    | undefined;
             }
             interface Location {
-                index?: number | undefined;
-                segmentId?: string | undefined;
-                tabId?: string | undefined;
+                index?: number | null | undefined;
+                segmentId?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface MergeTableCellsRequest {
-                tableRange?: Docs.Schema.TableRange | undefined;
+                tableRange?: Docs.Schema.TableRange | null | undefined;
             }
             interface NamedRange {
-                name?: string | undefined;
-                namedRangeId?: string | undefined;
-                ranges?: Docs.Schema.Range[] | undefined;
+                name?: string | null | undefined;
+                namedRangeId?: string | null | undefined;
+                ranges?: Docs.Schema.Range[] | null | undefined;
             }
             interface NamedRanges {
-                name?: string | undefined;
-                namedRanges?: Docs.Schema.NamedRange[] | undefined;
+                name?: string | null | undefined;
+                namedRanges?: Docs.Schema.NamedRange[] | null | undefined;
             }
             interface NamedStyle {
                 namedStyleType?:
@@ -671,15 +729,16 @@ declare namespace GoogleAppsScript {
                     | "HEADING_4"
                     | "HEADING_5"
                     | "HEADING_6"
+                    | null
                     | undefined;
-                paragraphStyle?: Docs.Schema.ParagraphStyle | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                paragraphStyle?: Docs.Schema.ParagraphStyle | null | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface NamedStyles {
-                styles?: Docs.Schema.NamedStyle[] | undefined;
+                styles?: Docs.Schema.NamedStyle[] | null | undefined;
             }
             interface NamedStylesSuggestionState {
-                stylesSuggestionStates?: Docs.Schema.NamedStyleSuggestionState[] | undefined;
+                stylesSuggestionStates?: Docs.Schema.NamedStyleSuggestionState[] | null | undefined;
             }
             interface NamedStyleSuggestionState {
                 namedStyleType?:
@@ -693,14 +752,18 @@ declare namespace GoogleAppsScript {
                     | "HEADING_4"
                     | "HEADING_5"
                     | "HEADING_6"
+                    | null
                     | undefined;
-                paragraphStyleSuggestionState?: Docs.Schema.ParagraphStyleSuggestionState | undefined;
-                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | undefined;
+                paragraphStyleSuggestionState?:
+                    | Docs.Schema.ParagraphStyleSuggestionState
+                    | null
+                    | undefined;
+                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | null | undefined;
             }
             interface NestingLevel {
-                bulletAlignment?: "BULLET_ALIGNMENT_UNSPECIFIED" | "START" | "CENTER" | "END" | undefined;
-                glyphFormat?: string | undefined;
-                glyphSymbol?: string | undefined;
+                bulletAlignment?: "BULLET_ALIGNMENT_UNSPECIFIED" | "START" | "CENTER" | "END" | null | undefined;
+                glyphFormat?: string | null | undefined;
+                glyphSymbol?: string | null | undefined;
                 glyphType?:
                     | "GLYPH_TYPE_UNSPECIFIED"
                     | "NONE"
@@ -710,83 +773,91 @@ declare namespace GoogleAppsScript {
                     | "ALPHA"
                     | "UPPER_ROMAN"
                     | "ROMAN"
+                    | null
                     | undefined;
-                indentFirstLine?: Docs.Schema.Dimension | undefined;
-                indentStart?: Docs.Schema.Dimension | undefined;
-                startNumber?: number | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                indentFirstLine?: Docs.Schema.Dimension | null | undefined;
+                indentStart?: Docs.Schema.Dimension | null | undefined;
+                startNumber?: number | null | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface NestingLevelSuggestionState {
-                bulletAlignmentSuggested?: boolean | undefined;
-                glyphFormatSuggested?: boolean | undefined;
-                glyphSymbolSuggested?: boolean | undefined;
-                glyphTypeSuggested?: boolean | undefined;
-                indentFirstLineSuggested?: boolean | undefined;
-                indentStartSuggested?: boolean | undefined;
-                startNumberSuggested?: boolean | undefined;
-                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | undefined;
+                bulletAlignmentSuggested?: boolean | null | undefined;
+                glyphFormatSuggested?: boolean | null | undefined;
+                glyphSymbolSuggested?: boolean | null | undefined;
+                glyphTypeSuggested?: boolean | null | undefined;
+                indentFirstLineSuggested?: boolean | null | undefined;
+                indentStartSuggested?: boolean | null | undefined;
+                startNumberSuggested?: boolean | null | undefined;
+                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | null | undefined;
             }
             interface ObjectReferences {
-                objectIds?: Array<string> | undefined;
+                objectIds?: Array<string> | null | undefined;
             }
             interface OptionalColor {
-                color?: Docs.Schema.Color | undefined;
+                color?: Docs.Schema.Color | null | undefined;
             }
             interface PageBreak {
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface Paragraph {
-                bullet?: Docs.Schema.Bullet | undefined;
-                elements?: Docs.Schema.ParagraphElement[] | undefined;
-                paragraphStyle?: Docs.Schema.ParagraphStyle | undefined;
-                positionedObjectIds?: Array<string> | undefined;
-                suggestedBulletChanges?: Record<string, Docs.Schema.SuggestedBullet> | undefined;
+                bullet?: Docs.Schema.Bullet | null | undefined;
+                elements?: Docs.Schema.ParagraphElement[] | null | undefined;
+                paragraphStyle?: Docs.Schema.ParagraphStyle | null | undefined;
+                positionedObjectIds?: Array<string> | null | undefined;
+                suggestedBulletChanges?: Record<string, Docs.Schema.SuggestedBullet> | null | undefined;
                 suggestedParagraphStyleChanges?:
                     | Record<string, Docs.Schema.SuggestedParagraphStyle>
+                    | null
                     | undefined;
-                suggestedPositionedObjectIds?: Record<string, Docs.Schema.ObjectReferences> | undefined;
+                suggestedPositionedObjectIds?:
+                    | Record<string, Docs.Schema.ObjectReferences>
+                    | null
+                    | undefined;
             }
             interface ParagraphBorder {
-                color?: Docs.Schema.OptionalColor | undefined;
-                dashStyle?: "DASH_STYLE_UNSPECIFIED" | "SOLID" | "DOT" | "DASH" | undefined;
-                padding?: Docs.Schema.Dimension | undefined;
-                width?: Docs.Schema.Dimension | undefined;
+                color?: Docs.Schema.OptionalColor | null | undefined;
+                dashStyle?: "DASH_STYLE_UNSPECIFIED" | "SOLID" | "DOT" | "DASH" | null | undefined;
+                padding?: Docs.Schema.Dimension | null | undefined;
+                width?: Docs.Schema.Dimension | null | undefined;
             }
             interface ParagraphElement {
-                autoText?: Docs.Schema.AutoText | undefined;
-                columnBreak?: Docs.Schema.ColumnBreak | undefined;
-                dateElement?: Docs.Schema.DateElement | undefined;
-                dropdown?: Docs.Schema.Dropdown | undefined;
-                endIndex?: number | undefined;
-                equation?: Docs.Schema.Equation | undefined;
-                footnoteReference?: Docs.Schema.FootnoteReference | undefined;
-                horizontalRule?: Docs.Schema.HorizontalRule | undefined;
-                inlineObjectElement?: Docs.Schema.InlineObjectElement | undefined;
-                pageBreak?: Docs.Schema.PageBreak | undefined;
-                person?: Docs.Schema.Person | undefined;
-                richLink?: Docs.Schema.RichLink | undefined;
-                startIndex?: number | undefined;
-                textRun?: Docs.Schema.TextRun | undefined;
+                autoText?: Docs.Schema.AutoText | null | undefined;
+                columnBreak?: Docs.Schema.ColumnBreak | null | undefined;
+                dateElement?: Docs.Schema.DateElement | null | undefined;
+                dropdown?: Docs.Schema.Dropdown | null | undefined;
+                endIndex?: number | null | undefined;
+                equation?: Docs.Schema.Equation | null | undefined;
+                footnoteReference?: Docs.Schema.FootnoteReference | null | undefined;
+                horizontalRule?: Docs.Schema.HorizontalRule | null | undefined;
+                inlineObjectElement?: Docs.Schema.InlineObjectElement | null | undefined;
+                pageBreak?: Docs.Schema.PageBreak | null | undefined;
+                person?: Docs.Schema.Person | null | undefined;
+                richLink?: Docs.Schema.RichLink | null | undefined;
+                startIndex?: number | null | undefined;
+                textRun?: Docs.Schema.TextRun | null | undefined;
             }
             interface ParagraphStyle {
-                alignment?: "ALIGNMENT_UNSPECIFIED" | "START" | "CENTER" | "END" | "JUSTIFIED" | undefined;
-                avoidWidowAndOrphan?: boolean | undefined;
-                borderBetween?: Docs.Schema.ParagraphBorder | undefined;
-                borderBottom?: Docs.Schema.ParagraphBorder | undefined;
-                borderLeft?: Docs.Schema.ParagraphBorder | undefined;
-                borderRight?: Docs.Schema.ParagraphBorder | undefined;
-                borderTop?: Docs.Schema.ParagraphBorder | undefined;
-                direction?: "CONTENT_DIRECTION_UNSPECIFIED" | "LEFT_TO_RIGHT" | "RIGHT_TO_LEFT" | undefined;
-                headingId?: string | undefined;
-                indentEnd?: Docs.Schema.Dimension | undefined;
-                indentFirstLine?: Docs.Schema.Dimension | undefined;
-                indentStart?: Docs.Schema.Dimension | undefined;
-                keepLinesTogether?: boolean | undefined;
-                keepWithNext?: boolean | undefined;
-                lineSpacing?: number | undefined;
+                alignment?: "ALIGNMENT_UNSPECIFIED" | "START" | "CENTER" | "END" | "JUSTIFIED" | null | undefined;
+                avoidWidowAndOrphan?: boolean | null | undefined;
+                borderBetween?: Docs.Schema.ParagraphBorder | null | undefined;
+                borderBottom?: Docs.Schema.ParagraphBorder | null | undefined;
+                borderLeft?: Docs.Schema.ParagraphBorder | null | undefined;
+                borderRight?: Docs.Schema.ParagraphBorder | null | undefined;
+                borderTop?: Docs.Schema.ParagraphBorder | null | undefined;
+                direction?: "CONTENT_DIRECTION_UNSPECIFIED" | "LEFT_TO_RIGHT" | "RIGHT_TO_LEFT" | null | undefined;
+                headingId?: string | null | undefined;
+                indentEnd?: Docs.Schema.Dimension | null | undefined;
+                indentFirstLine?: Docs.Schema.Dimension | null | undefined;
+                indentStart?: Docs.Schema.Dimension | null | undefined;
+                keepLinesTogether?: boolean | null | undefined;
+                keepWithNext?: boolean | null | undefined;
+                lineSpacing?: number | null | undefined;
                 namedStyleType?:
                     | "NAMED_STYLE_TYPE_UNSPECIFIED"
                     | "NORMAL_TEXT"
@@ -798,60 +869,65 @@ declare namespace GoogleAppsScript {
                     | "HEADING_4"
                     | "HEADING_5"
                     | "HEADING_6"
+                    | null
                     | undefined;
-                pageBreakBefore?: boolean | undefined;
-                shading?: Docs.Schema.Shading | undefined;
-                spaceAbove?: Docs.Schema.Dimension | undefined;
-                spaceBelow?: Docs.Schema.Dimension | undefined;
-                spacingMode?: "SPACING_MODE_UNSPECIFIED" | "NEVER_COLLAPSE" | "COLLAPSE_LISTS" | undefined;
-                tabStops?: Docs.Schema.TabStop[] | undefined;
+                pageBreakBefore?: boolean | null | undefined;
+                shading?: Docs.Schema.Shading | null | undefined;
+                spaceAbove?: Docs.Schema.Dimension | null | undefined;
+                spaceBelow?: Docs.Schema.Dimension | null | undefined;
+                spacingMode?: "SPACING_MODE_UNSPECIFIED" | "NEVER_COLLAPSE" | "COLLAPSE_LISTS" | null | undefined;
+                tabStops?: Docs.Schema.TabStop[] | null | undefined;
             }
             interface ParagraphStyleSuggestionState {
-                alignmentSuggested?: boolean | undefined;
-                avoidWidowAndOrphanSuggested?: boolean | undefined;
-                borderBetweenSuggested?: boolean | undefined;
-                borderBottomSuggested?: boolean | undefined;
-                borderLeftSuggested?: boolean | undefined;
-                borderRightSuggested?: boolean | undefined;
-                borderTopSuggested?: boolean | undefined;
-                directionSuggested?: boolean | undefined;
-                headingIdSuggested?: boolean | undefined;
-                indentEndSuggested?: boolean | undefined;
-                indentFirstLineSuggested?: boolean | undefined;
-                indentStartSuggested?: boolean | undefined;
-                keepLinesTogetherSuggested?: boolean | undefined;
-                keepWithNextSuggested?: boolean | undefined;
-                lineSpacingSuggested?: boolean | undefined;
-                namedStyleTypeSuggested?: boolean | undefined;
-                pageBreakBeforeSuggested?: boolean | undefined;
-                shadingSuggestionState?: Docs.Schema.ShadingSuggestionState | undefined;
-                spaceAboveSuggested?: boolean | undefined;
-                spaceBelowSuggested?: boolean | undefined;
-                spacingModeSuggested?: boolean | undefined;
+                alignmentSuggested?: boolean | null | undefined;
+                avoidWidowAndOrphanSuggested?: boolean | null | undefined;
+                borderBetweenSuggested?: boolean | null | undefined;
+                borderBottomSuggested?: boolean | null | undefined;
+                borderLeftSuggested?: boolean | null | undefined;
+                borderRightSuggested?: boolean | null | undefined;
+                borderTopSuggested?: boolean | null | undefined;
+                directionSuggested?: boolean | null | undefined;
+                headingIdSuggested?: boolean | null | undefined;
+                indentEndSuggested?: boolean | null | undefined;
+                indentFirstLineSuggested?: boolean | null | undefined;
+                indentStartSuggested?: boolean | null | undefined;
+                keepLinesTogetherSuggested?: boolean | null | undefined;
+                keepWithNextSuggested?: boolean | null | undefined;
+                lineSpacingSuggested?: boolean | null | undefined;
+                namedStyleTypeSuggested?: boolean | null | undefined;
+                pageBreakBeforeSuggested?: boolean | null | undefined;
+                shadingSuggestionState?: Docs.Schema.ShadingSuggestionState | null | undefined;
+                spaceAboveSuggested?: boolean | null | undefined;
+                spaceBelowSuggested?: boolean | null | undefined;
+                spacingModeSuggested?: boolean | null | undefined;
             }
             interface Person {
-                personId?: string | undefined;
-                personProperties?: Docs.Schema.PersonProperties | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                personId?: string | null | undefined;
+                personProperties?: Docs.Schema.PersonProperties | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface PersonProperties {
-                email?: string | undefined;
-                name?: string | undefined;
+                email?: string | null | undefined;
+                name?: string | null | undefined;
             }
             interface PinTableHeaderRowsRequest {
-                pinnedHeaderRowsCount?: number | undefined;
-                tableStartLocation?: Docs.Schema.Location | undefined;
+                pinnedHeaderRowsCount?: number | null | undefined;
+                tableStartLocation?: Docs.Schema.Location | null | undefined;
             }
             interface PositionedObject {
-                objectId?: string | undefined;
-                positionedObjectProperties?: Docs.Schema.PositionedObjectProperties | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionId?: string | undefined;
+                objectId?: string | null | undefined;
+                positionedObjectProperties?: Docs.Schema.PositionedObjectProperties | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionId?: string | null | undefined;
                 suggestedPositionedObjectPropertiesChanges?:
                     | Record<string, Docs.Schema.SuggestedPositionedObjectProperties>
+                    | null
                     | undefined;
             }
             interface PositionedObjectPositioning {
@@ -863,554 +939,609 @@ declare namespace GoogleAppsScript {
                     | "BREAK_LEFT_RIGHT"
                     | "IN_FRONT_OF_TEXT"
                     | "BEHIND_TEXT"
+                    | null
                     | undefined;
-                leftOffset?: Docs.Schema.Dimension | undefined;
-                topOffset?: Docs.Schema.Dimension | undefined;
+                leftOffset?: Docs.Schema.Dimension | null | undefined;
+                topOffset?: Docs.Schema.Dimension | null | undefined;
             }
             interface PositionedObjectPositioningSuggestionState {
-                layoutSuggested?: boolean | undefined;
-                leftOffsetSuggested?: boolean | undefined;
-                topOffsetSuggested?: boolean | undefined;
+                layoutSuggested?: boolean | null | undefined;
+                leftOffsetSuggested?: boolean | null | undefined;
+                topOffsetSuggested?: boolean | null | undefined;
             }
             interface PositionedObjectProperties {
-                embeddedObject?: Docs.Schema.EmbeddedObject | undefined;
-                positioning?: Docs.Schema.PositionedObjectPositioning | undefined;
+                embeddedObject?: Docs.Schema.EmbeddedObject | null | undefined;
+                positioning?: Docs.Schema.PositionedObjectPositioning | null | undefined;
             }
             interface PositionedObjectPropertiesSuggestionState {
-                embeddedObjectSuggestionState?: Docs.Schema.EmbeddedObjectSuggestionState | undefined;
+                embeddedObjectSuggestionState?:
+                    | Docs.Schema.EmbeddedObjectSuggestionState
+                    | null
+                    | undefined;
                 positioningSuggestionState?:
                     | Docs.Schema.PositionedObjectPositioningSuggestionState
+                    | null
                     | undefined;
             }
             interface Post {
-                assigneeEmail?: string | undefined;
-                author?: Docs.Schema.PostAuthor | undefined;
+                assigneeEmail?: string | null | undefined;
+                author?: Docs.Schema.PostAuthor | null | undefined;
                 commentAction?:
                     | "COMMENT_ACTION_TYPE_UNSPECIFIED"
                     | "NO_COMMENT_ACTION_CHANGE"
                     | "RESOLVE"
                     | "REOPEN"
+                    | null
                     | undefined;
-                content?: string | undefined;
-                contentHtml?: string | undefined;
-                createTime?: string | undefined;
-                deleted?: boolean | undefined;
-                fromCopiedDocument?: boolean | undefined;
-                fromDocumentComparison?: boolean | undefined;
-                fromImportedDocument?: boolean | undefined;
-                postId?: string | undefined;
+                content?: string | null | undefined;
+                contentHtml?: string | null | undefined;
+                createTime?: string | null | undefined;
+                deleted?: boolean | null | undefined;
+                fromCopiedDocument?: boolean | null | undefined;
+                fromDocumentComparison?: boolean | null | undefined;
+                fromImportedDocument?: boolean | null | undefined;
+                postId?: string | null | undefined;
                 suggestionAction?:
                     | "SUGGESTION_ACTION_TYPE_UNSPECIFIED"
                     | "NO_SUGGESTION_ACTION_CHANGE"
                     | "ACCEPT"
                     | "REJECT"
+                    | null
                     | undefined;
-                updateTime?: string | undefined;
+                updateTime?: string | null | undefined;
             }
             interface PostAuthor {
-                anonymous?: boolean | undefined;
-                displayName?: string | undefined;
-                me?: boolean | undefined;
-                user?: string | undefined;
+                anonymous?: boolean | null | undefined;
+                displayName?: string | null | undefined;
+                me?: boolean | null | undefined;
+                user?: string | null | undefined;
             }
             interface Range {
-                endIndex?: number | undefined;
-                segmentId?: string | undefined;
-                startIndex?: number | undefined;
-                tabId?: string | undefined;
+                endIndex?: number | null | undefined;
+                segmentId?: string | null | undefined;
+                startIndex?: number | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface RejectSuggestionRequest {
-                suggestionId?: string | undefined;
+                suggestionId?: string | null | undefined;
             }
             interface ReplaceAllTextRequest {
-                containsText?: Docs.Schema.SubstringMatchCriteria | undefined;
-                replaceText?: string | undefined;
-                tabsCriteria?: Docs.Schema.TabsCriteria | undefined;
+                containsText?: Docs.Schema.SubstringMatchCriteria | null | undefined;
+                replaceText?: string | null | undefined;
+                tabsCriteria?: Docs.Schema.TabsCriteria | null | undefined;
             }
             interface ReplaceAllTextResponse {
-                occurrencesChanged?: number | undefined;
+                occurrencesChanged?: number | null | undefined;
             }
             interface ReplaceImageRequest {
-                imageObjectId?: string | undefined;
-                imageReplaceMethod?: "IMAGE_REPLACE_METHOD_UNSPECIFIED" | "CENTER_CROP" | undefined;
-                tabId?: string | undefined;
-                uri?: string | undefined;
+                imageObjectId?: string | null | undefined;
+                imageReplaceMethod?: "IMAGE_REPLACE_METHOD_UNSPECIFIED" | "CENTER_CROP" | null | undefined;
+                tabId?: string | null | undefined;
+                uri?: string | null | undefined;
             }
             interface ReplaceNamedRangeContentRequest {
-                namedRangeId?: string | undefined;
-                namedRangeName?: string | undefined;
-                tabsCriteria?: Docs.Schema.TabsCriteria | undefined;
-                text?: string | undefined;
+                namedRangeId?: string | null | undefined;
+                namedRangeName?: string | null | undefined;
+                tabsCriteria?: Docs.Schema.TabsCriteria | null | undefined;
+                text?: string | null | undefined;
             }
             interface Request {
-                acceptSuggestion?: Docs.Schema.AcceptSuggestionRequest | undefined;
-                addCommentReply?: Docs.Schema.AddCommentReplyRequest | undefined;
-                addDocumentTab?: Docs.Schema.AddDocumentTabRequest | undefined;
-                createDropdownDefinition?: Docs.Schema.CreateDropdownDefinitionRequest | undefined;
-                createFooter?: Docs.Schema.CreateFooterRequest | undefined;
-                createFootnote?: Docs.Schema.CreateFootnoteRequest | undefined;
-                createHeader?: Docs.Schema.CreateHeaderRequest | undefined;
-                createNamedRange?: Docs.Schema.CreateNamedRangeRequest | undefined;
-                createParagraphBullets?: Docs.Schema.CreateParagraphBulletsRequest | undefined;
-                deleteComment?: Docs.Schema.DeleteCommentRequest | undefined;
-                deleteCommentReply?: Docs.Schema.DeleteCommentReplyRequest | undefined;
-                deleteContentRange?: Docs.Schema.DeleteContentRangeRequest | undefined;
-                deleteDropdownDefinition?: Docs.Schema.DeleteDropdownDefinitionRequest | undefined;
-                deleteFooter?: Docs.Schema.DeleteFooterRequest | undefined;
-                deleteHeader?: Docs.Schema.DeleteHeaderRequest | undefined;
-                deleteNamedRange?: Docs.Schema.DeleteNamedRangeRequest | undefined;
-                deleteParagraphBullets?: Docs.Schema.DeleteParagraphBulletsRequest | undefined;
-                deletePositionedObject?: Docs.Schema.DeletePositionedObjectRequest | undefined;
-                deleteSuggestion?: Docs.Schema.DeleteSuggestionRequest | undefined;
-                deleteTab?: Docs.Schema.DeleteTabRequest | undefined;
-                deleteTableColumn?: Docs.Schema.DeleteTableColumnRequest | undefined;
-                deleteTableRow?: Docs.Schema.DeleteTableRowRequest | undefined;
-                insertComment?: Docs.Schema.InsertCommentRequest | undefined;
-                insertDate?: Docs.Schema.InsertDateRequest | undefined;
-                insertDropdown?: Docs.Schema.InsertDropdownRequest | undefined;
-                insertInlineImage?: Docs.Schema.InsertInlineImageRequest | undefined;
-                insertPageBreak?: Docs.Schema.InsertPageBreakRequest | undefined;
-                insertPerson?: Docs.Schema.InsertPersonRequest | undefined;
-                insertRichLink?: Docs.Schema.InsertRichLinkRequest | undefined;
-                insertSectionBreak?: Docs.Schema.InsertSectionBreakRequest | undefined;
-                insertTable?: Docs.Schema.InsertTableRequest | undefined;
-                insertTableColumn?: Docs.Schema.InsertTableColumnRequest | undefined;
-                insertTableRow?: Docs.Schema.InsertTableRowRequest | undefined;
-                insertText?: Docs.Schema.InsertTextRequest | undefined;
-                mergeTableCells?: Docs.Schema.MergeTableCellsRequest | undefined;
-                pinTableHeaderRows?: Docs.Schema.PinTableHeaderRowsRequest | undefined;
-                rejectSuggestion?: Docs.Schema.RejectSuggestionRequest | undefined;
-                replaceAllText?: Docs.Schema.ReplaceAllTextRequest | undefined;
-                replaceImage?: Docs.Schema.ReplaceImageRequest | undefined;
-                replaceNamedRangeContent?: Docs.Schema.ReplaceNamedRangeContentRequest | undefined;
-                unmergeTableCells?: Docs.Schema.UnmergeTableCellsRequest | undefined;
-                updateCommentPost?: Docs.Schema.UpdateCommentPostRequest | undefined;
-                updateDocumentStyle?: Docs.Schema.UpdateDocumentStyleRequest | undefined;
-                updateDocumentTabProperties?: Docs.Schema.UpdateDocumentTabPropertiesRequest | undefined;
+                acceptSuggestion?: Docs.Schema.AcceptSuggestionRequest | null | undefined;
+                addCommentReply?: Docs.Schema.AddCommentReplyRequest | null | undefined;
+                addDocumentTab?: Docs.Schema.AddDocumentTabRequest | null | undefined;
+                createDropdownDefinition?: Docs.Schema.CreateDropdownDefinitionRequest | null | undefined;
+                createFooter?: Docs.Schema.CreateFooterRequest | null | undefined;
+                createFootnote?: Docs.Schema.CreateFootnoteRequest | null | undefined;
+                createHeader?: Docs.Schema.CreateHeaderRequest | null | undefined;
+                createNamedRange?: Docs.Schema.CreateNamedRangeRequest | null | undefined;
+                createParagraphBullets?: Docs.Schema.CreateParagraphBulletsRequest | null | undefined;
+                deleteComment?: Docs.Schema.DeleteCommentRequest | null | undefined;
+                deleteCommentReply?: Docs.Schema.DeleteCommentReplyRequest | null | undefined;
+                deleteContentRange?: Docs.Schema.DeleteContentRangeRequest | null | undefined;
+                deleteDropdownDefinition?: Docs.Schema.DeleteDropdownDefinitionRequest | null | undefined;
+                deleteFooter?: Docs.Schema.DeleteFooterRequest | null | undefined;
+                deleteHeader?: Docs.Schema.DeleteHeaderRequest | null | undefined;
+                deleteNamedRange?: Docs.Schema.DeleteNamedRangeRequest | null | undefined;
+                deleteParagraphBullets?: Docs.Schema.DeleteParagraphBulletsRequest | null | undefined;
+                deletePositionedObject?: Docs.Schema.DeletePositionedObjectRequest | null | undefined;
+                deleteSuggestion?: Docs.Schema.DeleteSuggestionRequest | null | undefined;
+                deleteTab?: Docs.Schema.DeleteTabRequest | null | undefined;
+                deleteTableColumn?: Docs.Schema.DeleteTableColumnRequest | null | undefined;
+                deleteTableRow?: Docs.Schema.DeleteTableRowRequest | null | undefined;
+                insertComment?: Docs.Schema.InsertCommentRequest | null | undefined;
+                insertDate?: Docs.Schema.InsertDateRequest | null | undefined;
+                insertDropdown?: Docs.Schema.InsertDropdownRequest | null | undefined;
+                insertInlineImage?: Docs.Schema.InsertInlineImageRequest | null | undefined;
+                insertPageBreak?: Docs.Schema.InsertPageBreakRequest | null | undefined;
+                insertPerson?: Docs.Schema.InsertPersonRequest | null | undefined;
+                insertRichLink?: Docs.Schema.InsertRichLinkRequest | null | undefined;
+                insertSectionBreak?: Docs.Schema.InsertSectionBreakRequest | null | undefined;
+                insertTable?: Docs.Schema.InsertTableRequest | null | undefined;
+                insertTableColumn?: Docs.Schema.InsertTableColumnRequest | null | undefined;
+                insertTableRow?: Docs.Schema.InsertTableRowRequest | null | undefined;
+                insertText?: Docs.Schema.InsertTextRequest | null | undefined;
+                mergeTableCells?: Docs.Schema.MergeTableCellsRequest | null | undefined;
+                pinTableHeaderRows?: Docs.Schema.PinTableHeaderRowsRequest | null | undefined;
+                rejectSuggestion?: Docs.Schema.RejectSuggestionRequest | null | undefined;
+                replaceAllText?: Docs.Schema.ReplaceAllTextRequest | null | undefined;
+                replaceImage?: Docs.Schema.ReplaceImageRequest | null | undefined;
+                replaceNamedRangeContent?: Docs.Schema.ReplaceNamedRangeContentRequest | null | undefined;
+                unmergeTableCells?: Docs.Schema.UnmergeTableCellsRequest | null | undefined;
+                updateCommentPost?: Docs.Schema.UpdateCommentPostRequest | null | undefined;
+                updateDocumentStyle?: Docs.Schema.UpdateDocumentStyleRequest | null | undefined;
+                updateDocumentTabProperties?:
+                    | Docs.Schema.UpdateDocumentTabPropertiesRequest
+                    | null
+                    | undefined;
                 updateDropdownDefinitionProperties?:
                     | Docs.Schema.UpdateDropdownDefinitionPropertiesRequest
+                    | null
                     | undefined;
-                updateDropdownProperties?: Docs.Schema.UpdateDropdownPropertiesRequest | undefined;
-                updateNamedStyle?: Docs.Schema.UpdateNamedStyleRequest | undefined;
-                updateParagraphStyle?: Docs.Schema.UpdateParagraphStyleRequest | undefined;
-                updateSectionStyle?: Docs.Schema.UpdateSectionStyleRequest | undefined;
-                updateTableCellStyle?: Docs.Schema.UpdateTableCellStyleRequest | undefined;
-                updateTableColumnProperties?: Docs.Schema.UpdateTableColumnPropertiesRequest | undefined;
-                updateTableRowStyle?: Docs.Schema.UpdateTableRowStyleRequest | undefined;
-                updateTextStyle?: Docs.Schema.UpdateTextStyleRequest | undefined;
+                updateDropdownProperties?: Docs.Schema.UpdateDropdownPropertiesRequest | null | undefined;
+                updateNamedStyle?: Docs.Schema.UpdateNamedStyleRequest | null | undefined;
+                updateParagraphStyle?: Docs.Schema.UpdateParagraphStyleRequest | null | undefined;
+                updateSectionStyle?: Docs.Schema.UpdateSectionStyleRequest | null | undefined;
+                updateTableCellStyle?: Docs.Schema.UpdateTableCellStyleRequest | null | undefined;
+                updateTableColumnProperties?:
+                    | Docs.Schema.UpdateTableColumnPropertiesRequest
+                    | null
+                    | undefined;
+                updateTableRowStyle?: Docs.Schema.UpdateTableRowStyleRequest | null | undefined;
+                updateTextStyle?: Docs.Schema.UpdateTextStyleRequest | null | undefined;
             }
             interface Response {
-                addCommentReply?: Docs.Schema.AddCommentReplyResponse | undefined;
-                addDocumentTab?: Docs.Schema.AddDocumentTabResponse | undefined;
-                createDropdownDefinition?: Docs.Schema.CreateDropdownDefinitionResponse | undefined;
-                createFooter?: Docs.Schema.CreateFooterResponse | undefined;
-                createFootnote?: Docs.Schema.CreateFootnoteResponse | undefined;
-                createHeader?: Docs.Schema.CreateHeaderResponse | undefined;
-                createNamedRange?: Docs.Schema.CreateNamedRangeResponse | undefined;
-                insertComment?: Docs.Schema.InsertCommentResponse | undefined;
-                insertDropdown?: Docs.Schema.InsertDropdownResponse | undefined;
-                insertInlineImage?: Docs.Schema.InsertInlineImageResponse | undefined;
-                insertInlineSheetsChart?: Docs.Schema.InsertInlineSheetsChartResponse | undefined;
-                replaceAllText?: Docs.Schema.ReplaceAllTextResponse | undefined;
+                addCommentReply?: Docs.Schema.AddCommentReplyResponse | null | undefined;
+                addDocumentTab?: Docs.Schema.AddDocumentTabResponse | null | undefined;
+                createDropdownDefinition?: Docs.Schema.CreateDropdownDefinitionResponse | null | undefined;
+                createFooter?: Docs.Schema.CreateFooterResponse | null | undefined;
+                createFootnote?: Docs.Schema.CreateFootnoteResponse | null | undefined;
+                createHeader?: Docs.Schema.CreateHeaderResponse | null | undefined;
+                createNamedRange?: Docs.Schema.CreateNamedRangeResponse | null | undefined;
+                insertComment?: Docs.Schema.InsertCommentResponse | null | undefined;
+                insertDropdown?: Docs.Schema.InsertDropdownResponse | null | undefined;
+                insertInlineImage?: Docs.Schema.InsertInlineImageResponse | null | undefined;
+                insertInlineSheetsChart?: Docs.Schema.InsertInlineSheetsChartResponse | null | undefined;
+                replaceAllText?: Docs.Schema.ReplaceAllTextResponse | null | undefined;
             }
             interface RgbColor {
-                blue?: number | undefined;
-                green?: number | undefined;
-                red?: number | undefined;
+                blue?: number | null | undefined;
+                green?: number | null | undefined;
+                red?: number | null | undefined;
             }
             interface RichLink {
-                richLinkId?: string | undefined;
-                richLinkProperties?: Docs.Schema.RichLinkProperties | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                richLinkId?: string | null | undefined;
+                richLinkProperties?: Docs.Schema.RichLinkProperties | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface RichLinkProperties {
-                mimeType?: string | undefined;
-                title?: string | undefined;
-                uri?: string | undefined;
+                mimeType?: string | null | undefined;
+                title?: string | null | undefined;
+                uri?: string | null | undefined;
             }
             interface SectionBreak {
-                sectionStyle?: Docs.Schema.SectionStyle | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
+                sectionStyle?: Docs.Schema.SectionStyle | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
             }
             interface SectionColumnProperties {
-                paddingEnd?: Docs.Schema.Dimension | undefined;
-                width?: Docs.Schema.Dimension | undefined;
+                paddingEnd?: Docs.Schema.Dimension | null | undefined;
+                width?: Docs.Schema.Dimension | null | undefined;
             }
             interface SectionStyle {
-                columnProperties?: Docs.Schema.SectionColumnProperties[] | undefined;
+                columnProperties?: Docs.Schema.SectionColumnProperties[] | null | undefined;
                 columnSeparatorStyle?:
                     | "COLUMN_SEPARATOR_STYLE_UNSPECIFIED"
                     | "NONE"
                     | "BETWEEN_EACH_COLUMN"
+                    | null
                     | undefined;
-                contentDirection?: "CONTENT_DIRECTION_UNSPECIFIED" | "LEFT_TO_RIGHT" | "RIGHT_TO_LEFT" | undefined;
-                defaultFooterId?: string | undefined;
-                defaultHeaderId?: string | undefined;
-                evenPageFooterId?: string | undefined;
-                evenPageHeaderId?: string | undefined;
-                firstPageFooterId?: string | undefined;
-                firstPageHeaderId?: string | undefined;
-                flipPageOrientation?: boolean | undefined;
-                marginBottom?: Docs.Schema.Dimension | undefined;
-                marginFooter?: Docs.Schema.Dimension | undefined;
-                marginHeader?: Docs.Schema.Dimension | undefined;
-                marginLeft?: Docs.Schema.Dimension | undefined;
-                marginRight?: Docs.Schema.Dimension | undefined;
-                marginTop?: Docs.Schema.Dimension | undefined;
-                pageNumberStart?: number | undefined;
-                sectionType?: "SECTION_TYPE_UNSPECIFIED" | "CONTINUOUS" | "NEXT_PAGE" | undefined;
-                useFirstPageHeaderFooter?: boolean | undefined;
+                contentDirection?:
+                    | "CONTENT_DIRECTION_UNSPECIFIED"
+                    | "LEFT_TO_RIGHT"
+                    | "RIGHT_TO_LEFT"
+                    | null
+                    | undefined;
+                defaultFooterId?: string | null | undefined;
+                defaultHeaderId?: string | null | undefined;
+                evenPageFooterId?: string | null | undefined;
+                evenPageHeaderId?: string | null | undefined;
+                firstPageFooterId?: string | null | undefined;
+                firstPageHeaderId?: string | null | undefined;
+                flipPageOrientation?: boolean | null | undefined;
+                marginBottom?: Docs.Schema.Dimension | null | undefined;
+                marginFooter?: Docs.Schema.Dimension | null | undefined;
+                marginHeader?: Docs.Schema.Dimension | null | undefined;
+                marginLeft?: Docs.Schema.Dimension | null | undefined;
+                marginRight?: Docs.Schema.Dimension | null | undefined;
+                marginTop?: Docs.Schema.Dimension | null | undefined;
+                pageNumberStart?: number | null | undefined;
+                sectionType?: "SECTION_TYPE_UNSPECIFIED" | "CONTINUOUS" | "NEXT_PAGE" | null | undefined;
+                useFirstPageHeaderFooter?: boolean | null | undefined;
             }
             interface Shading {
-                backgroundColor?: Docs.Schema.OptionalColor | undefined;
+                backgroundColor?: Docs.Schema.OptionalColor | null | undefined;
             }
             interface ShadingSuggestionState {
-                backgroundColorSuggested?: boolean | undefined;
+                backgroundColorSuggested?: boolean | null | undefined;
             }
             interface SheetsChartReference {
-                chartId?: number | undefined;
-                spreadsheetId?: string | undefined;
+                chartId?: number | null | undefined;
+                spreadsheetId?: string | null | undefined;
             }
             interface SheetsChartReferenceSuggestionState {
-                chartIdSuggested?: boolean | undefined;
-                spreadsheetIdSuggested?: boolean | undefined;
+                chartIdSuggested?: boolean | null | undefined;
+                spreadsheetIdSuggested?: boolean | null | undefined;
             }
             interface Size {
-                height?: Docs.Schema.Dimension | undefined;
-                width?: Docs.Schema.Dimension | undefined;
+                height?: Docs.Schema.Dimension | null | undefined;
+                width?: Docs.Schema.Dimension | null | undefined;
             }
             interface SizeSuggestionState {
-                heightSuggested?: boolean | undefined;
-                widthSuggested?: boolean | undefined;
+                heightSuggested?: boolean | null | undefined;
+                widthSuggested?: boolean | null | undefined;
             }
             interface StructuralElement {
-                endIndex?: number | undefined;
-                paragraph?: Docs.Schema.Paragraph | undefined;
-                sectionBreak?: Docs.Schema.SectionBreak | undefined;
-                startIndex?: number | undefined;
-                table?: Docs.Schema.Table | undefined;
-                tableOfContents?: Docs.Schema.TableOfContents | undefined;
+                endIndex?: number | null | undefined;
+                paragraph?: Docs.Schema.Paragraph | null | undefined;
+                sectionBreak?: Docs.Schema.SectionBreak | null | undefined;
+                startIndex?: number | null | undefined;
+                table?: Docs.Schema.Table | null | undefined;
+                tableOfContents?: Docs.Schema.TableOfContents | null | undefined;
             }
             interface SubstringMatchCriteria {
-                matchCase?: boolean | undefined;
-                searchByRegex?: boolean | undefined;
-                text?: string | undefined;
+                matchCase?: boolean | null | undefined;
+                searchByRegex?: boolean | null | undefined;
+                text?: string | null | undefined;
             }
             interface SuggestedBullet {
-                bullet?: Docs.Schema.Bullet | undefined;
-                bulletSuggestionState?: Docs.Schema.BulletSuggestionState | undefined;
+                bullet?: Docs.Schema.Bullet | null | undefined;
+                bulletSuggestionState?: Docs.Schema.BulletSuggestionState | null | undefined;
             }
             interface SuggestedDateElementProperties {
-                dateElementProperties?: Docs.Schema.DateElementProperties | undefined;
+                dateElementProperties?: Docs.Schema.DateElementProperties | null | undefined;
                 dateElementPropertiesSuggestionState?:
                     | Docs.Schema.DateElementPropertiesSuggestionState
+                    | null
                     | undefined;
             }
             interface SuggestedDocumentStyle {
-                documentStyle?: Docs.Schema.DocumentStyle | undefined;
-                documentStyleSuggestionState?: Docs.Schema.DocumentStyleSuggestionState | undefined;
+                documentStyle?: Docs.Schema.DocumentStyle | null | undefined;
+                documentStyleSuggestionState?: Docs.Schema.DocumentStyleSuggestionState | null | undefined;
             }
             interface SuggestedDropdownDefinitionProperties {
-                dropdownDefinitionProperties?: Docs.Schema.DropdownDefinitionProperties | undefined;
+                dropdownDefinitionProperties?: Docs.Schema.DropdownDefinitionProperties | null | undefined;
                 dropdownDefinitionPropertiesSuggestionState?:
                     | Docs.Schema.DropdownDefinitionPropertiesSuggestionState
+                    | null
                     | undefined;
             }
             interface SuggestedDropdownProperties {
-                dropdownProperties?: Docs.Schema.DropdownProperties | undefined;
+                dropdownProperties?: Docs.Schema.DropdownProperties | null | undefined;
                 dropdownPropertiesSuggestionState?:
                     | Docs.Schema.DropdownPropertiesSuggestionState
+                    | null
                     | undefined;
             }
             interface SuggestedInlineObjectProperties {
-                inlineObjectProperties?: Docs.Schema.InlineObjectProperties | undefined;
+                inlineObjectProperties?: Docs.Schema.InlineObjectProperties | null | undefined;
                 inlineObjectPropertiesSuggestionState?:
                     | Docs.Schema.InlineObjectPropertiesSuggestionState
+                    | null
                     | undefined;
             }
             interface SuggestedListProperties {
-                listProperties?: Docs.Schema.ListProperties | undefined;
-                listPropertiesSuggestionState?: Docs.Schema.ListPropertiesSuggestionState | undefined;
+                listProperties?: Docs.Schema.ListProperties | null | undefined;
+                listPropertiesSuggestionState?:
+                    | Docs.Schema.ListPropertiesSuggestionState
+                    | null
+                    | undefined;
             }
             interface SuggestedNamedStyles {
-                namedStyles?: Docs.Schema.NamedStyles | undefined;
-                namedStylesSuggestionState?: Docs.Schema.NamedStylesSuggestionState | undefined;
+                namedStyles?: Docs.Schema.NamedStyles | null | undefined;
+                namedStylesSuggestionState?: Docs.Schema.NamedStylesSuggestionState | null | undefined;
             }
             interface SuggestedParagraphStyle {
-                paragraphStyle?: Docs.Schema.ParagraphStyle | undefined;
-                paragraphStyleSuggestionState?: Docs.Schema.ParagraphStyleSuggestionState | undefined;
+                paragraphStyle?: Docs.Schema.ParagraphStyle | null | undefined;
+                paragraphStyleSuggestionState?:
+                    | Docs.Schema.ParagraphStyleSuggestionState
+                    | null
+                    | undefined;
             }
             interface SuggestedPositionedObjectProperties {
-                positionedObjectProperties?: Docs.Schema.PositionedObjectProperties | undefined;
+                positionedObjectProperties?: Docs.Schema.PositionedObjectProperties | null | undefined;
                 positionedObjectPropertiesSuggestionState?:
                     | Docs.Schema.PositionedObjectPropertiesSuggestionState
+                    | null
                     | undefined;
             }
             interface SuggestedTableCellStyle {
-                tableCellStyle?: Docs.Schema.TableCellStyle | undefined;
-                tableCellStyleSuggestionState?: Docs.Schema.TableCellStyleSuggestionState | undefined;
+                tableCellStyle?: Docs.Schema.TableCellStyle | null | undefined;
+                tableCellStyleSuggestionState?:
+                    | Docs.Schema.TableCellStyleSuggestionState
+                    | null
+                    | undefined;
             }
             interface SuggestedTableRowStyle {
-                tableRowStyle?: Docs.Schema.TableRowStyle | undefined;
-                tableRowStyleSuggestionState?: Docs.Schema.TableRowStyleSuggestionState | undefined;
+                tableRowStyle?: Docs.Schema.TableRowStyle | null | undefined;
+                tableRowStyleSuggestionState?: Docs.Schema.TableRowStyleSuggestionState | null | undefined;
             }
             interface SuggestedTextStyle {
-                textStyle?: Docs.Schema.TextStyle | undefined;
-                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
+                textStyleSuggestionState?: Docs.Schema.TextStyleSuggestionState | null | undefined;
             }
             interface SuggestionResponse {
-                acceptedSuggestionIds?: Array<string> | undefined;
-                createdSuggestionIds?: Array<string> | undefined;
-                deletedSuggestionIds?: Array<string> | undefined;
-                rejectedSuggestionIds?: Array<string> | undefined;
-                updatedSummarySuggestionIds?: Array<string> | undefined;
+                acceptedSuggestionIds?: Array<string> | null | undefined;
+                createdSuggestionIds?: Array<string> | null | undefined;
+                deletedSuggestionIds?: Array<string> | null | undefined;
+                rejectedSuggestionIds?: Array<string> | null | undefined;
+                updatedSummarySuggestionIds?: Array<string> | null | undefined;
             }
             interface SuggestionThread {
-                headPost?: Docs.Schema.Post | undefined;
-                replies?: Docs.Schema.Post[] | undefined;
-                status?: "STATUS_UNSPECIFIED" | "OPEN" | "ACCEPTED" | "REJECTED" | undefined;
-                suggestionId?: string | undefined;
-                summaryHtml?: string | undefined;
-                summaryText?: string | undefined;
+                headPost?: Docs.Schema.Post | null | undefined;
+                replies?: Docs.Schema.Post[] | null | undefined;
+                status?: "STATUS_UNSPECIFIED" | "OPEN" | "ACCEPTED" | "REJECTED" | null | undefined;
+                suggestionId?: string | null | undefined;
+                summaryHtml?: string | null | undefined;
+                summaryText?: string | null | undefined;
             }
             interface Tab {
-                childTabs?: Docs.Schema.Tab[] | undefined;
-                documentTab?: Docs.Schema.DocumentTab | undefined;
-                tabProperties?: Docs.Schema.TabProperties | undefined;
+                childTabs?: Docs.Schema.Tab[] | null | undefined;
+                documentTab?: Docs.Schema.DocumentTab | null | undefined;
+                tabProperties?: Docs.Schema.TabProperties | null | undefined;
             }
             interface Table {
-                columns?: number | undefined;
-                rows?: number | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                tableRows?: Docs.Schema.TableRow[] | undefined;
-                tableStyle?: Docs.Schema.TableStyle | undefined;
+                columns?: number | null | undefined;
+                rows?: number | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                tableRows?: Docs.Schema.TableRow[] | null | undefined;
+                tableStyle?: Docs.Schema.TableStyle | null | undefined;
             }
             interface TableCell {
-                content?: Docs.Schema.StructuralElement[] | undefined;
-                endIndex?: number | undefined;
-                startIndex?: number | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
+                content?: Docs.Schema.StructuralElement[] | null | undefined;
+                endIndex?: number | null | undefined;
+                startIndex?: number | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
                 suggestedTableCellStyleChanges?:
                     | Record<string, Docs.Schema.SuggestedTableCellStyle>
+                    | null
                     | undefined;
-                tableCellStyle?: Docs.Schema.TableCellStyle | undefined;
+                tableCellStyle?: Docs.Schema.TableCellStyle | null | undefined;
             }
             interface TableCellBorder {
-                color?: Docs.Schema.OptionalColor | undefined;
-                dashStyle?: "DASH_STYLE_UNSPECIFIED" | "SOLID" | "DOT" | "DASH" | undefined;
-                width?: Docs.Schema.Dimension | undefined;
+                color?: Docs.Schema.OptionalColor | null | undefined;
+                dashStyle?: "DASH_STYLE_UNSPECIFIED" | "SOLID" | "DOT" | "DASH" | null | undefined;
+                width?: Docs.Schema.Dimension | null | undefined;
             }
             interface TableCellLocation {
-                columnIndex?: number | undefined;
-                rowIndex?: number | undefined;
-                tableStartLocation?: Docs.Schema.Location | undefined;
+                columnIndex?: number | null | undefined;
+                rowIndex?: number | null | undefined;
+                tableStartLocation?: Docs.Schema.Location | null | undefined;
             }
             interface TableCellStyle {
-                backgroundColor?: Docs.Schema.OptionalColor | undefined;
-                borderBottom?: Docs.Schema.TableCellBorder | undefined;
-                borderLeft?: Docs.Schema.TableCellBorder | undefined;
-                borderRight?: Docs.Schema.TableCellBorder | undefined;
-                borderTop?: Docs.Schema.TableCellBorder | undefined;
-                columnSpan?: number | undefined;
+                backgroundColor?: Docs.Schema.OptionalColor | null | undefined;
+                borderBottom?: Docs.Schema.TableCellBorder | null | undefined;
+                borderLeft?: Docs.Schema.TableCellBorder | null | undefined;
+                borderRight?: Docs.Schema.TableCellBorder | null | undefined;
+                borderTop?: Docs.Schema.TableCellBorder | null | undefined;
+                columnSpan?: number | null | undefined;
                 contentAlignment?:
                     | "CONTENT_ALIGNMENT_UNSPECIFIED"
                     | "CONTENT_ALIGNMENT_UNSUPPORTED"
                     | "TOP"
                     | "MIDDLE"
                     | "BOTTOM"
+                    | null
                     | undefined;
-                paddingBottom?: Docs.Schema.Dimension | undefined;
-                paddingLeft?: Docs.Schema.Dimension | undefined;
-                paddingRight?: Docs.Schema.Dimension | undefined;
-                paddingTop?: Docs.Schema.Dimension | undefined;
-                rowSpan?: number | undefined;
+                paddingBottom?: Docs.Schema.Dimension | null | undefined;
+                paddingLeft?: Docs.Schema.Dimension | null | undefined;
+                paddingRight?: Docs.Schema.Dimension | null | undefined;
+                paddingTop?: Docs.Schema.Dimension | null | undefined;
+                rowSpan?: number | null | undefined;
             }
             interface TableCellStyleSuggestionState {
-                backgroundColorSuggested?: boolean | undefined;
-                borderBottomSuggested?: boolean | undefined;
-                borderLeftSuggested?: boolean | undefined;
-                borderRightSuggested?: boolean | undefined;
-                borderTopSuggested?: boolean | undefined;
-                columnSpanSuggested?: boolean | undefined;
-                contentAlignmentSuggested?: boolean | undefined;
-                paddingBottomSuggested?: boolean | undefined;
-                paddingLeftSuggested?: boolean | undefined;
-                paddingRightSuggested?: boolean | undefined;
-                paddingTopSuggested?: boolean | undefined;
-                rowSpanSuggested?: boolean | undefined;
+                backgroundColorSuggested?: boolean | null | undefined;
+                borderBottomSuggested?: boolean | null | undefined;
+                borderLeftSuggested?: boolean | null | undefined;
+                borderRightSuggested?: boolean | null | undefined;
+                borderTopSuggested?: boolean | null | undefined;
+                columnSpanSuggested?: boolean | null | undefined;
+                contentAlignmentSuggested?: boolean | null | undefined;
+                paddingBottomSuggested?: boolean | null | undefined;
+                paddingLeftSuggested?: boolean | null | undefined;
+                paddingRightSuggested?: boolean | null | undefined;
+                paddingTopSuggested?: boolean | null | undefined;
+                rowSpanSuggested?: boolean | null | undefined;
             }
             interface TableColumnProperties {
-                width?: Docs.Schema.Dimension | undefined;
-                widthType?: "WIDTH_TYPE_UNSPECIFIED" | "EVENLY_DISTRIBUTED" | "FIXED_WIDTH" | undefined;
+                width?: Docs.Schema.Dimension | null | undefined;
+                widthType?: "WIDTH_TYPE_UNSPECIFIED" | "EVENLY_DISTRIBUTED" | "FIXED_WIDTH" | null | undefined;
             }
             interface TableOfContents {
-                content?: Docs.Schema.StructuralElement[] | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
+                content?: Docs.Schema.StructuralElement[] | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
             }
             interface TableRange {
-                columnSpan?: number | undefined;
-                rowSpan?: number | undefined;
-                tableCellLocation?: Docs.Schema.TableCellLocation | undefined;
+                columnSpan?: number | null | undefined;
+                rowSpan?: number | null | undefined;
+                tableCellLocation?: Docs.Schema.TableCellLocation | null | undefined;
             }
             interface TableRow {
-                endIndex?: number | undefined;
-                startIndex?: number | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
+                endIndex?: number | null | undefined;
+                startIndex?: number | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
                 suggestedTableRowStyleChanges?:
                     | Record<string, Docs.Schema.SuggestedTableRowStyle>
+                    | null
                     | undefined;
-                tableCells?: Docs.Schema.TableCell[] | undefined;
-                tableRowStyle?: Docs.Schema.TableRowStyle | undefined;
+                tableCells?: Docs.Schema.TableCell[] | null | undefined;
+                tableRowStyle?: Docs.Schema.TableRowStyle | null | undefined;
             }
             interface TableRowStyle {
-                minRowHeight?: Docs.Schema.Dimension | undefined;
-                preventOverflow?: boolean | undefined;
-                tableHeader?: boolean | undefined;
+                minRowHeight?: Docs.Schema.Dimension | null | undefined;
+                preventOverflow?: boolean | null | undefined;
+                tableHeader?: boolean | null | undefined;
             }
             interface TableRowStyleSuggestionState {
-                minRowHeightSuggested?: boolean | undefined;
+                minRowHeightSuggested?: boolean | null | undefined;
             }
             interface TableStyle {
-                tableColumnProperties?: Docs.Schema.TableColumnProperties[] | undefined;
+                tableColumnProperties?: Docs.Schema.TableColumnProperties[] | null | undefined;
             }
             interface TabProperties {
-                iconEmoji?: string | undefined;
-                index?: number | undefined;
-                nestingLevel?: number | undefined;
-                parentTabId?: string | undefined;
-                tabId?: string | undefined;
-                title?: string | undefined;
+                iconEmoji?: string | null | undefined;
+                index?: number | null | undefined;
+                nestingLevel?: number | null | undefined;
+                parentTabId?: string | null | undefined;
+                tabId?: string | null | undefined;
+                title?: string | null | undefined;
             }
             interface TabsCriteria {
-                tabIds?: Array<string> | undefined;
+                tabIds?: Array<string> | null | undefined;
             }
             interface TabStop {
-                alignment?: "TAB_STOP_ALIGNMENT_UNSPECIFIED" | "START" | "CENTER" | "END" | undefined;
-                offset?: Docs.Schema.Dimension | undefined;
+                alignment?: "TAB_STOP_ALIGNMENT_UNSPECIFIED" | "START" | "CENTER" | "END" | null | undefined;
+                offset?: Docs.Schema.Dimension | null | undefined;
             }
             interface TextRun {
-                content?: string | undefined;
-                suggestedDeletionIds?: Array<string> | undefined;
-                suggestedInsertionIds?: Array<string> | undefined;
-                suggestedTextStyleChanges?: Record<string, Docs.Schema.SuggestedTextStyle> | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                content?: string | null | undefined;
+                suggestedDeletionIds?: Array<string> | null | undefined;
+                suggestedInsertionIds?: Array<string> | null | undefined;
+                suggestedTextStyleChanges?:
+                    | Record<string, Docs.Schema.SuggestedTextStyle>
+                    | null
+                    | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface TextStyle {
-                backgroundColor?: Docs.Schema.OptionalColor | undefined;
-                baselineOffset?: "BASELINE_OFFSET_UNSPECIFIED" | "NONE" | "SUPERSCRIPT" | "SUBSCRIPT" | undefined;
-                bold?: boolean | undefined;
-                fontSize?: Docs.Schema.Dimension | undefined;
-                foregroundColor?: Docs.Schema.OptionalColor | undefined;
-                italic?: boolean | undefined;
-                link?: Docs.Schema.Link | undefined;
-                smallCaps?: boolean | undefined;
-                strikethrough?: boolean | undefined;
-                underline?: boolean | undefined;
-                weightedFontFamily?: Docs.Schema.WeightedFontFamily | undefined;
+                backgroundColor?: Docs.Schema.OptionalColor | null | undefined;
+                baselineOffset?:
+                    | "BASELINE_OFFSET_UNSPECIFIED"
+                    | "NONE"
+                    | "SUPERSCRIPT"
+                    | "SUBSCRIPT"
+                    | null
+                    | undefined;
+                bold?: boolean | null | undefined;
+                fontSize?: Docs.Schema.Dimension | null | undefined;
+                foregroundColor?: Docs.Schema.OptionalColor | null | undefined;
+                italic?: boolean | null | undefined;
+                link?: Docs.Schema.Link | null | undefined;
+                smallCaps?: boolean | null | undefined;
+                strikethrough?: boolean | null | undefined;
+                underline?: boolean | null | undefined;
+                weightedFontFamily?: Docs.Schema.WeightedFontFamily | null | undefined;
             }
             interface TextStyleSuggestionState {
-                backgroundColorSuggested?: boolean | undefined;
-                baselineOffsetSuggested?: boolean | undefined;
-                boldSuggested?: boolean | undefined;
-                fontSizeSuggested?: boolean | undefined;
-                foregroundColorSuggested?: boolean | undefined;
-                italicSuggested?: boolean | undefined;
-                linkSuggested?: boolean | undefined;
-                smallCapsSuggested?: boolean | undefined;
-                strikethroughSuggested?: boolean | undefined;
-                underlineSuggested?: boolean | undefined;
-                weightedFontFamilySuggested?: boolean | undefined;
+                backgroundColorSuggested?: boolean | null | undefined;
+                baselineOffsetSuggested?: boolean | null | undefined;
+                boldSuggested?: boolean | null | undefined;
+                fontSizeSuggested?: boolean | null | undefined;
+                foregroundColorSuggested?: boolean | null | undefined;
+                italicSuggested?: boolean | null | undefined;
+                linkSuggested?: boolean | null | undefined;
+                smallCapsSuggested?: boolean | null | undefined;
+                strikethroughSuggested?: boolean | null | undefined;
+                underlineSuggested?: boolean | null | undefined;
+                weightedFontFamilySuggested?: boolean | null | undefined;
             }
             interface UnmergeTableCellsRequest {
-                tableRange?: Docs.Schema.TableRange | undefined;
+                tableRange?: Docs.Schema.TableRange | null | undefined;
             }
             interface UpdateCommentPostRequest {
-                commentId?: string | undefined;
-                content?: string | undefined;
-                postId?: string | undefined;
-                suggestionId?: string | undefined;
+                commentId?: string | null | undefined;
+                content?: string | null | undefined;
+                postId?: string | null | undefined;
+                suggestionId?: string | null | undefined;
             }
             interface UpdateDocumentStyleRequest {
-                documentStyle?: Docs.Schema.DocumentStyle | undefined;
-                fields?: string | undefined;
-                tabId?: string | undefined;
+                documentStyle?: Docs.Schema.DocumentStyle | null | undefined;
+                fields?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface UpdateDocumentTabPropertiesRequest {
-                fields?: string | undefined;
-                tabProperties?: Docs.Schema.TabProperties | undefined;
+                fields?: string | null | undefined;
+                tabProperties?: Docs.Schema.TabProperties | null | undefined;
             }
             interface UpdateDropdownDefinitionPropertiesRequest {
-                dropdownDefinitionId?: string | undefined;
-                dropdownDefinitionProperties?: Docs.Schema.DropdownDefinitionProperties | undefined;
-                fields?: string | undefined;
-                selectedOptionIdReplacements?: Record<string, string> | undefined;
-                tabId?: string | undefined;
+                dropdownDefinitionId?: string | null | undefined;
+                dropdownDefinitionProperties?: Docs.Schema.DropdownDefinitionProperties | null | undefined;
+                fields?: string | null | undefined;
+                selectedOptionIdReplacements?: Record<string, string> | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface UpdateDropdownPropertiesRequest {
-                dropdownId?: string | undefined;
-                dropdownProperties?: Docs.Schema.DropdownProperties | undefined;
-                fields?: string | undefined;
-                tabId?: string | undefined;
+                dropdownId?: string | null | undefined;
+                dropdownProperties?: Docs.Schema.DropdownProperties | null | undefined;
+                fields?: string | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface UpdateNamedStyleRequest {
-                fields?: string | undefined;
-                namedStyle?: Docs.Schema.NamedStyle | undefined;
-                tabId?: string | undefined;
+                fields?: string | null | undefined;
+                namedStyle?: Docs.Schema.NamedStyle | null | undefined;
+                tabId?: string | null | undefined;
             }
             interface UpdateParagraphStyleRequest {
-                fields?: string | undefined;
-                paragraphStyle?: Docs.Schema.ParagraphStyle | undefined;
-                range?: Docs.Schema.Range | undefined;
+                fields?: string | null | undefined;
+                paragraphStyle?: Docs.Schema.ParagraphStyle | null | undefined;
+                range?: Docs.Schema.Range | null | undefined;
             }
             interface UpdateSectionStyleRequest {
-                fields?: string | undefined;
-                range?: Docs.Schema.Range | undefined;
-                sectionStyle?: Docs.Schema.SectionStyle | undefined;
+                fields?: string | null | undefined;
+                range?: Docs.Schema.Range | null | undefined;
+                sectionStyle?: Docs.Schema.SectionStyle | null | undefined;
             }
             interface UpdateTableCellStyleRequest {
-                fields?: string | undefined;
-                tableCellStyle?: Docs.Schema.TableCellStyle | undefined;
-                tableRange?: Docs.Schema.TableRange | undefined;
-                tableStartLocation?: Docs.Schema.Location | undefined;
+                fields?: string | null | undefined;
+                tableCellStyle?: Docs.Schema.TableCellStyle | null | undefined;
+                tableRange?: Docs.Schema.TableRange | null | undefined;
+                tableStartLocation?: Docs.Schema.Location | null | undefined;
             }
             interface UpdateTableColumnPropertiesRequest {
-                columnIndices?: Array<number> | undefined;
-                fields?: string | undefined;
-                tableColumnProperties?: Docs.Schema.TableColumnProperties | undefined;
-                tableStartLocation?: Docs.Schema.Location | undefined;
+                columnIndices?: Array<number> | null | undefined;
+                fields?: string | null | undefined;
+                tableColumnProperties?: Docs.Schema.TableColumnProperties | null | undefined;
+                tableStartLocation?: Docs.Schema.Location | null | undefined;
             }
             interface UpdateTableRowStyleRequest {
-                fields?: string | undefined;
-                rowIndices?: Array<number> | undefined;
-                tableRowStyle?: Docs.Schema.TableRowStyle | undefined;
-                tableStartLocation?: Docs.Schema.Location | undefined;
+                fields?: string | null | undefined;
+                rowIndices?: Array<number> | null | undefined;
+                tableRowStyle?: Docs.Schema.TableRowStyle | null | undefined;
+                tableStartLocation?: Docs.Schema.Location | null | undefined;
             }
             interface UpdateTextStyleRequest {
-                fields?: string | undefined;
-                range?: Docs.Schema.Range | undefined;
-                textStyle?: Docs.Schema.TextStyle | undefined;
+                fields?: string | null | undefined;
+                range?: Docs.Schema.Range | null | undefined;
+                textStyle?: Docs.Schema.TextStyle | null | undefined;
             }
             interface WeightedFontFamily {
-                fontFamily?: string | undefined;
-                weight?: number | undefined;
+                fontFamily?: string | null | undefined;
+                weight?: number | null | undefined;
             }
             interface WriteControl {
-                requiredRevisionId?: string | undefined;
-                targetRevisionId?: string | undefined;
-                writeMode?: "WRITE_MODE_UNSPECIFIED" | "EDIT" | "SUGGEST" | undefined;
+                requiredRevisionId?: string | null | undefined;
+                targetRevisionId?: string | null | undefined;
+                writeMode?: "WRITE_MODE_UNSPECIFIED" | "EDIT" | "SUGGEST" | null | undefined;
             }
         }
     }
     interface Docs {
         Documents: Docs.Collection.DocumentsCollection;
+        // Create a new instance of AcceptSuggestionRequest
+        newAcceptSuggestionRequest(): Docs.Schema.AcceptSuggestionRequest;
+        // Create a new instance of AddCommentReplyRequest
+        newAddCommentReplyRequest(): Docs.Schema.AddCommentReplyRequest;
+        // Create a new instance of AddDocumentTabRequest
+        newAddDocumentTabRequest(): Docs.Schema.AddDocumentTabRequest;
         // Create a new instance of AutoText
         newAutoText(): Docs.Schema.AutoText;
         // Create a new instance of Background
@@ -1419,24 +1550,54 @@ declare namespace GoogleAppsScript {
         newBatchUpdateDocumentRequest(): Docs.Schema.BatchUpdateDocumentRequest;
         // Create a new instance of Body
         newBody(): Docs.Schema.Body;
+        // Create a new instance of BookmarkLink
+        newBookmarkLink(): Docs.Schema.BookmarkLink;
         // Create a new instance of Bullet
         newBullet(): Docs.Schema.Bullet;
         // Create a new instance of Color
         newColor(): Docs.Schema.Color;
         // Create a new instance of ColumnBreak
         newColumnBreak(): Docs.Schema.ColumnBreak;
+        // Create a new instance of CommentThread
+        newCommentThread(): Docs.Schema.CommentThread;
+        // Create a new instance of CreateDropdownDefinitionRequest
+        newCreateDropdownDefinitionRequest(): Docs.Schema.CreateDropdownDefinitionRequest;
+        // Create a new instance of CreateFooterRequest
+        newCreateFooterRequest(): Docs.Schema.CreateFooterRequest;
+        // Create a new instance of CreateFootnoteRequest
+        newCreateFootnoteRequest(): Docs.Schema.CreateFootnoteRequest;
+        // Create a new instance of CreateHeaderRequest
+        newCreateHeaderRequest(): Docs.Schema.CreateHeaderRequest;
         // Create a new instance of CreateNamedRangeRequest
         newCreateNamedRangeRequest(): Docs.Schema.CreateNamedRangeRequest;
         // Create a new instance of CreateParagraphBulletsRequest
         newCreateParagraphBulletsRequest(): Docs.Schema.CreateParagraphBulletsRequest;
+        // Create a new instance of DateElement
+        newDateElement(): Docs.Schema.DateElement;
+        // Create a new instance of DateElementProperties
+        newDateElementProperties(): Docs.Schema.DateElementProperties;
+        // Create a new instance of DeleteCommentReplyRequest
+        newDeleteCommentReplyRequest(): Docs.Schema.DeleteCommentReplyRequest;
+        // Create a new instance of DeleteCommentRequest
+        newDeleteCommentRequest(): Docs.Schema.DeleteCommentRequest;
         // Create a new instance of DeleteContentRangeRequest
         newDeleteContentRangeRequest(): Docs.Schema.DeleteContentRangeRequest;
+        // Create a new instance of DeleteDropdownDefinitionRequest
+        newDeleteDropdownDefinitionRequest(): Docs.Schema.DeleteDropdownDefinitionRequest;
+        // Create a new instance of DeleteFooterRequest
+        newDeleteFooterRequest(): Docs.Schema.DeleteFooterRequest;
+        // Create a new instance of DeleteHeaderRequest
+        newDeleteHeaderRequest(): Docs.Schema.DeleteHeaderRequest;
         // Create a new instance of DeleteNamedRangeRequest
         newDeleteNamedRangeRequest(): Docs.Schema.DeleteNamedRangeRequest;
         // Create a new instance of DeleteParagraphBulletsRequest
         newDeleteParagraphBulletsRequest(): Docs.Schema.DeleteParagraphBulletsRequest;
         // Create a new instance of DeletePositionedObjectRequest
         newDeletePositionedObjectRequest(): Docs.Schema.DeletePositionedObjectRequest;
+        // Create a new instance of DeleteSuggestionRequest
+        newDeleteSuggestionRequest(): Docs.Schema.DeleteSuggestionRequest;
+        // Create a new instance of DeleteTabRequest
+        newDeleteTabRequest(): Docs.Schema.DeleteTabRequest;
         // Create a new instance of DeleteTableColumnRequest
         newDeleteTableColumnRequest(): Docs.Schema.DeleteTableColumnRequest;
         // Create a new instance of DeleteTableRowRequest
@@ -1445,22 +1606,52 @@ declare namespace GoogleAppsScript {
         newDimension(): Docs.Schema.Dimension;
         // Create a new instance of Document
         newDocument(): Docs.Schema.Document;
+        // Create a new instance of DocumentFormat
+        newDocumentFormat(): Docs.Schema.DocumentFormat;
         // Create a new instance of DocumentStyle
         newDocumentStyle(): Docs.Schema.DocumentStyle;
+        // Create a new instance of DocumentTab
+        newDocumentTab(): Docs.Schema.DocumentTab;
+        // Create a new instance of Dropdown
+        newDropdown(): Docs.Schema.Dropdown;
+        // Create a new instance of DropdownDefinition
+        newDropdownDefinition(): Docs.Schema.DropdownDefinition;
+        // Create a new instance of DropdownDefinitionProperties
+        newDropdownDefinitionProperties(): Docs.Schema.DropdownDefinitionProperties;
+        // Create a new instance of DropdownOption
+        newDropdownOption(): Docs.Schema.DropdownOption;
+        // Create a new instance of DropdownProperties
+        newDropdownProperties(): Docs.Schema.DropdownProperties;
         // Create a new instance of EndOfSegmentLocation
         newEndOfSegmentLocation(): Docs.Schema.EndOfSegmentLocation;
         // Create a new instance of Equation
         newEquation(): Docs.Schema.Equation;
         // Create a new instance of FootnoteReference
         newFootnoteReference(): Docs.Schema.FootnoteReference;
+        // Create a new instance of HeadingLink
+        newHeadingLink(): Docs.Schema.HeadingLink;
         // Create a new instance of HorizontalRule
         newHorizontalRule(): Docs.Schema.HorizontalRule;
         // Create a new instance of InlineObjectElement
         newInlineObjectElement(): Docs.Schema.InlineObjectElement;
+        // Create a new instance of InsertCommentRequest
+        newInsertCommentRequest(): Docs.Schema.InsertCommentRequest;
+        // Create a new instance of InsertDateRequest
+        newInsertDateRequest(): Docs.Schema.InsertDateRequest;
+        // Create a new instance of InsertDropdownRequest
+        newInsertDropdownRequest(): Docs.Schema.InsertDropdownRequest;
         // Create a new instance of InsertInlineImageRequest
         newInsertInlineImageRequest(): Docs.Schema.InsertInlineImageRequest;
         // Create a new instance of InsertPageBreakRequest
         newInsertPageBreakRequest(): Docs.Schema.InsertPageBreakRequest;
+        // Create a new instance of InsertPersonRequest
+        newInsertPersonRequest(): Docs.Schema.InsertPersonRequest;
+        // Create a new instance of InsertRichLinkRequest
+        newInsertRichLinkRequest(): Docs.Schema.InsertRichLinkRequest;
+        // Create a new instance of InsertSectionBreakRequest
+        newInsertSectionBreakRequest(): Docs.Schema.InsertSectionBreakRequest;
+        // Create a new instance of InsertTableColumnRequest
+        newInsertTableColumnRequest(): Docs.Schema.InsertTableColumnRequest;
         // Create a new instance of InsertTableRequest
         newInsertTableRequest(): Docs.Schema.InsertTableRequest;
         // Create a new instance of InsertTableRowRequest
@@ -1471,6 +1662,8 @@ declare namespace GoogleAppsScript {
         newLink(): Docs.Schema.Link;
         // Create a new instance of Location
         newLocation(): Docs.Schema.Location;
+        // Create a new instance of MergeTableCellsRequest
+        newMergeTableCellsRequest(): Docs.Schema.MergeTableCellsRequest;
         // Create a new instance of NamedStyle
         newNamedStyle(): Docs.Schema.NamedStyle;
         // Create a new instance of NamedStyles
@@ -1487,14 +1680,34 @@ declare namespace GoogleAppsScript {
         newParagraphElement(): Docs.Schema.ParagraphElement;
         // Create a new instance of ParagraphStyle
         newParagraphStyle(): Docs.Schema.ParagraphStyle;
+        // Create a new instance of Person
+        newPerson(): Docs.Schema.Person;
+        // Create a new instance of PersonProperties
+        newPersonProperties(): Docs.Schema.PersonProperties;
+        // Create a new instance of PinTableHeaderRowsRequest
+        newPinTableHeaderRowsRequest(): Docs.Schema.PinTableHeaderRowsRequest;
+        // Create a new instance of Post
+        newPost(): Docs.Schema.Post;
+        // Create a new instance of PostAuthor
+        newPostAuthor(): Docs.Schema.PostAuthor;
         // Create a new instance of Range
         newRange(): Docs.Schema.Range;
+        // Create a new instance of RejectSuggestionRequest
+        newRejectSuggestionRequest(): Docs.Schema.RejectSuggestionRequest;
         // Create a new instance of ReplaceAllTextRequest
         newReplaceAllTextRequest(): Docs.Schema.ReplaceAllTextRequest;
+        // Create a new instance of ReplaceImageRequest
+        newReplaceImageRequest(): Docs.Schema.ReplaceImageRequest;
+        // Create a new instance of ReplaceNamedRangeContentRequest
+        newReplaceNamedRangeContentRequest(): Docs.Schema.ReplaceNamedRangeContentRequest;
         // Create a new instance of Request
         newRequest(): Docs.Schema.Request;
         // Create a new instance of RgbColor
         newRgbColor(): Docs.Schema.RgbColor;
+        // Create a new instance of RichLink
+        newRichLink(): Docs.Schema.RichLink;
+        // Create a new instance of RichLinkProperties
+        newRichLinkProperties(): Docs.Schema.RichLinkProperties;
         // Create a new instance of SectionBreak
         newSectionBreak(): Docs.Schema.SectionBreak;
         // Create a new instance of SectionColumnProperties
@@ -1509,6 +1722,12 @@ declare namespace GoogleAppsScript {
         newStructuralElement(): Docs.Schema.StructuralElement;
         // Create a new instance of SubstringMatchCriteria
         newSubstringMatchCriteria(): Docs.Schema.SubstringMatchCriteria;
+        // Create a new instance of SuggestionThread
+        newSuggestionThread(): Docs.Schema.SuggestionThread;
+        // Create a new instance of Tab
+        newTab(): Docs.Schema.Tab;
+        // Create a new instance of TabProperties
+        newTabProperties(): Docs.Schema.TabProperties;
         // Create a new instance of TabStop
         newTabStop(): Docs.Schema.TabStop;
         // Create a new instance of Table
@@ -1525,18 +1744,44 @@ declare namespace GoogleAppsScript {
         newTableColumnProperties(): Docs.Schema.TableColumnProperties;
         // Create a new instance of TableOfContents
         newTableOfContents(): Docs.Schema.TableOfContents;
+        // Create a new instance of TableRange
+        newTableRange(): Docs.Schema.TableRange;
         // Create a new instance of TableRow
         newTableRow(): Docs.Schema.TableRow;
         // Create a new instance of TableRowStyle
         newTableRowStyle(): Docs.Schema.TableRowStyle;
         // Create a new instance of TableStyle
         newTableStyle(): Docs.Schema.TableStyle;
+        // Create a new instance of TabsCriteria
+        newTabsCriteria(): Docs.Schema.TabsCriteria;
         // Create a new instance of TextRun
         newTextRun(): Docs.Schema.TextRun;
         // Create a new instance of TextStyle
         newTextStyle(): Docs.Schema.TextStyle;
+        // Create a new instance of UnmergeTableCellsRequest
+        newUnmergeTableCellsRequest(): Docs.Schema.UnmergeTableCellsRequest;
+        // Create a new instance of UpdateCommentPostRequest
+        newUpdateCommentPostRequest(): Docs.Schema.UpdateCommentPostRequest;
+        // Create a new instance of UpdateDocumentStyleRequest
+        newUpdateDocumentStyleRequest(): Docs.Schema.UpdateDocumentStyleRequest;
+        // Create a new instance of UpdateDocumentTabPropertiesRequest
+        newUpdateDocumentTabPropertiesRequest(): Docs.Schema.UpdateDocumentTabPropertiesRequest;
+        // Create a new instance of UpdateDropdownDefinitionPropertiesRequest
+        newUpdateDropdownDefinitionPropertiesRequest(): Docs.Schema.UpdateDropdownDefinitionPropertiesRequest;
+        // Create a new instance of UpdateDropdownPropertiesRequest
+        newUpdateDropdownPropertiesRequest(): Docs.Schema.UpdateDropdownPropertiesRequest;
+        // Create a new instance of UpdateNamedStyleRequest
+        newUpdateNamedStyleRequest(): Docs.Schema.UpdateNamedStyleRequest;
         // Create a new instance of UpdateParagraphStyleRequest
         newUpdateParagraphStyleRequest(): Docs.Schema.UpdateParagraphStyleRequest;
+        // Create a new instance of UpdateSectionStyleRequest
+        newUpdateSectionStyleRequest(): Docs.Schema.UpdateSectionStyleRequest;
+        // Create a new instance of UpdateTableCellStyleRequest
+        newUpdateTableCellStyleRequest(): Docs.Schema.UpdateTableCellStyleRequest;
+        // Create a new instance of UpdateTableColumnPropertiesRequest
+        newUpdateTableColumnPropertiesRequest(): Docs.Schema.UpdateTableColumnPropertiesRequest;
+        // Create a new instance of UpdateTableRowStyleRequest
+        newUpdateTableRowStyleRequest(): Docs.Schema.UpdateTableRowStyleRequest;
         // Create a new instance of UpdateTextStyleRequest
         newUpdateTextStyleRequest(): Docs.Schema.UpdateTextStyleRequest;
         // Create a new instance of WeightedFontFamily
