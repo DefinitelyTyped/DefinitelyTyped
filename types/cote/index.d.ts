@@ -1,6 +1,5 @@
 import { EventEmitter2 } from "eventemitter2";
 import { Server } from "http";
-import SocketIO = require("socket.io");
 import { Stream } from "stream";
 
 export abstract class Component extends EventEmitter2 {
@@ -186,7 +185,14 @@ export class Sockend extends Component {
      * Exposes APIs directly to front-end. Make sure to use namespaces.
      */
     constructor(
-        io: SocketIO.Server,
+        io: {
+            of(namespace: string): {
+                readonly sockets: object;
+                on(event: "connection", listener: (socket: any) => void): unknown;
+                emit(event: string, data: any): unknown;
+                to(room: string): { emit(event: string, data: any): unknown };
+            };
+        },
         /**
          * Configuration which controls the data being advertised for auto-discovery.
          */
@@ -313,6 +319,18 @@ export interface Advertisement {
  * Controls the network-layer configuration and environments for components.
  */
 export interface DiscoveryOptions {
+    /**
+     * Use Redis for discovery instead of UDP. A URL overrides the host and port.
+     */
+    redis?: {
+        url?: string | undefined;
+        host?: string | undefined;
+        port?: number | undefined;
+        username?: string | undefined;
+        password?: string | undefined;
+        db?: number | undefined;
+    } | undefined;
+
     /**
      * Multicast address if using multicast.
      */

@@ -1,4 +1,14 @@
 import * as cote from "cote";
+import { Server as HttpServer } from "http";
+import { Server } from "socket.io";
+
+// @ts-expect-error Sockend requires a Socket.IO server, not an HTTP server.
+new cote.Sockend(new HttpServer(), { name: "Sockend" });
+
+new cote.Requester({ name: "Client" }, { redis: { host: "localhost", port: 6379 } });
+new cote.Responder({ name: "Service" }, { redis: { url: "redis://localhost:6379" } });
+// @ts-expect-error Redis discovery expects an options object.
+new cote.Requester({ name: "Client" }, { redis: true });
 
 /**
  * Examples from https://github.com/dashersw/cote. Note some differences, such
@@ -148,7 +158,7 @@ class Readme {
 
     sockend() {
         const app = require("http").createServer(handler);
-        const io = require("socket.io").listen(app);
+        const io = new Server(app);
         const fs = require("fs");
 
         app.listen(process.argv[2] || 5555);
