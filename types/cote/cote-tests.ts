@@ -1,4 +1,4 @@
-import * as cote from "cote";
+import cote = require("cote");
 import { Server as HttpServer } from "http";
 import { Server } from "socket.io";
 
@@ -454,3 +454,28 @@ class InitialObservations {
         new cote.Monitor({ name });
     }
 }
+
+const payments = cote({ environment: "production" }).create(
+    { key: "shop", namespace: "payments", timeout: 3000 },
+    { redis: { host: "localhost" } },
+);
+const sum = async ({ a, b }: { a: number; b: number }) => a + b;
+cote.on("sum", sum).off("sum", sum).on("ping", async () => "pong");
+payments.on("sum", sum).off("sum", sum).on("ping", (request, reply) => reply(null, request.type));
+cote.send<number>("sum", { a: 1, b: 2 }).then(value => value.toFixed());
+payments.send<string>("ping", (error, value) => value.toUpperCase());
+cote.send({ type: "sum", a: 1, b: 2 }, (error, value) => console.log(value));
+payments.send<number>({ type: "sum", a: 1, b: 2 }).then(value => value.toFixed());
+cote.send("sum", { a: 1, b: 2 }, (error, value) => console.log(value));
+if (!payments.closed) payments.close();
+cote.drain({ timeout: 5000 }).then(() => {});
+// @ts-expect-error Object requests require a type.
+cote.send({ a: 1 });
+// @ts-expect-error Actors do not expose process-wide shutdown.
+payments.drain();
+// @ts-expect-error Timeouts are in milliseconds.
+cote.drain({ timeout: "5s" });
+cote.on("echo", async ({ value }) => value);
+cote.create().send<string>("ping").then(value => value.toUpperCase());
+new cote.Requester({ name: "Client", routeByType: true });
+new cote.Responder({ name: "Service", routeByType: true });
