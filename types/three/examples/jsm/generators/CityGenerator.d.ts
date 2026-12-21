@@ -1,4 +1,4 @@
-import { Group, InstancedMesh, Material, MeshStandardNodeMaterial, Node, UniformNode } from "three/webgpu";
+import { Color, Group, Material, MeshStandardNodeMaterial, Node, UniformNode } from "three/webgpu";
 import { BenchGenerator } from "./city/BenchGenerator.js";
 import { CarGenerator } from "./city/CarGenerator.js";
 import { HydrantGenerator } from "./city/HydrantGenerator.js";
@@ -61,6 +61,7 @@ export interface CityGeneratorTower {
     w: number;
     h: number;
     d: number;
+    color: Color;
 }
 
 /**
@@ -85,7 +86,7 @@ export class CityGenerator {
     layout: CityGeneratorLayout;
 
     /**
-     * The city seed shared by building and proxy materials. Pass this to
+     * The city seed used by building materials. Pass this to
      * {@link createBuildingMaterial} to update the palette when rebuilding.
      */
     seedNode: UniformNode<"uint">;
@@ -97,16 +98,6 @@ export class CityGenerator {
     group: Group | null;
 
     build(materials?: CityGeneratorMaterials): Group;
-
-    /**
-     * Builds a lightweight stand-in for the city: one instanced box per tower,
-     * sized to match, in a single draw call. Intended for cheap global-illumination
-     * bakes, where the detailed facades and street furniture are unnecessary and the
-     * boxes still cast the same street shadows and bounce the same warm fill.
-     *
-     * Call after {@link CityGenerator#build}, which records the tower boxes.
-     */
-    buildProxy(): InstancedMesh;
 
     buildFurniture(random: () => number): Group;
 

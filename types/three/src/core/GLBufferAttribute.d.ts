@@ -1,23 +1,23 @@
 /**
- * This buffer attribute class does not construct a VBO.
- * Instead, it uses whatever VBO is passed in constructor and can later be altered via the {@link buffer | .buffer} property.
- * @remarks
- * It is required to pass additional params alongside the VBO
- * Those are: the GL context, the GL data type, the number of components per vertex, the number of bytes per component, and the number of vertices.
- * @remarks
- * The most common use case for this class is when some kind of GPGPU calculation interferes or even produces the VBOs in question.
- * @see Example: {@link https://threejs.org/examples/#webgl_buffergeometry_glbufferattribute | WebGL / buffergeometry / glbufferattribute}
- * @see {@link https://threejs.org/docs/index.html#api/en/core/GLBufferAttribute | Official Documentation}
- * @see {@link https://github.com/mrdoob/three.js/blob/master/src/core/GLBufferAttribute.js | Source}
+ * An alternative version of a buffer attribute with more control over the VBO.
+ *
+ * The renderer does not construct a VBO for this kind of attribute. Instead, it uses
+ * whatever VBO is passed in constructor and can later be altered via the `buffer` property.
+ *
+ * The most common use case for this class is when some kind of GPGPU calculation interferes
+ * or even produces the VBOs in question.
+ *
+ * Notice that this class can only be used with {@link WebGLRenderer}.
  */
 export class GLBufferAttribute {
     /**
-     * This creates a new GLBufferAttribute object.
-     * @param buffer Must be a {@link https://developer.mozilla.org/en-US/docs/Web/API/WebGLBuffer | WebGLBuffer}. See {@link GLBufferAttribute.buffer | .buffer}
-     * @param type One of {@link https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Constants#Data_types | WebGL Data Types}. See {@link GLBufferAttribute.type | .type}
-     * @param itemSize How many values make up each item (vertex). See {@link GLBufferAttribute.itemSize | .itemSize}
-     * @param elementSize `1`, `2` or `4`. The corresponding size (in bytes) for the given {@link type} param. See {@link GLBufferAttribute.elementSize | .elementSize}
-     * @param count The expected number of vertices in VBO. See {@link GLBufferAttribute.count | .count}
+     * Constructs a new GL buffer attribute.
+     *
+     * @param {WebGLBuffer} buffer - The native WebGL buffer.
+     * @param {number} type - The native data type (e.g. `gl.FLOAT`).
+     * @param {number} itemSize - The item size.
+     * @param {number} elementSize - The corresponding size (in bytes) for the given `type` parameter.
+     * @param {number} count - The expected number of vertices in VBO.
      * @param {boolean} [normalized=false] - Whether the data are normalized or not.
      */
     constructor(
@@ -28,73 +28,36 @@ export class GLBufferAttribute {
         count: number,
         normalized?: boolean,
     );
-
     /**
-     * Read-only flag to check if a given object is of type {@link GLBufferAttribute}.
-     * @remarks This is a _constant_ value
-     * @defaultValue `true`
+     * This flag can be used for type testing.
+     *
+     * @default true
      */
     readonly isGLBufferAttribute: true;
-
     /**
-     * Optional name for this attribute instance.
-     * @defaultValue `""`
+     * The name of the buffer attribute.
      */
     name: string;
-
     /**
-     * The current {@link https://developer.mozilla.org/en-US/docs/Web/API/WebGLBuffer | WebGLBuffer} instance.
+     * The native WebGL buffer.
      */
     buffer: WebGLBuffer;
-
     /**
-     * A {@link https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Constants#Data_types | WebGL Data Type} describing the underlying VBO contents.
-     *
-     * #### WebGL Data Type (`GLenum`)
-     * - gl.BYTE: 0x1400
-     * - gl.UNSIGNED_BYTE: 0x1401
-     * - gl.SHORT: 0x1402
-     * - gl.UNSIGNED_SHORT: 0x1403
-     * - gl.INT: 0x1404
-     * - gl.UNSIGNED_INT: 0x1405
-     * - gl.FLOAT: 0x1406
-     * @remarks Set this property together with {@link elementSize | .elementSize}. The recommended way is using the {@link setType | .setType()} method.
-     * @remarks Expects a `DataType` `GLenum` _possible values:_ `0x1400` `0x1401` `0x1402` `0x1403` `0x1404` `0x1405` `0x1406`
+     * The native data type.
      */
     type: GLenum;
-
     /**
-     * How many values make up each item (vertex).
-     * @remarks The number of values of the array that should be associated with a particular vertex.
-     * For instance, if this attribute is storing a 3-component vector (such as a position, normal, or color), then itemSize should be 3.
-     * @remarks Expects a `Integer`
+     * The item size, see {@link BufferAttribute#itemSize}.
      */
     itemSize: number;
-
     /**
-     * Stores the corresponding size in bytes for the current {@link type | .type} property value.
-     *
-     * The corresponding size (_in bytes_) for the given "type" param.
-     * #### WebGL Data Type (`GLenum`)
-     * - gl.BYTE: 1
-     * - gl.UNSIGNED_BYTE: 1
-     * - gl.SHORT: 2
-     * - gl.UNSIGNED_SHORT: 2
-     * - gl.INT: 4
-     * - gl.UNSIGNED_INT: 4
-     * - gl.FLOAT: 4
-     * @remarks Set this property together with {@link type | .type}. The recommended way is using the {@link setType | .setType} method.
-     * @see `constructor`` for a list of known type sizes.
-     * @remarks Expects a `1`, `2` or `4`
+     * The corresponding size (in bytes) for the given `type` parameter.
      */
     elementSize: 1 | 2 | 4;
-
     /**
      * The expected number of vertices in VBO.
-     * @remarks Expects a `Integer`
      */
     count: number;
-
     /**
      * Applies to integer data only. Indicates how the underlying data in the buffer maps to
      * the values in the GLSL code. For instance, if `buffer` contains data of `gl.UNSIGNED_SHORT`,
@@ -103,36 +66,45 @@ export class GLBufferAttribute {
      * to floats unmodified, i.e. `65535` becomes `65535.0f`.
      */
     normalized: boolean;
-
     /**
-     * A version number, incremented every time the needsUpdate property is set to true.
-     * @remarks Expects a `Integer`
+     * A version number, incremented every time the `needsUpdate` is set to `true`.
      */
     version: number;
-
     /**
-     * Setting this to true increments {@link version | .version}.
-     * @remarks _set-only property_.
+     * Flag to indicate that this attribute has changed. Setting it to `true` increments
+     * {@link GLBufferAttribute#version}.
+     *
+     * @default false
+     * @param {boolean} value
      */
     set needsUpdate(value: boolean);
-
     /**
-     * Sets the {@link buffer | .buffer} property.
+     * Sets the given native WebGL buffer.
+     *
+     * @param {WebGLBuffer} buffer - The buffer to set.
+     * @return {GLBufferAttribute} A reference to this instance.
      */
     setBuffer(buffer: WebGLBuffer): this;
-
     /**
-     * Sets the both {@link GLBufferAttribute.type | type} and {@link GLBufferAttribute.elementSize | elementSize} properties.
+     * Sets the given native data type and element size.
+     *
+     * @param {number} type - The native data type (e.g. `gl.FLOAT`).
+     * @param {number} elementSize - The corresponding size (in bytes) for the given `type` parameter.
+     * @return {GLBufferAttribute} A reference to this instance.
      */
     setType(type: GLenum, elementSize: 1 | 2 | 4): this;
-
     /**
-     * Sets the {@link GLBufferAttribute.itemSize | itemSize} property.
+     * Sets the item size.
+     *
+     * @param {number} itemSize - The item size.
+     * @return {GLBufferAttribute} A reference to this instance.
      */
     setItemSize(itemSize: number): this;
-
     /**
-     * Sets the {@link GLBufferAttribute.count | count} property.
+     * Sets the count (the expected number of vertices in VBO).
+     *
+     * @param {number} count - The count.
+     * @return {GLBufferAttribute} A reference to this instance.
      */
     setCount(count: number): this;
 }

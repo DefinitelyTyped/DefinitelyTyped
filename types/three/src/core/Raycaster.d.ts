@@ -14,30 +14,59 @@ export interface Face {
     materialIndex: number;
 }
 
+/**
+ * The intersection point of a raycaster intersection test.
+ */
 export interface Intersection<TIntersected extends Object3D = Object3D> {
-    /** Distance between the origin of the ray and the intersection */
+    /**
+     * The distance from the ray's origin to the intersection point.
+     */
     distance: number;
     /**
-     * Some objects (f.e. {@link Points}) provide the distance of the intersection to the nearest point on the ray. For
-     * other objects it will be `undefined`
+     * Some 3D objects e.g. {@link Points} provide the distance of the
+     * intersection to the nearest point on the ray. For other objects it will be `undefined`.
      */
     distanceToRay?: number | undefined;
-    /** Point of intersection, in world coordinates */
+    /**
+     * The intersection point, in world coordinates.
+     */
     point: Vector3;
     index?: number | undefined;
-    /** Intersected face */
+    /**
+     * The face that has been intersected.
+     */
     face?: Face | null | undefined;
-    /** Index of the intersected face */
+    /**
+     * The face index.
+     */
     faceIndex?: number | null | undefined;
     barycoord?: Vector3 | null;
-    /** The intersected object */
+    /**
+     * The 3D object that has been intersected.
+     */
     object: TIntersected;
+    /**
+     * U,V coordinates at point of intersection.
+     */
     uv?: Vector2 | undefined;
+    /**
+     * Second set of U,V coordinates at point of intersection.
+     */
     uv1?: Vector2 | undefined;
+    /**
+     * Interpolated normal vector at point of intersection.
+     */
     normal?: Vector3;
-    /** The index number of the instance where the ray intersects the {@link THREE.InstancedMesh | InstancedMesh } */
+    /**
+     * The index number of the instance where the ray
+     * intersects the {@link InstancedMesh}.
+     */
     instanceId?: number | undefined;
     pointOnLine?: Vector3;
+    /**
+     * The index number of the instance where the ray
+     * intersects the {@link BatchedMesh}.
+     */
     batchId?: number;
 }
 
@@ -51,162 +80,134 @@ export interface RaycasterParameters {
 }
 
 /**
- * This class is designed to assist with {@link https://en.wikipedia.org/wiki/Ray_casting | raycasting}
- * @remarks
- * Raycasting is used for mouse picking (working out what objects in the 3d space the mouse is over) amongst other things.
- * @example
- * ```typescript
- * const raycaster = new THREE.Raycaster();
- * const pointer = new THREE.Vector2();
- *
- * function onPointerMove(event) {
- *     // calculate pointer position in normalized device coordinates (-1 to +1) for both components
- *     pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
- *     pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
- * }
- *
- * function render() {
- *     // update the picking ray with the camera and pointer position
- *     raycaster.setFromCamera(pointer, camera);
- *     // calculate objects intersecting the picking ray
- *     const intersects = raycaster.intersectObjects(scene.children);
- *     for (let i = 0; i & lt; intersects.length; i++) {
- *         intersects[i].object.material.color.set(0xff0000);
- *     }
- *     renderer.render(scene, camera);
- * }
- * window.addEventListener('pointermove', onPointerMove);
- * window.requestAnimationFrame(render);
- * ```
- * @see Example: {@link https://threejs.org/examples/#webgl_interactive_cubes | Raycasting to a Mesh}
- * @see Example: {@link https://threejs.org/examples/#webgl_interactive_cubes_ortho | Raycasting to a Mesh in using an OrthographicCamera}
- * @see Example: {@link https://threejs.org/examples/#webgl_interactive_buffergeometry | Raycasting to a Mesh with BufferGeometry}
- * @see Example: {@link https://threejs.org/examples/#webgl_instancing_raycast | Raycasting to a InstancedMesh}
- * @see Example: {@link https://threejs.org/examples/#webgl_interactive_lines | Raycasting to a Line}
- * @see Example: {@link https://threejs.org/examples/#webgl_interactive_raycasting_points | Raycasting to Points}
- * @see Example: {@link https://threejs.org/examples/#webgl_geometry_terrain_raycast | Terrain raycasting}
- * @see Example: {@link https://threejs.org/examples/#webgl_interactive_voxelpainter | Raycasting to paint voxels}
- * @see Example: {@link https://threejs.org/examples/#webgl_raycaster_texture | Raycast to a Texture}
- * @see {@link https://threejs.org/docs/index.html#api/en/core/Raycaster | Official Documentation}
- * @see {@link https://github.com/mrdoob/three.js/blob/master/src/core/Raycaster.js | Source}
+ * This class is designed to assist with raycasting. Raycasting is used for
+ * mouse picking (working out what objects in the 3d space the mouse is over)
+ * amongst other things.
  */
 export class Raycaster {
     /**
-     * This creates a new {@link Raycaster} object.
-     * @param origin The origin vector where the ray casts from. Default `new Vector3()`
-     * @param direction The direction vector that gives direction to the ray. Should be normalized. Default `new Vector3(0, 0, -1)`
-     * @param near All results returned are further away than near. Near can't be negative. Expects a `Float`. Default `0`
-     * @param far All results returned are closer than far. Far can't be lower than near. Expects a `Float`. Default `Infinity`
+     * Constructs a new raycaster.
+     *
+     * @param {Vector3} origin - The origin vector where the ray casts from.
+     * @param {Vector3} direction - The (normalized) direction vector that gives direction to the ray.
+     * @param {number} [near=0] - All results returned are further away than near. Near can't be negative.
+     * @param {number} [far=Infinity] - All results returned are closer than far. Far can't be lower than near.
      */
     constructor(origin?: Vector3, direction?: Vector3, near?: number, far?: number);
-
     /**
-     * The {@link THREE.RaycasterRay | Ray} used for the raycasting.
+     * The ray used for raycasting.
      */
     ray: Ray;
-
     /**
-     * The near factor of the raycaster. This value indicates which objects can be discarded based on the distance.
-     * This value shouldn't be negative and should be smaller than the far property.
-     * @remarks Expects a `Float`
-     * @defaultValue `0`
+     * All results returned are further away than near. Near can't be negative.
+     *
+     * @default 0
      */
     near: number;
-
     /**
-     * The far factor of the raycaster. This value indicates which objects can be discarded based on the distance.
-     * This value shouldn't be negative and should be larger than the near property.
-     * @remarks Expects a `Float`
-     * @defaultValue `Infinity`
+     * All results returned are closer than far. Far can't be lower than near.
+     *
+     * @default Infinity
      */
     far: number;
-
     /**
-     * The camera to use when raycasting against view-dependent objects such as billboarded objects like {@link THREE.Sprites | Sprites}.
-     * This field can be set manually or is set when calling  {@link setFromCamera}.
-     * @defaultValue `null`
+     * The camera to use when raycasting against view-dependent objects such as
+     * billboarded objects like sprites. This field can be set manually or
+     * is set when calling `setFromCamera()`.
+     *
+     * @default null
      */
-    camera: Camera;
-
+    camera: Camera | null;
     /**
-     * Used by {@link Raycaster} to selectively ignore 3D objects when performing intersection tests.
-     * The following code example ensures that only 3D objects on layer `1` will be honored by the instance of Raycaster.
-     * ```
+     * Allows to selectively ignore 3D objects when performing intersection tests.
+     * The following code example ensures that only 3D objects on layer `1` will be
+     * honored by raycaster.
+     * ```js
      * raycaster.layers.set( 1 );
      * object.layers.enable( 1 );
      * ```
-     * @defaultValue `new THREE.Layers()` - See {@link THREE.Layers | Layers}.
      */
     layers: Layers;
-
     /**
-     * An data object where threshold is the precision of the {@link Raycaster} when intersecting objects, in world units.
-     * @defaultValue `{ Mesh: {}, Line: { threshold: 1 }, LOD: {}, Points: { threshold: 1 }, Sprite: {} }`
+     * A parameter object that configures the raycasting. It has the structure:
+     *
+     * ```
+     * {
+     * 	Mesh: {},
+     * 	Line: { threshold: 1 },
+     * 	LOD: {},
+     * 	Points: { threshold: 1 },
+     * 	Sprite: {}
+     * }
+     * ```
+     * Where `threshold` is the precision of the raycaster when intersecting objects, in world units.
      */
     params: RaycasterParameters;
-
     /**
-     * Updates the ray with a new origin and direction
-     * @remarks
-     * Please note that this method only copies the values from the arguments.
-     * @param origin The origin vector where the ray casts from.
-     * @param direction The normalized direction vector that gives direction to the ray.
+     * Updates the ray with a new origin and direction by copying the values from the arguments.
+     *
+     * @param {Vector3} origin - The origin vector where the ray casts from.
+     * @param {Vector3} direction - The (normalized) direction vector that gives direction to the ray.
      */
     set(origin: Vector3, direction: Vector3): void;
-
     /**
-     * Updates the ray with a new origin and direction.
-     * @param coords 2D coordinates of the mouse, in normalized device coordinates (NDC)---X and Y components should be between -1 and 1.
-     * @param camera camera from which the ray should originate
+     * Uses the given coordinates and camera to compute a new origin and direction for the internal ray.
+     *
+     * @param {Vector2} coords - 2D coordinates of the mouse, in normalized device coordinates (NDC).
+     * X and Y components should be between `-1` and `1`.
+     * @param {Camera} camera - The camera from which the ray should originate.
      */
     setFromCamera(coords: Vector2, camera: Camera): void;
-
     /**
-     * Updates the ray with a new origin and direction.
-     * @param controller The controller to copy the position and direction from.
+     * Uses the given WebXR controller to compute a new origin and direction for the internal ray.
+     *
+     * @param {Group} controller - The target ray space of the controller, as returned by {@link WebXRManager#getController}
+     * or {@link XRManager#getController}.
+     * The ray's origin and direction are copied from its world matrix.
+     * @return {Raycaster} A reference to this raycaster.
      */
     setFromXRController(controller: XRTargetRaySpace): this;
-
     /**
-     * Checks all intersection between the ray and the object with or without the descendants
-     * @remarks Intersections are returned sorted by distance, closest first
-     * @remarks {@link Raycaster} delegates to the {@link Object3D.raycast | raycast} method of the passed object, when evaluating whether the ray intersects the object or not
-     * This allows {@link THREE.Mesh | meshes} to respond differently to ray casting than {@link THREE.Line | lines} and {@link THREE.Points | pointclouds}.
-     * **Note** that for meshes, faces must be pointed towards the origin of the {@link Raycaster.ray | ray} in order to be detected;
-     * intersections of the ray passing through the back of a face will not be detected
-     * To raycast against both faces of an object, you'll want to set the {@link Mesh.material | material}'s {@link Material.side | side} property to `THREE.DoubleSide`.
-     * @see {@link intersectObjects | .intersectObjects()}.
-     * @param object The object to check for intersection with the ray.
-     * @param recursive If true, it also checks all descendants. Otherwise it only checks intersection with the object. Default `true`
-     * @param optionalTarget Target to set the result. Otherwise a new {@link Array | Array} is instantiated.
-     * If set, you must clear this array prior to each call (i.e., array.length = 0;). Default `[]`
-     * @returns An array of intersections is returned.
+     * Checks all intersection between the ray and the object with or without the
+     * descendants. Intersections are returned sorted by distance, closest first.
+     *
+     * `Raycaster` delegates to the `raycast()` method of the passed 3D object, when
+     * evaluating whether the ray intersects the object or not. This allows meshes to respond
+     * differently to ray casting than lines or points.
+     *
+     * Note that for meshes, faces must be pointed towards the origin of the ray in order
+     * to be detected; intersections of the ray passing through the back of a face will not
+     * be detected. To raycast against both faces of an object, you'll want to set  {@link Material#side}
+     * to `THREE.DoubleSide`.
+     *
+     * Note that a ray hitting a triangle mesh exactly along an edge shared by two faces may be
+     * reported by both faces, resulting in two coincident intersections (identical point and
+     * distance) in the returned array.
+     *
+     * @param {Object3D} object - The 3D object to check for intersection with the ray.
+     * @param {boolean} [recursive=true] - If set to `true`, it also checks all descendants.
+     * Otherwise it only checks intersection with the object.
+     * @param {Array<Raycaster~Intersection>} [intersects=[]] The target array that holds the result of the method.
+     * @return {Array<Raycaster~Intersection>} An array holding the intersection points.
      */
     intersectObject<TIntersected extends Object3D>(
         object: Object3D,
         recursive?: boolean,
-        optionalTarget?: Array<Intersection<TIntersected>>,
+        intersects?: Array<Intersection<TIntersected>>,
     ): Array<Intersection<TIntersected>>;
-
     /**
-     * Checks all intersection between the ray and the objects with or without the descendants
-     * @remarks Intersections are returned sorted by distance, closest first
-     * @remarks Intersections are of the same form as those returned by {@link intersectObject | .intersectObject()}.
-     * @remarks {@link Raycaster} delegates to the {@link Object3D.raycast | raycast} method of the passed object, when evaluating whether the ray intersects the object or not
-     * This allows {@link THREE.Mesh | meshes} to respond differently to ray casting than {@link THREE.Line | lines} and {@link THREE.Points | pointclouds}.
-     * **Note** that for meshes, faces must be pointed towards the origin of the {@link Raycaster.ray | ray} in order to be detected;
-     * intersections of the ray passing through the back of a face will not be detected
-     * To raycast against both faces of an object, you'll want to set the {@link Mesh.material | material}'s {@link Material.side | side} property to `THREE.DoubleSide`.
-     * @see {@link intersectObject | .intersectObject()}.
-     * @param objects The objects to check for intersection with the ray.
-     * @param recursive If true, it also checks all descendants of the objects. Otherwise it only checks intersection with the objects. Default `true`
-     * @param optionalTarget Target to set the result. Otherwise a new {@link Array | Array} is instantiated.
-     * If set, you must clear this array prior to each call (i.e., array.length = 0;). Default `[]`
-     * @returns An array of intersections is returned.
+     * Checks all intersection between the ray and the objects with or without
+     * the descendants. Intersections are returned sorted by distance, closest first.
+     *
+     * @param {Array<Object3D>} objects - The 3D objects to check for intersection with the ray.
+     * @param {boolean} [recursive=true] - If set to `true`, it also checks all descendants.
+     * Otherwise it only checks intersection with the object.
+     * @param {Array<Raycaster~Intersection>} [intersects=[]] The target array that holds the result of the method.
+     * @return {Array<Raycaster~Intersection>} An array holding the intersection points.
      */
     intersectObjects<TIntersected extends Object3D>(
         objects: Object3D[],
         recursive?: boolean,
-        optionalTarget?: Array<Intersection<TIntersected>>,
+        intersects?: Array<Intersection<TIntersected>>,
     ): Array<Intersection<TIntersected>>;
 }

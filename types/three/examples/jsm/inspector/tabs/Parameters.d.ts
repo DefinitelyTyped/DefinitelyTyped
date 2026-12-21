@@ -123,6 +123,8 @@ declare class ParametersGroup {
 
 declare class Parameters extends Tab {
     createGroup(name: string): ParametersGroup;
+
+    getShareURL(): string;
 }
 
 export { Parameters };

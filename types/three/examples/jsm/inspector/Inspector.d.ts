@@ -50,6 +50,8 @@ declare class Inspector extends RendererInspector<InspectorEventMap> {
     removeTab(tab: Tab): this;
 
     setActiveExtension(name: "Color Grading" | "TSL Graph", value: boolean): this;
+
+    getParametersURL(): string;
 }
 
 export { getItem, Inspector, setItem };

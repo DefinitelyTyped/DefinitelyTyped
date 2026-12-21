@@ -3,10 +3,8 @@ import NodeBuilder from "../core/NodeBuilder.js";
 import ArrayElementNode from "../utils/ArrayElementNode.js";
 import BufferNode from "./BufferNode.js";
 
-type UniformArrayElementNode<TNodeType> = ArrayElementNode<TNodeType>;
-
 interface UniformArrayNodeInterface<TNodeType> {
-    array: unknown[];
+    array: unknown[] | null;
     elementType: string | null;
 
     readonly isArrayBufferNode: true;
@@ -15,15 +13,18 @@ interface UniformArrayNodeInterface<TNodeType> {
 
     updateBuffer(): void;
 
-    element: (indexNode: Node | number) => UniformArrayElementNode<TNodeType>;
+    element: (indexNode: Node | number) => ArrayElementNode<TNodeType>;
 }
 
 declare const UniformArrayNode: {
-    new<TNodeType>(value: unknown[], elementType?: TNodeType | null): UniformArrayNode<TNodeType>;
+    new<TNodeType>(value: unknown[] | null, elementType?: TNodeType | null): UniformArrayNode<TNodeType>;
 };
 
 type UniformArrayNode<TNodeType> = UniformArrayNodeInterface<TNodeType> & BufferNode<TNodeType, unknown[]>;
 
 export default UniformArrayNode;
 
-export const uniformArray: <TNodeType>(values: unknown[], nodeType?: TNodeType | null) => UniformArrayNode<TNodeType>;
+export const uniformArray: <TNodeType>(
+    values: unknown[] | null,
+    nodeType?: TNodeType | null,
+) => UniformArrayNode<TNodeType>;

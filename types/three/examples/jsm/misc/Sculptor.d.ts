@@ -90,6 +90,15 @@ export class Sculptor extends EventDispatcher<SculptorEventMap> {
      */
     enabled: boolean;
     /**
+     * The mesh-local axis the mirror plane is perpendicular to. Every stamp is
+     * repeated across the plane through the mesh's local origin. Use `'none'` to
+     * disable mirroring. Drag and Scale follow the pointer and are not mirrored.
+     *
+     * @type {('none'|'x'|'y'|'z')}
+     * @default 'none'
+     */
+    mirrorAxis: "none" | "x" | "y" | "z";
+    /**
      * Connects pointer input to a DOM element.
      *
      * @param {HTMLElement} element - The element receiving pointer events.

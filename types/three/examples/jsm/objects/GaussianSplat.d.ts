@@ -11,6 +11,8 @@ import {
 
 export interface GaussianSplatOptions {
     autoSort?: boolean | undefined;
+    antialiased?: boolean | undefined;
+    filterSize?: number | undefined;
 }
 
 declare class GaussianSplat extends Mesh<InstancedBufferGeometry, NodeMaterial> {
@@ -30,6 +32,8 @@ declare class GaussianSplat extends Mesh<InstancedBufferGeometry, NodeMaterial> 
     computeBoundingSphere(): void;
 
     updateSort(renderer: Renderer, camera: Camera): boolean;
+
+    dispose(): void;
 }
 
 export { GaussianSplat };

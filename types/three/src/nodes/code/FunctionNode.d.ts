@@ -10,6 +10,16 @@ export type FunctionNodeArguments = Array<Node | number> | { [name: string]: Nod
 export default class FunctionNode<P extends Array<Node | number> | { [name: string]: Node | number }> extends CodeNode {
     constructor(code?: string, includes?: CodeNodeInclude[], language?: string);
 
+    /**
+     * Whether the function only computes its return value, so its calls are dead code if their values are not read.
+     * The node builder analyzes the code of a TSL function with layout when it generates it, see {@link NodeBuilder#flowShaderNode},
+     * the code of a native function is not analyzed, so it can have side effects.
+     *
+     * @param {NodeBuilder} builder - The current node builder.
+     * @return {boolean} Whether the function is pure.
+     */
+    isPure(builder: NodeBuilder): boolean;
+
     getInputs(builder: NodeBuilder): NodeFunctionInput[];
     getNodeFunction(builder: NodeBuilder): NodeFunction;
 }

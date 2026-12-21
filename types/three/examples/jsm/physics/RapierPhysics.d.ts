@@ -7,7 +7,14 @@ export interface RapierPhysicsObject {
     RAPIER: typeof RAPIER;
     world: RAPIER.World;
     addScene: (scene: Object3D) => void;
-    addMesh: (mesh: Mesh, mass?: number, restitution?: number) => void;
+    addMesh: (
+        mesh: Mesh,
+        mass?: number,
+        restitution?: number,
+        friction?: number,
+        linearDamping?: number,
+        angularDamping?: number,
+    ) => void;
     removeMesh: (mesh: Mesh) => void;
     setMeshPosition: (mesh: Mesh, position: Vector, index?: number) => void;
     setMeshVelocity: (mesh: Mesh, velocity: Vector, index?: number) => void;

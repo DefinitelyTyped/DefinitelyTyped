@@ -1,65 +1,78 @@
 import { CompressedPixelFormat, TextureDataType, Wrapping } from "../constants.js";
 import { CompressedTexture, CompressedTextureImageData, CompressedTextureMipmap } from "./CompressedTexture.js";
 
+export interface CompressedArrayTextureImageData extends CompressedTextureImageData {
+    depth: number;
+}
+
 /**
- * Creates an texture 2D array based on data in compressed form, for example from a
- * {@link https://en.wikipedia.org/wiki/DirectDraw_Surface | DDS} file.
- * @remarks For use with the {@link THREE.CompressedTextureLoader | CompressedTextureLoader}.
- * @see {@link https://threejs.org/docs/index.html#api/en/textures/CompressedArrayTexture | Official Documentation}
- * @see {@link https://github.com/mrdoob/three.js/blob/master/src/textures/CompressedArrayTexture.js | Source}
+ * Creates a texture 2D array based on data in compressed form.
+ *
+ * These texture are usually loaded with {@link CompressedTextureLoader}.
+ *
+ * @augments CompressedTexture
  */
 export class CompressedArrayTexture extends CompressedTexture<CompressedArrayTextureImageData> {
     /**
-     * Read-only flag to check if a given object is of type {@link CompressedArrayTexture}.
-     * @remarks This is a _constant_ value
-     * @defaultValue `true`
-     */
-    readonly isCompressedArrayTexture: true;
-
-    /**
-     * This defines how the texture is wrapped in the depth direction.
-     * @see {@link https://threejs.org/docs/index.html#api/en/constants/Textures | Texture Constants}
-     * @defaultValue {@link THREE.ClampToEdgeWrapping}
-     */
-    wrapR: Wrapping;
-
-    /**
-     * A set of all layers which need to be updated in the texture. See {@link CompressedArrayTexture.addLayerUpdate}.
-     */
-    layerUpdates: Set<number>;
-
-    /**
-     * Create a new instance of {@link CompressedArrayTexture}
-     * @param mipmaps The mipmaps array should contain objects with data, width and height. The mipmaps should be of the
-     * correct format and type.
-     * @param width The width of the biggest mipmap.
-     * @param height The height of the biggest mipmap.
-     * @param depth The number of layers of the 2D array texture
-     * @param format The format used in the mipmaps. See {@link THREE.CompressedPixelFormat}.
-     * @param type See {@link Texture.type | .type}. Default {@link THREE.UnsignedByteType}
+     * Constructs a new compressed array texture.
+     *
+     * @param {Array<Object>} mipmaps - This array holds for all mipmaps (including the bases mip)
+     * the data and dimensions.
+     * @param {number} width - The width of the texture.
+     * @param {number} height - The height of the texture.
+     * @param {number} depth - The depth of the texture.
+     * @param {number} [format=RGBAFormat] - The texture format.
+     * @param {number} [type=UnsignedByteType] - The texture type.
      */
     constructor(
         mipmaps: CompressedTextureMipmap[],
         width: number,
         height: number,
         depth: number,
-        format: CompressedPixelFormat,
+        format?: CompressedPixelFormat,
         type?: TextureDataType,
     );
-
     /**
-     * Describes that a specific layer of the texture needs to be updated. Normally when {@link Texture.needsUpdate} is
-     * set to true, the entire compressed texture array is sent to the GPU. Marking specific layers will only transmit
-     * subsets of all mipmaps associated with a specific depth in the array which is often much more performant.
+     * This flag can be used for type testing.
+     *
+     * @type {boolean}
+     * @readonly
+     * @default true
+     */
+    readonly isCompressedArrayTexture: true;
+    /**
+     * This defines how the texture is wrapped in the depth and corresponds to
+     * *W* in UVW mapping.
+     *
+     * @type {(RepeatWrapping|ClampToEdgeWrapping|MirroredRepeatWrapping)}
+     * @default ClampToEdgeWrapping
+     */
+    wrapR: Wrapping;
+    /**
+     * A set of all layers which need to be updated in the texture.
+     *
+     * @type {Set<number>}
+     */
+    layerUpdates: Set<number>;
+    /**
+     * Copies the values of the given texture to this instance.
+     *
+     * @param {CompressedArrayTexture} source - The texture to copy.
+     * @return {CompressedArrayTexture} A reference to this instance.
+     */
+    copy(source: CompressedArrayTexture): this;
+    /**
+     * Describes that a specific layer of the texture needs to be updated.
+     * Normally when {@link Texture#needsUpdate} is set to `true`, the
+     * entire compressed texture array is sent to the GPU. Marking specific
+     * layers will only transmit subsets of all mipmaps associated with a
+     * specific depth in the array which is often much more performant.
+     *
+     * @param {number} layerIndex - The layer index that should be updated.
      */
     addLayerUpdate(layerIndex: number): void;
-
     /**
-     * Resets the layer updates registry. See {@link CompressedArrayTexture.addLayerUpdate}.
+     * Resets the layer updates registry.
      */
     clearLayerUpdates(): void;
-}
-
-export interface CompressedArrayTextureImageData extends CompressedTextureImageData {
-    depth: number;
 }

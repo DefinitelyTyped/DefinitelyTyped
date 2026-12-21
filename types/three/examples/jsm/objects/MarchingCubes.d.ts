@@ -9,48 +9,33 @@ export class MarchingCubes extends Mesh {
         maxPolyCount?: number,
     );
 
-    enableUvs: boolean;
-    enableColors: boolean;
-
-    resolution: number;
-
-    // parameters
+    readonly isMarchingCubes: true;
 
     isolation: number;
 
-    // size of field, 32 is pushing it in Javascript :)
-
+    resolution: number;
     size: number;
     size2: number;
     size3: number;
     halfsize: number;
-
-    // deltas
-
     delta: number;
     yd: number;
     zd: number;
 
     field: Float32Array;
-    normal_cache: Float32Array;
-    palette: Float32Array;
+    palette: Float32Array | null;
 
-    maxCount: number;
-    count: number;
-
-    hasPositions: boolean;
-    hasNormals: boolean;
-    hasColors: boolean;
-    hasUvs: boolean;
-
+    indexArray: Uint16Array | Uint32Array;
     positionArray: Float32Array;
     normalArray: Float32Array;
+    uvArray: Float32Array | null;
+    colorArray: Float32Array | null;
 
-    uvArray: Float32Array;
-    colorArray: Float32Array;
+    get enableUvs(): boolean;
+    set enableUvs(value: boolean);
 
-    begin(): void;
-    end(): void;
+    get enableColors(): boolean;
+    set enableColors(value: boolean);
 
     init(resolution: number): void;
 
@@ -63,14 +48,11 @@ export class MarchingCubes extends Mesh {
     setCell(x: number, y: number, z: number, value: number): void;
     getCell(x: number, y: number, z: number): number;
 
-    blur(intensity: number): void;
+    blur(intensity?: number): void;
 
     reset(): void;
     update(): void;
-    render(renderCallback: any): void;
-    generateGeometry(): BufferGeometry;
-    generateBufferGeometry(): BufferGeometry;
 }
 
-export const edgeTable: Int32Array;
-export const triTable: Int32Array;
+export const edgeTable: Uint16Array;
+export const triTable: Int8Array;

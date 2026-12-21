@@ -1,4 +1,5 @@
-import { Camera, Node, Texture, TextureNode, UniformNode } from "three/webgpu";
+import { Camera, Node, TextureNode, UniformNode } from "three/webgpu";
+import RecurrentDenoiseNode from "./RecurrentDenoiseNode.js";
 
 export type TemporalReprojectMode = "diffuse" | "specular";
 
@@ -6,6 +7,8 @@ export interface TemporalReprojectNodeOptions {
     mode?: TemporalReprojectMode | undefined;
     hitPointReprojection?: boolean | undefined;
     accumulate?: boolean | undefined;
+    normalDecode?: ((value: Node<"vec4">) => Node<"vec3">) | undefined;
+    hitDistance?: TextureNode | null | undefined;
 }
 
 declare class TemporalReprojectNode extends Node<"vec4"> {
@@ -14,7 +17,9 @@ declare class TemporalReprojectNode extends Node<"vec4"> {
     beautyNode: Node<"vec4">;
     depthNode: TextureNode;
     normalNode: TextureNode;
+    normalDecode: (value: Node<"vec4">) => Node<"vec3">;
     velocityNode: TextureNode;
+    hitDistanceNode: TextureNode | null;
     camera: Camera;
 
     mode: TemporalReprojectMode;
@@ -44,12 +49,20 @@ declare class TemporalReprojectNode extends Node<"vec4"> {
     );
 
     /**
-     * Supplies an external history source (e.g. a {@link RecurrentDenoiseNode} or its
-     * texture). Only used when {@link TemporalReprojectNode#accumulate} is `false`.
+     * Returns the frame weight of the resolved history, `1 / frame count`.
      *
-     * @param {?(Object|Texture)} source
+     * @return {PassTextureNode} The frame weight.
      */
-    setHistoryTexture(source: Texture | { getRenderTarget(): { texture: Texture } }): void;
+    getFrameWeightNode(): TextureNode;
+
+    /**
+     * Supplies an external history source (e.g. a {@link RecurrentDenoiseNode}) whose render target
+     * holds the color with coverage and the frame weight like this node's output. Only used when
+     * {@link TemporalReprojectNode#accumulate} is `false`.
+     *
+     * @param {?RecurrentDenoiseNode} source
+     */
+    setHistoryTexture(source: RecurrentDenoiseNode | null): void;
 }
 
 export default TemporalReprojectNode;
