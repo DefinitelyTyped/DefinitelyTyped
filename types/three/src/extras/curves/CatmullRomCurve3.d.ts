@@ -1,77 +1,77 @@
 import { Vector3 } from "../../math/Vector3.js";
 import { Curve } from "../core/Curve.js";
 
-export type CurveType = "centripetal" | "chordal" | "catmullrom";
+export type CatmullRomCurve3CurveType = "centripetal" | "chordal" | "catmullrom";
 
 /**
- * Create a smooth **3D** spline curve from a series of points using the {@link https://en.wikipedia.org/wiki/Centripetal_Catmull-Rom_spline | Catmull-Rom} algorithm.
- * @example
- * ```typescript
- * //Create a closed wavey loop
- * const curve = new THREE.CatmullRomCurve3([
- * new THREE.Vector3(-10, 0, 10),
- * new THREE.Vector3(-5, 5, 5),
- * new THREE.Vector3(0, 0, 0),
- * new THREE.Vector3(5, -5, 5),
- * new THREE.Vector3(10, 0, 10)]);
- * const points = curve.getPoints(50);
- * const geometry = new THREE.BufferGeometry().setFromPoints(points);
- * const material = new THREE.LineBasicMaterial({
- *     color: 0xff0000
- * });
+ * A curve representing a Catmull-Rom spline.
+ *
+ * ```js
+ * //Create a wavey curve
+ * const curve = new THREE.CatmullRomCurve3( [
+ * 	new THREE.Vector3( -10, 0, 10 ),
+ * 	new THREE.Vector3( -5, 5, 5 ),
+ * 	new THREE.Vector3( 0, 0, 0 ),
+ * 	new THREE.Vector3( 5, -5, 5 ),
+ * 	new THREE.Vector3( 10, 0, 10 )
+ * ] );
+ *
+ * const points = curve.getPoints( 50 );
+ * const geometry = new THREE.BufferGeometry().setFromPoints( points );
+ *
+ * const material = new THREE.LineBasicMaterial( { color: 0xff0000 } );
+ *
  * // Create the final object to add to the scene
- * const curveObject = new THREE.Line(geometry, material);
+ * const curveObject = new THREE.Line( geometry, material );
  * ```
- * @see Example: {@link https://threejs.org/examples/#webgl_geometry_extrude_splines | WebGL / geometry / extrude / splines}
- * @see {@link https://threejs.org/docs/index.html#api/en/extras/curves/CatmullRomCurve3 | Official Documentation}
- * @see {@link https://github.com/mrdoob/three.js/blob/master/src/extras/curves/CatmullRomCurve3.js | Source}
+ *
+ * @augments Curve
  */
 export class CatmullRomCurve3 extends Curve<Vector3> {
     /**
-     * This constructor creates a new {@link CatmullRomCurve3}.
-     * @param points An array of {@link THREE.Vector3 | Vector3} points
-     * @param closed Whether the curve is closed. Default `false`
-     * @param curveType Type of the curve. Default `centripetal`
-     * @param tension Tension of the curve. Expects a `Float`. Default `0.5`
+     * Constructs a new Catmull-Rom curve.
+     *
+     * @param {Array<Vector3>} [points] - An array of 3D points defining the curve.
+     * @param {boolean} [closed=false] - Whether the curve is closed or not.
+     * @param {('centripetal'|'chordal'|'catmullrom')} [curveType='centripetal'] - The curve type.
+     * @param {number} [tension=0.5] - Tension of the curve. Only used when `curveType` is `'catmullrom'`.
      */
-    constructor(points?: Vector3[], closed?: boolean, curveType?: CurveType, tension?: number);
-
+    constructor(points?: Array<Vector3>, closed?: boolean, curveType?: CatmullRomCurve3CurveType, tension?: number);
     /**
-     * Read-only flag to check if a given object is of type {@link CatmullRomCurve3}.
-     * @remarks This is a _constant_ value
-     * @defaultValue `true`
+     * This flag can be used for type testing.
+     *
+     * @default true
      */
-    readonly isCatmullRomCurve3 = true;
-
+    readonly isCatmullRomCurve3: true;
     /**
-     * A Read-only _string_ to check if `this` object type.
-     * @remarks Sub-classes will update this value.
-     * @defaultValue `CatmullRomCurve3`
+     * An array of 3D points defining the curve.
      */
-    override readonly type: string | "CatmullRomCurve3";
-
+    points: Array<Vector3>;
     /**
-     * The curve will loop back onto itself when this is true.
-     * @defaultValue `false`
+     * Whether the curve is closed or not.
+     *
+     * @default false
      */
     closed: boolean;
-
     /**
-     * The array of {@link THREE.Vector3 | Vector3} points that define the curve.
-     * @remarks It needs at least two entries.
-     * @defaultValue `[]`
+     * The curve type.
+     *
+     * @default 'centripetal'
      */
-    points: Vector3[];
-
+    curveType: CatmullRomCurve3CurveType;
     /**
-     * Possible values are `centripetal`, `chordal` and `catmullrom`.
-     * @defaultValue `centripetal`
-     */
-    curveType: CurveType;
-
-    /**
-     * When {@link .curveType} is `catmullrom`, defines catmullrom's tension.
-     * @remarks Expects a `Float`
+     * Tension of the curve. Only used when {@link CatmullRomCurve3#curveType} is `'catmullrom'`.
+     *
+     * @default 0.5
      */
     tension: number;
+    /**
+     * Returns a point on the curve.
+     *
+     * @param {number} t - A interpolation factor representing a position on the curve. Must be in the range `[0,1]`.
+     * @param {Vector3} [optionalTarget] - The optional target vector the result is written to.
+     * @return {Vector3} The position on the curve.
+     */
+    getPoint(t: number, optionalTarget?: Vector3): Vector3;
+    copy(source: CatmullRomCurve3): this;
 }

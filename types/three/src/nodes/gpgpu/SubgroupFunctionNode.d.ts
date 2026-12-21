@@ -69,30 +69,30 @@ declare class SubgroupFunctionNode extends Node {
 
 export default SubgroupFunctionNode;
 
-export const subgroupElect: () => Node;
+export const subgroupElect: () => Node<"bool">;
 
-export const subgroupBallot: (pred: Node) => Node;
-export const subgroupAdd: (e: Node) => Node;
-export const subgroupInclusiveAdd: (e: Node) => Node;
-export const subgroupExclusiveAdd: (e: Node) => Node;
-export const subgroupMul: (e: Node) => Node;
-export const subgroupInclusiveMul: (e: Node) => Node;
-export const subgroupExclusiveMul: (e: Node) => Node;
-export const subgroupAnd: (e: Node) => Node;
-export const subgroupOr: (e: Node) => Node;
-export const subgroupXor: (e: Node) => Node;
-export const subgroupMin: (e: Node) => Node;
-export const subgroupMax: (e: Node) => Node;
-export const subgroupAll: (e: Node) => Node;
-export const subgroupAny: (e: Node) => Node;
-export const subgroupBroadcastFirst: (e: Node) => Node;
-export const quadSwapX: (e: Node) => Node;
-export const quadSwapY: (e: Node) => Node;
-export const quadSwapDiagonal: (e: Node) => Node;
+export const subgroupBallot: (pred: Node) => Node<"uvec4">;
+export const subgroupAdd: (e: Node | number) => Node;
+export const subgroupInclusiveAdd: (e: Node | number) => Node;
+export const subgroupExclusiveAdd: (e: Node | number) => Node;
+export const subgroupMul: (e: Node | number) => Node;
+export const subgroupInclusiveMul: (e: Node | number) => Node;
+export const subgroupExclusiveMul: (e: Node | number) => Node;
+export const subgroupAnd: (e: Node | number) => Node;
+export const subgroupOr: (e: Node | number) => Node;
+export const subgroupXor: (e: Node | number) => Node;
+export const subgroupMin: (e: Node | number) => Node;
+export const subgroupMax: (e: Node | number) => Node;
+export const subgroupAll: (e: Node) => Node<"bool">;
+export const subgroupAny: (e: Node) => Node<"bool">;
+export const subgroupBroadcastFirst: (e: Node | number) => Node;
+export const quadSwapX: (e: Node | number) => Node;
+export const quadSwapY: (e: Node | number) => Node;
+export const quadSwapDiagonal: (e: Node | number) => Node;
 
-export const subgroupBroadcast: (e: Node, id: Node) => Node;
-export const subgroupShuffle: (v: Node, id: Node) => Node;
-export const subgroupShuffleXor: (v: Node, mask: Node) => Node;
-export const subgroupShuffleUp: (v: Node, delta: Node) => Node;
-export const subgroupShuffleDown: (v: Node, delta: Node) => Node;
-export const quadBroadcast: (e: Node, id: Node) => Node;
+export const subgroupBroadcast: (e: Node | number, id: Node | number) => Node;
+export const subgroupShuffle: (v: Node | number, id: Node | number) => Node;
+export const subgroupShuffleXor: (v: Node | number, mask: Node | number) => Node;
+export const subgroupShuffleUp: (v: Node | number, delta: Node | number) => Node;
+export const subgroupShuffleDown: (v: Node | number, delta: Node | number) => Node;
+export const quadBroadcast: (e: Node | number, id: Node | number) => Node;

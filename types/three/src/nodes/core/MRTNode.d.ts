@@ -1,11 +1,8 @@
 import { ColorRepresentation } from "../../math/Color.js";
 import BlendMode from "../../renderers/common/BlendMode.js";
 import Color4 from "../../renderers/common/Color4.js";
-import { Texture } from "../../textures/Texture.js";
 import { Node } from "../Nodes.js";
 import OutputStructNode from "./OutputStructNode.js";
-
-export function getTextureIndex(textures: ReadonlyArray<Texture>, name: string): number;
 
 declare class MRTNode extends OutputStructNode {
     outputNodes: { [name: string]: Node };

@@ -50,5 +50,10 @@ export function deinterleaveGeometry(geometry: BufferGeometry): void;
  *
  * @param geometry The input geometry.
  * @param creaseAngle The crease angle in radians.
+ * @param tolerance The tolerance value. Default is `1e-4`.
  */
-export function toCreasedNormals(geometry: BufferGeometry, creaseAngle?: number): BufferGeometry;
+export function toCreasedNormals(
+    geometry: BufferGeometry,
+    creaseAngle?: number,
+    tolerance?: number,
+): BufferGeometry;

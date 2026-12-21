@@ -36,9 +36,9 @@ export type Matrix4Tuple = [
  *
  * A Note on Row-Major and Column-Major Ordering:
  *
- * The constructor and {@link Matrix3#set} method take arguments in
+ * The constructor and {@link Matrix4#set} method take arguments in
  * [row-major](https://en.wikipedia.org/wiki/Row-_and_column-major_order#Column-major_order)
- * order, while internally they are stored in the {@link Matrix3#elements} array in column-major order.
+ * order, while internally they are stored in the {@link Matrix4#elements} array in column-major order.
  * This means that calling:
  * ```js
  * const m = new THREE.Matrix4();
@@ -62,6 +62,14 @@ export type Matrix4Tuple = [
  * transpose of any matrices outlined here to make sense of the calculations.
  */
 export class Matrix4 {
+    /**
+     * This flag can be used for type testing.
+     *
+     * @type {boolean}
+     * @readonly
+     * @default true
+     */
+    readonly isMatrix4: true;
     /**
      * Constructs a new 4x4 matrix. This constructor
      * initializes the matrix as an identity matrix.
@@ -180,7 +188,8 @@ export class Matrix4 {
      */
     copyPosition(m: Matrix4): this;
     /**
-     * Set the upper 3x3 elements of this matrix to the values of given 3x3 matrix.
+     * Sets the upper-left 3x3 elements of this matrix to the values of the given 3x3 matrix
+     * and the remaining elements to the identity (the translation is reset).
      *
      * @param {Matrix3} m - The 3x3 matrix.
      * @return {Matrix4} A reference to this matrix.
@@ -236,7 +245,8 @@ export class Matrix4 {
     makeRotationFromQuaternion(q: Quaternion): this;
     /**
      * Sets the rotation component of the transformation matrix, looking from `eye` towards
-     * `target`, and oriented by the up-direction.
+     * `target`, and oriented by the up-direction. Following the camera convention, the
+     * negative z-axis of the result points towards `target`. The translation is not modified.
      *
      * @param {Vector3} eye - The eye vector.
      * @param {Vector3} target - The target vector.

@@ -26,4 +26,10 @@ export default abstract class Backend {
     abstract get coordinateSystem(): CoordinateSystem;
 
     getDomElement(): HTMLCanvasElement | OffscreenCanvas;
+
+    beginTimer(): object | null;
+
+    endTimer(timer: object | null): Promise<{ start: number | null; end: number | null; delta: number } | null>;
+
+    resolveTimestamps(): void;
 }

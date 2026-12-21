@@ -38,7 +38,8 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
      */
     map: Texture | null;
     /**
-     * The light map. Requires a second set of UVs.
+     * The light map. Uses `uv` by default, set {@link Texture#channel} to use
+     * a different set of UVs.
      *
      * `lightMap` represents pre-baked illuminance data, and the texture must be assigned
      * a {@link Texture#colorSpace}. Most `lightMap` textures set
@@ -56,8 +57,10 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
      */
     lightMapIntensity: number;
     /**
-     * The red channel of this texture is used as the ambient occlusion map.
-     * Requires a second set of UVs.
+     * The red channel of this texture is used as the ambient occlusion map,
+     * where `0` fully occludes ambient light and `1` does not occlude it.
+     * Uses `uv` by default, set {@link Texture#channel} to use a different
+     * set of UVs.
      *
      * `aoMap` represents non-color data. Any texture assigned must have
      * `texture.colorSpace = NoColorSpace` (default).
@@ -68,8 +71,7 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
     aoMap: Texture | null;
     /**
      * Intensity of the ambient occlusion effect. Range is `[0,1]`, where `0`
-     * disables ambient occlusion. Where intensity is `1` and the AO map's
-     * red channel is also `1`, ambient light is fully occluded on a surface.
+     * disables ambient occlusion and `1` applies the AO map at full strength.
      *
      * @default 1
      */
@@ -142,6 +144,7 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
     normalMapType: NormalMapTypes;
     /**
      * How much the normal map affects the material. Typical value range is `[0,1]`.
+     * Only affects tangent space normal maps.
      *
      * @default (1,1)
      */
@@ -180,9 +183,10 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
      */
     displacementBias: number;
     /**
-     * The specular map value affects both how much the specular surface
-     * highlight contributes and how much of the environment map affects the
-     * surface.
+     * The red channel of this texture is used as a scalar strength that affects
+     * both how much the specular surface highlight contributes and how much of
+     * the environment map reflection blended in via {@link MeshPhongMaterial#combine}
+     * affects the surface.
      *
      * `specularMap` represents color data, and the texture must be assigned a
      * {@link Texture#colorSpace}. Most `specularMap` textures set
@@ -222,7 +226,9 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
      */
     envMap: Texture | null;
     /**
-     * The rotation of the environment map in radians.
+     * The rotation of the environment map in radians. Only applies to
+     * {@link MeshPhongMaterial#envMap}. When the material is lit by
+     * {@link Scene#environment}, {@link Scene#environmentRotation} is used instead.
      *
      * @default (0,0,0)
      */
@@ -230,7 +236,7 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
     /**
      * How to combine the result of the surface's color with the environment map, if any.
      *
-     * When set to `MixOperation`, the {@link MeshBasicMaterial#reflectivity} is used to
+     * When set to `MixOperation`, the {@link MeshPhongMaterial#reflectivity} is used to
      * blend between the two colors.
      *
      * @default MultiplyOperation
@@ -244,7 +250,10 @@ export interface MeshPhongMaterialProperties extends MaterialProperties {
      */
     reflectivity: number;
     /**
-     * Scales the effect of the environment map by multiplying its color.
+     * Scales the diffuse image-based lighting of the environment map. Only has an effect
+     * with `WebGLRenderer` when {@link MeshPhongMaterial#envMap} is a PMREM texture. It does not
+     * affect the reflection blended in via {@link MeshPhongMaterial#combine}. When the material is lit
+     * by {@link Scene#environment}, {@link Scene#environmentIntensity} is used instead.
      *
      * @default 1
      */

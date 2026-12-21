@@ -3,7 +3,7 @@ import { LightShadow } from "../../lights/LightShadow.js";
 import ShadowBaseNode from "./ShadowBaseNode.js";
 
 declare class ShadowNode extends ShadowBaseNode {
-    constructor(light: Light, shadow: LightShadow | null);
+    constructor(light: Light, shadow?: LightShadow | null);
 }
 
 export default ShadowNode;

@@ -1,43 +1,54 @@
-import { BufferGeometry } from "../core/BufferGeometry.js";
-import { Curve } from "../extras/core/Curve.js";
-import { Vector3 } from "../math/Vector3.js";
-
 /**
- * Creates a tube that extrudes along a 3d curve.
- * @example
- * ```typescript
+ * Creates a tube that extrudes along a 3D curve.
+ *
+ * ```js
  * class CustomSinCurve extends THREE.Curve {
- *     constructor(scale = 1) {
- *         super();
- *         this.scale = scale;
- *     }
- *     getPoint(t, optionalTarget = new THREE.Vector3()) {
- *         const tx = t * 3 - 1.5;
- *         const ty = Math.sin(2 * Math.PI * t);
- *         const tz = 0;
- *         return optionalTarget.set(tx, ty, tz).multiplyScalar(this.scale);
- *     }
+ *
+ * 	constructor( scale = 1 ) {
+ *
+ * 		super();
+ * 		this.scale = scale;
+ *
+ * 	}
+ *
+ * 	getPoint( t, optionalTarget = new THREE.Vector3() ) {
+ *
+ * 		const tx = t * 3 - 1.5;
+ * 		const ty = Math.sin( 2 * Math.PI * t );
+ * 		const tz = 0;
+ *
+ * 		return optionalTarget.set( tx, ty, tz ).multiplyScalar( this.scale );
+ * 	}
+ *
  * }
- * const path = new CustomSinCurve(10);
- * const geometry = new THREE.TubeGeometry(path, 20, 2, 8, false);
- * const material = new THREE.MeshBasicMaterial({
- *     color: 0x00ff00
- * });
- * const mesh = new THREE.Mesh(geometry, material);
- * scene.add(mesh);
+ *
+ * const path = new CustomSinCurve( 10 );
+ * const geometry = new THREE.TubeGeometry( path, 20, 2, 8, false );
+ * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00 } );
+ * const mesh = new THREE.Mesh( geometry, material );
+ * scene.add( mesh );
  * ```
- * @see {@link https://threejs.org/docs/index.html#api/en/geometries/TubeGeometry | Official Documentation}
- * @see {@link https://github.com/mrdoob/three.js/blob/master/src/geometries/TubeGeometry.js | Source}
+ *
+ * @augments BufferGeometry
+ * @demo scenes/geometry-browser.html#TubeGeometry
  */
 export class TubeGeometry extends BufferGeometry {
     /**
-     * Create a new instance of {@link TubeGeometry}
-     * @param path A 3D path that inherits from the {@link THREE.Curve | Curve} base class.
-     *             Default {@link THREE.QuadraticBezierCurve3 | new THREE.QuadraticBezierCurve3(new Vector3(-1, -1, 0 ), new Vector3(-1, 1, 0), new Vector3(1, 1, 0))}.
-     * @param tubularSegments The number of segments that make up the tube. Expects a `Integer`. Default `64`.
-     * @param radius The radius of the tube. Expects a `Float`. Default `1`.
-     * @param radialSegments The number of segments that make up the cross-section. Expects a `Integer`. Default `8`.
-     * @param closed Is the tube open or closed. Default `false`.
+     * Factory method for creating an instance of this class from the given
+     * JSON object.
+     *
+     * @param {Object} data - A JSON object representing the serialized geometry.
+     * @return {TubeGeometry} A new instance.
+     */
+    static fromJSON(data: {}): TubeGeometry;
+    /**
+     * Constructs a new tube geometry.
+     *
+     * @param {Curve} [path=QuadraticBezierCurve3] - A 3D curve defining the path of the tube.
+     * @param {number} [tubularSegments=64] - The number of segments that make up the tube.
+     * @param {number} [radius=1] -The radius of the tube.
+     * @param {number} [radialSegments=8] - The number of segments that make up the cross-section.
+     * @param {boolean} [closed=false] - Whether the tube is closed or not.
      */
     constructor(
         path?: Curve<Vector3>,
@@ -46,17 +57,12 @@ export class TubeGeometry extends BufferGeometry {
         radialSegments?: number,
         closed?: boolean,
     );
-
     /**
-     * A Read-only _string_ to check if `this` object type.
-     * @remarks Sub-classes will update this value.
-     * @defaultValue `TubeGeometry`
-     */
-    override readonly type: string | "TubeGeometry";
-
-    /**
-     * An object with a property for each of the constructor parameters.
-     * @remarks Any modification after instantiation does not change the geometry.
+     * Holds the constructor parameters that have been
+     * used to generate the geometry. Any modification
+     * after instantiation does not change the geometry.
+     *
+     * @type {Object}
      */
     readonly parameters: {
         readonly path: Curve<Vector3>;
@@ -65,22 +71,29 @@ export class TubeGeometry extends BufferGeometry {
         readonly radialSegments: number;
         readonly closed: boolean;
     };
-
     /**
-     * An array of {@link THREE.Vector3 | Vector3} tangents
+     * The tangents of the Frenet frames along the path.
+     *
+     * @type {Array<Vector3>}
+     * @readonly
      */
-    tangents: Vector3[];
-
+    readonly tangents: Array<Vector3>;
     /**
-     * An array of {@link THREE.Vector3 | Vector3} normals
+     * The normals of the Frenet frames along the path.
+     *
+     * @type {Array<Vector3>}
+     * @readonly
      */
-    normals: Vector3[];
-
+    readonly normals: Array<Vector3>;
     /**
-     * An array of {@link THREE.Vector3 | Vector3} binormals
+     * The binormals of the Frenet frames along the path.
+     *
+     * @type {Array<Vector3>}
+     * @readonly
      */
-    binormals: Vector3[];
-
-    /** @internal */
-    static fromJSON(data: {}): TubeGeometry;
+    readonly binormals: Array<Vector3>;
+    copy(source: TubeGeometry): this;
 }
+import { BufferGeometry } from "../core/BufferGeometry.js";
+import { Curve } from "../extras/core/Curve.js";
+import { Vector3 } from "../math/Vector3.js";

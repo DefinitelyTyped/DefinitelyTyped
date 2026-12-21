@@ -7,9 +7,9 @@ import PassNode from "./PassNode.js";
 declare class ToonOutlinePassNode extends PassNode {
     colorNode: Node;
     thicknessNode: Node;
-    alphaNode: Node;
+    alphaNode: Node | null;
 
-    constructor(scene: Scene, camera: Camera, colorNode: Node, thicknessNode: Node, alphaNode: Node);
+    constructor(scene: Scene, camera: Camera, colorNode: Node, thicknessNode: Node, alphaNode?: Node | null);
 }
 
 export default ToonOutlinePassNode;
@@ -19,5 +19,5 @@ export const toonOutlinePass: (
     camera: Camera,
     color?: Color,
     thickness?: number,
-    alpha?: number,
+    alpha?: number | null,
 ) => ToonOutlinePassNode;

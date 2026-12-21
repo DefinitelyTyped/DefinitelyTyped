@@ -29,7 +29,7 @@ export class RectAreaLight extends Light {
      * Constructs a new area light.
      *
      * @param {(number|Color|string)} [color=0xffffff] - The light's color.
-     * @param {number} [intensity=1] - The light's strength/intensity.
+     * @param {number} [intensity=1] - The light's strength/intensity measured in nits (cd/m²).
      * @param {number} [width=10] - The width of the light.
      * @param {number} [height=10] - The height of the light.
      */
@@ -58,5 +58,5 @@ export class RectAreaLight extends Light {
      * Changing the power will also change the light's intensity.
      */
     get power(): number;
-    copy(source: RectAreaLight): this;
+    copy(source: RectAreaLight, recursive?: boolean): this;
 }

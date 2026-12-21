@@ -5,7 +5,7 @@ import { NodeAccess } from "../core/constants.js";
 import Node from "../core/Node.js";
 import { Struct } from "../core/StructNode.js";
 import StructTypeNode from "../core/StructTypeNode.js";
-import StorageArrayElementNode from "../utils/StorageArrayElementNode.js";
+import ArrayElementNode from "../utils/ArrayElementNode.js";
 import BufferNode from "./BufferNode.js";
 
 interface StorageBufferNodeInterface<TNodeType> {
@@ -19,7 +19,7 @@ interface StorageBufferNodeInterface<TNodeType> {
 
     bufferObject: boolean;
 
-    element: (indexNode: Node | number) => StorageArrayElementNode<TNodeType>;
+    element: (indexNode: Node | number) => ArrayElementNode<TNodeType>;
 
     setPBO(value: boolean): this;
 
@@ -37,7 +37,6 @@ declare const StorageBufferNode: {
     new<TNodeType>(
         value: StorageBufferAttribute | StorageInstancedBufferAttribute,
         bufferType?: string | Struct | null,
-        bufferCount?: number,
     ): StorageBufferNode<TNodeType>;
 };
 
@@ -68,12 +67,10 @@ interface Storage {
     <const TNodeType extends StorageNodeType>(
         value: StorageBufferAttribute | StorageInstancedBufferAttribute | BufferAttribute,
         type: TNodeType,
-        count: number,
     ): StorageBufferNode<TNodeType>;
     (
         value: StorageBufferAttribute | StorageInstancedBufferAttribute | BufferAttribute,
         type: Struct,
-        count: number,
     ): StorageBufferNode<"struct">;
 }
 

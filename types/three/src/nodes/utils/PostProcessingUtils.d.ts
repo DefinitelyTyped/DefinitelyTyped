@@ -2,12 +2,22 @@ import Node from "../core/Node.js";
 
 /**
  * Returns `true` if the given depth value belongs to the background, i.e. the cleared
- * far plane. Takes the renderer's reversed depth buffer into account.
+ * far plane.
  *
  * @param {Node<float>} depth - The depth value.
  * @return {Node<bool>} Whether the depth value belongs to the background.
  */
 export const isBackgroundDepth: (depth: Node<"float">) => Node<"bool">;
+
+/**
+ * Returns `true` if the given depth value is in front of the reference depth value, i.e. closer
+ * to the camera.
+ *
+ * @param {Node<float>} depth - The depth value.
+ * @param {Node<float>} referenceDepth - The reference depth value.
+ * @return {Node<bool>} Whether the depth value is in front of the reference depth value.
+ */
+export const isDepthInFront: (depth: Node<"float">, referenceDepth: Node<"float">) => Node<"bool">;
 
 /**
  * Computes a position in view space based on a fragment's screen position expressed as uv coordinates, the fragments
@@ -46,6 +56,19 @@ export const getScreenPosition: (
 export const getScreenPositionFromClip: (clipPosition: Node) => Node<"vec2">;
 
 /**
+ * Computes a screen position expressed as uv coordinates and the depth value based on a fragment's
+ * position in view space and the camera's projection matrix. The inverse of {@link getViewPosition}.
+ *
+ * @param {Node<vec3>} viewPosition - The fragments position in view space.
+ * @param {Node<mat4>} projectionMatrix - The camera's projection matrix.
+ * @return {Node<vec3>} The screen position expressed as uv coordinates (xy) and the depth value (z).
+ */
+export const getScreenPositionAndDepth: (
+    viewPosition: Node<"vec3">,
+    projectionMatrix: Node<"mat4">,
+) => Node<"vec3">;
+
+/**
  * Computes a normal vector based on depth data. Can be used as a fallback when no normal render target is available or
  * if flat surface normals are required.
  *
@@ -62,4 +85,10 @@ export const getNormalFromDepth: (
 
 export const interleavedGradientNoise: (position: Node) => Node<"float">;
 
-export const vogelDiskSample: (sampleIndex: Node, samplesCount: Node, phi: Node) => Node<"vec2">;
+export const safeHalfFloat: (color: Node<"vec4">) => Node<"vec4">;
+
+export const vogelDiskSample: (
+    sampleIndex: Node | number,
+    samplesCount: Node | number,
+    phi: Node | number,
+) => Node<"vec2">;

@@ -33,6 +33,13 @@ declare class WebGLCapabilities {
      */
     maxUniformBlockSize: number | null;
     /**
+     * This value holds the cached max samples value.
+     *
+     * @type {?number}
+     * @default null
+     */
+    maxSamples: number | null;
+    /**
      * Returns the maximum anisotropy texture filtering value. This value
      * depends on the device and is reported by the `EXT_texture_filter_anisotropic`
      * WebGL extension.
@@ -46,6 +53,12 @@ declare class WebGLCapabilities {
      * @return {number} The maximum number of bytes available for uniform buffers.
      */
     getUniformBufferLimit(): number;
+    /**
+     * Returns the maximum number of samples for multisample anti-aliasing (MSAA).
+     *
+     * @return {number} The maximum number of samples.
+     */
+    getMaxSamples(): number;
 }
 
 export default WebGLCapabilities;

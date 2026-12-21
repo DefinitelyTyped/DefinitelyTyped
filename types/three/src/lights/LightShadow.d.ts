@@ -7,6 +7,7 @@ import { Matrix4 } from "../math/Matrix4.js";
 import { Vector2, Vector2Tuple } from "../math/Vector2.js";
 import { Vector4 } from "../math/Vector4.js";
 import Node from "../nodes/core/Node.js";
+import { Texture } from "../textures/Texture.js";
 import { Light } from "./Light.js";
 
 export interface LightShadowJSON {
@@ -14,6 +15,7 @@ export interface LightShadowJSON {
     bias?: number;
     normalBias?: number;
     radius?: number;
+    autoUpdate?: boolean;
     blurSamples?: number;
     mapSize?: Vector2Tuple;
     mapType?: TextureDataType;
@@ -62,6 +64,31 @@ export abstract class LightShadow<TCamera extends Camera = Camera> {
      */
     biasNode: Node<"float"> | null;
     /**
+     * A custom shadow filter function. Only supported with `WebGPURenderer`.
+     *
+     * If a filter node is defined, it replaces the filter selected by the
+     * renderer's shadow map type.
+     *
+     * @default null
+     */
+    filterNode:
+        | ((inputs: {
+            depthTexture: Texture;
+            shadowCoord: Node<"vec3">;
+            shadow: LightShadow;
+            depthLayer: number;
+        }) => Node)
+        | null;
+    /**
+     * A custom shadow node that replaces the default shadow node of the light.
+     * Only supported with `WebGPURenderer`.
+     *
+     * The node is bound to its light, so `copy()` and `clone()` do not transfer it.
+     *
+     * @default null
+     */
+    shadowNode: Node | null;
+    /**
      * Defines how much the position used to query the shadow map is offset along
      * the object normal. The default is `0`. Increasing this value can be used to
      * reduce shadow acne especially in large scenes where light shines onto
@@ -89,13 +116,14 @@ export abstract class LightShadow<TCamera extends Camera = Camera> {
     blurSamples: number;
     /**
      * Defines the width and height of the shadow map. Higher values give better quality
-     * shadows at the cost of computation time. Values must be powers of two.
+     * shadows at the cost of computation time. Point light shadows only use the width.
      *
      * @default (512,512)
      */
     mapSize: Vector2;
     /**
-     * The type of shadow texture. The default is `UnsignedByteType`.
+     * The type of the shadow map's color texture. The default is `UnsignedByteType`.
+     * Only supported with `WebGPURenderer`, and not for point light shadows.
      *
      * @default UnsignedByteType
      */

@@ -32,5 +32,5 @@ export default class NodeFrame {
     updateBeforeNode(node: Node): void;
 
     updateNode(node: Node): void;
-    update(): void;
+    update(deltaTime?: number): void;
 }

@@ -1,94 +1,51 @@
-import { MagnificationTextureFilter, MinificationTextureFilter, Wrapping } from "../constants.js";
+import { Wrapping } from "../constants.js";
 import { TypedArray } from "../core/BufferAttribute.js";
 import { Texture } from "./Texture.js";
-
-/**
- * Creates a three-dimensional texture from raw data, with parameters to divide it into width, height, and depth
- * @example
- * ```typescript
- * This creates a[name] with repeating data, 0 to 255
- * // create a buffer with some data
- * const sizeX = 64;
- * const sizeY = 64;
- * const sizeZ = 64;
- * const data = new Uint8Array(sizeX * sizeY * sizeZ);
- * let i = 0;
- * for (let z = 0; z & lt; sizeZ; z++) {
- *     for (let y = 0; y & lt; sizeY; y++) {
- *         for (let x = 0; x & lt; sizeX; x++) {
- *             data[i] = i % 256;
- *             i++;
- *         }
- *     }
- * }
- * // use the buffer to create the texture
- * const texture = new THREE.Data3DTexture(data, sizeX, sizeY, sizeZ);
- * texture.needsUpdate = true;
- * ```
- * @see Example: {@link https://threejs.org/examples/#webgl2_materials_texture3d | WebGL2 / materials / texture3d}
- * @see Example: {@link https://threejs.org/examples/#webgl2_materials_texture3d_partialupdate | WebGL2 / materials / texture3d / partialupdate}
- * @see Example: {@link https://threejs.org/examples/#webgl2_volume_cloud | WebGL2 / volume / cloud}
- * @see Example: {@link https://threejs.org/examples/#webgl2_volume_perlin | WebGL2 / volume / perlin}
- * @see {@link https://threejs.org/docs/index.html#api/en/textures/Data3DTexture | Official Documentation}
- * @see {@link https://github.com/mrdoob/three.js/blob/master/src/textures/Data3DTexture.js | Source}
- */
-export class Data3DTexture extends Texture<Data3DTextureImageData> {
-    /**
-     * Create a new instance of {@link Data3DTexture}
-     * @param data {@link https://developer.mozilla.org/en-US/docs/Web/API/ArrayBufferView | ArrayBufferView} of the texture. Default `null`.
-     * @param width Width of the texture. Default `1`.
-     * @param height Height of the texture. Default `1`.
-     * @param depth Depth of the texture. Default `1`.
-     */
-    constructor(data?: TypedArray | null, width?: number, height?: number, depth?: number);
-
-    /**
-     * Read-only flag to check if a given object is of type {@link Data3DTexture}.
-     * @remarks This is a _constant_ value
-     * @defaultValue `true`
-     */
-    readonly isData3DTexture: true;
-
-    /**
-     * @override
-     * @defaultValue {@link THREE.NearestFilter}
-     */
-    magFilter: MagnificationTextureFilter;
-
-    /**
-     * @override
-     * @defaultValue {@link THREE.NearestFilter}
-     */
-    minFilter: MinificationTextureFilter;
-
-    /**
-     * @override
-     * @defaultValue {@link THREE.ClampToEdgeWrapping}
-     */
-    wrapR: Wrapping;
-
-    /**
-     * @override
-     * @defaultValue `false`
-     */
-    flipY: boolean;
-
-    /**
-     * @override
-     * @defaultValue `false`
-     */
-    generateMipmaps: boolean;
-
-    /**
-     * @override
-     * @defaultValue `1`
-     */
-    unpackAlignment: number;
-}
 
 export interface Data3DTextureImageData {
     data: TypedArray | null;
     width: number;
     height: number;
     depth: number;
+}
+
+/**
+ * Creates a three-dimensional texture from raw data, with parameters to
+ * divide it into width, height, and depth.
+ *
+ * @augments Texture
+ */
+export class Data3DTexture extends Texture<Data3DTextureImageData> {
+    /**
+     * Constructs a new 3D data texture.
+     *
+     * @param {?TypedArray} [data=null] - The buffer data.
+     * @param {number} [width=1] - The width of the texture.
+     * @param {number} [height=1] - The height of the texture.
+     * @param {number} [depth=1] - The depth of the texture.
+     */
+    constructor(data?: TypedArray | null, width?: number, height?: number, depth?: number);
+    /**
+     * This flag can be used for type testing.
+     *
+     * @type {boolean}
+     * @readonly
+     * @default true
+     */
+    readonly isData3DTexture: true;
+    /**
+     * This defines how the texture is wrapped in the depth and corresponds to
+     * *W* in UVW mapping.
+     *
+     * @type {(RepeatWrapping|ClampToEdgeWrapping|MirroredRepeatWrapping)}
+     * @default ClampToEdgeWrapping
+     */
+    wrapR: Wrapping;
+    /**
+     * Copies the values of the given texture to this instance.
+     *
+     * @param {Data3DTexture} source - The texture to copy.
+     * @return {Data3DTexture} A reference to this instance.
+     */
+    copy(source: Data3DTexture): this;
 }

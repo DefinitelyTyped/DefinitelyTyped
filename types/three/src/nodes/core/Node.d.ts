@@ -185,6 +185,15 @@ declare class NodeClass<TEventMap extends NodeClassEventMap = NodeClassEventMap>
      */
     isCacheable(builder: NodeBuilder): boolean;
     /**
+     * Whether this node is dead code, e.g. an assignment to a variable that is never read.
+     * Dead code is not analyzed, generated nor updated.
+     * Nodes are not dead code by default, since they can have side effects.
+     *
+     * @param {NodeBuilder} builder - The current node builder.
+     * @return {boolean} Whether this node is dead code.
+     */
+    isDeadCode(builder: NodeBuilder): boolean;
+    /**
      * Makes this node assignable and adds it to the current stack,
      * so it can be declared where it was created if it is assigned later.
      * Only use it with nodes that are not shared, see {@link Node#assignable}.
@@ -308,8 +317,9 @@ declare class NodeClass<TEventMap extends NodeClassEventMap = NodeClassEventMap>
      * Can be used to traverse through the node's hierarchy.
      *
      * @param {traverseCallback} callback - A callback that is executed per node.
+     * @param {Set<Node>} [visited=new Set()] - The nodes already visited, to avoid circular references.
      */
-    traverse(callback: (node: Node) => void): void;
+    traverse(callback: (node: Node) => void, visited?: Set<Node>): void;
     /**
      * Returns the cache key for this node.
      *
@@ -325,20 +335,14 @@ declare class NodeClass<TEventMap extends NodeClassEventMap = NodeClassEventMap>
      */
     customCacheKey(): number;
     /**
-     * Returns the references to this node which is by default `this`.
-     *
-     * @return {Node} A reference to this node.
-     */
-    getScope(): this;
-    /**
      * Returns the hash of the node which is used to identify the node. By default it's
      * the {@link Node#uuid} however derived node classes might have to overwrite this method
      * depending on their implementation.
      *
      * @param {NodeBuilder} builder - The current node builder.
-     * @return {string} The hash.
+     * @return {number|string} The hash.
      */
-    getHash(builder: NodeBuilder): string;
+    getHash(builder: NodeBuilder): number | string;
     /**
      * Returns the update type of {@link Node#update}.
      *

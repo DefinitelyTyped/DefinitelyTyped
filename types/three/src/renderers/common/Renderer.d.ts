@@ -1,5 +1,5 @@
 import { Camera } from "../../cameras/Camera.js";
-import { CoordinateSystem, ShadowMapType, TextureDataType, TimestampQuery, ToneMapping } from "../../constants.js";
+import { CoordinateSystem, ShadowMapType, TextureDataType, ToneMapping } from "../../constants.js";
 import { BufferAttribute, TypedArray } from "../../core/BufferAttribute.js";
 import { BufferGeometry, GeometryGroup } from "../../core/BufferGeometry.js";
 import { Object3D } from "../../core/Object3D.js";
@@ -23,6 +23,8 @@ import { Texture } from "../../textures/Texture.js";
 import Backend from "./Backend.js";
 import CanvasTarget from "./CanvasTarget.js";
 import ClippingContext from "./ClippingContext.js";
+import BackgroundBlurGenerator from "./extras/BackgroundBlurGenerator.js";
+import PMREMGenerator from "./extras/PMREMGenerator.js";
 import IndirectStorageBufferAttribute from "./IndirectStorageBufferAttribute.js";
 import Info from "./Info.js";
 import InspectorBase from "./InspectorBase.js";
@@ -86,8 +88,8 @@ declare class Renderer {
      * @property {boolean} [depth=true] - Whether the default framebuffer should have a depth buffer or not.
      * @property {boolean} [stencil=false] - Whether the default framebuffer should have a stencil buffer or not.
      * @property {boolean} [antialias=false] - Whether MSAA as the default anti-aliasing should be enabled or not.
-     * @property {number} [samples=0] - When `antialias` is `true`, `4` samples are used by default. This parameter can set to any other integer value than 0
-     * to overwrite the default.
+     * @property {number} [samples=0] - The number of MSAA samples. When `antialias` is `true`, `4` samples are used by default. A value other than `0`
+     * overwrites the default and enables MSAA even without `antialias`. The WebGPU backend only supports `4` samples.
      * @property {?Function} [getFallback=null] - This callback function can be used to provide a fallback backend, if the primary backend can't be targeted.
      * @property {number} [outputBufferType=HalfFloatType] - Defines the type of output buffers. The default `HalfFloatType` is recommend for best
      * quality. To save memory and bandwidth, `UnsignedByteType` might be used. This will reduce rendering quality though.
@@ -193,6 +195,13 @@ declare class Renderer {
      */
     toneMappingExposure: number;
     /**
+     * Whether to apply dithering to the output to remove the appearance of banding.
+     *
+     * @type {boolean}
+     * @default false
+     */
+    dithering: boolean;
+    /**
      * Whether the renderer should sort its render lists or not.
      *
      * Note: Sorting is used to attempt to properly render objects that have some degree of transparency.
@@ -204,6 +213,15 @@ declare class Renderer {
      * @default true
      */
     sortObjects: boolean;
+    /**
+     * Whether the renderer should automatically update the frame in its internal
+     * animation loop or not. If set to `false`, the app must call {@link Renderer#updateFrame}
+     * once per frame, e.g. when rendering offline or rendering multiple subframes per animation frame.
+     *
+     * @type {boolean}
+     * @default true
+     */
+    frameAutoUpdate: boolean;
     /**
      * Whether the default framebuffer should have a depth buffer or not.
      *
@@ -383,8 +401,7 @@ declare class Renderer {
     init(): Promise<this>;
     /**
      * A reference to the canvas element the renderer is drawing to.
-     * This value of this property will automatically be created by
-     * the renderer.
+     * If no `canvas` is passed to the constructor, the renderer creates one.
      *
      * @type {HTMLCanvasElement|OffscreenCanvas}
      */
@@ -411,7 +428,7 @@ declare class Renderer {
      * @async
      * @param {Object3D} scene - The scene or 3D object to precompile.
      * @param {Camera} camera - The camera that is used to render the scene.
-     * @param {?Scene} targetScene - If the first argument is a 3D object, this parameter must represent the scene the 3D object is going to be added.
+     * @param {?Scene} [targetScene=null] - If the first argument is a 3D object, this parameter must represent the scene the 3D object is going to be added.
      * @param {onProgressCallback} [onProgress] - Executed while the compilation is in progress.
      * @return {Promise} A Promise that resolves when the compile has been finished.
      */
@@ -528,7 +545,8 @@ declare class Renderer {
      */
     get initialized(): boolean;
     /**
-     * Returns the maximum available anisotropy for texture filtering.
+     * Returns the maximum available anisotropy for texture filtering. The renderer
+     * must be initialized via {@link Renderer#init} before.
      *
      * @return {number} The maximum available anisotropy.
      */
@@ -562,8 +580,19 @@ declare class Renderer {
      */
     getAnimationLoop(): ((time: DOMHighResTimeStamp, xrFrame?: XRFrame) => void) | null;
     /**
+     * Finishes the current frame and starts a new one. Call this method once per frame
+     * when {@link Renderer#frameAutoUpdate} is set to `false`.
+     *
+     * @param {number} [deltaTime] - The delta time in seconds. If not defined, the elapsed time since the last frame update is used.
+     */
+    updateFrame(deltaTime?: number): void;
+    /**
      * Can be used to transfer buffer data from a storage buffer attribute
      * from the GPU to the CPU in context of compute shaders.
+     *
+     * When a {@link ReadbackBuffer} is used, the data is available in its `buffer` property
+     * until {@link ReadbackBuffer#release} is called. The readback buffer must be released
+     * before it can be used again.
      *
      * @async
      * @param {BufferAttribute} attribute - The storage buffer attribute to read from.
@@ -660,11 +689,13 @@ declare class Renderer {
      */
     getScissor(target: Vector4): Vector4;
     /**
-     * Defines the scissor rectangle.
+     * Defines the scissor rectangle. Only affects rendering to the canvas. When a render
+     * target is set, its own {@link RenderTarget#scissor} is used.
      */
     setScissor(x: Vector4): void;
     /**
-     * Defines the scissor rectangle.
+     * Defines the scissor rectangle. Only affects rendering to the canvas. When a render
+     * target is set, its own {@link RenderTarget#scissor} is used.
      *
      * @param {number} x - The horizontal coordinate for the upper left corner of the box in logical pixel unit.
      * @param {number} y - The vertical coordinate for the upper left corner of the box in logical pixel unit.
@@ -679,7 +710,8 @@ declare class Renderer {
      */
     getScissorTest(): boolean;
     /**
-     * Defines the scissor test.
+     * Defines the scissor test. For render calls, it only affects rendering to the canvas.
+     * When a render target is set, its own {@link RenderTarget#scissorTest} is used.
      *
      * @param {boolean} boolean - Whether the scissor test should be enabled or not.
      */
@@ -697,18 +729,20 @@ declare class Renderer {
      */
     getViewport(target: Vector4): Vector4;
     /**
-     * Defines the viewport.
+     * Defines the viewport. Only affects rendering to the canvas. When a render
+     * target is set, its own {@link RenderTarget#viewport} is used.
      */
     setViewport(x: Vector4): void;
     /**
-     * Defines the viewport.
+     * Defines the viewport. Only affects rendering to the canvas. When a render
+     * target is set, its own {@link RenderTarget#viewport} is used.
      *
      * @param {number} x - The horizontal coordinate for the upper left corner of the viewport origin in logical pixel unit.
      * @param {number} y - The vertical coordinate for the upper left corner of the viewport origin in logical pixel unit.
      * @param {number} width - The width of the viewport in logical pixel unit.
      * @param {number} height - The height of the viewport in logical pixel unit.
-     * @param {number} minDepth - The minimum depth value of the viewport. WebGPU only.
-     * @param {number} maxDepth - The maximum depth value of the viewport. WebGPU only.
+     * @param {number} [minDepth=0] - The minimum depth value of the viewport. WebGPU only.
+     * @param {number} [maxDepth=1] - The maximum depth value of the viewport. WebGPU only.
      */
     setViewport(x: number, y: number, width: number, height: number, minDepth?: number, maxDepth?: number): void;
     /**
@@ -721,7 +755,7 @@ declare class Renderer {
     /**
      * Defines the clear color and optionally the clear alpha.
      *
-     * @param {Color} color - The clear color.
+     * @param {(number|Color|string)} color - The clear color.
      * @param {number} [alpha=1] - The clear alpha.
      */
     setClearColor(color: ColorRepresentation, alpha?: number): void;
@@ -738,13 +772,15 @@ declare class Renderer {
      */
     setClearAlpha(alpha: number): void;
     /**
-     * Returns the clear depth.
+     * Returns the depth value the depth buffer is cleared with. With a reversed depth
+     * buffer, this is `1` minus the value defined via {@link Renderer#setClearDepth}.
      *
      * @return {number} The clear depth.
      */
     getClearDepth(): number;
     /**
-     * Defines the clear depth.
+     * Defines the clear depth in the conventional range where `1` represents the far plane.
+     * The value is inverted automatically when a reversed depth buffer is in use.
      *
      * @param {number} depth - The clear depth.
      */
@@ -762,14 +798,17 @@ declare class Renderer {
      */
     setClearStencil(stencil: number): void;
     /**
-     * This method performs an occlusion query for the given 3D object.
-     * It returns `true` if the given 3D object is fully occluded by other
-     * 3D objects in the scene.
+     * Returns `true` if the given 3D object was fully occluded by other 3D objects
+     * in a previous render. The object must have `occlusionTest` set to `true`.
+     * Occlusion query results are resolved asynchronously so they lag behind by a
+     * few frames. This method must be called during a render call (e.g. in a node
+     * update or `onBeforeRender()`), otherwise it returns `null`. It returns `undefined`
+     * until the first occlusion query results are available.
      *
      * @param {Object3D} object - The 3D object to test.
-     * @return {boolean} Whether the 3D object is fully occluded or not.
+     * @return {(boolean|null|undefined)} Whether the 3D object is fully occluded or not.
      */
-    isOccluded(object: Object3D): boolean;
+    isOccluded(object: Object3D): boolean | null | undefined;
     /**
      * Performs a manual clear operation. This method ignores `autoClear` properties.
      *
@@ -826,7 +865,7 @@ declare class Renderer {
      */
     clearStencilAsync(): Promise<void>;
     /**
-     * Returns `true` if a framebuffer target is needed to perform tone mapping or color space conversion.
+     * Returns `true` if a framebuffer target is needed to perform tone mapping, color space conversion or dithering.
      * If this is the case, the renderer allocates an internal render target for that purpose.
      *
      * @type {boolean}
@@ -864,6 +903,13 @@ declare class Renderer {
      */
     get currentColorSpace(): string;
     /**
+     * The current dithering setting of the renderer. When not producing screen output,
+     * dithering is always disabled.
+     *
+     * @type {boolean}
+     */
+    get currentDithering(): boolean;
+    /**
      * Returns `true` if the rendering settings are set to screen output.
      *
      * @returns {boolean} True if the current render target is the same of output render target or `null`, otherwise false.
@@ -872,6 +918,9 @@ declare class Renderer {
     /**
      * Frees all internal resources of the renderer. Call this method if the renderer
      * is no longer in use by your app.
+     *
+     * @async
+     * @return {Promise} A Promise that resolves when all resources have been freed.
      */
     dispose(): Promise<void>;
     /**
@@ -979,9 +1028,17 @@ declare class Renderer {
      *
      * @param {Node|Array<Node>} computeNodes - The compute node(s).
      * @param {number|Array<number>|IndirectStorageBufferAttribute} [dispatchSize=null]
-     * - A single number representing count, or
-     * - An array [x, y, z] representing dispatch size, or
-     * - A IndirectStorageBufferAttribute for indirect dispatch size.
+     * An argument that defines the number of compute invocations executed in a compute call
+     * and the size of the dispatched workgroup grid in which they are executed.
+     * It can only be used with compute nodes created via `computeKernel()`. Nodes created
+     * via `compute()` with a count or dispatch size throw an error.
+     * Depending on the type of the argument, the dispatch size of a compute call will be determined in different ways.
+     * - A number will dispatch a workgroup grid sized to fit `dispatchSize` invocations.
+     * - An array [x, y, z] will directly define the size of the workgroup grid.
+     *   The compute call will execute x * y * z * workgroupSize invocations. WebGPU backend only.
+     * - A IndirectStorageBufferAttribute will run an indirect compute dispatch.
+     *   In an indirect dispatch, the [x, y, z] dimensions of the workgroup grid are defined by the first three values
+     *   stored in the IndirectStorageBufferAttribute. WebGPU backend only.
      * @return {Promise|undefined} A Promise that resolve when the compute has finished. Only returned when the renderer has not been initialized.
      */
     compute(
@@ -994,9 +1051,17 @@ declare class Renderer {
      * @async
      * @param {Node|Array<Node>} computeNodes - The compute node(s).
      * @param {number|Array<number>|IndirectStorageBufferAttribute} [dispatchSize=null]
-     * - A single number representing count, or
-     * - An array [x, y, z] representing dispatch size, or
-     * - A IndirectStorageBufferAttribute for indirect dispatch size.
+     * An argument that defines the number of compute invocations executed in a compute call
+     * and the size of the dispatched workgroup grid in which they are executed.
+     * It can only be used with compute nodes created via `computeKernel()`. Nodes created
+     * via `compute()` with a count or dispatch size throw an error.
+     * Depending on the type of the argument, the dispatch size of a compute call will be determined in different ways.
+     * - A number will dispatch a workgroup grid sized to fit `dispatchSize` invocations.
+     * - An array [x, y, z] will directly define the size of the workgroup grid.
+     *   The compute call will execute x * y * z * workgroupSize invocations. WebGPU backend only.
+     * - A IndirectStorageBufferAttribute will run an indirect compute dispatch.
+     *   In an indirect dispatch, the [x, y, z] dimensions of the workgroup grid are defined by the first three values
+     *   stored in the IndirectStorageBufferAttribute. WebGPU backend only.
      * @return {Promise} A Promise that resolve when the compute has finished.
      */
     computeAsync(
@@ -1012,10 +1077,15 @@ declare class Renderer {
      * @return {Promise<boolean>} A Promise that resolves with a bool that indicates whether the feature is supported or not.
      */
     hasFeatureAsync(name: string): Promise<boolean>;
-    resolveTimestampsAsync(type?: TimestampQuery): Promise<number | undefined>;
     /**
-     * Checks if the given feature is supported by the selected backend. If the
-     * renderer has not been initialized, this method always returns `false`.
+     * @async
+     * @deprecated since r188. Use {@link GPUTimer} instead.
+     * @return {Promise<null>} A Promise that resolves with `null`.
+     */
+    resolveTimestampsAsync(): Promise<null>;
+    /**
+     * Checks if the given feature is supported by the selected backend. The renderer
+     * must be initialized via {@link Renderer#init} before, otherwise this method throws.
      *
      * @param {string} name - The feature's name.
      * @return {boolean} Whether the feature is supported or not.
@@ -1083,7 +1153,9 @@ declare class Renderer {
      * @async
      * @param {RenderTarget} renderTarget - The render target to read from.
      * @param {number} x - The `x` coordinate of the copy region's origin.
-     * @param {number} y - The `y` coordinate of the copy region's origin.
+     * @param {number} y - The `y` coordinate of the copy region's origin. It is measured from the top
+     * with the WebGPU backend and from the bottom with the WebGL backend. The row order of the
+     * returned data follows the same convention.
      * @param {number} width - The width of the copy region.
      * @param {number} height - The height of the copy region.
      * @param {number} [textureIndex=0] - The texture index of a MRT render target.
@@ -1125,19 +1197,32 @@ declare class Renderer {
         passId?: string | null,
     ): void;
     /**
-     * Checks if the given compatibility is supported by the selected backend.
+     * Checks if the given compatibility is supported by the selected backend. The renderer
+     * must be initialized via {@link Renderer#init} before, otherwise this method throws.
      *
      * @param {string} name - The compatibility's name.
      * @return {boolean} Whether the compatibility is supported or not.
      */
     hasCompatibility(name: string): boolean;
     /**
+     * Returns the PMREM generator of this renderer. It is disposed together with the renderer.
+     *
+     * @return {PMREMGenerator} The PMREM generator.
+     */
+    getPMREMGenerator(): PMREMGenerator;
+    /**
+     * Returns the background blur generator of this renderer. It is disposed together with the renderer.
+     *
+     * @return {BackgroundBlurGenerator} The background blur generator.
+     */
+    getBackgroundBlurGenerator(): BackgroundBlurGenerator;
+    /**
      * Alias for `compileAsync()`.
      *
      * @method
      * @param {Object3D} scene - The scene or 3D object to precompile.
      * @param {Camera} camera - The camera that is used to render the scene.
-     * @param {Scene} targetScene - If the first argument is a 3D object, this parameter must represent the scene the 3D object is going to be added.
+     * @param {?Scene} [targetScene=null] - If the first argument is a 3D object, this parameter must represent the scene the 3D object is going to be added.
      * @param {onProgressCallback} [onProgress] - Executed while the compilation is in progress.
      * @return {function(Object3D, Camera, ?Scene, ?onProgressCallback): Promise|undefined} A Promise that resolves when the compile has been finished.
      */

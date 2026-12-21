@@ -1,53 +1,51 @@
-import { BufferGeometry } from "../core/BufferGeometry.js";
-import { Shape } from "../extras/core/Shape.js";
-
 /**
  * Creates an one-sided polygonal geometry from one or more path shapes.
- * @example
- * ```typescript
- * const x = 0, y = 0;
- * const heartShape = new THREE.Shape();
- * heartShape.moveTo(x + 5, y + 5);
- * heartShape.bezierCurveTo(x + 5, y + 5, x + 4, y, x, y);
- * heartShape.bezierCurveTo(x - 6, y, x - 6, y + 7, x - 6, y + 7);
- * heartShape.bezierCurveTo(x - 6, y + 11, x - 3, y + 15.4, x + 5, y + 19);
- * heartShape.bezierCurveTo(x + 12, y + 15.4, x + 16, y + 11, x + 16, y + 7);
- * heartShape.bezierCurveTo(x + 16, y + 7, x + 16, y, x + 10, y);
- * heartShape.bezierCurveTo(x + 7, y, x + 5, y + 5, x + 5, y + 5);
- * const geometry = new THREE.ShapeGeometry(heartShape);
- * const material = new THREE.MeshBasicMaterial({
- *     color: 0x00ff00
- * });
- * const mesh = new THREE.Mesh(geometry, material);
- * scene.add(mesh);
+ *
+ * ```js
+ * const arcShape = new THREE.Shape()
+ * 	.moveTo( 5, 1 )
+ * 	.absarc( 1, 1, 4, 0, Math.PI * 2, false );
+ *
+ * const geometry = new THREE.ShapeGeometry( arcShape );
+ * const material = new THREE.MeshBasicMaterial( { color: 0x00ff00, side: THREE.DoubleSide } );
+ * const mesh = new THREE.Mesh( geometry, material ) ;
+ * scene.add( mesh );
  * ```
- * @see {@link https://threejs.org/docs/index.html#api/en/geometries/ShapeGeometry | Official Documentation}
- * @see {@link https://github.com/mrdoob/three.js/blob/master/src/geometries/ShapeGeometry.js | Source}
+ *
+ * @augments BufferGeometry
+ * @demo scenes/geometry-browser.html#ShapeGeometry
  */
 export class ShapeGeometry extends BufferGeometry {
     /**
-     * Create a new instance of {@link ShapeGeometry}
-     * @param shapes Array of shapes or a single {@link THREE.Shape | Shape}. Default `new Shape([new Vector2(0, 0.5), new Vector2(-0.5, -0.5), new Vector2(0.5, -0.5)])`, _a single triangle shape_.
-     * @param curveSegments Number of segments per shape. Expects a `Integer`. Default `12`
+     * Factory method for creating an instance of this class from the given
+     * JSON object.
+     *
+     * @param {Object} data - A JSON object representing the serialized geometry.
+     * @param {Array<Shape>} shapes - An array of shapes.
+     * @return {ShapeGeometry} A new instance.
      */
-    constructor(shapes?: Shape | Shape[], curveSegments?: number);
-
+    static fromJSON(data: {}, shapes: Array<Shape>): ShapeGeometry;
     /**
-     * A Read-only _string_ to check if `this` object type.
-     * @remarks Sub-classes will update this value.
-     * @defaultValue `ShapeGeometry`
+     * Constructs a new shape geometry.
+     *
+     * @param {Shape|Array<Shape>} [shapes] - A shape or an array of shapes.
+     * @param {number} [curveSegments=12] - Number of segments per curve of the shape. Line curves are never
+     * subdivided, ellipse curves use twice this value and spline curves this value times their point count,
+     * see {@link CurvePath#getPoints}.
      */
-    override readonly type: string | "ShapeGeometry";
-
+    constructor(shapes?: Shape | Array<Shape>, curveSegments?: number);
     /**
-     * An object with a property for each of the constructor parameters.
-     * @remarks Any modification after instantiation does not change the geometry.
+     * Holds the constructor parameters that have been
+     * used to generate the geometry. Any modification
+     * after instantiation does not change the geometry.
+     *
+     * @type {Object}
      */
     readonly parameters: {
         readonly shapes: Shape | Shape[];
         readonly curveSegments: number;
     };
-
-    /** @internal */
-    static fromJSON(data: {}): ShapeGeometry;
+    copy(source: ShapeGeometry): this;
 }
+import { BufferGeometry } from "../core/BufferGeometry.js";
+import { Shape } from "../extras/core/Shape.js";

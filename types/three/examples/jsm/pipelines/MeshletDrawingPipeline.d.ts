@@ -1,13 +1,18 @@
-import { Camera, Object3D, StandardDrawingPipeline } from "three/webgpu";
+import { Camera, Mesh, Object3D, StandardDrawingPipeline } from "three/webgpu";
+import { ImpostorAtlas } from "../utils/ImpostorAtlas.js";
 
 export interface MeshletDrawingPipelineParameters {
     lodThreshold?: number | undefined;
+    lodTransition?: number | undefined;
+    transitionScreenRadius?: number | undefined;
     shadowLodThreshold?: number | undefined;
     minScreenRadius?: number | undefined;
     coarseScreenRadius?: number | undefined;
     debug?: boolean | undefined;
     occlusionCulling?: boolean | undefined;
     depthPrepass?: boolean | undefined;
+    impostorTransition?: number | undefined;
+    dag?: boolean | undefined;
 }
 
 /**
@@ -19,8 +24,8 @@ export interface MeshletDrawingPipelineParameters {
  *
  * The node graph of the material is evaluated on the pulled vertices (position, normal, model matrices and
  * the attributes of the geometry), so custom nodes, lights, shadows and the environment work as usual.
- * Supported are opaque and alpha-tested meshes using front side rendering whose material nodes don't change the geometry,
- * the coverage or the output of the draw. All other objects, and all objects in render calls using a custom
+ * Supported are opaque and alpha-tested meshes using front or double side rendering whose material nodes don't change the geometry,
+ * the coverage or the output of the draw. Double sided materials are not cone culled. All other objects, and all objects in render calls using a custom
  * render object function like shadow passes, are drawn by the regular pipeline. Objects are drawn by the
  * regular pipeline until their geometry is processed.
  * Objects affected by clipping planes use the regular pipeline, including their depth-only passes.
@@ -47,6 +52,11 @@ export interface MeshletDrawingPipelineParameters {
  * } ) );
  * ```
  *
+ * Meshes can have an impostor, the last level of detail after the levels of their clusters, see
+ * {@link MeshletDrawingPipeline#setImpostor}: the culling selects per object, or per instance of instanced meshes, the
+ * camera-facing quad of the impostor once its bounding sphere is smaller on the screen than the radius of the impostor.
+ * Objects and impostors crossfade like the levels of detail, shadow passes draw the impostors facing the light.
+ *
  * MRT outputs of the render call and of the materials are evaluated like for the regular meshes. The matrices
  * of the objects in the previous frame are kept on the GPU, so the velocity of temporal effects like TRAA
  * includes the motion of the objects and the instances.
@@ -63,6 +73,9 @@ export interface MeshletDrawingPipelineParameters {
  * city.add( ...buildings );
  * scene.add( city );
  * ```
+ *
+ * Meshlet drawing requires the WebGPU backend and falls back to the regular pipeline when `renderer.logarithmicDepthBuffer`,
+ * `renderer.localClippingEnabled`, `renderer.clippingPlanes`, `ArrayCamera`, or cube/3D render targets are used.
  *
  * This class is experimental and its interface might change.
  *
@@ -91,6 +104,31 @@ export class MeshletDrawingPipeline extends StandardDrawingPipeline {
      */
     lodThreshold: number;
     /**
+     * Whether the levels of detail of the geometries are a DAG of meshlet groups, so the regions of a large geometry
+     * select their own level. Set before the geometries are processed.
+     *
+     * @type {boolean}
+     * @default false
+     */
+    dag: boolean;
+    /**
+     * The fraction of `lodThreshold` over which adjacent levels of detail crossfade with a complementary
+     * screen-door dither mask (`0` disables transitions).
+     *
+     * @type {number}
+     * @default 0
+     */
+    lodTransition: number;
+    /**
+     * The radius of the bounding sphere of objects on the screen in pixels below which their levels of detail
+     * switch without a transition. The popping of small objects is hardly visible, while their transitions
+     * draw two levels of detail. `0` crossfades all objects, see {@link MeshletDrawingPipeline#lodTransition}.
+     *
+     * @type {number}
+     * @default 0
+     */
+    transitionScreenRadius: number;
+    /**
      * The projected error in shadow map texels below which a simpler level of detail is selected for the
      * shadow casters. The level of detail of shadow passes doesn't depend on the camera, so shadow maps
      * which are not updated every frame stay valid when the camera moves.
@@ -118,15 +156,30 @@ export class MeshletDrawingPipeline extends StandardDrawingPipeline {
      */
     coarseScreenRadius: number;
     /**
-     * The clusters and triangles drawn by the GPU-driven pipeline in the main view, read from the counters of the
-     * culling without waiting for the GPU. The values are updated every interval of frames, the triangles include the degenerate triangles which pad the clusters.
+     * The fraction of the screen radius of impostors (see {@link ImpostorAtlas#screenRadius}) above it over which the
+     * objects crossfade with their impostor, with a screen-door dither mask like the levels of detail. The objects
+     * switch at once without transitions ( `lodTransition` of `0` ) and in shadow passes.
      *
-     * @type {{clusters: number, triangles: number}}
+     * @type {number}
+     * @default 0.25
+     */
+    impostorTransition: number;
+    /**
+     * The clusters and triangles drawn by the GPU-driven pipeline in the main view, read from the counters of the
+     * culling without waiting for the GPU. The values are updated once the last read is done, the triangles include the degenerate triangles which pad the clusters.
+     * `transitionClusters` are the clusters of the dithered crossfades between levels of detail, included in `clusters`.
+     * `impostors` are the camera-facing quads of the impostors drawn instead of the clusters of their objects.
+     * `lodBias` is the factor of `lodThreshold` while the visible clusters exceed the largest buffers of the culling.
+     *
+     * @type {{clusters: number, triangles: number, transitionClusters: number, impostors: number, lodBias: number}}
      * @readonly
      */
     readonly info: {
         clusters: number;
         triangles: number;
+        transitionClusters: number;
+        impostors: number;
+        lodBias: number;
     };
     /**
      * Whether the clusters (meshlets) of the objects drawn by the GPU-driven pipeline should be shown
@@ -164,6 +217,37 @@ export class MeshletDrawingPipeline extends StandardDrawingPipeline {
      * @readonly
      */
     get maxInstances(): number;
+    /**
+     * Sets the impostor of a mesh: the mesh, or each instance of an instanced mesh, drawn by the GPU-driven pipeline is
+     * replaced by the camera-facing quads of the impostor once its bounding sphere is smaller on the screen than the screen radius of
+     * the impostor, the last level of detail after the levels of their clusters. Each instance of instanced meshes
+     * selects its representation, the impostor crossfades with the mesh like the levels of detail. Shadow passes draw
+     * the impostors facing the light, selected by the radius in shadow map texels.
+     *
+     * The atlas is baked before it is drawn while {@link ImpostorAtlas#needsUpdate} is set: here if the renderer of the
+     * pipeline is initialized, otherwise when the scene is compiled or rendered. Atlases flagged later are baked before the
+     * next render, the previous views are drawn meanwhile.
+     *
+     * ```js
+     * const atlas = new ImpostorAtlas( tree );
+     *
+     * renderer.drawingPipeline.setImpostor( tree, atlas );
+     * ```
+     *
+     * The impostor is set per mesh, as the atlas is baked from a geometry and its materials: meshes sharing a geometry
+     * with other materials have their own atlas.
+     *
+     * @param {Mesh} mesh - The mesh, all groups of its geometry are replaced by the impostor.
+     * @param {?ImpostorAtlas} atlas - The impostor atlas, `null` removes the impostor of the mesh.
+     */
+    setImpostor(mesh: Mesh, atlas: ImpostorAtlas | null): void;
+    /**
+     * Returns the impostor of the given mesh.
+     *
+     * @param {Mesh} mesh - The mesh.
+     * @return {?ImpostorAtlas} The impostor atlas, `null` if the mesh has none.
+     */
+    getImpostor(mesh: Mesh): ImpostorAtlas | null;
     /**
      * Prepares the meshlets and geometry LODs before `Renderer.compileAsync()` projects
      * the scene. Shared geometries are processed once, including meshes outside the frustum.
