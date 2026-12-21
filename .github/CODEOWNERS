@@ -1038,12 +1038,11 @@
 /types/contextjs/                                       @kernhanda
 /types/continuation-local-storage/                      @rath @heycalmdown @skwee357
 /types/contrast-color/                                  @domdomegg
-/types/conventional-changelog/                          @JasonHK
 /types/conventional-changelog-config-spec/              @JasonHK
 /types/conventional-changelog-core/                     @JasonHK
-/types/conventional-changelog-writer/                   @JasonHK
 /types/conventional-commits-detector/                   @JamieMagee
 /types/conventional-commits-parser/                     @JasonHK
+/types/convert-array-to-csv/                            @Qiming-Liu
 /types/convert-excel-to-json/                           @UNIDY2002
 /types/convert-layout/                                  @xeningem
 /types/convert-source-map/                              @AndrewGaspar @mgroenhoff @TeamworkGuy2
@@ -1728,7 +1727,6 @@
 /types/encoding-down/                                   @MeirionHughes @danwbyrne
 /types/end-of-stream/                                   @strax
 /types/engine-check/                                    @jgeth
-/types/engine.io/                                       @KentarouTakeda
 /types/enquire.js/                                      @screendriver
 /types/ent/                                             @rogierschouten
 /types/entropy-string/                                  @aaronleopold
@@ -5069,7 +5067,6 @@
 /types/node-pixel/                                      @ScreamZ
 /types/node-polyglot/                                   @timjk @liamross @pmmmwh
 /types/node-postal/                                     @joaocarmo
-/types/node-pushnotifications/                          @menushka @jaulz
 /types/node-ral/                                        @ssddi456
 /types/node-random-name/                                @Ankan002
 /types/node-red/                                        @andersea @tbowmo @bernardobelchior @alexk111 @Shaquu
@@ -5229,7 +5226,6 @@
 /types/object-mapper/                                   @me
 /types/object-merge/                                    @OpenByteDev
 /types/object-path/                                     @pocesar @BendingBender
-/types/object-refs/                                     @3fd
 /types/object-treeify/                                  @patrik-csak
 /types/object.assign/                                   @ljharb
 /types/object.entries/                                  @ljharb
@@ -6712,6 +6708,7 @@
 /types/restify/                                         @blittle @leanazulyoro @mgebundy @quinnlangille @GaikwadPratik
 /types/restify/v4/                                      @blittle
 /types/restify/v5/                                      @blittle @leanazulyoro
+/types/restify/v8/                                      @blittle @leanazulyoro @mgebundy @quinnlangille @GaikwadPratik
 /types/restify-cookies/                                 @weekens
 /types/restify-cors-middleware/                         @dthunell
 /types/restify-plugins/                                 @KostyaTretyak
@@ -7319,6 +7316,7 @@
 /types/square-connect/                                  @ddimitrioglo @mootrichard
 /types/squirejs/                                        @bradleyayers
 /types/srt-to-vtt/                                      @remcohaszing
+/types/srtparsejs/                                      @Qiming-Liu
 /types/ssb-keys/                                        @mjwwit
 /types/ssdeep/                                          @atd-schubert
 /types/ssdeep.js/                                       @JPBM135
@@ -7854,7 +7852,7 @@
 /types/uid-generator/                                   @kylechine
 /types/uid-safe/                                        @geoffreak
 /types/uid2/                                            @levibostian
-/types/uikit/                                           @giovannicandido @s0x @pcdotfan @johanns
+/types/uikit/                                           @giovannicandido @s0x @johanns
 /types/uikit/v2/                                        @giovannicandido @s0x
 /types/uinput/                                          @Fidge123
 /types/uint32/                                          @ffflorian
@@ -8302,7 +8300,6 @@
 /types/wordfilter/                                      @mlc
 /types/wordpress-hash-node/                             @glennreyes
 /types/wordpress__admin/                                @oblakstudio
-/types/wordpress__block-library/                        @dsifford
 /types/wordpress__block-serialization-spec-parser/      @dsifford
 /types/wordpress__customize-browser/                    @marekdedic
 /types/wordpress__edit-post/                            @dsifford
