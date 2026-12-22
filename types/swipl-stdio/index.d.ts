@@ -1,6 +1,6 @@
 /// <reference types="node" />
 
-import { ChildProcessWithoutNullStreams } from "node:child_process";
+import { ChildProcess } from "node:child_process";
 import { EventEmitter } from "node:events";
 
 export type ResultEntry = number | string | ResultList | ResultDict;
@@ -96,7 +96,7 @@ declare class EngineState extends EventEmitter {
 export type { EngineState };
 
 export class Engine {
-    swipl: ChildProcessWithoutNullStreams;
+    swipl: ChildProcess;
     state: EngineState;
     status: number;
     query: Query | null;
