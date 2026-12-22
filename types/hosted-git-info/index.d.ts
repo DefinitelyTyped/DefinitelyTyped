@@ -131,7 +131,7 @@ declare namespace GitHost {
         blobpath?: string | undefined;
         editpath?: string | undefined;
         /** Extracts `user`, `project` and `committish` from a parsed url. */
-        extract: ((url: URL) => HostSegments | undefined);
+        extract: (url: URL) => HostSegments | undefined;
         sshtemplate?: Template | undefined;
         sshurltemplate?: Template | undefined;
         edittemplate?: Template | undefined;

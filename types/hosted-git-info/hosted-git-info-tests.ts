@@ -7,9 +7,7 @@ GitHost.fromUrl("git@github.com:npm/hosted-git-info.git", { noCommittish: true, 
 // $ExpectType GitHost | string | null | undefined
 GitHost.fromManifest({ repository: "git+https://github.com/npm/hosted-git-info.git" });
 
-GitHost.fromManifest({ repository: { url: "git+https://github.com/npm/hosted-git-info.git" } }, {
-    noCommittish: true,
-});
+GitHost.fromManifest({ repository: { url: "git+https://github.com/npm/hosted-git-info.git" } }, { noCommittish: true });
 
 GitHost.parseUrl("git@github.com:npm/hosted-git-info.git"); // $ExpectType URL | undefined
 
