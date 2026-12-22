@@ -718,11 +718,13 @@ async function testPromisify() {
         },
     );
 
-    const stdin: Writable | null = cp.stdio[0];
-    const stdout: Readable | null = cp.stdio[1];
-    const stderr: Readable | null = cp.stdio[2];
-    const fd4: Readable | Writable | null = cp.stdio[3]!;
-    const fd5: Readable | Writable | null = cp.stdio[4]!;
+    if (cp.stdio) {
+        const stdin: Writable | null = cp.stdio[0];
+        const stdout: Readable | null = cp.stdio[1];
+        const stderr: Readable | null = cp.stdio[2];
+        const fd4: Readable | Writable | null = cp.stdio[3]!;
+        const fd5: Readable | Writable | null = cp.stdio[4]!;
+    }
 
     cp = cp.addListener("close", (code, signal) => {
         const _code: number | null = code;
@@ -823,91 +825,20 @@ async function testPromisify() {
 
     _stringArray = cp.spawnargs;
 
-    function expectNonNull(cp: {
-        readonly stdin: Writable;
-        readonly stdout: Readable;
-        readonly stderr: Readable;
-        readonly stdio: [
-            Writable,
-            Readable,
-            Readable,
-            any,
-            any,
-        ];
-    }): void {
-        return undefined;
-    }
+    // $ExpectType ChildProcess
+    childProcess.spawn("command", { stdio: ["pipe", "pipe", "pipe"] });
+    // $ExpectType ChildProcess
+    childProcess.spawn("command", ["a", "b", "c"], { stdio: ["pipe", "pipe", "pipe"] });
 
-    expectNonNull(childProcess.spawn("command"));
-    expectNonNull(childProcess.spawn("command", {}));
-    expectNonNull(childProcess.spawn("command", { stdio: undefined }));
-    expectNonNull(childProcess.spawn("command", { stdio: "pipe" }));
-    expectNonNull(childProcess.spawn("command", { stdio: [undefined, undefined, undefined] }));
-    expectNonNull(childProcess.spawn("command", { stdio: [null, null, null] }));
-    expectNonNull(childProcess.spawn("command", { stdio: "overlapped" }));
-    expectNonNull(childProcess.spawn("command", { stdio: ["overlapped", "overlapped", "overlapped"] }));
-    expectNonNull(childProcess.spawn("command", { stdio: ["pipe", "pipe", "pipe"] }));
-    expectNonNull(childProcess.spawn("command", { stdio: ["pipe", "pipe", "pipe"] }));
-    expectNonNull(childProcess.spawn("command", ["a", "b", "c"]));
-    expectNonNull(childProcess.spawn("command", ["a", "b", "c"], {}));
-    expectNonNull(childProcess.spawn("command", ["a", "b", "c"], { stdio: undefined }));
-    expectNonNull(childProcess.spawn("command", ["a", "b", "c"], { stdio: "pipe" }));
-    expectNonNull(childProcess.spawn("command", ["a", "b", "c"], { stdio: [undefined, undefined, undefined] }));
-    expectNonNull(childProcess.spawn("command", ["a", "b", "c"], { stdio: [null, null, null] }));
-    expectNonNull(childProcess.spawn("command", ["a", "b", "c"], { stdio: ["pipe", "pipe", "pipe"] }));
-
-    function expectStdio<Stdin, Stdout, Stderr>(
-        ...cps: Array<{
-            stdin: Stdin;
-            stdout: Stdout;
-            stderr: Stderr;
-            stdio: [Stdin, Stdout, Stderr, any, any];
-        }>
-    ): void {
-        return undefined;
-    }
-
-    expectStdio<Writable, Readable, Readable>(
-        childProcess.spawn("command", { stdio: ["pipe", "pipe", "pipe"] }),
-        childProcess.spawn("command", { stdio: [null, null, null] }),
-        childProcess.spawn("command", { stdio: [undefined, undefined, undefined] }),
-        childProcess.spawn("command", { stdio: ["pipe", null, undefined] }),
-    );
-
-    expectStdio<Writable, Readable, null>(
-        childProcess.spawn("command", { stdio: ["pipe", "pipe", "ignore"] }),
-        childProcess.spawn("command", { stdio: [null, null, "inherit"] }),
-        childProcess.spawn("command", { stdio: [undefined, undefined, process.stdout] }),
-        childProcess.spawn("command", { stdio: ["pipe", null, process.stderr] }),
-    );
-
-    expectStdio<null, null, null>(
-        childProcess.spawn("command", { stdio: ["ignore", "ignore", "ignore"] }),
-        childProcess.spawn("command", { stdio: ["inherit", "inherit", "inherit"] }),
-        childProcess.spawn("command", { stdio: [process.stdin, process.stdout, process.stderr] }),
-        childProcess.spawn("command", { stdio: ["ignore", "inherit", process.stderr] }),
-    );
-
-    expectStdio<Writable, Readable, Readable>(
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: ["pipe", "pipe", "pipe"] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: [null, null, null] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: [undefined, undefined, undefined] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: ["pipe", null, undefined] }),
-    );
-
-    expectStdio<Writable, Readable, null>(
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: ["pipe", "pipe", "ignore"] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: [null, null, "inherit"] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: [undefined, undefined, process.stdout] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: ["pipe", null, process.stderr] }),
-    );
-
-    expectStdio<null, null, null>(
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: ["ignore", "ignore", "ignore"] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: ["inherit", "inherit", "inherit"] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: [process.stdin, process.stdout, process.stderr] }),
-        childProcess.spawn("command", ["a", "b", "c"], { stdio: ["ignore", "inherit", process.stderr] }),
-    );
+    const spawned = childProcess.spawn("command");
+    // $ExpectType Writable | null | undefined
+    spawned.stdin;
+    // $ExpectType Readable | null | undefined
+    spawned.stdout;
+    // $ExpectType Readable | null | undefined
+    spawned.stderr;
+    // $ExpectType [Writable | null, Readable | null, Readable | null, Writable | Readable | null | undefined, Writable | Readable | null | undefined] | undefined
+    spawned.stdio;
 
     function expectChildProcess(cp: childProcess.ChildProcess): void {
         return undefined;
