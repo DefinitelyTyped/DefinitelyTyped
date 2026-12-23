@@ -5,6 +5,7 @@ declare module "node:domain" {
      * uncaught exceptions to the active `Domain` object.
      *
      * To handle the errors that it catches, listen to its `'error'` event.
+     * @deprecated The `node:domain` module is deprecated.
      */
     class Domain extends EventEmitter {
         /**
@@ -143,6 +144,7 @@ declare module "node:domain" {
          */
         intercept<T extends Function>(callback: T): T;
     }
+    /** @deprecated The `node:domain` module is deprecated. */
     function create(): Domain;
 }
 declare module "domain" {
