@@ -9051,6 +9051,10 @@
             "libraryName": "@wordpress/block-serialization-default-parser",
             "asOfVersion": "4.17.0"
         },
+        "wordpress__block-serialization-spec-parser": {
+            "libraryName": "@wordpress/block-serialization-spec-parser",
+            "asOfVersion": "6.4.0"
+        },
         "wordpress__blocks": {
             "libraryName": "@wordpress/blocks",
             "asOfVersion": "15.17.0"
@@ -9094,6 +9098,10 @@
         "wordpress__dom-ready": {
             "libraryName": "@wordpress/dom-ready",
             "asOfVersion": "2.9.0"
+        },
+        "wordpress__edit-post": {
+            "libraryName": "@wordpress/edit-post",
+            "asOfVersion": "9.4.0"
         },
         "wordpress__editor": {
             "libraryName": "@wordpress/editor",
