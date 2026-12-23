@@ -3,6 +3,7 @@ import cookieParser = require("cookie-parser");
 
 const app = express();
 app.use(cookieParser("optional secret string"));
+app.use(cookieParser("secret", { decode: (val) => (val === "skip" ? undefined : val) }));
 
 const req = null as any as express.Request;
 req.secret; // $ExpectType string | undefined
