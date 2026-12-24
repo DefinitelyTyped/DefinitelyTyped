@@ -432,6 +432,9 @@ React.lazy(() => ({
     },
 }));
 
+declare const lazyLoader: Parameters<typeof React.lazy>[0];
+React.lazy(() => lazyLoader().catch(() => ({ default: LazyTarget })));
+
 <React.Suspense fallback={null} />;
 <React.Suspense />;
 
