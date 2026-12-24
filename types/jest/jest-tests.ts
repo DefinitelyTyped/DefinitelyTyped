@@ -747,6 +747,28 @@ jest.spyOn(spyWithIndexSignatureImpl, "prop");
 // $ExpectType SpyInstance<{ some: string; }, [], any>
 jest.spyOn(spyWithIndexSignatureImpl, "prop", "get");
 
+declare const indexedConstructors: {
+    [key: string]: new() => object;
+    [key: number]: new() => object;
+    readonly Named: new() => SpyableClass;
+    0: new() => SpyableClass;
+};
+// $ExpectType SpyInstance<SpyableClass, [], any>
+jest.spyOn(indexedConstructors, "Named");
+// $ExpectType SpyInstance<SpyableClass, [], any>
+jest.spyOn(indexedConstructors, 0);
+// @ts-expect-error
+jest.spyOn(indexedConstructors, "missing");
+// @ts-expect-error
+jest.spyOn(indexedConstructors, 1);
+
+declare const maybeIndexed: { [key: string]: typeof SpyableClass } | { Named: typeof SpyableClass };
+// @ts-expect-error Named must be declared on both members of the union.
+jest.spyOn(maybeIndexed, "Named");
+
+// $ExpectType SpyInstance<string, [pos: number], any>
+jest.spyOn("abc", "charAt");
+
 let typedSpy: jest.Spied<typeof spiedTarget.returnsVoid>;
 typedSpy = jest.spyOn(spiedTarget, "returnsVoid");
 
