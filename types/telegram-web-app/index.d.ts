@@ -219,6 +219,11 @@ export interface WebApp {
     SecureStorage: SecureStorage;
 
     /**
+     * An object for calling the bot's Telegram Serverless endpoints from the Mini App.
+     */
+    Serverless: Serverless;
+
+    /**
      * Returns true if the user's app supports a version of the Bot API
      * that is equal to or higher than the version passed as the parameter.
      */
@@ -1941,4 +1946,47 @@ export interface SecureStorage {
      * and the second argument will be a boolean indicating whether all values were removed.
      */
     clear: (callback?: (error: string | null, success: boolean) => void) => SecureStorage;
+}
+
+export type JSONValue = string | number | boolean | null | { [k: string]: JSONValue } | readonly JSONValue[];
+
+export interface ServerlessError extends Error {
+    /**
+     * _Optional_. The type of the error returned by the platform.
+     * “ENDPOINT_ERROR” if the endpoint refused the call by throwing an _EndpointError_.
+     * Other values indicate errors reported by the platform, such as “UNAUTHORIZED”
+     * if _initData_ is missing or invalid.
+     */
+    type?: string;
+    /** The HTTP status code of the response, or _0_ if the request could not be completed. */
+    status: number;
+    /** _Optional_. Additional data supplied by the endpoint. */
+    parameters?: Record<string, JSONValue>;
+}
+
+export type ServerlessCallback = (
+    ...args: [error: null, result: unknown] | [error: ServerlessError, result: null]
+) => void;
+
+export interface Serverless {
+    /**
+     * A method that calls the endpoint with the specified name.
+     * The optional _input_ parameter is a JSON-serializable object that is passed to the endpoint
+     * as its first argument. If an optional _callback_ parameter was passed,
+     * the _callback_ function will be called.
+     * In case of an error, the first argument will contain the error.
+     * In case of success, the first argument will be _null_ and the value
+     * returned by the endpoint will be passed as the second argument.
+     *
+     * @example
+     * Telegram.WebApp.Serverless.call('getProfile', {lang: 'en'}, function(error, profile) {
+     *   if (error) {
+     *     console.error(error.message);
+     *     return;
+     *   }
+     *   console.log(profile);
+     * });
+     */
+    call(name: string, callback?: ServerlessCallback): void;
+    call(name: string, input: Record<string, JSONValue> | undefined, callback?: ServerlessCallback): void;
 }
