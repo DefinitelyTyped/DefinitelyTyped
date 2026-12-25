@@ -486,3 +486,13 @@ const poolWithVerify = new Pool({
 poolWithVerify.connect().then(client => {
     console.log("client connected");
 });
+
+const poolWithAsyncOnConnect = new Pool({
+    onConnect: async (client) => {
+        await client.query("SET search_path = app");
+    },
+});
+
+declare const poolConfig: pg.PoolConfig;
+// $ExpectType void | Promise<void> | undefined
+poolConfig.onConnect?.(clientBase);
