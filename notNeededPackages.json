@@ -7743,6 +7743,10 @@
             "libraryName": "set-interval-async",
             "asOfVersion": "3.0.1"
         },
+        "sharedb": {
+            "libraryName": "sharedb",
+            "asOfVersion": "9.0.0"
+        },
         "sharp": {
             "libraryName": "sharp",
             "asOfVersion": "0.32.0"
