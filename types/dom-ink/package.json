@@ -1,0 +1,19 @@
+{
+    "private": true,
+    "name": "@types/dom-ink",
+    "version": "0.0.9999",
+    "nonNpm": true,
+    "nonNpmDescription": "WICG Ink API (Delegated Ink Trail)",
+    "projects": [
+        "https://wicg.github.io/ink-enhancement/"
+    ],
+    "devDependencies": {
+        "@types/dom-ink": "workspace:."
+    },
+    "owners": [
+        {
+            "name": "Hyeon Dokko",
+            "githubUsername": "CO0Ki3"
+        }
+    ]
+}
