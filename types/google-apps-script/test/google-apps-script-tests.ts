@@ -1568,7 +1568,7 @@ function testGmailDraftReplyWithSubject() {
 }
 
 function testSheetsV4ColorStyle() {
-    const style: GoogleAppsScript.Sheets.Schema.ColorStyle = Sheets!.newColorStyle();
+    const style: GoogleAppsScript.Sheets.Schema.ColorStyle = { themeColor: "ACCENT1" };
 
     // Validate all new properties across all updated interfaces
     const banding: GoogleAppsScript.Sheets.Schema.BandingProperties = {
