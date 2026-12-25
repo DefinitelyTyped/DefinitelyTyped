@@ -23,7 +23,7 @@ declare function cookieParser(
 
 declare namespace cookieParser {
     interface CookieParseOptions {
-        decode?(val: string): string;
+        decode?(val: string): string | undefined;
     }
 
     function JSONCookie(jsonCookie: string): object | undefined;
