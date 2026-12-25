@@ -747,6 +747,28 @@ jest.spyOn(spyWithIndexSignatureImpl, "prop");
 // $ExpectType SpyInstance<{ some: string; }, [], any>
 jest.spyOn(spyWithIndexSignatureImpl, "prop", "get");
 
+declare const indexedConstructors: {
+    [key: string]: new() => object;
+    [key: number]: new() => object;
+    readonly Named: new() => SpyableClass;
+    0: new() => SpyableClass;
+};
+// $ExpectType SpyInstance<SpyableClass, [], any>
+jest.spyOn(indexedConstructors, "Named");
+// $ExpectType SpyInstance<SpyableClass, [], any>
+jest.spyOn(indexedConstructors, 0);
+// @ts-expect-error
+jest.spyOn(indexedConstructors, "missing");
+// @ts-expect-error
+jest.spyOn(indexedConstructors, 1);
+
+declare const maybeIndexed: { [key: string]: typeof SpyableClass } | { Named: typeof SpyableClass };
+// @ts-expect-error Named must be declared on both members of the union.
+jest.spyOn(maybeIndexed, "Named");
+
+// $ExpectType SpyInstance<string, [pos: number], any>
+jest.spyOn("abc", "charAt");
+
 let typedSpy: jest.Spied<typeof spiedTarget.returnsVoid>;
 typedSpy = jest.spyOn(spiedTarget, "returnsVoid");
 
@@ -1979,3 +2001,29 @@ test("import.meta.jest replaces the global jest in ESM", () => {
 
     importMetaJest.fn();
 });
+
+// A callable constructor must keep constructor inference, even under a string index.
+declare const indexedSpyTarget: {
+    [key: string]: (...args: any[]) => unknown;
+    factory: DateConstructor;
+    run(value: number): string;
+};
+const indexedDateSpy: jest.SpiedClass<DateConstructor> = jest.spyOn(indexedSpyTarget, "factory");
+// $ExpectType SpyInstance<string, [value: number], any>
+jest.spyOn(indexedSpyTarget, "run");
+
+// String keys must exist on the target. Do not infer inherited Object methods.
+declare const spyMethods: { readonly run: (value: number) => string; other(): number; label: string };
+// @ts-expect-error
+jest.spyOn(spyMethods, "toString");
+// @ts-expect-error
+jest.spyOn(spyMethods, "label");
+jest.spyOn(spyMethods, "run").mockImplementation(value => value.toFixed());
+declare const invalidSpyKey: "run" | "label";
+// @ts-expect-error
+jest.spyOn(spyMethods, invalidSpyKey);
+
+// A tuple's numeric index is not interchangeable with a declared string key.
+declare const spyTuple: readonly [() => number, string];
+// @ts-expect-error
+jest.spyOn(spyTuple, 0);
