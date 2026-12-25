@@ -2001,3 +2001,29 @@ test("import.meta.jest replaces the global jest in ESM", () => {
 
     importMetaJest.fn();
 });
+
+// A callable constructor must keep constructor inference, even under a string index.
+declare const indexedSpyTarget: {
+    [key: string]: (...args: any[]) => unknown;
+    factory: DateConstructor;
+    run(value: number): string;
+};
+const indexedDateSpy: jest.SpiedClass<DateConstructor> = jest.spyOn(indexedSpyTarget, "factory");
+// $ExpectType SpyInstance<string, [value: number], any>
+jest.spyOn(indexedSpyTarget, "run");
+
+// String keys must exist on the target. Do not infer inherited Object methods.
+declare const spyMethods: { readonly run: (value: number) => string; other(): number; label: string };
+// @ts-expect-error
+jest.spyOn(spyMethods, "toString");
+// @ts-expect-error
+jest.spyOn(spyMethods, "label");
+jest.spyOn(spyMethods, "run").mockImplementation(value => value.toFixed());
+declare const invalidSpyKey: "run" | "label";
+// @ts-expect-error
+jest.spyOn(spyMethods, invalidSpyKey);
+
+// A tuple's numeric index is not interchangeable with a declared string key.
+declare const spyTuple: readonly [() => number, string];
+// @ts-expect-error
+jest.spyOn(spyTuple, 0);
