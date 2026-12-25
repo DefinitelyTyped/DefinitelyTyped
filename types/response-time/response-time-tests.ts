@@ -7,6 +7,8 @@ import express = require("express");
 {
     const app = express();
     app.use(responseTime());
+    app.use(responseTime(3));
+    app.use(responseTime({ digits: 3, header: "X-Time", suffix: true }));
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////
