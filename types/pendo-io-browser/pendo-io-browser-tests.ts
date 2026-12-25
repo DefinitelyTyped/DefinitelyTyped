@@ -4,6 +4,12 @@ pendo.initialize();
 
 pendo.initialize({});
 
+declare const visitorId: string | undefined;
+pendo.initialize({ visitor: { id: visitorId, name: "Neo" } });
+pendo.identify({ account: { id: undefined } });
+// @ts-expect-error Identity IDs must still be strings when provided.
+pendo.initialize({ visitor: { id: 123 } });
+
 pendo.initialize({
     visitor: {
         id: "PUT_VISITOR_ID_HERE",

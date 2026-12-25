@@ -12,7 +12,7 @@ declare namespace pendo {
         [key: string]: string | number | boolean | string[] | null;
     }
 
-    type IdentityMetadata = { id?: string | undefined } & Metadata;
+    type IdentityMetadata = { id?: string | undefined } & Partial<Metadata>;
 
     /** cookie domains should start with a dot, e.g. ".example.com" */
     type IdentityCookieDomain = `.${string}`;
