@@ -1,10 +1,13 @@
 import {
+    Callback,
     configure,
     Context,
     ContextBlock,
     Environment,
     FileSystemLoader,
+    ILoaderAny,
     PrecompiledLoader,
+    PrecompiledSource,
     PrecompiledTemplate,
     precompileString,
 } from "nunjucks";
@@ -83,3 +86,28 @@ new slim.Environment(rootLoader);
 const sharedLoader: typeof PrecompiledLoader = slim.PrecompiledLoader;
 // @ts-expect-error
 new PrecompiledLoader([]);
+
+const syncPrecompiledLoader: ILoaderAny = {
+    getSource(name: string): PrecompiledSource | null {
+        return rootLoader.getSource(name);
+    },
+};
+const asyncPrecompiledLoader: ILoaderAny<PrecompiledSource> = {
+    async: true,
+    getSource(name: string, callback: Callback<Error, PrecompiledSource>): void {
+        callback(null, rootLoader.getSource(name));
+    },
+};
+new slim.Environment(asyncPrecompiledLoader);
+
+const asyncTextLoader: ILoaderAny = {
+    async: true,
+    getSource(name, callback) {
+        // $ExpectType Callback<Error, LoaderSource>
+        callback;
+        // @ts-expect-error
+        callback(null, rootLoader.getSource(name));
+        callback(null, { src: "Hello", path: name, noCache: false });
+    },
+};
+new Environment([asyncTextLoader, syncPrecompiledLoader, asyncPrecompiledLoader]);
