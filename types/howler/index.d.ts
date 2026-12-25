@@ -83,6 +83,15 @@ export interface HowlOptions extends HowlListeners, PannerAttributes {
      */
     volume?: number | undefined;
 
+    /** Initial stereo pan, from -1 (left) to 1 (right). */
+    stereo?: number | undefined;
+
+    /** Initial position of the sound in 3D space. */
+    pos?: SpatialPosition | undefined;
+
+    /** Direction the sound source faces in 3D space. */
+    orientation?: SpatialOrientation | undefined;
+
     /**
      * Set to true to force HTML5 Audio. This should be used for large audio files so that you don't
      * have to wait for the full file to be downloaded and decoded before playing.
