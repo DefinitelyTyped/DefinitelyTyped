@@ -1424,6 +1424,246 @@ function testDocs() {
     const newTable = docs.newTable();
     // $ExpectType TextStyle
     const newTextStyle = docs.newTextStyle();
+    // $ExpectType AcceptSuggestionRequest
+    const newAcceptSuggestionRequest = docs.newAcceptSuggestionRequest();
+    // $ExpectType AddCommentReplyRequest
+    const newAddCommentReplyRequest = docs.newAddCommentReplyRequest();
+    // $ExpectType AddDocumentTabRequest
+    const newAddDocumentTabRequest = docs.newAddDocumentTabRequest();
+    // $ExpectType AutoText
+    const newAutoText = docs.newAutoText();
+    // $ExpectType Background
+    const newBackground = docs.newBackground();
+    // $ExpectType Body
+    const newBody = docs.newBody();
+    // $ExpectType BookmarkLink
+    const newBookmarkLink = docs.newBookmarkLink();
+    // $ExpectType Bullet
+    const newBullet = docs.newBullet();
+    // $ExpectType Color
+    const newColor = docs.newColor();
+    // $ExpectType ColumnBreak
+    const newColumnBreak = docs.newColumnBreak();
+    // $ExpectType CommentThread
+    const newCommentThread = docs.newCommentThread();
+    // $ExpectType CreateDropdownDefinitionRequest
+    const newCreateDropdownDefinitionRequest = docs.newCreateDropdownDefinitionRequest();
+    // $ExpectType CreateFooterRequest
+    const newCreateFooterRequest = docs.newCreateFooterRequest();
+    // $ExpectType CreateFootnoteRequest
+    const newCreateFootnoteRequest = docs.newCreateFootnoteRequest();
+    // $ExpectType CreateHeaderRequest
+    const newCreateHeaderRequest = docs.newCreateHeaderRequest();
+    // $ExpectType CreateNamedRangeRequest
+    const newCreateNamedRangeRequest = docs.newCreateNamedRangeRequest();
+    // $ExpectType CreateParagraphBulletsRequest
+    const newCreateParagraphBulletsRequest = docs.newCreateParagraphBulletsRequest();
+    // $ExpectType DateElement
+    const newDateElement = docs.newDateElement();
+    // $ExpectType DateElementProperties
+    const newDateElementProperties = docs.newDateElementProperties();
+    // $ExpectType DeleteCommentReplyRequest
+    const newDeleteCommentReplyRequest = docs.newDeleteCommentReplyRequest();
+    // $ExpectType DeleteCommentRequest
+    const newDeleteCommentRequest = docs.newDeleteCommentRequest();
+    // $ExpectType DeleteContentRangeRequest
+    const newDeleteContentRangeRequest = docs.newDeleteContentRangeRequest();
+    // $ExpectType DeleteDropdownDefinitionRequest
+    const newDeleteDropdownDefinitionRequest = docs.newDeleteDropdownDefinitionRequest();
+    // $ExpectType DeleteFooterRequest
+    const newDeleteFooterRequest = docs.newDeleteFooterRequest();
+    // $ExpectType DeleteHeaderRequest
+    const newDeleteHeaderRequest = docs.newDeleteHeaderRequest();
+    // $ExpectType DeleteNamedRangeRequest
+    const newDeleteNamedRangeRequest = docs.newDeleteNamedRangeRequest();
+    // $ExpectType DeleteParagraphBulletsRequest
+    const newDeleteParagraphBulletsRequest = docs.newDeleteParagraphBulletsRequest();
+    // $ExpectType DeletePositionedObjectRequest
+    const newDeletePositionedObjectRequest = docs.newDeletePositionedObjectRequest();
+    // $ExpectType DeleteSuggestionRequest
+    const newDeleteSuggestionRequest = docs.newDeleteSuggestionRequest();
+    // $ExpectType DeleteTabRequest
+    const newDeleteTabRequest = docs.newDeleteTabRequest();
+    // $ExpectType DeleteTableColumnRequest
+    const newDeleteTableColumnRequest = docs.newDeleteTableColumnRequest();
+    // $ExpectType DeleteTableRowRequest
+    const newDeleteTableRowRequest = docs.newDeleteTableRowRequest();
+    // $ExpectType Dimension
+    const newDimension = docs.newDimension();
+    // $ExpectType DocumentFormat
+    const newDocumentFormat = docs.newDocumentFormat();
+    // $ExpectType DocumentStyle
+    const newDocumentStyle = docs.newDocumentStyle();
+    // $ExpectType DocumentTab
+    const newDocumentTab = docs.newDocumentTab();
+    // $ExpectType Dropdown
+    const newDropdown = docs.newDropdown();
+    // $ExpectType DropdownDefinition
+    const newDropdownDefinition = docs.newDropdownDefinition();
+    // $ExpectType DropdownDefinitionProperties
+    const newDropdownDefinitionProperties = docs.newDropdownDefinitionProperties();
+    // $ExpectType DropdownOption
+    const newDropdownOption = docs.newDropdownOption();
+    // $ExpectType DropdownProperties
+    const newDropdownProperties = docs.newDropdownProperties();
+    // $ExpectType EndOfSegmentLocation
+    const newEndOfSegmentLocation = docs.newEndOfSegmentLocation();
+    // $ExpectType Equation
+    const newEquation = docs.newEquation();
+    // $ExpectType FootnoteReference
+    const newFootnoteReference = docs.newFootnoteReference();
+    // $ExpectType HeadingLink
+    const newHeadingLink = docs.newHeadingLink();
+    // $ExpectType HorizontalRule
+    const newHorizontalRule = docs.newHorizontalRule();
+    // $ExpectType InlineObjectElement
+    const newInlineObjectElement = docs.newInlineObjectElement();
+    // $ExpectType InsertCommentRequest
+    const newInsertCommentRequest = docs.newInsertCommentRequest();
+    // $ExpectType InsertDateRequest
+    const newInsertDateRequest = docs.newInsertDateRequest();
+    // $ExpectType InsertDropdownRequest
+    const newInsertDropdownRequest = docs.newInsertDropdownRequest();
+    // $ExpectType InsertInlineImageRequest
+    const newInsertInlineImageRequest = docs.newInsertInlineImageRequest();
+    // $ExpectType InsertPageBreakRequest
+    const newInsertPageBreakRequest = docs.newInsertPageBreakRequest();
+    // $ExpectType InsertPersonRequest
+    const newInsertPersonRequest = docs.newInsertPersonRequest();
+    // $ExpectType InsertRichLinkRequest
+    const newInsertRichLinkRequest = docs.newInsertRichLinkRequest();
+    // $ExpectType InsertSectionBreakRequest
+    const newInsertSectionBreakRequest = docs.newInsertSectionBreakRequest();
+    // $ExpectType InsertTableColumnRequest
+    const newInsertTableColumnRequest = docs.newInsertTableColumnRequest();
+    // $ExpectType InsertTableRequest
+    const newInsertTableRequest = docs.newInsertTableRequest();
+    // $ExpectType InsertTableRowRequest
+    const newInsertTableRowRequest = docs.newInsertTableRowRequest();
+    // $ExpectType InsertTextRequest
+    const newInsertTextRequest = docs.newInsertTextRequest();
+    // $ExpectType Link
+    const newLink = docs.newLink();
+    // $ExpectType Location
+    const newLocation = docs.newLocation();
+    // $ExpectType MergeTableCellsRequest
+    const newMergeTableCellsRequest = docs.newMergeTableCellsRequest();
+    // $ExpectType NamedStyle
+    const newNamedStyle = docs.newNamedStyle();
+    // $ExpectType NamedStyles
+    const newNamedStyles = docs.newNamedStyles();
+    // $ExpectType OptionalColor
+    const newOptionalColor = docs.newOptionalColor();
+    // $ExpectType PageBreak
+    const newPageBreak = docs.newPageBreak();
+    // $ExpectType ParagraphBorder
+    const newParagraphBorder = docs.newParagraphBorder();
+    // $ExpectType ParagraphElement
+    const newParagraphElement = docs.newParagraphElement();
+    // $ExpectType ParagraphStyle
+    const newParagraphStyle = docs.newParagraphStyle();
+    // $ExpectType Person
+    const newPerson = docs.newPerson();
+    // $ExpectType PersonProperties
+    const newPersonProperties = docs.newPersonProperties();
+    // $ExpectType PinTableHeaderRowsRequest
+    const newPinTableHeaderRowsRequest = docs.newPinTableHeaderRowsRequest();
+    // $ExpectType Post
+    const newPost = docs.newPost();
+    // $ExpectType PostAuthor
+    const newPostAuthor = docs.newPostAuthor();
+    // $ExpectType Range
+    const newRange = docs.newRange();
+    // $ExpectType RejectSuggestionRequest
+    const newRejectSuggestionRequest = docs.newRejectSuggestionRequest();
+    // $ExpectType ReplaceAllTextRequest
+    const newReplaceAllTextRequest = docs.newReplaceAllTextRequest();
+    // $ExpectType ReplaceImageRequest
+    const newReplaceImageRequest = docs.newReplaceImageRequest();
+    // $ExpectType ReplaceNamedRangeContentRequest
+    const newReplaceNamedRangeContentRequest = docs.newReplaceNamedRangeContentRequest();
+    // $ExpectType RgbColor
+    const newRgbColor = docs.newRgbColor();
+    // $ExpectType RichLink
+    const newRichLink = docs.newRichLink();
+    // $ExpectType RichLinkProperties
+    const newRichLinkProperties = docs.newRichLinkProperties();
+    // $ExpectType SectionBreak
+    const newSectionBreak = docs.newSectionBreak();
+    // $ExpectType SectionColumnProperties
+    const newSectionColumnProperties = docs.newSectionColumnProperties();
+    // $ExpectType SectionStyle
+    const newSectionStyle = docs.newSectionStyle();
+    // $ExpectType Shading
+    const newShading = docs.newShading();
+    // $ExpectType Size
+    const newSize = docs.newSize();
+    // $ExpectType StructuralElement
+    const newStructuralElement = docs.newStructuralElement();
+    // $ExpectType SubstringMatchCriteria
+    const newSubstringMatchCriteria = docs.newSubstringMatchCriteria();
+    // $ExpectType SuggestionThread
+    const newSuggestionThread = docs.newSuggestionThread();
+    // $ExpectType Tab
+    const newTab = docs.newTab();
+    // $ExpectType TabProperties
+    const newTabProperties = docs.newTabProperties();
+    // $ExpectType TabStop
+    const newTabStop = docs.newTabStop();
+    // $ExpectType TableCell
+    const newTableCell = docs.newTableCell();
+    // $ExpectType TableCellBorder
+    const newTableCellBorder = docs.newTableCellBorder();
+    // $ExpectType TableCellLocation
+    const newTableCellLocation = docs.newTableCellLocation();
+    // $ExpectType TableCellStyle
+    const newTableCellStyle = docs.newTableCellStyle();
+    // $ExpectType TableColumnProperties
+    const newTableColumnProperties = docs.newTableColumnProperties();
+    // $ExpectType TableOfContents
+    const newTableOfContents = docs.newTableOfContents();
+    // $ExpectType TableRange
+    const newTableRange = docs.newTableRange();
+    // $ExpectType TableRow
+    const newTableRow = docs.newTableRow();
+    // $ExpectType TableRowStyle
+    const newTableRowStyle = docs.newTableRowStyle();
+    // $ExpectType TableStyle
+    const newTableStyle = docs.newTableStyle();
+    // $ExpectType TabsCriteria
+    const newTabsCriteria = docs.newTabsCriteria();
+    // $ExpectType TextRun
+    const newTextRun = docs.newTextRun();
+    // $ExpectType UnmergeTableCellsRequest
+    const newUnmergeTableCellsRequest = docs.newUnmergeTableCellsRequest();
+    // $ExpectType UpdateCommentPostRequest
+    const newUpdateCommentPostRequest = docs.newUpdateCommentPostRequest();
+    // $ExpectType UpdateDocumentStyleRequest
+    const newUpdateDocumentStyleRequest = docs.newUpdateDocumentStyleRequest();
+    // $ExpectType UpdateDocumentTabPropertiesRequest
+    const newUpdateDocumentTabPropertiesRequest = docs.newUpdateDocumentTabPropertiesRequest();
+    // $ExpectType UpdateDropdownDefinitionPropertiesRequest
+    const newUpdateDropdownDefinitionPropertiesRequest = docs.newUpdateDropdownDefinitionPropertiesRequest();
+    // $ExpectType UpdateDropdownPropertiesRequest
+    const newUpdateDropdownPropertiesRequest = docs.newUpdateDropdownPropertiesRequest();
+    // $ExpectType UpdateNamedStyleRequest
+    const newUpdateNamedStyleRequest = docs.newUpdateNamedStyleRequest();
+    // $ExpectType UpdateParagraphStyleRequest
+    const newUpdateParagraphStyleRequest = docs.newUpdateParagraphStyleRequest();
+    // $ExpectType UpdateSectionStyleRequest
+    const newUpdateSectionStyleRequest = docs.newUpdateSectionStyleRequest();
+    // $ExpectType UpdateTableCellStyleRequest
+    const newUpdateTableCellStyleRequest = docs.newUpdateTableCellStyleRequest();
+    // $ExpectType UpdateTableColumnPropertiesRequest
+    const newUpdateTableColumnPropertiesRequest = docs.newUpdateTableColumnPropertiesRequest();
+    // $ExpectType UpdateTableRowStyleRequest
+    const newUpdateTableRowStyleRequest = docs.newUpdateTableRowStyleRequest();
+    // $ExpectType UpdateTextStyleRequest
+    const newUpdateTextStyleRequest = docs.newUpdateTextStyleRequest();
+    // $ExpectType WeightedFontFamily
+    const newWeightedFontFamily = docs.newWeightedFontFamily();
+    // $ExpectType WriteControl
+    const newWriteControl = docs.newWriteControl();
 }
 
 function testDriveActivity() {
