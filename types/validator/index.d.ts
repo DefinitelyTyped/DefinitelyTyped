@@ -606,10 +606,18 @@ declare namespace validator {
      */
     export function isHexadecimal(str: string): boolean;
 
+    export interface IsHexColorOptions {
+        /**
+         * if true, enforce # prefix
+         * @default false
+         */
+        require_hashtag?: boolean | undefined;
+    }
+
     /**
      * Check if the string is a hexadecimal color.
      */
-    export function isHexColor(str: string): boolean;
+    export function isHexColor(str: string, options?: IsHexColorOptions): boolean;
 
     /**
      * Check if the string is an HSL (hue, saturation, lightness, optional alpha) color based on CSS Colors Level 4 specification.
