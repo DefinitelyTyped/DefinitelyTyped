@@ -33,6 +33,8 @@ export default class IGUserForIGOnlyAPI extends AbstractCrudObject {
     deleteMessengerProfile(params?: Record<string, any>): Promise<any>;
     getMessengerProfile(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createMessengerProfile(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    createPassThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    createReleaseThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getStories(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     deleteSubscribedApps(params?: Record<string, any>): Promise<any>;
     getSubscribedApps(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;

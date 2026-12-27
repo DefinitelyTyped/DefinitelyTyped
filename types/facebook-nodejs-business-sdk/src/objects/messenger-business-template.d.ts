@@ -14,10 +14,15 @@ export default class MessengerBusinessTemplate extends AbstractCrudObject {
         last_updated_time: "last_updated_time";
         library_template_name: "library_template_name";
         name: "name";
+        parameter_format: "parameter_format";
         rejected_reason: "rejected_reason";
         rejection_reasons: "rejection_reasons";
         specific_rejection_reasons: "specific_rejection_reasons";
         status: "status";
+    }>;
+    static get ParameterFormat(): Readonly<{
+        named: "NAMED";
+        positional: "POSITIONAL";
     }>;
     static get Status(): Readonly<{
         approved: "APPROVED";

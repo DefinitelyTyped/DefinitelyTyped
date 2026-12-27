@@ -12,6 +12,7 @@ export default class VideoCopyrightRule extends AbstractCrudObject {
         id: "id";
         is_in_migration: "is_in_migration";
         name: "name";
+        validity_status: "validity_status";
     }>;
     static get Source(): Readonly<{
         match_settings_dialog: "MATCH_SETTINGS_DIALOG";

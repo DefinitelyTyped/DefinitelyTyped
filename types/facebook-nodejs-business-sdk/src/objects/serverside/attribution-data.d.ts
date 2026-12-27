@@ -23,7 +23,10 @@ export default class AttributionData {
     _decline_reason: typeof DeclineReason;
     _auditing_token: string;
     _linkage_key: string;
+    _touchpoint_id: string;
     _attribution_setting: AttributionSetting;
+    _total_credit: number;
+    _partner_client_id: string;
     /**
      * @param {String} scope Touchpoint type
      * @param {Number} visit_time Time that the campaign_id or fbc was first received
@@ -41,9 +44,12 @@ export default class AttributionData {
      * @param {DeclineReason} decline_reason The decline reason for the attribution, check decline-reason.js file.
      * @param {String} auditing_token The auditing token for the attribution.
      * @param {String} linkage_key The linkage key for the attribution.
+     * @param {String} touchpoint_id Unique identifier for touchpoint events shared by Meta with advertisers.
      * @param {AttributionSetting} attribution_setting The attribution setting configuration.
+     * @param {Number} total_credit Total credit attributed to all publishers for this conversion.
+     * @param {String} partner_client_id Partner workspace/dashboard identifier for dedup across shared pixels.
      */
-    constructor(scope?: string, visit_time?: number, ad_id?: string, adset_id?: string, campaign_id?: string, attribution_share?: number, attribution_model?: typeof AttributionModel, attr_window?: number, attribution_value?: number, attribution_source?: string, touchpoint_type?: string, touchpoint_ts?: number, attribution_method?: typeof AttributionMethod, decline_reason?: typeof DeclineReason, auditing_token?: string, linkage_key?: string, attribution_setting?: AttributionSetting);
+    constructor(scope?: string, visit_time?: number, ad_id?: string, adset_id?: string, campaign_id?: string, attribution_share?: number, attribution_model?: typeof AttributionModel, attr_window?: number, attribution_value?: number, attribution_source?: string, touchpoint_type?: string, touchpoint_ts?: number, attribution_method?: typeof AttributionMethod, decline_reason?: typeof DeclineReason, auditing_token?: string, linkage_key?: string, touchpoint_id?: string, attribution_setting?: AttributionSetting, total_credit?: number, partner_client_id?: string);
     /**
      * Returns the scope of the attribution data.
      * Exmaple: 'click'.
@@ -301,6 +307,22 @@ export default class AttributionData {
      */
     setLinkageKey(linkage_key: string): AttributionData;
     /**
+     * Returns the touchpoint id of the attribution data.
+     * Example: 'tp_abc123'
+     */
+    get touchpoint_id(): string;
+    /**
+     * Set the touchpoint id of the attribution data.
+     * @param {String} touchpoint_id Unique identifier for touchpoint events shared by Meta with advertisers.
+     */
+    set touchpoint_id(touchpoint_id: string);
+    /**
+     * Set the touchpoint id of the attribution data.
+     * @param {String} touchpoint_id Unique identifier for touchpoint events shared by Meta with advertisers.
+     * @returns {AttributionData}
+     */
+    setTouchpointId(touchpoint_id: string): AttributionData;
+    /**
      * Returns the attribution setting of the attribution data.
      */
     get attribution_setting(): AttributionSetting;
@@ -315,6 +337,37 @@ export default class AttributionData {
      * @returns {AttributionData}
      */
     setAttributionSetting(attribution_setting: AttributionSetting): AttributionData;
+    /**
+     * Returns the total_credit of the attribution data.
+     */
+    get total_credit(): number;
+    /**
+     * Set the total_credit of the attribution data.
+     * @param {Number} total_credit Total credit attributed to all publishers for this conversion.
+     */
+    set total_credit(total_credit: number);
+    /**
+     * Set the total_credit of the attribution data.
+     * @param {Number} total_credit Total credit attributed to all publishers for this conversion.
+     * @returns {AttributionData}
+     */
+    setTotalCredit(total_credit: number): AttributionData;
+    /**
+     * Returns the partner_client_id of the attribution data.
+     * Example: 'partner_workspace_123'
+     */
+    get partner_client_id(): string;
+    /**
+     * Set the partner_client_id of the attribution data.
+     * @param {String} partner_client_id Partner workspace/dashboard identifier for dedup across shared pixels.
+     */
+    set partner_client_id(partner_client_id: string);
+    /**
+     * Set the partner_client_id of the attribution data.
+     * @param {String} partner_client_id Partner workspace/dashboard identifier for dedup across shared pixels.
+     * @returns {AttributionData}
+     */
+    setPartnerClientId(partner_client_id: string): AttributionData;
     /**
     * Returns the normalized payload for the attribution data.
     * @returns {Object} normalized attribution data payload.

@@ -1,5 +1,4 @@
 import { AbstractCrudObject } from "./../abstract-crud-object";
-import Cursor from "./../cursor";
 /**
  * CommerceOrderTransactionDetail
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
@@ -19,8 +18,5 @@ export default class CommerceOrderTransactionDetail extends AbstractCrudObject {
         transaction_date: "transaction_date";
         transaction_type: "transaction_type";
         transfer_id: "transfer_id";
-        id: "id";
     }>;
-    getItems(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getTaxDetails(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
 }

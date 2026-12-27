@@ -15,7 +15,6 @@ export default class Canvas extends AbstractCrudObject {
         collection_thumbnails: "collection_thumbnails";
         dynamic_setting: "dynamic_setting";
         element_payload: "element_payload";
-        elements: "elements";
         fb_body_elements: "fb_body_elements";
         hero_asset_facebook_post_id: "hero_asset_facebook_post_id";
         hero_asset_instagram_media_id: "hero_asset_instagram_media_id";

@@ -41,6 +41,7 @@ export default class Application extends AbstractCrudObject {
         category: "category";
         client_config: "client_config";
         company: "company";
+        config_ids: "config_ids";
         configured_ios_sso: "configured_ios_sso";
         contact_email: "contact_email";
         created_time: "created_time";
@@ -132,6 +133,7 @@ export default class Application extends AbstractCrudObject {
     }>;
     static get AnPlatforms(): Readonly<{
         android: "ANDROID";
+        ctv: "CTV";
         desktop: "DESKTOP";
         galaxy: "GALAXY";
         instant_articles: "INSTANT_ARTICLES";
@@ -207,7 +209,7 @@ export default class Application extends AbstractCrudObject {
     getAppInstalledGroups(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createAppPushDeviceToken(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Application>;
     getAppAssets(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createAsset(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Application>;
+    createAsSet(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Application>;
     getAuthorizedAdAccounts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getButtonAutoDetectionDeviceSelection(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getCloudbridgeSettings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -232,11 +234,11 @@ export default class Application extends AbstractCrudObject {
     getServerDomainInfos(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getSgwDatasetStatus(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getSgwInstallDeferralLink(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getSubscribedDomains(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getSubscribedDomainsPhishing(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     deleteSubscriptions(params?: Record<string, any>): Promise<any>;
     getSubscriptions(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createSubscription(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    getThreatPrivacyGroupsMember(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    getThreatPrivacyGroupsOwner(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createUpload(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     createWhatsAppBusinessSolution(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Application>;
     getWhatsAppBusinessSolutions(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;

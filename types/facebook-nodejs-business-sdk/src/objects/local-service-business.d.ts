@@ -11,7 +11,6 @@ export default class LocalServiceBusiness extends AbstractCrudObject {
         availability: "availability";
         brand: "brand";
         category: "category";
-        category_specific_fields: "category_specific_fields";
         condition: "condition";
         cuisine_type: "cuisine_type";
         currency: "currency";
@@ -51,6 +50,7 @@ export default class LocalServiceBusiness extends AbstractCrudObject {
         available_for_order: "AVAILABLE_FOR_ORDER";
         discontinued: "DISCONTINUED";
         in_stock: "IN_STOCK";
+        mark_as_expired: "MARK_AS_EXPIRED";
         mark_as_sold: "MARK_AS_SOLD";
         out_of_stock: "OUT_OF_STOCK";
         pending: "PENDING";

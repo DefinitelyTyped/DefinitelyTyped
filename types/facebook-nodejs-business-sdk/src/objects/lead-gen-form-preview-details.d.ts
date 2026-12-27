@@ -7,7 +7,6 @@ export default class LeadGenFormPreviewDetails extends AbstractCrudObject {
     static get Fields(): Readonly<{
         book_on_website_text: "book_on_website_text";
         call_business_text: "call_business_text";
-        call_to_action_title: "call_to_action_title";
         chat_on_messenger_text: "chat_on_messenger_text";
         chat_on_whatsapp_text: "chat_on_whatsapp_text";
         contact_information_text: "contact_information_text";
@@ -45,6 +44,9 @@ export default class LeadGenFormPreviewDetails extends AbstractCrudObject {
         return_to_facebook_text: "return_to_facebook_text";
         review_your_info_text: "review_your_info_text";
         secure_sharing_text: "secure_sharing_text";
+        secure_sharing_text_for_embedded_booking: "secure_sharing_text_for_embedded_booking";
+        secure_sharing_text_for_embedded_booking_calendly: "secure_sharing_text_for_embedded_booking_calendly";
+        secure_sharing_text_for_embedded_booking_ghl: "secure_sharing_text_for_embedded_booking_ghl";
         secure_sharing_text_for_optional_privacy_policy: "secure_sharing_text_for_optional_privacy_policy";
         slide_to_submit_text: "slide_to_submit_text";
         social_proof_section_headers: "social_proof_section_headers";

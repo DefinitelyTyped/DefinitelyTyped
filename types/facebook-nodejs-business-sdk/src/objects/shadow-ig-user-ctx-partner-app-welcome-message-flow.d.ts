@@ -14,4 +14,9 @@ export default class ShadowIGUserCTXPartnerAppWelcomeMessageFlow extends Abstrac
         name: "name";
         welcome_message_flow: "welcome_message_flow";
     }>;
+    static get EligiblePlatforms(): Readonly<{
+        instagram: "INSTAGRAM";
+        messenger: "MESSENGER";
+        whatsapp: "WHATSAPP";
+    }>;
 }

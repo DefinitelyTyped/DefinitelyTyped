@@ -17,6 +17,7 @@ export default class ReachFrequencyPrediction extends AbstractCrudObject {
         campaign_id: "campaign_id";
         campaign_time_start: "campaign_time_start";
         campaign_time_stop: "campaign_time_stop";
+        cpm: "cpm";
         currency: "currency";
         curve_budget_reach: "curve_budget_reach";
         curve_reach: "curve_reach";
@@ -64,6 +65,7 @@ export default class ReachFrequencyPrediction extends AbstractCrudObject {
         is_io: "is_io";
         is_reserved_buying: "is_reserved_buying";
         is_trp: "is_trp";
+        meta_moment_maker_spec: "meta_moment_maker_spec";
         name: "name";
         objective: "objective";
         objective_name: "objective_name";
@@ -79,10 +81,12 @@ export default class ReachFrequencyPrediction extends AbstractCrudObject {
         plan_type: "plan_type";
         prediction_mode: "prediction_mode";
         prediction_progress: "prediction_progress";
+        product_type: "product_type";
         reference_id: "reference_id";
         reservation_status: "reservation_status";
         start_time: "start_time";
         status: "status";
+        status_message: "status_message";
         story_event_type: "story_event_type";
         target_cpm: "target_cpm";
         target_frequency: "target_frequency";
@@ -126,6 +130,12 @@ export default class ReachFrequencyPrediction extends AbstractCrudObject {
         regular_tv_movies: "REGULAR_TV_MOVIES";
         spanish: "SPANISH";
         sports: "SPORTS";
+    }>;
+    static get ProductType(): Readonly<{
+        ads_burst: "ADS_BURST";
+        ads_super_burst: "ADS_SUPER_BURST";
+        reels_trending_ads: "REELS_TRENDING_ADS";
+        standard: "STANDARD";
     }>;
     get(fields: string[], params?: Record<string, any>): Promise<ReachFrequencyPrediction>;
 }

@@ -13,6 +13,7 @@ import IGUser from "./ig-user";
 import LeadgenForm from "./leadgen-form";
 import LiveVideo from "./live-video";
 import MediaFingerprint from "./media-fingerprint";
+import MessengerCallSettings from "./messenger-call-settings";
 import Persona from "./persona";
 import Photo from "./photo";
 import ProfilePictureSource from "./profile-picture-source";
@@ -126,6 +127,7 @@ export default class Page extends AbstractCrudObject {
         offer_eligible: "offer_eligible";
         overall_star_rating: "overall_star_rating";
         owner_business: "owner_business";
+        page_backed_threads_account_id: "page_backed_threads_account_id";
         page_token: "page_token";
         parent_page: "parent_page";
         parking: "parking";
@@ -140,6 +142,7 @@ export default class Page extends AbstractCrudObject {
         preferred_audience: "preferred_audience";
         press_contact: "press_contact";
         price_range: "price_range";
+        priority_hours: "priority_hours";
         privacy_info_url: "privacy_info_url";
         produced_by: "produced_by";
         products: "products";
@@ -245,13 +248,30 @@ export default class Page extends AbstractCrudObject {
         c2pa: "C2PA";
         c2pa_metadata_edited: "C2PA_METADATA_EDITED";
         explicit: "EXPLICIT";
+        explicit_ai_cut: "EXPLICIT_AI_CUT";
+        explicit_ai_edit: "EXPLICIT_AI_EDIT";
+        explicit_ai_edit_presets_sheet: "EXPLICIT_AI_EDIT_PRESETS_SHEET";
+        explicit_ai_expander: "EXPLICIT_AI_EXPANDER";
+        explicit_ai_rewrite_with_meta_ai_intent: "EXPLICIT_AI_REWRITE_WITH_META_AI_INTENT";
+        explicit_ai_transition: "EXPLICIT_AI_TRANSITION";
+        explicit_ai_v2v_restyle: "EXPLICIT_AI_V2V_RESTYLE";
         explicit_animate: "EXPLICIT_ANIMATE";
+        explicit_clipgen: "EXPLICIT_CLIPGEN";
+        explicit_cutout: "EXPLICIT_CUTOUT";
+        explicit_drop_in: "EXPLICIT_DROP_IN";
+        explicit_face_swap: "EXPLICIT_FACE_SWAP";
         explicit_imagine: "EXPLICIT_IMAGINE";
         explicit_imagine_me: "EXPLICIT_IMAGINE_ME";
+        explicit_magic_cut: "EXPLICIT_MAGIC_CUT";
         explicit_restyle: "EXPLICIT_RESTYLE";
+        explicit_restyle_effects_merge: "EXPLICIT_RESTYLE_EFFECTS_MERGE";
+        explicit_subject_effect: "EXPLICIT_SUBJECT_EFFECT";
+        explicit_wardrobe: "EXPLICIT_WARDROBE";
         invisible_watermark: "INVISIBLE_WATERMARK";
         iptc: "IPTC";
         iptc_metadata_edited: "IPTC_METADATA_EDITED";
+        none: "NONE";
+        paigm_classifier: "PAIGM_CLASSIFIER";
     }>;
     static get PickupOptions(): Readonly<{
         curbside: "CURBSIDE";
@@ -267,11 +287,9 @@ export default class Page extends AbstractCrudObject {
     static get PermittedTasks(): Readonly<{
         advertise: "ADVERTISE";
         analyze: "ANALYZE";
-        cashier_role: "CASHIER_ROLE";
         create_content: "CREATE_CONTENT";
         global_structure_management: "GLOBAL_STRUCTURE_MANAGEMENT";
         manage: "MANAGE";
-        manage_jobs: "MANAGE_JOBS";
         manage_leads: "MANAGE_LEADS";
         messaging: "MESSAGING";
         moderate: "MODERATE";
@@ -281,6 +299,8 @@ export default class Page extends AbstractCrudObject {
         profile_plus_advertise: "PROFILE_PLUS_ADVERTISE";
         profile_plus_analyze: "PROFILE_PLUS_ANALYZE";
         profile_plus_create_content: "PROFILE_PLUS_CREATE_CONTENT";
+        profile_plus_creative_management: "PROFILE_PLUS_CREATIVE_MANAGEMENT";
+        profile_plus_creator_management: "PROFILE_PLUS_CREATOR_MANAGEMENT";
         profile_plus_facebook_access: "PROFILE_PLUS_FACEBOOK_ACCESS";
         profile_plus_full_control: "PROFILE_PLUS_FULL_CONTROL";
         profile_plus_global_structure_management: "PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT";
@@ -296,11 +316,9 @@ export default class Page extends AbstractCrudObject {
     static get Tasks(): Readonly<{
         advertise: "ADVERTISE";
         analyze: "ANALYZE";
-        cashier_role: "CASHIER_ROLE";
         create_content: "CREATE_CONTENT";
         global_structure_management: "GLOBAL_STRUCTURE_MANAGEMENT";
         manage: "MANAGE";
-        manage_jobs: "MANAGE_JOBS";
         manage_leads: "MANAGE_LEADS";
         messaging: "MESSAGING";
         moderate: "MODERATE";
@@ -310,6 +328,8 @@ export default class Page extends AbstractCrudObject {
         profile_plus_advertise: "PROFILE_PLUS_ADVERTISE";
         profile_plus_analyze: "PROFILE_PLUS_ANALYZE";
         profile_plus_create_content: "PROFILE_PLUS_CREATE_CONTENT";
+        profile_plus_creative_management: "PROFILE_PLUS_CREATIVE_MANAGEMENT";
+        profile_plus_creator_management: "PROFILE_PLUS_CREATOR_MANAGEMENT";
         profile_plus_facebook_access: "PROFILE_PLUS_FACEBOOK_ACCESS";
         profile_plus_full_control: "PROFILE_PLUS_FULL_CONTROL";
         profile_plus_global_structure_management: "PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT";
@@ -322,46 +342,6 @@ export default class Page extends AbstractCrudObject {
         read_page_mailboxes: "READ_PAGE_MAILBOXES";
         view_monetization_insights: "VIEW_MONETIZATION_INSIGHTS";
     }>;
-    static get BackdatedTimeGranularity(): Readonly<{
-        day: "day";
-        hour: "hour";
-        min: "min";
-        month: "month";
-        none: "none";
-        year: "year";
-    }>;
-    static get Formatting(): Readonly<{
-        markdown: "MARKDOWN";
-        plaintext: "PLAINTEXT";
-    }>;
-    static get PlaceAttachmentSetting(): Readonly<{
-        value_1: "1";
-        value_2: "2";
-    }>;
-    static get PostSurfacesBlacklist(): Readonly<{
-        value_1: "1";
-        value_2: "2";
-        value_3: "3";
-        value_4: "4";
-        value_5: "5";
-    }>;
-    static get PostingToRedspace(): Readonly<{
-        disabled: "disabled";
-        enabled: "enabled";
-    }>;
-    static get TargetSurface(): Readonly<{
-        story: "STORY";
-        timeline: "TIMELINE";
-    }>;
-    static get UnpublishedContentType(): Readonly<{
-        ads_post: "ADS_POST";
-        draft: "DRAFT";
-        inline_created: "INLINE_CREATED";
-        published: "PUBLISHED";
-        reviewable_branded_content: "REVIEWABLE_BRANDED_CONTENT";
-        scheduled: "SCHEDULED";
-        scheduled_recurring: "SCHEDULED_RECURRING";
-    }>;
     static get RecommendationAction(): Readonly<{
         accept_closed: "ACCEPT_CLOSED";
         accept_new: "ACCEPT_NEW";
@@ -370,6 +350,13 @@ export default class Page extends AbstractCrudObject {
     }>;
     static get Category(): Readonly<{
         utility: "UTILITY";
+    }>;
+    static get ParameterFormat(): Readonly<{
+        named: "NAMED";
+        positional: "POSITIONAL";
+    }>;
+    static get Folder(): Readonly<{
+        partnership: "PARTNERSHIP";
     }>;
     static get MessagingType(): Readonly<{
         message_tag: "MESSAGE_TAG";
@@ -397,13 +384,6 @@ export default class Page extends AbstractCrudObject {
     static get Platform(): Readonly<{
         instagram: "INSTAGRAM";
         messenger: "MESSENGER";
-    }>;
-    static get Actions(): Readonly<{
-        ban_user: "BAN_USER";
-        block_user: "BLOCK_USER";
-        move_to_spam: "MOVE_TO_SPAM";
-        unban_user: "UNBAN_USER";
-        unblock_user: "UNBLOCK_USER";
     }>;
     static get Model(): Readonly<{
         arabic: "ARABIC";
@@ -435,6 +415,8 @@ export default class Page extends AbstractCrudObject {
     }>;
     static get SubscribedFields(): Readonly<{
         affiliation: "affiliation";
+        agent_messages: "agent_messages";
+        agent_questions: "agent_questions";
         attire: "attire";
         awards: "awards";
         bio: "bio";
@@ -469,11 +451,15 @@ export default class Page extends AbstractCrudObject {
         invoice_access_onboarding_status_active: "invoice_access_onboarding_status_active";
         leadgen: "leadgen";
         leadgen_fat: "leadgen_fat";
+        leadgen_update: "leadgen_update";
         live_videos: "live_videos";
         local_delivery: "local_delivery";
         location: "location";
+        marketing_message_clicks: "marketing_message_clicks";
+        marketing_message_deliveries: "marketing_message_deliveries";
         marketing_message_delivery_failed: "marketing_message_delivery_failed";
         marketing_message_echoes: "marketing_message_echoes";
+        marketing_message_reads: "marketing_message_reads";
         marketing_messages_subscriber_upload_status: "marketing_messages_subscriber_upload_status";
         mcom_invoice_change: "mcom_invoice_change";
         members: "members";
@@ -537,7 +523,6 @@ export default class Page extends AbstractCrudObject {
     }>;
     getAbTests(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createAbTest(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<PagePostExperiment>;
-    createAcknowledgeOrder(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getAdsEligibility(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getAdsPosts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     deleteAgencies(params?: Record<string, any>): Promise<any>;
@@ -551,9 +536,9 @@ export default class Page extends AbstractCrudObject {
     deleteBlocked(params?: Record<string, any>): Promise<any>;
     getBlocked(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createBlocked(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
-    createBusinessDatum(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
-    createBusinessMessagingFeatureStatus(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
+    createBusinessMessagingFeatureStatus(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getBusinessProjects(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createCallMetric(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getCallToActions(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createCall(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getCanvasElements(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -580,7 +565,7 @@ export default class Page extends AbstractCrudObject {
     createExtendThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getFantasyGames(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getFeed(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createFeed(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
+    createFeed(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getGlobalBrandChildren(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getImageCopyrights(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createImageCopyright(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ImageCopyright>;
@@ -603,21 +588,23 @@ export default class Page extends AbstractCrudObject {
     createMessageTemplate(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     createMessage(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getMessagingFeatureReview(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    getMessengerCallPermissions(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getMessengerCallSettings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createMessengerCallSetting(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
+    createMessengerCallSetting(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<MessengerCallSettings>;
     getMessengerLeadForms(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createMessengerLeadForm(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     deleteMessengerProfile(params?: Record<string, any>): Promise<any>;
     getMessengerProfile(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createMessengerProfile(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
-    createModerateConversation(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
+    createModerateConversation(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     createNlpConfig(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getNotificationMessageTokens(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createNotificationMessagesDevSupport(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getPageBackedInstagramAccounts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createPageBackedInstagramAccount(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGUser>;
+    createPageBackedThreadsAccount(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     createPageWhatsAppNumberVerification(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
-    createPassThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
+    createPassThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getPersonas(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createPersona(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Persona>;
     createPhotoStory(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
@@ -629,15 +616,17 @@ export default class Page extends AbstractCrudObject {
     getProductCatalogs(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getPublishedPosts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getRatings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createReleaseThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
+    createReleaseThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     createRequestThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getRoles(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getRtbDynamicPosts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createScheduledLiveVideo(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getScheduledPosts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getSecondaryReceivers(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getSettings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createSetting(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getShopSetupStatus(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    getSpaceParticipants(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createSpaceParticipant(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Page>;
     getStoreLocations(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getStories(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     deleteSubscribedApps(params?: Record<string, any>): Promise<any>;

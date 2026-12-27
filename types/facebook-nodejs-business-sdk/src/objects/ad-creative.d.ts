@@ -35,8 +35,10 @@ export default class AdCreative extends AbstractCrudObject {
         effective_object_story_id: "effective_object_story_id";
         enable_direct_install: "enable_direct_install";
         enable_launch_instant_app: "enable_launch_instant_app";
+        existing_post_title: "existing_post_title";
         facebook_branded_content: "facebook_branded_content";
         format_transformation_spec: "format_transformation_spec";
+        generative_asset_spec: "generative_asset_spec";
         id: "id";
         image_crops: "image_crops";
         image_hash: "image_hash";
@@ -49,6 +51,7 @@ export default class AdCreative extends AbstractCrudObject {
         link_destination_display_url: "link_destination_display_url";
         link_og_id: "link_og_id";
         link_url: "link_url";
+        marketing_message_structured_spec: "marketing_message_structured_spec";
         media_sourcing_spec: "media_sourcing_spec";
         messenger_sponsored_message: "messenger_sponsored_message";
         name: "name";
@@ -67,6 +70,7 @@ export default class AdCreative extends AbstractCrudObject {
         portrait_customizations: "portrait_customizations";
         product_data: "product_data";
         product_set_id: "product_set_id";
+        product_suggestion_settings: "product_suggestion_settings";
         recommender_settings: "recommender_settings";
         regional_regulation_disclaimer_spec: "regional_regulation_disclaimer_spec";
         source_facebook_post_id: "source_facebook_post_id";
@@ -80,24 +84,29 @@ export default class AdCreative extends AbstractCrudObject {
         url_tags: "url_tags";
         use_page_actor_override: "use_page_actor_override";
         video_id: "video_id";
+        wamo_whatsapp_identity_spec: "wamo_whatsapp_identity_spec";
     }>;
     static get CallToActionType(): Readonly<{
         add_to_cart: "ADD_TO_CART";
         apply_now: "APPLY_NOW";
         ask_about_services: "ASK_ABOUT_SERVICES";
+        ask_a_question: "ASK_A_QUESTION";
         ask_for_more_info: "ASK_FOR_MORE_INFO";
+        ask_us: "ASK_US";
         audio_call: "AUDIO_CALL";
         book_a_consultation: "BOOK_A_CONSULTATION";
         book_now: "BOOK_NOW";
         book_travel: "BOOK_TRAVEL";
         browse_shop: "BROWSE_SHOP";
         buy: "BUY";
+        buy_activity_tickets: "BUY_ACTIVITY_TICKETS";
         buy_now: "BUY_NOW";
         buy_tickets: "BUY_TICKETS";
         buy_via_message: "BUY_VIA_MESSAGE";
         call: "CALL";
         call_me: "CALL_ME";
         call_now: "CALL_NOW";
+        chat_now: "CHAT_NOW";
         chat_with_us: "CHAT_WITH_US";
         confirm: "CONFIRM";
         contact: "CONTACT";
@@ -126,6 +135,7 @@ export default class AdCreative extends AbstractCrudObject {
         install_app: "INSTALL_APP";
         install_mobile_app: "INSTALL_MOBILE_APP";
         join_channel: "JOIN_CHANNEL";
+        join_live_video: "JOIN_LIVE_VIDEO";
         learn_more: "LEARN_MORE";
         like_page: "LIKE_PAGE";
         listen_music: "LISTEN_MUSIC";
@@ -157,7 +167,9 @@ export default class AdCreative extends AbstractCrudObject {
         shop_with_ai: "SHOP_WITH_AI";
         sign_up: "SIGN_UP";
         sotto_subscribe: "SOTTO_SUBSCRIBE";
+        start_a_chat: "START_A_CHAT";
         start_order: "START_ORDER";
+        stream_now: "STREAM_NOW";
         subscribe: "SUBSCRIBE";
         swipe_up_product: "SWIPE_UP_PRODUCT";
         swipe_up_shop: "SWIPE_UP_SHOP";
@@ -176,6 +188,7 @@ export default class AdCreative extends AbstractCrudObject {
         visit_website: "VISIT_WEBSITE";
         watch_live_video: "WATCH_LIVE_VIDEO";
         watch_more: "WATCH_MORE";
+        watch_now: "WATCH_NOW";
         watch_video: "WATCH_VIDEO";
         whatsapp_message: "WHATSAPP_MESSAGE";
         woodhenge_support: "WOODHENGE_SUPPORT";

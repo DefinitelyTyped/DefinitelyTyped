@@ -5,10 +5,11 @@ import { AbstractCrudObject } from "./../abstract-crud-object";
  */
 export default class AdPromotedObject extends AbstractCrudObject {
     static get Fields(): Readonly<{
-        anchor_event_config: "anchor_event_config";
+        ads_signal_source_type: "ads_signal_source_type";
         application_id: "application_id";
         boosted_product_set_id: "boosted_product_set_id";
         conversion_goal_id: "conversion_goal_id";
+        custom_attribution_source_ids: "custom_attribution_source_ids";
         custom_conversion_id: "custom_conversion_id";
         custom_event_str: "custom_event_str";
         custom_event_type: "custom_event_type";
@@ -17,11 +18,17 @@ export default class AdPromotedObject extends AbstractCrudObject {
         event_id: "event_id";
         full_funnel_objective: "full_funnel_objective";
         fundraiser_campaign_id: "fundraiser_campaign_id";
+        instagram_actor_id: "instagram_actor_id";
+        is_catalog_user_acknowledged: "is_catalog_user_acknowledged";
+        job_listing_id: "job_listing_id";
         lead_ads_custom_event_str: "lead_ads_custom_event_str";
         lead_ads_custom_event_type: "lead_ads_custom_event_type";
+        lead_ads_follow_up_event: "lead_ads_follow_up_event";
         lead_ads_form_event_source_type: "lead_ads_form_event_source_type";
         lead_ads_offsite_conversion_type: "lead_ads_offsite_conversion_type";
+        lead_ads_quality_volume_setting: "lead_ads_quality_volume_setting";
         lead_ads_selected_pixel_id: "lead_ads_selected_pixel_id";
+        live_video_destination: "live_video_destination";
         mcme_conversion_id: "mcme_conversion_id";
         multi_event_product: "multi_event_product";
         object_store_url: "object_store_url";
@@ -30,6 +37,7 @@ export default class AdPromotedObject extends AbstractCrudObject {
         offline_conversion_data_set_id: "offline_conversion_data_set_id";
         offsite_conversion_event_id: "offsite_conversion_event_id";
         omnichannel_object: "omnichannel_object";
+        optimization_product_set_id: "optimization_product_set_id";
         page_id: "page_id";
         passback_application_id: "passback_application_id";
         passback_pixel_id: "passback_pixel_id";
@@ -44,6 +52,8 @@ export default class AdPromotedObject extends AbstractCrudObject {
         product_set_id: "product_set_id";
         product_set_optimization: "product_set_optimization";
         retention_days: "retention_days";
+        smart_pse_enabled: "smart_pse_enabled";
+        smart_pse_setting: "smart_pse_setting";
         value_semantic_type: "value_semantic_type";
         variation: "variation";
         whats_app_business_phone_number_id: "whats_app_business_phone_number_id";

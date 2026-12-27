@@ -12,6 +12,7 @@ export default class AdsHistogramStats extends AbstractCrudObject {
         value_1d_ev_all_conversions: "1d_ev_all_conversions";
         value_1d_ev_first_conversion: "1d_ev_first_conversion";
         value_1d_passback: "1d_passback";
+        value_1d_sequenced: "1d_sequenced";
         value_1d_view: "1d_view";
         value_1d_view_all_conversions: "1d_view_all_conversions";
         value_1d_view_first_conversion: "1d_view_first_conversion";
@@ -19,6 +20,7 @@ export default class AdsHistogramStats extends AbstractCrudObject {
         value_28d_click_all_conversions: "28d_click_all_conversions";
         value_28d_click_first_conversion: "28d_click_first_conversion";
         value_28d_passback: "28d_passback";
+        value_28d_sequenced: "28d_sequenced";
         value_28d_view: "28d_view";
         value_28d_view_all_conversions: "28d_view_all_conversions";
         value_28d_view_first_conversion: "28d_view_first_conversion";
@@ -26,6 +28,7 @@ export default class AdsHistogramStats extends AbstractCrudObject {
         value_7d_click_all_conversions: "7d_click_all_conversions";
         value_7d_click_first_conversion: "7d_click_first_conversion";
         value_7d_passback: "7d_passback";
+        value_7d_sequenced: "7d_sequenced";
         value_7d_view: "7d_view";
         value_7d_view_all_conversions: "7d_view_all_conversions";
         value_7d_view_first_conversion: "7d_view_first_conversion";
@@ -47,6 +50,7 @@ export default class AdsHistogramStats extends AbstractCrudObject {
         action_video_asset_id: "action_video_asset_id";
         action_video_sound: "action_video_sound";
         action_video_type: "action_video_type";
+        custom: "custom";
         dda: "dda";
         incrementality: "incrementality";
         incrementality_all_conversions: "incrementality_all_conversions";
@@ -54,6 +58,7 @@ export default class AdsHistogramStats extends AbstractCrudObject {
         inline: "inline";
         interactive_component_sticker_id: "interactive_component_sticker_id";
         interactive_component_sticker_response: "interactive_component_sticker_response";
+        promoted_product_set_result: "promoted_product_set_result";
         skan_click: "skan_click";
         skan_click_second_postback: "skan_click_second_postback";
         skan_click_third_postback: "skan_click_third_postback";

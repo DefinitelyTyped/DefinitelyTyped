@@ -12,5 +12,4 @@ export default class CPASLsbImageBank extends AbstractCrudObject {
     }>;
     getBackupImages(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     get(fields: string[], params?: Record<string, any>): Promise<CPASLsbImageBank>;
-    update(fields: string[], params?: Record<string, any>): Promise<CPASLsbImageBank>;
 }

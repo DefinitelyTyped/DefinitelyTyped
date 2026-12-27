@@ -32,11 +32,14 @@ export default class Post extends AbstractCrudObject {
         id: "id";
         instagram_eligibility: "instagram_eligibility";
         is_app_share: "is_app_share";
+        is_eligible_for_dark_post: "is_eligible_for_dark_post";
         is_eligible_for_promotion: "is_eligible_for_promotion";
         is_expired: "is_expired";
+        is_fb_live_videos: "is_fb_live_videos";
         is_hidden: "is_hidden";
         is_inline_created: "is_inline_created";
         is_instagram_eligible: "is_instagram_eligible";
+        is_live_clip: "is_live_clip";
         is_popular: "is_popular";
         is_published: "is_published";
         is_spherical: "is_spherical";
@@ -69,6 +72,7 @@ export default class Post extends AbstractCrudObject {
         updated_time: "updated_time";
         via: "via";
         video_buying_eligibility: "video_buying_eligibility";
+        was_fb_live_videos: "was_fb_live_videos";
         width: "width";
     }>;
     static get BackdatedTimeGranularity(): Readonly<{
@@ -107,6 +111,7 @@ export default class Post extends AbstractCrudObject {
         draft: "DRAFT";
         inline_created: "INLINE_CREATED";
         published: "PUBLISHED";
+        publish_pending: "PUBLISH_PENDING";
         reviewable_branded_content: "REVIEWABLE_BRANDED_CONTENT";
         scheduled: "SCHEDULED";
         scheduled_recurring: "SCHEDULED_RECURRING";

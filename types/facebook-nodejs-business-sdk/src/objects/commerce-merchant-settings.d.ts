@@ -8,9 +8,7 @@ import Cursor from "./../cursor";
 export default class CommerceMerchantSettings extends AbstractCrudObject {
     static get Fields(): Readonly<{
         checkout_config: "checkout_config";
-        checkout_message: "checkout_message";
         contact_email: "contact_email";
-        cta: "cta";
         display_name: "display_name";
         facebook_channel: "facebook_channel";
         id: "id";
@@ -21,20 +19,20 @@ export default class CommerceMerchantSettings extends AbstractCrudObject {
         offsite_iab_checkout_enabled_countries: "offsite_iab_checkout_enabled_countries";
         payment_provider: "payment_provider";
         privacy_policy_localized: "privacy_policy_localized";
-        return_policy_localized: "return_policy_localized";
         shops_ads_setup: "shops_ads_setup";
         terms: "terms";
     }>;
-    createAcknowledgeOrder(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<CommerceMerchantSettings>;
+    static get MerchantStatus(): Readonly<{
+        enabled: "ENABLED";
+        externally_disabled: "EXTERNALLY_DISABLED";
+    }>;
     getCommerceOrders(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getCommercePayouts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getCommerceTransactions(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getOrderManagementApps(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getProductCatalogs(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getReturns(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getSetupStatus(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createShippingProfile(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getShops(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getTaxSettings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     get(fields: string[], params?: Record<string, any>): Promise<CommerceMerchantSettings>;
+    update(fields: string[], params?: Record<string, any>): Promise<CommerceMerchantSettings>;
 }

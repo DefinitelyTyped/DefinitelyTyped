@@ -729,9 +729,12 @@ export default class UserData {
     normalize(): Record<string, any>;
     /**
     * Returns the deduped and normalized payload for the given array of values and the field.
+    * Uses CAPI ParamBuilder's getNormalizedAndHashedPII for normalization+hashing;
+    * the second arg is now a PII_DATA_TYPE value (e.g. 'email') rather than a
+    * short field code ('em'). Skips entries that the helper rejects (null).
     * @returns {string[]} dedupped and normalized values.
     */
-    normalizeAndHashMultiValues(arr: string[], fieldName: string): string[];
+    normalizeAndHashMultiValues(arr: string[], dataType: string): string[];
     /**
      * Returns the deduped payload for the given array of values.
      * This can be applied to fields that do not require normalization or hashing.

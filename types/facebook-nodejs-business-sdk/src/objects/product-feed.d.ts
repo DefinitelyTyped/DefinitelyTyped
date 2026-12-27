@@ -57,6 +57,9 @@ export default class ProductFeed extends AbstractCrudObject {
         utf8: "UTF8";
     }>;
     static get FeedType(): Readonly<{
+        activity: "ACTIVITY";
+        app_and_software: "APP_AND_SOFTWARE";
+        article_and_publication: "ARTICLE_AND_PUBLICATION";
         automotive_model: "AUTOMOTIVE_MODEL";
         collection: "COLLECTION";
         destination: "DESTINATION";
@@ -69,6 +72,7 @@ export default class ProductFeed extends AbstractCrudObject {
         offer: "OFFER";
         products: "PRODUCTS";
         product_ratings_and_reviews: "PRODUCT_RATINGS_AND_REVIEWS";
+        service: "SERVICE";
         transactable_items: "TRANSACTABLE_ITEMS";
         vehicles: "VEHICLES";
         vehicle_offer: "VEHICLE_OFFER";
@@ -113,13 +117,13 @@ export default class ProductFeed extends AbstractCrudObject {
     }>;
     static get UseCase(): Readonly<{
         creator_asset: "CREATOR_ASSET";
+        open_catalog_ucp: "OPEN_CATALOG_UCP";
     }>;
     getAutomotiveModels(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getDestinations(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getFlights(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getHomeListings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getHotels(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getMediaTitles(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getProducts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getRules(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createRule(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductFeedRule>;

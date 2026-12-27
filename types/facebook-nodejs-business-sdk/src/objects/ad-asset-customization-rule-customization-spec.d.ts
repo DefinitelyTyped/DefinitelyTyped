@@ -18,6 +18,7 @@ export default class AdAssetCustomizationRuleCustomizationSpec extends AbstractC
         threads_positions: "threads_positions";
     }>;
     static get DevicePlatforms(): Readonly<{
+        connected_tv: "connected_tv";
         desktop: "desktop";
         mobile: "mobile";
     }>;

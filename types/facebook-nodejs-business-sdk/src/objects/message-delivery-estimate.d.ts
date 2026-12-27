@@ -23,6 +23,7 @@ export default class MessageDeliveryEstimate extends AbstractCrudObject {
         automatic_objective: "AUTOMATIC_OBJECTIVE";
         conversations: "CONVERSATIONS";
         derived_events: "DERIVED_EVENTS";
+        engaged_page_views: "ENGAGED_PAGE_VIEWS";
         engaged_users: "ENGAGED_USERS";
         event_responses: "EVENT_RESPONSES";
         impressions: "IMPRESSIONS";
@@ -32,6 +33,7 @@ export default class MessageDeliveryEstimate extends AbstractCrudObject {
         link_clicks: "LINK_CLICKS";
         meaningful_call_attempt: "MEANINGFUL_CALL_ATTEMPT";
         messaging_appointment_conversion: "MESSAGING_APPOINTMENT_CONVERSION";
+        messaging_deep_conversation_and_follow: "MESSAGING_DEEP_CONVERSATION_AND_FOLLOW";
         messaging_purchase_conversion: "MESSAGING_PURCHASE_CONVERSION";
         none: "NONE";
         offsite_conversions: "OFFSITE_CONVERSIONS";

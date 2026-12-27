@@ -10,4 +10,7 @@ export default class ProductCatalogHotelRoomsBatch extends AbstractCrudObject {
         handle: "handle";
         status: "status";
     }>;
+    static get Standard(): Readonly<{
+        google: "google";
+    }>;
 }

@@ -31,10 +31,13 @@ export default class AdAccountAdRulesHistory extends AbstractCrudObject {
         enable_gen_uncrop: "ENABLE_GEN_UNCROP";
         enable_landing_page_views: "ENABLE_LANDING_PAGE_VIEWS";
         enable_music: "ENABLE_MUSIC";
+        enable_pixelless_lpv_optimization_goal: "ENABLE_PIXELLESS_LPV_OPTIMIZATION_GOAL";
         enable_product_set_boosting: "ENABLE_PRODUCT_SET_BOOSTING";
         enable_reels_placements: "ENABLE_REELS_PLACEMENTS";
         enable_semantic_based_audience_expansion: "ENABLE_SEMANTIC_BASED_AUDIENCE_EXPANSION";
         enable_shops_ads: "ENABLE_SHOPS_ADS";
+        enable_shops_ads_saoff: "ENABLE_SHOPS_ADS_SAOFF";
+        enable_wtwa_upsell_in_duplication: "ENABLE_WTWA_UPSELL_IN_DUPLICATION";
         endpoint_pinged: "ENDPOINT_PINGED";
         error: "ERROR";
         facebook_notification_sent: "FACEBOOK_NOTIFICATION_SENT";

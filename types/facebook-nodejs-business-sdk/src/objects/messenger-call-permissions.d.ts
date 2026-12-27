@@ -6,5 +6,6 @@ import { AbstractCrudObject } from "./../abstract-crud-object";
 export default class MessengerCallPermissions extends AbstractCrudObject {
     static get Fields(): Readonly<{
         actions: "actions";
+        permission: "permission";
     }>;
 }

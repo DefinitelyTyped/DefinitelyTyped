@@ -72,6 +72,10 @@ export default class User extends AbstractCrudObject {
         status_off: "STATUS_OFF";
         status_on: "STATUS_ON";
     }>;
+    static get AiDisclosure(): Readonly<{
+        ai_generated: "AI_GENERATED";
+        not_ai_generated: "NOT_AI_GENERATED";
+    }>;
     static get Filtering(): Readonly<{
         ema: "ema";
         groups: "groups";
@@ -95,6 +99,7 @@ export default class User extends AbstractCrudObject {
     getAssignedAdAccounts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getAssignedApplications(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getAssignedBusinessAssetGroups(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    getAssignedInstagramAccounts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getAssignedPages(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getAssignedProductCatalogs(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getAssignedWhatsAppBusinessAccounts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;

@@ -8,8 +8,9 @@ export default class CopyrightOwnershipTransfer extends AbstractCrudObject {
         assets: "assets";
         has_ownership_been_updated: "has_ownership_been_updated";
         id: "id";
-        receiving_rights_holder: "receiving_rights_holder";
-        sending_rights_holder: "sending_rights_holder";
+        num_assets: "num_assets";
+        receiving_rights_holder_owner: "receiving_rights_holder_owner";
+        sending_rights_holder_owner: "sending_rights_holder_owner";
         status: "status";
         transfer_territories: "transfer_territories";
         transfer_time: "transfer_time";

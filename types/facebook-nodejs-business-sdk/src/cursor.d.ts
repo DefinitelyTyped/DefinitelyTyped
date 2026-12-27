@@ -19,6 +19,7 @@ export default class Cursor extends Array<Record<string, any>> {
      * @param  {Object} targetClass
      * @param  {Object} [params]
      * @param  {String} [endpoint]
+     * @param  {String} [basePath]
      */
-    constructor(sourceObject: Record<string, any>, targetClass: Record<string, any>, params: Record<string, any>, endpoint?: string | null);
+    constructor(sourceObject: Record<string, any>, targetClass: Record<string, any>, params: Record<string, any>, endpoint?: string | null, basePath?: string | null);
 }
