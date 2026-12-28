@@ -1,7 +1,7 @@
 {
     "private": true,
     "name": "@types/async-lock",
-    "version": "1.4.9999",
+    "version": "1.6.9999",
     "projects": [
         "https://github.com/rain1017/async-lock",
         "https://github.com/rogierschouten/async-lock"
@@ -25,6 +25,10 @@
         {
             "name": "BendingBender",
             "githubUsername": "BendingBender"
+        },
+        {
+            "name": "Nash Aschenbath",
+            "githubUsername": "Aschenbath"
         }
     ]
 }
