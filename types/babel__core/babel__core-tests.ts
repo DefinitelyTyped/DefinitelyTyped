@@ -152,6 +152,9 @@ checkConfigFunction(api => {
 // $ExpectType Readonly<PartialConfig> | null
 const partialConfig = babel.loadPartialConfig();
 
+// $ExpectType Readonly<PartialConfig> | null
+const partialConfigSync = babel.loadPartialConfigSync();
+
 // $ExpectType Promise<Readonly<PartialConfig> | null>
 const partialConfigPromise = babel.loadPartialConfigAsync();
 
