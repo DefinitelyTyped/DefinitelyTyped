@@ -50,3 +50,8 @@ child.remove();
 child.remove();
 
 autoInit(true);
+
+new pym.Child({ id: "example-follow-links" });
+
+// @ts-expect-error id is the parent container's element id, so it must be a string
+new pym.Child({ id: 5 });
