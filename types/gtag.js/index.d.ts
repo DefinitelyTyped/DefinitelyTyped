@@ -3,7 +3,7 @@ declare namespace Gtag {
     interface GtagCommands {
         config: [targetId: string, config?: ControlParams | EventParams | ConfigParams | CustomParams];
         // eslint-disable-next-line @definitelytyped/no-single-element-tuple-type
-        set: [targetId: string, config: CustomParams | boolean | string] | [config: CustomParams];
+        set: [fieldName: string, value: CustomParams | boolean | number | string] | [config: CustomParams];
         // eslint-disable-next-line @definitelytyped/no-single-element-tuple-type
         js: [config: Date];
         event: [eventName: EventNames | (string & {}), eventParams?: ControlParams | EventParams | CustomParams];
