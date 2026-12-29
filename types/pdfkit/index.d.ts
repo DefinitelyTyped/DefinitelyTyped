@@ -853,7 +853,8 @@ declare namespace PDFKit {
         margin?: PDFKit.Mixins.Size | undefined;
         margins?: PDFKit.Mixins.ExpandedSides<PDFKit.Mixins.Size> | undefined;
         layout?: "portrait" | "landscape" | undefined;
-        font?: string | undefined;
+        /** The font a document starts with, Helvetica unless set. `null` starts it with none. */
+        font?: PDFKit.Mixins.PDFFontSource | null | undefined;
 
         bufferPages?: boolean | undefined;
         tagged?: boolean;
