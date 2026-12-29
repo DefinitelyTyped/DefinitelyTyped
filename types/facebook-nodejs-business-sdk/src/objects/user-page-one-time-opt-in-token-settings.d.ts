@@ -19,5 +19,11 @@ export default class UserPageOneTimeOptInTokenSettings extends AbstractCrudObjec
         user_token_status: "user_token_status";
         id: "id";
     }>;
+    static get OptInSource(): Readonly<{
+        comment_automation: "COMMENT_AUTOMATION";
+        ctm: "CTM";
+        reply_automation: "REPLY_AUTOMATION";
+        subscriber_list: "SUBSCRIBER_LIST";
+    }>;
     get(fields: string[], params?: Record<string, any>): Promise<UserPageOneTimeOptInTokenSettings>;
 }

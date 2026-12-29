@@ -9,7 +9,13 @@ export default class AdsQuickViews extends AbstractCrudObject {
         breakdowns: "breakdowns";
         column_fields: "column_fields";
         description: "description";
+        grouping: "grouping";
         id: "id";
+        is_attribution_windows_disabled: "is_attribution_windows_disabled";
+        is_breakdowns_disabled: "is_breakdowns_disabled";
+        is_columns_and_sort_disabled: "is_columns_and_sort_disabled";
+        is_filters_disabled: "is_filters_disabled";
+        is_grouping_disabled: "is_grouping_disabled";
         name: "name";
         owner: "owner";
         permission: "permission";

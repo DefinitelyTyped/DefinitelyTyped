@@ -6,6 +6,7 @@ import Cursor from "./../cursor";
  */
 export default class AudioCopyright extends AbstractCrudObject {
     static get Fields(): Readonly<{
+        audio_asset: "audio_asset";
         creation_time: "creation_time";
         displayed_matches_count: "displayed_matches_count";
         id: "id";

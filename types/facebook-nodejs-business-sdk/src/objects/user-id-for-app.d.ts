@@ -7,5 +7,6 @@ export default class UserIDForApp extends AbstractCrudObject {
     static get Fields(): Readonly<{
         app: "app";
         id: "id";
+        instant_game_player_id: "instant_game_player_id";
     }>;
 }

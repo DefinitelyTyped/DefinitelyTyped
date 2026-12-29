@@ -15,6 +15,10 @@ export default class AdReportRun extends AbstractCrudObject {
         date_stop: "date_stop";
         emails: "emails";
         error_code: "error_code";
+        error_message: "error_message";
+        error_subcode: "error_subcode";
+        error_user_msg: "error_user_msg";
+        error_user_title: "error_user_title";
         friendly_name: "friendly_name";
         id: "id";
         is_async_export: "is_async_export";

@@ -33,24 +33,29 @@ export default class AdAssetFeedSpec extends AbstractCrudObject {
         translations: "translations";
         upcoming_events: "upcoming_events";
         videos: "videos";
+        web_destination_spec: "web_destination_spec";
     }>;
     static get CallToActionTypes(): Readonly<{
         add_to_cart: "ADD_TO_CART";
         apply_now: "APPLY_NOW";
         ask_about_services: "ASK_ABOUT_SERVICES";
+        ask_a_question: "ASK_A_QUESTION";
         ask_for_more_info: "ASK_FOR_MORE_INFO";
+        ask_us: "ASK_US";
         audio_call: "AUDIO_CALL";
         book_a_consultation: "BOOK_A_CONSULTATION";
         book_now: "BOOK_NOW";
         book_travel: "BOOK_TRAVEL";
         browse_shop: "BROWSE_SHOP";
         buy: "BUY";
+        buy_activity_tickets: "BUY_ACTIVITY_TICKETS";
         buy_now: "BUY_NOW";
         buy_tickets: "BUY_TICKETS";
         buy_via_message: "BUY_VIA_MESSAGE";
         call: "CALL";
         call_me: "CALL_ME";
         call_now: "CALL_NOW";
+        chat_now: "CHAT_NOW";
         chat_with_us: "CHAT_WITH_US";
         confirm: "CONFIRM";
         contact: "CONTACT";
@@ -79,6 +84,7 @@ export default class AdAssetFeedSpec extends AbstractCrudObject {
         install_app: "INSTALL_APP";
         install_mobile_app: "INSTALL_MOBILE_APP";
         join_channel: "JOIN_CHANNEL";
+        join_live_video: "JOIN_LIVE_VIDEO";
         learn_more: "LEARN_MORE";
         like_page: "LIKE_PAGE";
         listen_music: "LISTEN_MUSIC";
@@ -110,7 +116,9 @@ export default class AdAssetFeedSpec extends AbstractCrudObject {
         shop_with_ai: "SHOP_WITH_AI";
         sign_up: "SIGN_UP";
         sotto_subscribe: "SOTTO_SUBSCRIBE";
+        start_a_chat: "START_A_CHAT";
         start_order: "START_ORDER";
+        stream_now: "STREAM_NOW";
         subscribe: "SUBSCRIBE";
         swipe_up_product: "SWIPE_UP_PRODUCT";
         swipe_up_shop: "SWIPE_UP_SHOP";
@@ -129,6 +137,7 @@ export default class AdAssetFeedSpec extends AbstractCrudObject {
         visit_website: "VISIT_WEBSITE";
         watch_live_video: "WATCH_LIVE_VIDEO";
         watch_more: "WATCH_MORE";
+        watch_now: "WATCH_NOW";
         watch_video: "WATCH_VIDEO";
         whatsapp_message: "WHATSAPP_MESSAGE";
         woodhenge_support: "WOODHENGE_SUPPORT";

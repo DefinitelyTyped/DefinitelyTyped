@@ -28,6 +28,7 @@ export default class AdPreview extends AbstractCrudObject {
         facebook_reels_mobile: "FACEBOOK_REELS_MOBILE";
         facebook_reels_postloop: "FACEBOOK_REELS_POSTLOOP";
         facebook_reels_postloop_feed: "FACEBOOK_REELS_POSTLOOP_FEED";
+        facebook_reels_similar_products_mobile: "FACEBOOK_REELS_SIMILAR_PRODUCTS_MOBILE";
         facebook_reels_sticker: "FACEBOOK_REELS_STICKER";
         facebook_story_mobile: "FACEBOOK_STORY_MOBILE";
         facebook_story_sticker_mobile: "FACEBOOK_STORY_STICKER_MOBILE";
@@ -40,7 +41,6 @@ export default class AdPreview extends AbstractCrudObject {
         instagram_profile_feed: "INSTAGRAM_PROFILE_FEED";
         instagram_profile_reels: "INSTAGRAM_PROFILE_REELS";
         instagram_reels: "INSTAGRAM_REELS";
-        instagram_reels_instream: "INSTAGRAM_REELS_INSTREAM";
         instagram_reels_overlay: "INSTAGRAM_REELS_OVERLAY";
         instagram_reels_web: "INSTAGRAM_REELS_WEB";
         instagram_reels_web_m_site: "INSTAGRAM_REELS_WEB_M_SITE";
@@ -84,8 +84,12 @@ export default class AdPreview extends AbstractCrudObject {
         suggested_video_mobile: "SUGGESTED_VIDEO_MOBILE";
         watch_feed_home: "WATCH_FEED_HOME";
         watch_feed_mobile: "WATCH_FEED_MOBILE";
+        whatsapp_status_media: "WHATSAPP_STATUS_MEDIA";
     }>;
     static get CreativeFeature(): Readonly<{
+        ig_video_native_subtitle: "ig_video_native_subtitle";
+        image_animation: "image_animation";
+        product_browsing: "product_browsing";
         product_metadata_automation: "product_metadata_automation";
         profile_card: "profile_card";
         standard_enhancements_catalog: "standard_enhancements_catalog";

@@ -16,10 +16,10 @@ export default class ImageReferenceMatch extends AbstractCrudObject {
         id: "id";
         match_state: "match_state";
         matched_reference_copyright: "matched_reference_copyright";
-        matched_reference_owner: "matched_reference_owner";
+        matched_reference_owner_rh_owner: "matched_reference_owner_rh_owner";
         modification_history: "modification_history";
         reference_copyright: "reference_copyright";
-        reference_owner: "reference_owner";
+        reference_owner_rh_owner: "reference_owner_rh_owner";
         rejection_form_data_entries_with_translations: "rejection_form_data_entries_with_translations";
         resolution_reason: "resolution_reason";
         update_time: "update_time";

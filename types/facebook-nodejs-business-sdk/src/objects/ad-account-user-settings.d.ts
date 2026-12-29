@@ -14,6 +14,7 @@ export default class AdAccountUserSettings extends AbstractCrudObject {
         ads_manager_footer_row_toast_impressions: "ads_manager_footer_row_toast_impressions";
         auto_review_video_caption: "auto_review_video_caption";
         budget_optimization_quick_view_created: "budget_optimization_quick_view_created";
+        budget_pool_qv_created: "budget_pool_qv_created";
         campaign_overview_columns: "campaign_overview_columns";
         column_suggestion_status: "column_suggestion_status";
         conditional_formatting_rules: "conditional_formatting_rules";
@@ -39,7 +40,6 @@ export default class AdAccountUserSettings extends AbstractCrudObject {
         is_3p_auth_setting_set: "is_3p_auth_setting_set";
         is_ads_manager_footer_row_preference_set: "is_ads_manager_footer_row_preference_set";
         is_ads_manager_footer_row_shown: "is_ads_manager_footer_row_shown";
-        is_text_variation_nux_close: "is_text_variation_nux_close";
         last_used_columns: "last_used_columns";
         last_used_pe_filters: "last_used_pe_filters";
         last_used_website_urls: "last_used_website_urls";
@@ -63,7 +63,6 @@ export default class AdAccountUserSettings extends AbstractCrudObject {
         should_logout_of_3p_sourcing: "should_logout_of_3p_sourcing";
         should_show_shops_ads_metrics_onboarding_tour: "should_show_shops_ads_metrics_onboarding_tour";
         show_archived_data: "show_archived_data";
-        show_text_variation_nux_tooltip: "show_text_variation_nux_tooltip";
         syd_campaign_trends_activemetric: "syd_campaign_trends_activemetric";
         syd_campaign_trends_attribution: "syd_campaign_trends_attribution";
         syd_campaign_trends_metrics: "syd_campaign_trends_metrics";

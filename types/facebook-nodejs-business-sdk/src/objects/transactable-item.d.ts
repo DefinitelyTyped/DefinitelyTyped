@@ -8,7 +8,6 @@ export default class TransactableItem extends AbstractCrudObject {
     static get Fields(): Readonly<{
         action_title: "action_title";
         applinks: "applinks";
-        category_specific_fields: "category_specific_fields";
         currency: "currency";
         description: "description";
         duration_time: "duration_time";

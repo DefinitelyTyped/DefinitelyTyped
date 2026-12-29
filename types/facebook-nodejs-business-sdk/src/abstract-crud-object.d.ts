@@ -84,25 +84,49 @@ export class AbstractCrudObject extends AbstractObject {
      * @param  {Object}  [params]
      * @param  {Boolean} [fetchFirstPage]
      * @param  {String}  [endpoint]
+     * @param  {String}  [basePath]
      * @return {Cursor}
      */
-    getEdge(targetClass: Record<string, any>, fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean, endpoint?: string | null): Cursor | Promise<Cursor>;
+    getEdge(targetClass: Record<string, any>, fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean, endpoint?: string | null, basePath?: string | null): Cursor | Promise<Cursor>;
+    /**
+     * Read edge response headers
+     * @param   {String}  [endpoint]
+     * @param   {Array}   [fields]
+     * @param   {Object}  [params]
+     * @param   {String}  [basePath]
+     * @return  {Promise}
+     */
+    headEdge(endpoint: string, fields: string[], params?: Record<string, any>, basePath?: string | null): Promise<any>;
     /**
      * Create edge object
      * @param   {String}  [endpoint]
      * @param   {Array}  [fields]
      * @param   {Object}  [params]
      * @param   {Function} [targetClassConstructor]
+     * @param   {String}  [pathOverride]
+     * @param   {String}  [basePath]
      * @return  {Promise}
      */
-    createEdge(endpoint: string, fields: string[], params?: Record<string, any>, targetClassConstructor?: (...args: any[]) => any, pathOverride?: string | null): Promise<any>;
+    createEdge(endpoint: string, fields: string[], params?: Record<string, any>, targetClassConstructor?: (...args: any[]) => any, pathOverride?: string | null, basePath?: string | null): Promise<any>;
+    /**
+     * Put edge object
+     * @param   {String}  [endpoint]
+     * @param   {Array}  [fields]
+     * @param   {Object}  [params]
+     * @param   {Function} [targetClassConstructor]
+     * @param   {String}  [pathOverride]
+     * @param   {String}  [basePath]
+     * @return  {Promise}
+     */
+    putEdge(endpoint: string, fields: string[], params?: Record<string, any>, targetClassConstructor?: (...args: any[]) => any, pathOverride?: string | null, basePath?: string | null): Promise<any>;
     /**
      * Delete edge object
      * @param   {String}  [endpoint]
      * @param   {Object}  [params]
+     * @param   {String}  [basePath]
      * @return  {Promise}
      */
-    deleteEdge(endpoint: string, params?: Record<string, any>): Promise<any>;
+    deleteEdge(endpoint: string, params?: Record<string, any>, basePath?: string | null): Promise<any>;
     /**
      * Read Objects by Ids
      * @param  {Array}          ids

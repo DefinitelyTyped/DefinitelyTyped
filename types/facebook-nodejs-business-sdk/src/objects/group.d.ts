@@ -1,5 +1,6 @@
 import { AbstractCrudObject } from "./../abstract-crud-object";
 import Cursor from "./../cursor";
+import User from "./user";
 import Post from "./post";
 import LiveVideo from "./live-video";
 import Photo from "./photo";
@@ -53,6 +54,7 @@ export default class Group extends AbstractCrudObject {
         none: "NONE";
         parenting: "PARENTING";
         streamer: "STREAMER";
+        work_agent_to_agent: "WORK_AGENT_TO_AGENT";
         work_announcement: "WORK_ANNOUNCEMENT";
         work_demo_group: "WORK_DEMO_GROUP";
         work_discussion: "WORK_DISCUSSION";
@@ -83,6 +85,7 @@ export default class Group extends AbstractCrudObject {
         none: "NONE";
         parenting: "PARENTING";
         streamer: "STREAMER";
+        work_agent_to_agent: "WORK_AGENT_TO_AGENT";
         work_announcement: "WORK_ANNOUNCEMENT";
         work_demo_group: "WORK_DEMO_GROUP";
         work_discussion: "WORK_DISCUSSION";
@@ -101,7 +104,7 @@ export default class Group extends AbstractCrudObject {
         work_teamwork: "WORK_TEAMWORK";
     }>;
     deleteAdmins(params?: Record<string, any>): Promise<any>;
-    createAdmin(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Group>;
+    createAdmin(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<User>;
     getAlbums(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getDocs(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getEvents(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -113,7 +116,7 @@ export default class Group extends AbstractCrudObject {
     getLiveVideos(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createLiveVideo(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<LiveVideo>;
     deleteMembers(params?: Record<string, any>): Promise<any>;
-    createMember(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Group>;
+    createMember(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<User>;
     getOptedInMembers(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createPhoto(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Photo>;
     getPicture(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;

@@ -7,7 +7,9 @@ import ShadowIGUserCollaborationInvites from "./shadow-ig-user-collaboration-inv
 import ThreadsUser from "./threads-user";
 import Dataset from "./dataset";
 import IGMedia from "./ig-media";
+import IGUserMessengerProfile from "./ig-user-messenger-profile";
 import IGShoppingProductAppeal from "./ig-shopping-product-appeal";
+import ShadowIGUserCTXPartnerAppWelcomeMessageFlow from "./shadow-ig-user-ctx-partner-app-welcome-message-flow";
 /**
  * IGUser
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
@@ -16,6 +18,7 @@ export default class IGUser extends AbstractCrudObject {
     static get Fields(): Readonly<{
         biography: "biography";
         business_discovery: "business_discovery";
+        collaborative_media_search: "collaborative_media_search";
         followers_count: "followers_count";
         follows_count: "follows_count";
         has_profile_pic: "has_profile_pic";
@@ -26,6 +29,7 @@ export default class IGUser extends AbstractCrudObject {
         media_count: "media_count";
         mentioned_comment: "mentioned_comment";
         mentioned_media: "mentioned_media";
+        mini_shop_storefront: "mini_shop_storefront";
         name: "name";
         owner_business: "owner_business";
         profile_picture_url: "profile_picture_url";
@@ -33,6 +37,25 @@ export default class IGUser extends AbstractCrudObject {
         shopping_review_status: "shopping_review_status";
         username: "username";
         website: "website";
+    }>;
+    static get SubscribedFields(): Readonly<{
+        comment_poll_response: "comment_poll_response";
+        comments: "comments";
+        follow: "follow";
+        live_comments: "live_comments";
+        mentions: "mentions";
+        message_edit: "message_edit";
+        message_reactions: "message_reactions";
+        messages: "messages";
+        messaging_optins: "messaging_optins";
+        messaging_postbacks: "messaging_postbacks";
+        messaging_referral: "messaging_referral";
+        messaging_seen: "messaging_seen";
+        onboarding_welcome_message_series: "onboarding_welcome_message_series";
+        share_to_story: "share_to_story";
+        standby: "standby";
+        story_insights: "story_insights";
+        story_poll_response: "story_poll_response";
     }>;
     getAgencies(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getAuthorizedAdAccounts(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -44,14 +67,18 @@ export default class IGUser extends AbstractCrudObject {
     deleteBrandedContentTagApproval(params?: Record<string, any>): Promise<any>;
     getBrandedContentTagApproval(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createBrandedContentTagApproval(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<BrandedContentShadowIGUserID>;
+    createBusinessMessagingFeatureStatus(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGUser>;
     getCatalogProductSearch(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getCollaborationInvites(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createCollaborationInvite(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ShadowIGUserCollaborationInvites>;
+    getCollaborativeMedia(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getConnectedThreadsUser(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getContentPublishingLimit(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    getConversations(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getCreatorMarketPlaceCreators(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getDataset(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createDataset(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Dataset>;
+    createExtendThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGUser>;
     getInsights(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getInstagramBackedThreadsUser(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createInstagramBackedThreadsUser(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ThreadsUser>;
@@ -60,15 +87,31 @@ export default class IGUser extends AbstractCrudObject {
     createMedia(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGMedia>;
     createMediaPublish(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGMedia>;
     createMention(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    createMessageAttachment(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    createMessage(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    deleteMessengerProfile(params?: Record<string, any>): Promise<any>;
+    getMessengerProfile(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createMessengerProfile(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGUserMessengerProfile>;
+    createModerateConversation(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getNotificationMessageTokens(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createPassThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getProductAppeal(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createProductAppeal(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGShoppingProductAppeal>;
     getRecentlySearchedHashtags(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createReleaseThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGUser>;
+    createRequestThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getScheduledMedia(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getStories(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    deleteSubscribedApps(params?: Record<string, any>): Promise<any>;
+    getSubscribedApps(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createSubscribedApp(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<IGUser>;
     getTags(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createTakeThreadControl(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    getThreadOwner(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getUpcomingEvents(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createUpcomingEvent(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
+    deleteWelcomeMessageFlows(params?: Record<string, any>): Promise<any>;
     getWelcomeMessageFlows(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createWelcomeMessageFlow(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ShadowIGUserCTXPartnerAppWelcomeMessageFlow>;
     get(fields: string[], params?: Record<string, any>): Promise<IGUser>;
 }

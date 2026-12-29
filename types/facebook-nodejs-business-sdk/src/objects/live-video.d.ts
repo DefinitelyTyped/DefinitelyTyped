@@ -54,6 +54,7 @@ export default class LiveVideo extends AbstractCrudObject {
     static get StereoscopicMode(): Readonly<{
         left_right: "LEFT_RIGHT";
         mono: "MONO";
+        multi_view: "MULTI_VIEW";
         top_bottom: "TOP_BOTTOM";
     }>;
     static get StreamType(): Readonly<{

@@ -2,6 +2,7 @@ import AppData from "./app-data";
 import AttributionData from "./attribution-data";
 import CustomData from "./custom-data";
 import OriginalEventData from "./original-event-data";
+import Preference from "./preference";
 import UserData from "./user-data";
 import type {StandardEvents} from './standard-events'
 
@@ -28,6 +29,10 @@ export default class ServerEvent {
     _messaging_channel: string;
     _original_event_data: OriginalEventData;
     _attribution_data: AttributionData;
+    _referrer_url: string;
+    _context: unknown;
+    _preference?: Preference | null;
+    _param_builder?: unknown;
     /**
      * @param {String} event_name A Facebook pixel Standard Event or Custom Event name.
      * @param {Number} event_time A Unix timestamp in seconds indicating when the actual event occurred.
@@ -45,8 +50,9 @@ export default class ServerEvent {
      * @param {String} messaging_channel Indicates which channel was used to send the message.
      * @param {OriginalEventData} original_event_data Contains original event info used for attribution passback event or generalized value optimization(GVO).
      * @param {AttributionData} attribution_data Used for attribution passback event to optimize the performance.
+     * @param {String} referrer_url The referrer URL of the browser request that triggered the event.
      */
-    constructor(event_name?: StandardEvents, event_time?: number, event_source_url?: string, user_data?: UserData, custom_data?: CustomData, app_data?: AppData, event_id?: string, opt_out?: boolean, action_source?: string, data_processing_options?: string[], data_processing_options_country?: number, data_processing_options_state?: number, advanced_measurement_table?: string, advertiser_tracking_enabled?: boolean, messaging_channel?: string, original_event_data?: OriginalEventData, attribution_data?: AttributionData);
+    constructor(event_name?: StandardEvents, event_time?: number, event_source_url?: string, user_data?: UserData, custom_data?: CustomData, app_data?: AppData, event_id?: string, opt_out?: boolean, action_source?: string, data_processing_options?: string[], data_processing_options_country?: number, data_processing_options_state?: number, advanced_measurement_table?: string, advertiser_tracking_enabled?: boolean, messaging_channel?: string, original_event_data?: OriginalEventData, attribution_data?: AttributionData, referrer_url?: string);
     /**
      * Gets the Event Name for the current Event.
      */
@@ -89,6 +95,20 @@ export default class ServerEvent {
      * @param {String} event_source_url The browser URL where the event happened.
      */
     setEventSourceUrl(event_source_url: string): ServerEvent;
+    /**
+     * Gets the referrer URL of the browser request that triggered the event.
+     */
+    get referrer_url(): string;
+    /**
+     * Sets the referrer URL of the browser request that triggered the event.
+     * @param {String} referrer_url The referrer URL of the browser request that triggered the event.
+     */
+    set referrer_url(referrer_url: string);
+    /**
+     * Sets the referrer URL of the browser request that triggered the event.
+     * @param {String} referrer_url The referrer URL of the browser request that triggered the event.
+     */
+    setReferrerUrl(referrer_url: string): ServerEvent;
     /**
      * Gets the event_id for the current Event.
      */
@@ -302,6 +322,32 @@ export default class ServerEvent {
      * @param {AttributionData} attribution_data represents the attribution data info.
      */
     setAttributionData(attribution_data: AttributionData): ServerEvent;
+    /**
+     * Sets the request context and optional preference for automatic data extraction.
+     * Stores the context and constructs a CAPI ParamBuilder; extraction of
+     * parameters (fbc, fbp, client_ip_address, ...) into UserData is deferred
+     * until normalize() runs at send time, so call order with setUserData()
+     * does not matter. The preference object controls which data are allowed
+     * to be auto-set. If no preference is provided, all fields default to true.
+     * @param {mixed} context The context object (e.g. HTTP request object)
+     * @param {Preference} preference Optional preference object to control auto-extraction
+     */
+    setRequestContext(context: unknown, preference?: Preference | null): ServerEvent;
+    /**
+     * Fills empty UserData and Event fields from the ParamBuilder-extracted
+     * values, gated by Preference. No-op when setRequestContext was never
+     * called. Idempotent: only fills fields that are currently empty, so the
+     * caller's explicit values always take precedence regardless of call order.
+     */
+    _applyParamBuilderDefaults(): void;
+    /**
+     * Gets the request context object.
+     */
+    getRequestContext(): unknown;
+    /**
+     * Gets the Preference object.
+     */
+    getPreference(): Preference | null | undefined;
     /**
      * Returns the normalized payload for the event.
      * @returns {Object} normalized event payload.

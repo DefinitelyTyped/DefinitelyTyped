@@ -7,6 +7,7 @@ export default class ReachFrequencyEstimatesCurve extends AbstractCrudObject {
     static get Fields(): Readonly<{
         budget: "budget";
         conversion: "conversion";
+        cpm: "cpm";
         impression: "impression";
         interpolated_reach: "interpolated_reach";
         num_points: "num_points";

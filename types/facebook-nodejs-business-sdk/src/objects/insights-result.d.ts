@@ -20,21 +20,21 @@ export default class InsightsResult extends AbstractCrudObject {
         surface_type: "surface_type";
     }>;
     static get Metric(): Readonly<{
-        clips_replays_count: "clips_replays_count";
         comments: "comments";
-        content_views: "content_views";
+        crossposted_views: "crossposted_views";
+        facebook_views: "facebook_views";
         follows: "follows";
-        ig_reels_aggregated_all_plays_count: "ig_reels_aggregated_all_plays_count";
         ig_reels_avg_watch_time: "ig_reels_avg_watch_time";
         ig_reels_video_view_total_time: "ig_reels_video_view_total_time";
         impressions: "impressions";
         likes: "likes";
+        link_clicks: "link_clicks";
         navigation: "navigation";
-        plays: "plays";
         profile_activity: "profile_activity";
         profile_visits: "profile_visits";
         quotes: "quotes";
         reach: "reach";
+        reels_skip_rate: "reels_skip_rate";
         replies: "replies";
         reposts: "reposts";
         saved: "saved";
@@ -42,8 +42,12 @@ export default class InsightsResult extends AbstractCrudObject {
         thread_replies: "thread_replies";
         thread_shares: "thread_shares";
         threads_media_clicks: "threads_media_clicks";
+        threads_reposts: "threads_reposts";
         threads_views: "threads_views";
+        total_comments: "total_comments";
         total_interactions: "total_interactions";
+        total_likes: "total_likes";
+        total_views: "total_views";
         views: "views";
     }>;
     static get Period(): Readonly<{

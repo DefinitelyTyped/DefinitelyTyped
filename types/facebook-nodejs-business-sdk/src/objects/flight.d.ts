@@ -7,7 +7,6 @@ import Cursor from "./../cursor";
 export default class Flight extends AbstractCrudObject {
     static get Fields(): Readonly<{
         applinks: "applinks";
-        category_specific_fields: "category_specific_fields";
         currency: "currency";
         custom_label_0: "custom_label_0";
         custom_label_1: "custom_label_1";

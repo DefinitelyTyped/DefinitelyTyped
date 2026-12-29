@@ -12,6 +12,7 @@ export default class Campaign extends AbstractCrudObject {
         account_id: "account_id";
         adlabels: "adlabels";
         advantage_state_info: "advantage_state_info";
+        bid_constraints: "bid_constraints";
         bid_strategy: "bid_strategy";
         boosted_object_id: "boosted_object_id";
         brand_lift_studies: "brand_lift_studies";
@@ -25,12 +26,16 @@ export default class Campaign extends AbstractCrudObject {
         created_time: "created_time";
         daily_budget: "daily_budget";
         effective_status: "effective_status";
+        frequency_control_specs: "frequency_control_specs";
         has_secondary_skadnetwork_reporting: "has_secondary_skadnetwork_reporting";
         id: "id";
         is_adset_budget_sharing_enabled: "is_adset_budget_sharing_enabled";
         is_budget_schedule_enabled: "is_budget_schedule_enabled";
         is_direct_send_campaign: "is_direct_send_campaign";
         is_message_campaign: "is_message_campaign";
+        is_meta_moment_maker_enabled: "is_meta_moment_maker_enabled";
+        is_pca_unified: "is_pca_unified";
+        is_reels_trending_ads_enabled: "is_reels_trending_ads_enabled";
         is_skadnetwork_attribution: "is_skadnetwork_attribution";
         issues_info: "issues_info";
         last_budget_toggling_time: "last_budget_toggling_time";

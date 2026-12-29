@@ -4,5 +4,7 @@ import { AbstractCrudObject } from "./../abstract-crud-object";
  * @see {@link https://developers.facebook.com/docs/marketing-api/}
  */
 export default class ShadowIGUserThreadOwner extends AbstractCrudObject {
-    static get Fields(): Readonly<{}>;
+    static get Fields(): Readonly<{
+        thread_owner: "thread_owner";
+    }>;
 }

@@ -24,6 +24,7 @@ import BusinessDataApiUserData from "facebook-nodejs-business-sdk/src/objects/se
 import AttributionData from "facebook-nodejs-business-sdk/src/objects/serverside/attribution-data";
 import AttributionSetting from "facebook-nodejs-business-sdk/src/objects/serverside/attribution-setting";
 import DeclineReason from "facebook-nodejs-business-sdk/src/objects/serverside/decline-reason";
+import Preference from "facebook-nodejs-business-sdk/src/objects/serverside/preference";
 
 async function testGetAdsFetchFirstPageFalse(): Promise<Array<Record<string, string>>> {
     const ads = [];
@@ -169,6 +170,12 @@ export function testAttributionDataConstructor() {
 export function testAttributionSettingAndDeclineReasonExports() {
     void new AttributionSetting(24, 168);
     void DeclineReason.UNKNOWN;
+}
+
+export function testServerEventReferrerUrlAndPreference() {
+    const event = new ServerEvent().setReferrerUrl("https://example.com");
+    event.setRequestContext({}, new Preference(true, true, false));
+    void event.referrer_url;
 }
 
 export function testAdCampaignStatsFields() {

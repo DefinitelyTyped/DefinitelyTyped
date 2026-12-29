@@ -20,24 +20,28 @@ export default class InstagramInsightsResult extends AbstractCrudObject {
         surface_type: "surface_type";
     }>;
     static get Metric(): Readonly<{
-        clips_replays_count: "clips_replays_count";
         comments: "comments";
+        crossposted_views: "crossposted_views";
+        facebook_views: "facebook_views";
         follows: "follows";
-        ig_reels_aggregated_all_plays_count: "ig_reels_aggregated_all_plays_count";
         ig_reels_avg_watch_time: "ig_reels_avg_watch_time";
         ig_reels_video_view_total_time: "ig_reels_video_view_total_time";
         impressions: "impressions";
         likes: "likes";
+        link_clicks: "link_clicks";
         navigation: "navigation";
-        plays: "plays";
         profile_activity: "profile_activity";
         profile_visits: "profile_visits";
         reach: "reach";
+        reels_skip_rate: "reels_skip_rate";
         replies: "replies";
+        reposts: "reposts";
         saved: "saved";
         shares: "shares";
+        total_comments: "total_comments";
         total_interactions: "total_interactions";
-        video_views: "video_views";
+        total_likes: "total_likes";
+        total_views: "total_views";
         views: "views";
     }>;
     static get Period(): Readonly<{

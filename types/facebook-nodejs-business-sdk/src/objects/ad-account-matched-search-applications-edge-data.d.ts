@@ -29,6 +29,7 @@ export default class AdAccountMatchedSearchApplicationsEdgeData extends Abstract
         fb_gameroom: "FB_GAMEROOM";
         galaxy_store: "GALAXY_STORE";
         google_play: "GOOGLE_PLAY";
+        horizon_world: "HORIZON_WORLD";
         instant_game: "INSTANT_GAME";
         itunes: "ITUNES";
         itunes_ipad: "ITUNES_IPAD";
@@ -58,6 +59,7 @@ export default class AdAccountMatchedSearchApplicationsEdgeData extends Abstract
         fb_gameroom: "FB_GAMEROOM";
         galaxy_store: "GALAXY_STORE";
         google_play: "GOOGLE_PLAY";
+        horizon_world: "HORIZON_WORLD";
         instant_game: "INSTANT_GAME";
         itunes: "ITUNES";
         itunes_ipad: "ITUNES_IPAD";

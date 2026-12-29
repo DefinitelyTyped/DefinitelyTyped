@@ -1,15 +1,15 @@
 import { AbstractCrudObject } from "./../abstract-crud-object";
 import AbstractObject from "./../abstract-object";
 import Cursor from "./../cursor";
+import ProductItem from "./product-item";
 import StoreCatalogSettings from "./store-catalog-settings";
 import ProductCatalogCategory from "./product-catalog-category";
-import CPASLsbImageBank from "./cpas-lsb-image-bank";
 import HomeListing from "./home-listing";
+import ProductCatalogHotelRoomsBatch from "./product-catalog-hotel-rooms-batch";
 import Hotel from "./hotel";
 import ProductFeed from "./product-feed";
 import ProductGroup from "./product-group";
 import ProductSet from "./product-set";
-import ProductItem from "./product-item";
 import Vehicle from "./vehicle";
 /**
  * ProductCatalog
@@ -33,6 +33,7 @@ export default class ProductCatalog extends AbstractCrudObject {
         name: "name";
         owner_business: "owner_business";
         product_count: "product_count";
+        show_assign_permissions: "show_assign_permissions";
         store_catalog_settings: "store_catalog_settings";
         user_access_expire_time: "user_access_expire_time";
         vertical: "vertical";
@@ -43,6 +44,8 @@ export default class ProductCatalog extends AbstractCrudObject {
     }>;
     static get Vertical(): Readonly<{
         adoptable_pets: "adoptable_pets";
+        apps_and_software: "apps_and_software";
+        articles_and_publications: "articles_and_publications";
         commerce: "commerce";
         destinations: "destinations";
         flights: "flights";
@@ -50,10 +53,67 @@ export default class ProductCatalog extends AbstractCrudObject {
         home_listings: "home_listings";
         hotels: "hotels";
         local_service_businesses: "local_service_businesses";
+        media_titles: "media_titles";
         offer_items: "offer_items";
         offline_commerce: "offline_commerce";
+        services: "services";
         transactable_items: "transactable_items";
         vehicles: "vehicles";
+    }>;
+    static get CheckoutCountry(): Readonly<{
+        ar: "AR";
+        at: "AT";
+        au: "AU";
+        be: "BE";
+        bg: "BG";
+        br: "BR";
+        ca: "CA";
+        ch: "CH";
+        cl: "CL";
+        co: "CO";
+        cy: "CY";
+        cz: "CZ";
+        de: "DE";
+        dk: "DK";
+        ec: "EC";
+        ee: "EE";
+        es: "ES";
+        fi: "FI";
+        fr: "FR";
+        gb: "GB";
+        gr: "GR";
+        hk: "HK";
+        hr: "HR";
+        hu: "HU";
+        ie: "IE";
+        in: "IN";
+        it: "IT";
+        jp: "JP";
+        kr: "KR";
+        lt: "LT";
+        lu: "LU";
+        lv: "LV";
+        mt: "MT";
+        mx: "MX";
+        nl: "NL";
+        no: "NO";
+        pe: "PE";
+        ph: "PH";
+        pk: "PK";
+        pl: "PL";
+        pr: "PR";
+        pt: "PT";
+        ro: "RO";
+        se: "SE";
+        sg: "SG";
+        si: "SI";
+        sk: "SK";
+        th: "TH";
+        tr: "TR";
+        tw: "TW";
+        us: "US";
+        uy: "UY";
+        vn: "VN";
     }>;
     static get EnabledCollabTerms(): Readonly<{
         enforce_create_new_ad_account: "ENFORCE_CREATE_NEW_AD_ACCOUNT";
@@ -74,9 +134,6 @@ export default class ProductCatalog extends AbstractCrudObject {
         advertise: "ADVERTISE";
         manage: "MANAGE";
         manage_ar: "MANAGE_AR";
-    }>;
-    static get Standard(): Readonly<{
-        google: "google";
     }>;
     static get ItemSubType(): Readonly<{
         appliances: "APPLIANCES";
@@ -106,11 +163,20 @@ export default class ProductCatalog extends AbstractCrudObject {
         video_game_consoles_and_video_games: "VIDEO_GAME_CONSOLES_AND_VIDEO_GAMES";
         watches: "WATCHES";
     }>;
+    static get ConversionType(): Readonly<{
+        attributed: "ATTRIBUTED";
+        in_session: "IN_SESSION";
+    }>;
     static get EventName(): Readonly<{
         add_to_cart: "ADD_TO_CART";
+        offer_submitted: "OFFER_SUBMITTED";
         purchase: "PURCHASE";
+        purchase_via_offer: "PURCHASE_VIA_OFFER";
         test: "TEST";
         view_item: "VIEW_ITEM";
+    }>;
+    static get Standard(): Readonly<{
+        google: "google";
     }>;
     deleteAgencies(params?: Record<string, any>): Promise<any>;
     getAgencies(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -119,7 +185,7 @@ export default class ProductCatalog extends AbstractCrudObject {
     getAssignedUsers(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createAssignedUser(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
     getAutomotiveModels(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
+    createBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductItem>;
     createCatalogStore(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<StoreCatalogSettings>;
     getCategories(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createCategory(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalogCategory>;
@@ -128,7 +194,6 @@ export default class ProductCatalog extends AbstractCrudObject {
     getCheckMarketplacePartnerSellersStatus(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getCollaborativeAdsLsbImageBank(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getCollaborativeAdsShareSettings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createCpasLsbImageBank(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<CPASLsbImageBank>;
     getCreatorAssetCreatives(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getDataSources(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getDestinations(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -138,11 +203,11 @@ export default class ProductCatalog extends AbstractCrudObject {
     getExternalEventSources(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createExternalEventSource(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
     getFlights(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createGeolocatedItemsBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
+    createGeolocatedItemsBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getHomeListings(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createHomeListing(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<HomeListing>;
     getHotelRoomsBatch(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createHotelRoomsBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
+    createHotelRoomsBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalogHotelRoomsBatch>;
     getHotels(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createHotel(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Hotel>;
     createItemsBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
@@ -166,7 +231,7 @@ export default class ProductCatalog extends AbstractCrudObject {
     getVehicles(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createVehicle(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<Vehicle>;
     getVersionConfigs(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createVersionItemsBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
+    createVersionItemsBatch(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     delete(fields: string[], params?: Record<string, any>): Promise<AbstractObject>;
     get(fields: string[], params?: Record<string, any>): Promise<ProductCatalog>;
     update(fields: string[], params?: Record<string, any>): Promise<ProductCatalog>;

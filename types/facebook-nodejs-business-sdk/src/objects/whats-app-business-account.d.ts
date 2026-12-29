@@ -16,11 +16,13 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
         country: "country";
         creation_time: "creation_time";
         currency: "currency";
+        disable_marketing_messages_on_cloud_api: "disable_marketing_messages_on_cloud_api";
         health_status: "health_status";
         id: "id";
         is_enabled_for_insights: "is_enabled_for_insights";
         is_shared_with_partners: "is_shared_with_partners";
         linked_commerce_account: "linked_commerce_account";
+        marketing_messages_ad_account: "marketing_messages_ad_account";
         marketing_messages_lite_api_status: "marketing_messages_lite_api_status";
         marketing_messages_onboarding_status: "marketing_messages_onboarding_status";
         message_template_namespace: "message_template_namespace";
@@ -32,9 +34,12 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
         primary_business_location: "primary_business_location";
         primary_funding_id: "primary_funding_id";
         purchase_order_number: "purchase_order_number";
+        service_pricing_policy: "service_pricing_policy";
         status: "status";
+        template_auto_archival_enabled: "template_auto_archival_enabled";
         timezone_id: "timezone_id";
         whatsapp_business_manager_messaging_limit: "whatsapp_business_manager_messaging_limit";
+        whatsapp_manager_marketing_messages_max_price_enroll_status: "whatsapp_manager_marketing_messages_max_price_enroll_status";
     }>;
     static get BusinessVerificationStatus(): Readonly<{
         expired: "expired";
@@ -53,8 +58,13 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
         tier_10k: "TIER_10K";
         tier_250: "TIER_250";
         tier_2k: "TIER_2K";
+        tier_50: "TIER_50";
         tier_unlimited: "TIER_UNLIMITED";
         untiered: "UNTIERED";
+    }>;
+    static get WhatsappManagerMarketingMessagesMaxPriceEnrollStatus(): Readonly<{
+        opt_in: "OPT_IN";
+        opt_out: "OPT_OUT";
     }>;
     static get Tasks(): Readonly<{
         develop: "DEVELOP";
@@ -84,9 +94,15 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
         named: "NAMED";
         positional: "POSITIONAL";
     }>;
+    static get RoutingEntrypoint(): Readonly<{
+        marketing_entrypoint: "MARKETING_ENTRYPOINT";
+        service_entrypoint: "SERVICE_ENTRYPOINT";
+        utility_entrypoint: "UTILITY_ENTRYPOINT";
+    }>;
     static get SendType(): Readonly<{
         campaign: "CAMPAIGN";
         direct: "DIRECT";
+        trigger: "TRIGGER";
     }>;
     static get SubCategory(): Readonly<{
         order_details: "ORDER_DETAILS";
@@ -105,6 +121,7 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
     getAssignedUsers(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createAssignedUser(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<WhatsAppBusinessAccount>;
     getAudiences(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
+    createBusinessMessagingFeatureStatus(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<WhatsAppBusinessAccount>;
     getCallAnalytics(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getConversationAnalytics(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getDataset(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -114,7 +131,6 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
     createFlow(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     createGeneratePaymentConfigurationOauthLink(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<WhatsAppBusinessAccount>;
     getGroupAnalytics(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    getMarketingCampaigns(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getMessageCampaigns(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createMessageSample(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<WhatsAppBusinessAccount>;
     getMessageTemplatePreviews(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
@@ -134,7 +150,6 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
     getProductCatalogs(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createProductCatalog(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<ProductCatalog>;
     getSchedules(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
-    createSetOboMobilityIntent(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     createSetSolutionMigrationIntent(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
     getSolutions(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     deleteSubscribedApps(params?: Record<string, any>): Promise<any>;
@@ -144,7 +159,6 @@ export default class WhatsAppBusinessAccount extends AbstractCrudObject {
     getTemplateGroupAnalytics(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     getTemplateGroups(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createTemplateGroup(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<AbstractObject>;
-    getTemplatePerformanceMetrics(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
     createUpsertMessageTemplate(fields: string[], params?: Record<string, any>, pathOverride?: string | null): Promise<WhatsAppBusinessAccount>;
     deleteWelcomeMessageSequences(params?: Record<string, any>): Promise<any>;
     getWelcomeMessageSequences(fields: string[], params?: Record<string, any>, fetchFirstPage?: boolean): Cursor | Promise<Cursor>;
