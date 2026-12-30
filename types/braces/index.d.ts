@@ -93,7 +93,7 @@ declare namespace braces {
 }
 interface Braces {
     (pattern: string, options?: braces.Options): string[];
-    expand(pattern: string): string[];
+    expand(pattern: string, options?: braces.Options): string[];
 }
 declare const braces: Braces;
 export as namespace braces;
