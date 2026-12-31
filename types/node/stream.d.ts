@@ -952,7 +952,7 @@ declare module "node:stream" {
              * @since v0.9.4
              * @param cb Callback for when the stream is finished.
              */
-            end(cb?: () => void): this;
+            end(cb?: (err?: Error | null) => void): this;
             /**
              * Signals that no more data will be written, with one final chunk of data.
              * @see {@link Writable.end} for full details.
@@ -961,7 +961,7 @@ declare module "node:stream" {
              * {TypedArray} or {DataView}. For object mode streams, `chunk` may be any JavaScript value other than `null`.
              * @param cb Callback for when the stream is finished.
              */
-            end(chunk: any, cb?: () => void): this;
+            end(chunk: any, cb?: (err?: Error | null) => void): this;
             /**
              * Signals that no more data will be written, with one final chunk of data.
              * @see {@link Writable.end} for full details.
@@ -971,7 +971,7 @@ declare module "node:stream" {
              * @param encoding The encoding if `chunk` is a string
              * @param cb Callback for when the stream is finished.
              */
-            end(chunk: any, encoding: BufferEncoding, cb?: () => void): this;
+            end(chunk: any, encoding: BufferEncoding, cb?: (err?: Error | null) => void): this;
             /**
              * The `writable.cork()` method forces all written data to be buffered in memory.
              * The buffered data will be flushed when either the {@link uncork} or {@link end} methods are called.
@@ -1791,9 +1791,9 @@ declare module "node:stream" {
                 writable: boolean;
                 write(buffer: Uint8Array | string, cb?: (err?: Error | null) => void): boolean;
                 write(str: string, encoding?: BufferEncoding, cb?: (err?: Error | null) => void): boolean;
-                end(cb?: () => void): this;
-                end(data: string | Uint8Array, cb?: () => void): this;
-                end(str: string, encoding?: BufferEncoding, cb?: () => void): this;
+                end(cb?: (err?: Error | null) => void): this;
+                end(data: string | Uint8Array, cb?: (err?: Error | null) => void): this;
+                end(str: string, encoding?: BufferEncoding, cb?: (err?: Error | null) => void): this;
             }
             interface ReadWriteStream extends ReadableStream, WritableStream {}
         }
