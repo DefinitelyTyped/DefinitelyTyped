@@ -513,3 +513,11 @@ if (r5PatientEntry?.resource?.resourceType === "Patient") {
   // Access a Patient-specific field (e.g. id) to prove narrow typing
   const r5PtId: string | undefined = r5PatientEntry.resource.id;
 }
+
+// 7. DeviceMetric.color accepts CSS4 color names and #RRGGBB RGB codes
+//    Regression for https://github.com/DefinitelyTyped/DefinitelyTyped/discussions/76331
+const r5DeviceMetricNamedColor: Pick<fhir5.DeviceMetric, "color"> = { color: "blue" };
+const r5DeviceMetricRgbUpper: Pick<fhir5.DeviceMetric, "color"> = { color: "#FF0000" };
+const r5DeviceMetricRgbLower: Pick<fhir5.DeviceMetric, "color"> = { color: "#00ff80" };
+// @ts-expect-error
+const r5DeviceMetricInvalidColor: Pick<fhir5.DeviceMetric, "color"> = { color: "not-a-color" };
