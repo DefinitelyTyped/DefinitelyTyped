@@ -860,6 +860,8 @@ function fragmentRefTest() {
             instance.observeUsing(new ResizeObserver(() => {}));
             instance.unobserveUsing(new ResizeObserver(() => {}));
             instance.getClientRects();
+            // $ExpectType number
+            instance.compareDocumentPosition(document.createTextNode("test"));
             instance.getRootNode();
             instance.getRootNode({ composed: true });
             instance.addEventListener("click", () => {});
