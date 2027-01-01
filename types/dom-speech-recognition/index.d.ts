@@ -61,8 +61,11 @@ interface SpeechRecognition extends EventTarget {
 interface SpeechRecognitionOptions {
     langs: string[];
     processLocally: boolean;
-    quality?: "command" | "dictation" | "conversation";
+    quality?: SpeechRecognitionQuality;
 }
+
+// https://webaudio.github.io/web-speech-api/#enumdef-speechrecognitionquality
+type SpeechRecognitionQuality = "command" | "dictation" | "conversation";
 
 type AvailabilityStatus =
     | "unavailable"

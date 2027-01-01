@@ -99,6 +99,10 @@ const speechRecognitionOptions: SpeechRecognitionOptions = {
     const installOutcome: boolean = await SpeechRecognition.install(speechRecognitionOptions);
 
     // "webkit" prefixed vars should have the same static methods
-    const webkitAvailability: AvailabilityStatus = await webkitSpeechRecognition.available(speechRecognitionOptions);
+    const quality: SpeechRecognitionQuality = "conversation";
+    const webkitAvailability: AvailabilityStatus = await webkitSpeechRecognition.available({
+        ...speechRecognitionOptions,
+        quality,
+    });
     const webkitInstallOutcome: boolean = await webkitSpeechRecognition.install(speechRecognitionOptions);
 });
