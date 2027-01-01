@@ -34,6 +34,7 @@ declare module "react" {
         observeUsing(observer: IntersectionObserver | ResizeObserver): void;
         unobserveUsing(observer: IntersectionObserver | ResizeObserver): void;
         getClientRects(): Array<DOMRect>;
+        compareDocumentPosition(otherNode: Node): number;
         getRootNode(getRootNodeOptions?: GetRootNodeOptions | undefined): Document | ShadowRoot | FragmentInstance;
         addEventListener(
             type: string,
