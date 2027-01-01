@@ -93,6 +93,9 @@ const speechRecognitionOptions: SpeechRecognitionOptions = {
 
 (async () => {
     const availability: AvailabilityStatus = await SpeechRecognition.available(speechRecognitionOptions);
+    await SpeechRecognition.available({ langs: ["en-US"], processLocally: true, quality: "dictation" });
+    // @ts-expect-error Only the quality levels defined by the Web Speech API are supported.
+    await SpeechRecognition.available({ langs: ["en-US"], processLocally: true, quality: "high" });
     const installOutcome: boolean = await SpeechRecognition.install(speechRecognitionOptions);
 
     // "webkit" prefixed vars should have the same static methods

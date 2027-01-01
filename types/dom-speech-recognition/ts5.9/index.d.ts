@@ -61,6 +61,7 @@ interface SpeechRecognition extends EventTarget {
 interface SpeechRecognitionOptions {
     langs: string[];
     processLocally: boolean;
+    quality?: "command" | "dictation" | "conversation";
 }
 
 type AvailabilityStatus =
