@@ -5,7 +5,7 @@
     "nonNpm": true,
     "nonNpmDescription": "Daum Postcode",
     "projects": [
-        "https://postcode.map.daum.net/guide"
+        "https://postcode.map.kakao.com/guide"
     ],
     "devDependencies": {
         "@types/daum-postcode": "workspace:."
