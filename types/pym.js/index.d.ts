@@ -24,7 +24,7 @@ export interface ChildOptions {
     /**
      * parent container id used when navigating the child iframe to a new page but we want to keep it responsive
      */
-    id?: number;
+    id?: string;
 
     /**
      * if passed it will be override the default parentUrl query string parameter name expected on the iframe src
