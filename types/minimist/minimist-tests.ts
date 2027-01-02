@@ -37,6 +37,13 @@ opts.unknown = (arg: string) => {
 opts.stopEarly = true;
 opts["--"] = true;
 
+const unknownArguments: string[] = [];
+minimist(["--example"], {
+    unknown: argument => {
+        unknownArguments.push(argument);
+    },
+});
+
 minimist(); // $ExpectType ParsedArgs
 minimist(["--a.b", "22"]); // $ExpectType ParsedArgs
 minimist(["--a.b", "22"], { default: { "a.b": 11 }, alias: { "a.b": "aa.bb" } }); // $ExpectType ParsedArgs

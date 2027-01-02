@@ -60,7 +60,7 @@ declare namespace minimist {
          * A function which is invoked with a command line parameter not defined in the opts
          * configuration object. If the function returns false, the unknown option is not added to argv
          */
-        unknown?: ((arg: string) => boolean) | undefined;
+        unknown?: ((arg: string) => unknown) | undefined;
 
         /**
          * When true, populate argv._ with everything before the -- and argv['--'] with everything after the --.
