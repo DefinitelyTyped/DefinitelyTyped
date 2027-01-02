@@ -54,138 +54,1928 @@ function testAdminDirectory() {
 
 function testSheets() {
     if (!Sheets) return;
+
     // $ExpectType Sheets
     const sheets = Sheets;
     // $ExpectType SpreadsheetsCollection
     const spreadsheets = sheets.Spreadsheets;
-    // $ExpectType Spreadsheet
-    const create = spreadsheets.create({});
-    // $ExpectType Spreadsheet
-    const get1 = Sheets.Spreadsheets.get("spreeadsheet_id");
-    // $ExpectType Spreadsheet
-    const get2 = Sheets.Spreadsheets.get("spreeadsheet_id", {});
-    // $ExpectType Spreadsheet
-    const getByDataFilter1 = Sheets.Spreadsheets.getByDataFilter(
-        Sheets.newGetSpreadsheetByDataFilterRequest(),
-        "spreeadsheet_id",
-    );
-    // $ExpectType Spreadsheet
-    const getByDataFilter2 = Sheets.Spreadsheets.getByDataFilter(
-        Sheets.newGetSpreadsheetByDataFilterRequest(),
-        "spreeadsheet_id",
-        {},
-    );
-}
 
-function testSheetShallow() {
-    if (!Sheets) return;
-    // $ExpectType Spreadsheet
-    const spreadsheet = Sheets.Spreadsheets.get("spreeadsheet_id");
-    // $ExpectType Sheet
-    const sheet = spreadsheet.sheets![0]!;
-    // $ExpectType BandedRange[];
-    const bandedRanges = sheet.bandedRanges!;
-    // $ExpectType BasicFilter;
-    const basicFilter = sheet.basicFilter!;
-    // $ExpectType EmbeddedChart[]
-    const charts = sheet.charts!;
-    // $ExpectType DimensionGroup[]
-    const columnGroups = sheet.columnGroups!;
-    // $ExpectType ConditionalFormatRule[]
-    const conditionalFormats = sheet.conditionalFormats!;
-    // $ExpectType GridData[]
-    const data = sheet.data!;
-    // $ExpectType DeveloperMetadata[]
-    const developerMetadata = sheet.developerMetadata!;
-    // $ExpectType FilterView[]
-    const filterViews = sheet.filterViews!;
-    // $ExpectType GridRange[]
-    const merges = sheet.merges!;
-    // $ExpectType SheetProperties
-    const properties = sheet.properties!;
-    // $ExpectType ProtectedRange[]
-    const protectedRanges = sheet.protectedRanges!;
-    // $ExpectType DimensionGroup[]
-    const rowGroups = sheet.rowGroups!;
-    // TODO: ExpectType Slicer[] const slicers = sheet.slicers!;
-    // $ExpectType Table[]
-    const tables = sheet.tables!;
-}
-
-function testSheetsTables() {
-    if (!Sheets) return;
-    // $ExpectType AddTableRequest
-    const addTableReq = Sheets.newAddTableRequest();
-    // $ExpectType DeleteTableRequest
-    const deleteTableReq = Sheets.newDeleteTableRequest();
-    // $ExpectType Table
-    const table = Sheets.newTable();
-    // $ExpectType TableColumnDataValidationRule
-    const tableColumnDataValidationRule = Sheets.newTableColumnDataValidationRule();
-    // $ExpectType TableColumnProperties
-    const tableColumnProperties = Sheets.newTableColumnProperties();
-    // $ExpectType TableRowsProperties
-    const tableRowsProperties = Sheets.newTableRowsProperties();
-    // $ExpectType UpdateTableRequest
-    const updateTableReq = Sheets.newUpdateTableRequest();
-
-    // Test Table interface
-    tableColumnDataValidationRule.condition = { "values": [{ "userEnteredValue": "option1" }] };
-    tableColumnProperties.columnIndex = 1;
-    tableColumnProperties.columnName = "Col1";
-    tableColumnProperties.columnType = "ONE_OF_LIST";
-    tableColumnProperties.dataValidationRule = tableColumnDataValidationRule;
-    tableRowsProperties.firstBandColorStyle = { themeColor: "blue" };
-    tableRowsProperties.footerColorStyle = { themeColor: "cyan" };
-    tableRowsProperties.headerColorStyle = { themeColor: "magenta" };
-    tableRowsProperties.secondBandColorStyle = { themeColor: "mauve" };
-    table.columnProperties = [tableColumnProperties];
-    table.name = "Table1";
-    table.range = {
-        endColumnIndex: 3,
-        endRowIndex: 5,
-        sheetId: 1234,
+    const schemaAddBandingRequest: GoogleAppsScript.Sheets.Schema.AddBandingRequest = { bandedRange: {} };
+    const schemaAddBandingResponse: GoogleAppsScript.Sheets.Schema.AddBandingResponse = { bandedRange: {} };
+    const schemaAddChartRequest: GoogleAppsScript.Sheets.Schema.AddChartRequest = { chart: {} };
+    const schemaAddChartResponse: GoogleAppsScript.Sheets.Schema.AddChartResponse = { chart: {} };
+    const schemaAddCommentReplyRequest: GoogleAppsScript.Sheets.Schema.AddCommentReplyRequest = {
+        commentId: "value",
+        post: {},
+    };
+    const schemaAddCommentReplyResponse: GoogleAppsScript.Sheets.Schema.AddCommentReplyResponse = { post: {} };
+    const schemaAddConditionalFormatRuleRequest: GoogleAppsScript.Sheets.Schema.AddConditionalFormatRuleRequest = {
+        index: 1,
+        rule: {},
+    };
+    const schemaAddDataSourceRequest: GoogleAppsScript.Sheets.Schema.AddDataSourceRequest = { dataSource: {} };
+    const schemaAddDataSourceResponse: GoogleAppsScript.Sheets.Schema.AddDataSourceResponse = {
+        dataExecutionStatus: {},
+        dataSource: {},
+    };
+    const schemaAddDimensionGroupRequest: GoogleAppsScript.Sheets.Schema.AddDimensionGroupRequest = { range: {} };
+    const schemaAddDimensionGroupResponse: GoogleAppsScript.Sheets.Schema.AddDimensionGroupResponse = {
+        dimensionGroups: [{}],
+    };
+    const schemaAddFilterViewRequest: GoogleAppsScript.Sheets.Schema.AddFilterViewRequest = { filter: {} };
+    const schemaAddFilterViewResponse: GoogleAppsScript.Sheets.Schema.AddFilterViewResponse = { filter: {} };
+    const schemaAddNamedRangeRequest: GoogleAppsScript.Sheets.Schema.AddNamedRangeRequest = { namedRange: {} };
+    const schemaAddNamedRangeResponse: GoogleAppsScript.Sheets.Schema.AddNamedRangeResponse = { namedRange: {} };
+    const schemaAddProtectedRangeRequest: GoogleAppsScript.Sheets.Schema.AddProtectedRangeRequest = {
+        protectedRange: {},
+    };
+    const schemaAddProtectedRangeResponse: GoogleAppsScript.Sheets.Schema.AddProtectedRangeResponse = {
+        protectedRange: {},
+    };
+    const schemaAddSheetRequest: GoogleAppsScript.Sheets.Schema.AddSheetRequest = { properties: {} };
+    const schemaAddSheetResponse: GoogleAppsScript.Sheets.Schema.AddSheetResponse = { properties: {} };
+    const schemaAddSlicerRequest: GoogleAppsScript.Sheets.Schema.AddSlicerRequest = { slicer: {} };
+    const schemaAddSlicerResponse: GoogleAppsScript.Sheets.Schema.AddSlicerResponse = { slicer: {} };
+    const schemaAddTableRequest: GoogleAppsScript.Sheets.Schema.AddTableRequest = { table: {} };
+    const schemaAddTableResponse: GoogleAppsScript.Sheets.Schema.AddTableResponse = { table: {} };
+    const schemaAppendCellsRequest: GoogleAppsScript.Sheets.Schema.AppendCellsRequest = {
+        fields: "value",
+        rows: [{}],
+        sheetId: 1,
+        tableId: "value",
+    };
+    const schemaAppendDimensionRequest: GoogleAppsScript.Sheets.Schema.AppendDimensionRequest = {
+        dimension: "DIMENSION_UNSPECIFIED",
+        length: 1,
+        sheetId: 1,
+    };
+    const schemaAppendValuesResponse: GoogleAppsScript.Sheets.Schema.AppendValuesResponse = {
+        spreadsheetId: "value",
+        tableRange: "value",
+        updates: {},
+    };
+    const schemaAutoFillRequest: GoogleAppsScript.Sheets.Schema.AutoFillRequest = {
+        range: {},
+        sourceAndDestination: {},
+        useAlternateSeries: true,
+    };
+    const schemaAutoResizeDimensionsRequest: GoogleAppsScript.Sheets.Schema.AutoResizeDimensionsRequest = {
+        dataSourceSheetDimensions: {},
+        dimensions: {},
+    };
+    const schemaBandedRange: GoogleAppsScript.Sheets.Schema.BandedRange = {
+        bandedRangeId: 1,
+        bandedRangeReference: "value",
+        columnProperties: {},
+        range: {},
+        rowProperties: {},
+    };
+    const schemaBandingProperties: GoogleAppsScript.Sheets.Schema.BandingProperties = {
+        firstBandColor: {},
+        firstBandColorStyle: {},
+        footerColor: {},
+        footerColorStyle: {},
+        headerColor: {},
+        headerColorStyle: {},
+        secondBandColor: {},
+        secondBandColorStyle: {},
+    };
+    const schemaBaselineValueFormat: GoogleAppsScript.Sheets.Schema.BaselineValueFormat = {
+        comparisonType: "COMPARISON_TYPE_UNDEFINED",
+        description: "value",
+        negativeColor: {},
+        negativeColorStyle: {},
+        position: {},
+        positiveColor: {},
+        positiveColorStyle: {},
+        textFormat: {},
+    };
+    const schemaBasicChartAxis: GoogleAppsScript.Sheets.Schema.BasicChartAxis = {
+        format: {},
+        position: "BASIC_CHART_AXIS_POSITION_UNSPECIFIED",
+        title: "value",
+        titleTextPosition: {},
+        viewWindowOptions: {},
+    };
+    const schemaBasicChartDomain: GoogleAppsScript.Sheets.Schema.BasicChartDomain = { domain: {}, reversed: true };
+    const schemaBasicChartSeries: GoogleAppsScript.Sheets.Schema.BasicChartSeries = {
+        color: {},
+        colorStyle: {},
+        dataLabel: {},
+        lineStyle: {},
+        pointStyle: {},
+        series: {},
+        styleOverrides: [{}],
+        targetAxis: "BASIC_CHART_AXIS_POSITION_UNSPECIFIED",
+        type: "BASIC_CHART_TYPE_UNSPECIFIED",
+    };
+    const schemaBasicChartSpec: GoogleAppsScript.Sheets.Schema.BasicChartSpec = {
+        axis: [{}],
+        chartType: "BASIC_CHART_TYPE_UNSPECIFIED",
+        compareMode: "BASIC_CHART_COMPARE_MODE_UNSPECIFIED",
+        domains: [{}],
+        headerCount: 1,
+        interpolateNulls: true,
+        legendPosition: "BASIC_CHART_LEGEND_POSITION_UNSPECIFIED",
+        lineSmoothing: true,
+        series: [{}],
+        stackedType: "BASIC_CHART_STACKED_TYPE_UNSPECIFIED",
+        threeDimensional: true,
+        totalDataLabel: {},
+    };
+    const schemaBasicFilter: GoogleAppsScript.Sheets.Schema.BasicFilter = {
+        criteria: {},
+        filterSpecs: [{}],
+        range: {},
+        sortSpecs: [{}],
+        tableId: "value",
+    };
+    const schemaBasicSeriesDataPointStyleOverride: GoogleAppsScript.Sheets.Schema.BasicSeriesDataPointStyleOverride = {
+        color: {},
+        colorStyle: {},
+        index: 1,
+        pointStyle: {},
+    };
+    const schemaBatchClearValuesByDataFilterRequest:
+        GoogleAppsScript.Sheets.Schema.BatchClearValuesByDataFilterRequest = { dataFilters: [{}] };
+    const schemaBatchClearValuesByDataFilterResponse:
+        GoogleAppsScript.Sheets.Schema.BatchClearValuesByDataFilterResponse = {
+            clearedRanges: ["value"],
+            spreadsheetId: "value",
+        };
+    const schemaBatchClearValuesRequest: GoogleAppsScript.Sheets.Schema.BatchClearValuesRequest = { ranges: ["value"] };
+    const schemaBatchClearValuesResponse: GoogleAppsScript.Sheets.Schema.BatchClearValuesResponse = {
+        clearedRanges: ["value"],
+        spreadsheetId: "value",
+    };
+    const schemaBatchGetValuesByDataFilterRequest: GoogleAppsScript.Sheets.Schema.BatchGetValuesByDataFilterRequest = {
+        dataFilters: [{}],
+        dateTimeRenderOption: "SERIAL_NUMBER",
+        majorDimension: "DIMENSION_UNSPECIFIED",
+        valueRenderOption: "FORMATTED_VALUE",
+    };
+    const schemaBatchGetValuesByDataFilterResponse: GoogleAppsScript.Sheets.Schema.BatchGetValuesByDataFilterResponse =
+        { spreadsheetId: "value", valueRanges: [{}] };
+    const schemaBatchGetValuesResponse: GoogleAppsScript.Sheets.Schema.BatchGetValuesResponse = {
+        spreadsheetId: "value",
+        valueRanges: [{}],
+    };
+    const schemaBatchUpdateSpreadsheetRequest: GoogleAppsScript.Sheets.Schema.BatchUpdateSpreadsheetRequest = {
+        commentsViewMode: "COMMENTS_VIEW_MODE_UNSPECIFIED",
+        includeSpreadsheetInResponse: true,
+        requests: [{}],
+        responseIncludeGridData: true,
+        responseRanges: ["value"],
+    };
+    const schemaBatchUpdateSpreadsheetResponse: GoogleAppsScript.Sheets.Schema.BatchUpdateSpreadsheetResponse = {
+        commentUpdateState: "COMMENT_UPDATE_STATE_UNSPECIFIED",
+        replies: [{}],
+        spreadsheetId: "value",
+        updatedSpreadsheet: {},
+    };
+    const schemaBatchUpdateValuesByDataFilterRequest:
+        GoogleAppsScript.Sheets.Schema.BatchUpdateValuesByDataFilterRequest = {
+            data: [{}],
+            includeValuesInResponse: true,
+            responseDateTimeRenderOption: "SERIAL_NUMBER",
+            responseValueRenderOption: "FORMATTED_VALUE",
+            valueInputOption: "INPUT_VALUE_OPTION_UNSPECIFIED",
+        };
+    const schemaBatchUpdateValuesByDataFilterResponse:
+        GoogleAppsScript.Sheets.Schema.BatchUpdateValuesByDataFilterResponse = {
+            responses: [{}],
+            spreadsheetId: "value",
+            totalUpdatedCells: 1,
+            totalUpdatedColumns: 1,
+            totalUpdatedRows: 1,
+            totalUpdatedSheets: 1,
+        };
+    const schemaBatchUpdateValuesRequest: GoogleAppsScript.Sheets.Schema.BatchUpdateValuesRequest = {
+        data: [{}],
+        includeValuesInResponse: true,
+        responseDateTimeRenderOption: "SERIAL_NUMBER",
+        responseValueRenderOption: "FORMATTED_VALUE",
+        valueInputOption: "INPUT_VALUE_OPTION_UNSPECIFIED",
+    };
+    const schemaBatchUpdateValuesResponse: GoogleAppsScript.Sheets.Schema.BatchUpdateValuesResponse = {
+        responses: [{}],
+        spreadsheetId: "value",
+        totalUpdatedCells: 1,
+        totalUpdatedColumns: 1,
+        totalUpdatedRows: 1,
+        totalUpdatedSheets: 1,
+    };
+    const schemaBigQueryDataSourceSpec: GoogleAppsScript.Sheets.Schema.BigQueryDataSourceSpec = {
+        projectId: "value",
+        querySpec: {},
+        tableSpec: {},
+    };
+    const schemaBigQueryQuerySpec: GoogleAppsScript.Sheets.Schema.BigQueryQuerySpec = { rawQuery: "value" };
+    const schemaBigQueryTableSpec: GoogleAppsScript.Sheets.Schema.BigQueryTableSpec = {
+        datasetId: "value",
+        tableId: "value",
+        tableProjectId: "value",
+    };
+    const schemaBooleanCondition: GoogleAppsScript.Sheets.Schema.BooleanCondition = {
+        type: "CONDITION_TYPE_UNSPECIFIED",
+        values: [{}],
+    };
+    const schemaBooleanRule: GoogleAppsScript.Sheets.Schema.BooleanRule = { condition: {}, format: {} };
+    const schemaBorder: GoogleAppsScript.Sheets.Schema.Border = {
+        color: {},
+        colorStyle: {},
+        style: "STYLE_UNSPECIFIED",
+        width: 1,
+    };
+    const schemaBorders: GoogleAppsScript.Sheets.Schema.Borders = { bottom: {}, left: {}, right: {}, top: {} };
+    const schemaBubbleChartSpec: GoogleAppsScript.Sheets.Schema.BubbleChartSpec = {
+        bubbleBorderColor: {},
+        bubbleBorderColorStyle: {},
+        bubbleLabels: {},
+        bubbleMaxRadiusSize: 1,
+        bubbleMinRadiusSize: 1,
+        bubbleOpacity: 1,
+        bubbleSizes: {},
+        bubbleTextStyle: {},
+        domain: {},
+        groupIds: {},
+        legendPosition: "BUBBLE_CHART_LEGEND_POSITION_UNSPECIFIED",
+        series: {},
+    };
+    const schemaCancelDataSourceRefreshRequest: GoogleAppsScript.Sheets.Schema.CancelDataSourceRefreshRequest = {
+        dataSourceId: "value",
+        isAll: true,
+        references: {},
+    };
+    const schemaCancelDataSourceRefreshResponse: GoogleAppsScript.Sheets.Schema.CancelDataSourceRefreshResponse = {
+        statuses: [{}],
+    };
+    const schemaCancelDataSourceRefreshStatus: GoogleAppsScript.Sheets.Schema.CancelDataSourceRefreshStatus = {
+        reference: {},
+        refreshCancellationStatus: {},
+    };
+    const schemaCandlestickChartSpec: GoogleAppsScript.Sheets.Schema.CandlestickChartSpec = { data: [{}], domain: {} };
+    const schemaCandlestickData: GoogleAppsScript.Sheets.Schema.CandlestickData = {
+        closeSeries: {},
+        highSeries: {},
+        lowSeries: {},
+        openSeries: {},
+    };
+    const schemaCandlestickDomain: GoogleAppsScript.Sheets.Schema.CandlestickDomain = { data: {}, reversed: true };
+    const schemaCandlestickSeries: GoogleAppsScript.Sheets.Schema.CandlestickSeries = { data: {} };
+    const schemaCellData: GoogleAppsScript.Sheets.Schema.CellData = {
+        chipRuns: [{}],
+        dataSourceFormula: {},
+        dataSourceTable: {},
+        dataValidation: {},
+        effectiveFormat: {},
+        effectiveValue: {},
+        formattedValue: "value",
+        hyperlink: "value",
+        note: "value",
+        pivotTable: {},
+        textFormatRuns: [{}],
+        userEnteredFormat: {},
+        userEnteredValue: {},
+    };
+    const schemaCellFormat: GoogleAppsScript.Sheets.Schema.CellFormat = {
+        backgroundColor: {},
+        backgroundColorStyle: {},
+        borders: {},
+        horizontalAlignment: "HORIZONTAL_ALIGN_UNSPECIFIED",
+        hyperlinkDisplayType: "HYPERLINK_DISPLAY_TYPE_UNSPECIFIED",
+        numberFormat: {},
+        padding: {},
+        textDirection: "TEXT_DIRECTION_UNSPECIFIED",
+        textFormat: {},
+        textRotation: {},
+        verticalAlignment: "VERTICAL_ALIGN_UNSPECIFIED",
+        wrapStrategy: "WRAP_STRATEGY_UNSPECIFIED",
+    };
+    const schemaChartAxisViewWindowOptions: GoogleAppsScript.Sheets.Schema.ChartAxisViewWindowOptions = {
+        viewWindowMax: 1,
+        viewWindowMin: 1,
+        viewWindowMode: "DEFAULT_VIEW_WINDOW_MODE",
+    };
+    const schemaChartCustomNumberFormatOptions: GoogleAppsScript.Sheets.Schema.ChartCustomNumberFormatOptions = {
+        prefix: "value",
+        suffix: "value",
+    };
+    const schemaChartData: GoogleAppsScript.Sheets.Schema.ChartData = {
+        aggregateType: "CHART_AGGREGATE_TYPE_UNSPECIFIED",
+        columnReference: {},
+        groupRule: {},
+        sourceRange: {},
+    };
+    const schemaChartDateTimeRule: GoogleAppsScript.Sheets.Schema.ChartDateTimeRule = {
+        type: "CHART_DATE_TIME_RULE_TYPE_UNSPECIFIED",
+    };
+    const schemaChartGroupRule: GoogleAppsScript.Sheets.Schema.ChartGroupRule = { dateTimeRule: {}, histogramRule: {} };
+    const schemaChartHistogramRule: GoogleAppsScript.Sheets.Schema.ChartHistogramRule = {
+        intervalSize: 1,
+        maxValue: 1,
+        minValue: 1,
+    };
+    const schemaChartSourceRange: GoogleAppsScript.Sheets.Schema.ChartSourceRange = { sources: [{}] };
+    const schemaChartSpec: GoogleAppsScript.Sheets.Schema.ChartSpec = {
+        altText: "value",
+        backgroundColor: {},
+        backgroundColorStyle: {},
+        basicChart: {},
+        bubbleChart: {},
+        candlestickChart: {},
+        dataSourceChartProperties: {},
+        filterSpecs: [{}],
+        fontName: "value",
+        hiddenDimensionStrategy: "CHART_HIDDEN_DIMENSION_STRATEGY_UNSPECIFIED",
+        histogramChart: {},
+        maximized: true,
+        orgChart: {},
+        pieChart: {},
+        scorecardChart: {},
+        sortSpecs: [{}],
+        subtitle: "value",
+        subtitleTextFormat: {},
+        subtitleTextPosition: {},
+        title: "value",
+        titleTextFormat: {},
+        titleTextPosition: {},
+        treemapChart: {},
+        waterfallChart: {},
+    };
+    const schemaChip: GoogleAppsScript.Sheets.Schema.Chip = { personProperties: {}, richLinkProperties: {} };
+    const schemaChipRun: GoogleAppsScript.Sheets.Schema.ChipRun = { chip: {}, startIndex: 1 };
+    const schemaClearBasicFilterRequest: GoogleAppsScript.Sheets.Schema.ClearBasicFilterRequest = { sheetId: 1 };
+    const schemaClearValuesRequest: GoogleAppsScript.Sheets.Schema.ClearValuesRequest = {};
+    const schemaClearValuesResponse: GoogleAppsScript.Sheets.Schema.ClearValuesResponse = {
+        clearedRange: "value",
+        spreadsheetId: "value",
+    };
+    const schemaColor: GoogleAppsScript.Sheets.Schema.Color = { alpha: 1, blue: 1, green: 1, red: 1 };
+    const schemaColorStyle: GoogleAppsScript.Sheets.Schema.ColorStyle = {
+        rgbColor: {},
+        themeColor: "THEME_COLOR_TYPE_UNSPECIFIED",
+    };
+    const schemaCommentAnchor: GoogleAppsScript.Sheets.Schema.CommentAnchor = { anchorId: "value", range: {} };
+    const schemaCommentThread: GoogleAppsScript.Sheets.Schema.CommentThread = {
+        anchorId: "value",
+        commentId: "value",
+        headPost: {},
+        plainTextQuote: "value",
+        replies: [{}],
+        status: "STATUS_UNSPECIFIED",
+    };
+    const schemaConditionalFormatRule: GoogleAppsScript.Sheets.Schema.ConditionalFormatRule = {
+        booleanRule: {},
+        gradientRule: {},
+        ranges: [{}],
+    };
+    const schemaConditionValue: GoogleAppsScript.Sheets.Schema.ConditionValue = {
+        relativeDate: "RELATIVE_DATE_UNSPECIFIED",
+        userEnteredValue: "value",
+    };
+    const schemaCopyPasteRequest: GoogleAppsScript.Sheets.Schema.CopyPasteRequest = {
+        destination: {},
+        pasteOrientation: "NORMAL",
+        pasteType: "PASTE_NORMAL",
+        source: {},
+    };
+    const schemaCopySheetToAnotherSpreadsheetRequest:
+        GoogleAppsScript.Sheets.Schema.CopySheetToAnotherSpreadsheetRequest = { destinationSpreadsheetId: "value" };
+    const schemaCreateDeveloperMetadataRequest: GoogleAppsScript.Sheets.Schema.CreateDeveloperMetadataRequest = {
+        developerMetadata: {},
+    };
+    const schemaCreateDeveloperMetadataResponse: GoogleAppsScript.Sheets.Schema.CreateDeveloperMetadataResponse = {
+        developerMetadata: {},
+    };
+    const schemaCutPasteRequest: GoogleAppsScript.Sheets.Schema.CutPasteRequest = {
+        destination: {},
+        pasteType: "PASTE_NORMAL",
+        source: {},
+    };
+    const schemaDataExecutionStatus: GoogleAppsScript.Sheets.Schema.DataExecutionStatus = {
+        errorCode: "DATA_EXECUTION_ERROR_CODE_UNSPECIFIED",
+        errorMessage: "value",
+        lastRefreshTime: "value",
+        state: "DATA_EXECUTION_STATE_UNSPECIFIED",
+    };
+    const schemaDataFilter: GoogleAppsScript.Sheets.Schema.DataFilter = {
+        a1Range: "value",
+        developerMetadataLookup: {},
+        gridRange: {},
+    };
+    const schemaDataFilterValueRange: GoogleAppsScript.Sheets.Schema.DataFilterValueRange = {
+        dataFilter: {},
+        majorDimension: "DIMENSION_UNSPECIFIED",
+        values: [[null]],
+    };
+    const schemaDataLabel: GoogleAppsScript.Sheets.Schema.DataLabel = {
+        customLabelData: {},
+        placement: "DATA_LABEL_PLACEMENT_UNSPECIFIED",
+        textFormat: {},
+        type: "DATA_LABEL_TYPE_UNSPECIFIED",
+    };
+    const schemaDataSource: GoogleAppsScript.Sheets.Schema.DataSource = {
+        calculatedColumns: [{}],
+        dataSourceId: "value",
+        sheetId: 1,
+        spec: {},
+    };
+    const schemaDataSourceChartProperties: GoogleAppsScript.Sheets.Schema.DataSourceChartProperties = {
+        dataExecutionStatus: {},
+        dataSourceId: "value",
+    };
+    const schemaDataSourceColumn: GoogleAppsScript.Sheets.Schema.DataSourceColumn = { formula: "value", reference: {} };
+    const schemaDataSourceColumnReference: GoogleAppsScript.Sheets.Schema.DataSourceColumnReference = { name: "value" };
+    const schemaDataSourceFormula: GoogleAppsScript.Sheets.Schema.DataSourceFormula = {
+        dataExecutionStatus: {},
+        dataSourceId: "value",
+    };
+    const schemaDataSourceObjectReference: GoogleAppsScript.Sheets.Schema.DataSourceObjectReference = {
+        chartId: 1,
+        dataSourceFormulaCell: {},
+        dataSourcePivotTableAnchorCell: {},
+        dataSourceTableAnchorCell: {},
+        sheetId: "value",
+    };
+    const schemaDataSourceObjectReferences: GoogleAppsScript.Sheets.Schema.DataSourceObjectReferences = {
+        references: [{}],
+    };
+    const schemaDataSourceParameter: GoogleAppsScript.Sheets.Schema.DataSourceParameter = {
+        name: "value",
+        namedRangeId: "value",
+        range: {},
+    };
+    const schemaDataSourceRefreshDailySchedule: GoogleAppsScript.Sheets.Schema.DataSourceRefreshDailySchedule = {
+        startTime: {},
+    };
+    const schemaDataSourceRefreshMonthlySchedule: GoogleAppsScript.Sheets.Schema.DataSourceRefreshMonthlySchedule = {
+        daysOfMonth: [1],
+        startTime: {},
+    };
+    const schemaDataSourceRefreshSchedule: GoogleAppsScript.Sheets.Schema.DataSourceRefreshSchedule = {
+        dailySchedule: {},
+        enabled: true,
+        monthlySchedule: {},
+        nextRun: {},
+        refreshScope: "DATA_SOURCE_REFRESH_SCOPE_UNSPECIFIED",
+        weeklySchedule: {},
+    };
+    const schemaDataSourceRefreshWeeklySchedule: GoogleAppsScript.Sheets.Schema.DataSourceRefreshWeeklySchedule = {
+        daysOfWeek: ["DAY_OF_WEEK_UNSPECIFIED"],
+        startTime: {},
+    };
+    const schemaDataSourceSheetDimensionRange: GoogleAppsScript.Sheets.Schema.DataSourceSheetDimensionRange = {
+        columnReferences: [{}],
+        sheetId: 1,
+    };
+    const schemaDataSourceSheetProperties: GoogleAppsScript.Sheets.Schema.DataSourceSheetProperties = {
+        columns: [{}],
+        dataExecutionStatus: {},
+        dataSourceId: "value",
+    };
+    const schemaDataSourceSpec: GoogleAppsScript.Sheets.Schema.DataSourceSpec = {
+        bigQuery: {},
+        looker: {},
+        parameters: [{}],
+    };
+    const schemaDataSourceTable: GoogleAppsScript.Sheets.Schema.DataSourceTable = {
+        columns: [{}],
+        columnSelectionType: "DATA_SOURCE_TABLE_COLUMN_SELECTION_TYPE_UNSPECIFIED",
+        dataExecutionStatus: {},
+        dataSourceId: "value",
+        filterSpecs: [{}],
+        rowLimit: 1,
+        sortSpecs: [{}],
+    };
+    const schemaDataValidationRule: GoogleAppsScript.Sheets.Schema.DataValidationRule = {
+        condition: {},
+        inputMessage: "value",
+        showCustomUi: true,
+        strict: true,
+    };
+    const schemaDateTimeRule: GoogleAppsScript.Sheets.Schema.DateTimeRule = { type: "DATE_TIME_RULE_TYPE_UNSPECIFIED" };
+    const schemaDeleteBandingRequest: GoogleAppsScript.Sheets.Schema.DeleteBandingRequest = { bandedRangeId: 1 };
+    const schemaDeleteCommentReplyRequest: GoogleAppsScript.Sheets.Schema.DeleteCommentReplyRequest = {
+        commentId: "value",
+        postId: "value",
+    };
+    const schemaDeleteCommentRequest: GoogleAppsScript.Sheets.Schema.DeleteCommentRequest = { commentId: "value" };
+    const schemaDeleteConditionalFormatRuleRequest: GoogleAppsScript.Sheets.Schema.DeleteConditionalFormatRuleRequest =
+        { index: 1, sheetId: 1 };
+    const schemaDeleteConditionalFormatRuleResponse:
+        GoogleAppsScript.Sheets.Schema.DeleteConditionalFormatRuleResponse = { rule: {} };
+    const schemaDeleteDataSourceRequest: GoogleAppsScript.Sheets.Schema.DeleteDataSourceRequest = {
+        dataSourceId: "value",
+    };
+    const schemaDeleteDeveloperMetadataRequest: GoogleAppsScript.Sheets.Schema.DeleteDeveloperMetadataRequest = {
+        dataFilter: {},
+    };
+    const schemaDeleteDeveloperMetadataResponse: GoogleAppsScript.Sheets.Schema.DeleteDeveloperMetadataResponse = {
+        deletedDeveloperMetadata: [{}],
+    };
+    const schemaDeleteDimensionGroupRequest: GoogleAppsScript.Sheets.Schema.DeleteDimensionGroupRequest = { range: {} };
+    const schemaDeleteDimensionGroupResponse: GoogleAppsScript.Sheets.Schema.DeleteDimensionGroupResponse = {
+        dimensionGroups: [{}],
+    };
+    const schemaDeleteDimensionRequest: GoogleAppsScript.Sheets.Schema.DeleteDimensionRequest = { range: {} };
+    const schemaDeleteDuplicatesRequest: GoogleAppsScript.Sheets.Schema.DeleteDuplicatesRequest = {
+        comparisonColumns: [{}],
+        range: {},
+    };
+    const schemaDeleteDuplicatesResponse: GoogleAppsScript.Sheets.Schema.DeleteDuplicatesResponse = {
+        duplicatesRemovedCount: 1,
+    };
+    const schemaDeleteEmbeddedObjectRequest: GoogleAppsScript.Sheets.Schema.DeleteEmbeddedObjectRequest = {
+        objectId: 1,
+    };
+    const schemaDeleteFilterViewRequest: GoogleAppsScript.Sheets.Schema.DeleteFilterViewRequest = { filterId: 1 };
+    const schemaDeleteNamedRangeRequest: GoogleAppsScript.Sheets.Schema.DeleteNamedRangeRequest = {
+        namedRangeId: "value",
+    };
+    const schemaDeleteProtectedRangeRequest: GoogleAppsScript.Sheets.Schema.DeleteProtectedRangeRequest = {
+        protectedRangeId: 1,
+    };
+    const schemaDeleteRangeRequest: GoogleAppsScript.Sheets.Schema.DeleteRangeRequest = {
+        range: {},
+        shiftDimension: "DIMENSION_UNSPECIFIED",
+    };
+    const schemaDeleteSheetRequest: GoogleAppsScript.Sheets.Schema.DeleteSheetRequest = { sheetId: 1 };
+    const schemaDeleteTableRequest: GoogleAppsScript.Sheets.Schema.DeleteTableRequest = { tableId: "value" };
+    const schemaDeveloperMetadata: GoogleAppsScript.Sheets.Schema.DeveloperMetadata = {
+        location: {},
+        metadataId: 1,
+        metadataKey: "value",
+        metadataValue: "value",
+        visibility: "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED",
+    };
+    const schemaDeveloperMetadataLocation: GoogleAppsScript.Sheets.Schema.DeveloperMetadataLocation = {
+        dimensionRange: {},
+        locationType: "DEVELOPER_METADATA_LOCATION_TYPE_UNSPECIFIED",
+        sheetId: 1,
+        spreadsheet: true,
+    };
+    const schemaDeveloperMetadataLookup: GoogleAppsScript.Sheets.Schema.DeveloperMetadataLookup = {
+        locationMatchingStrategy: "DEVELOPER_METADATA_LOCATION_MATCHING_STRATEGY_UNSPECIFIED",
+        locationType: "DEVELOPER_METADATA_LOCATION_TYPE_UNSPECIFIED",
+        metadataId: 1,
+        metadataKey: "value",
+        metadataLocation: {},
+        metadataValue: "value",
+        visibility: "DEVELOPER_METADATA_VISIBILITY_UNSPECIFIED",
+    };
+    const schemaDimensionGroup: GoogleAppsScript.Sheets.Schema.DimensionGroup = {
+        collapsed: true,
+        depth: 1,
+        range: {},
+    };
+    const schemaDimensionProperties: GoogleAppsScript.Sheets.Schema.DimensionProperties = {
+        dataSourceColumnReference: {},
+        developerMetadata: [{}],
+        hiddenByFilter: true,
+        hiddenByUser: true,
+        pixelSize: 1,
+    };
+    const schemaDimensionRange: GoogleAppsScript.Sheets.Schema.DimensionRange = {
+        dimension: "DIMENSION_UNSPECIFIED",
+        endIndex: 1,
+        sheetId: 1,
+        startIndex: 1,
+    };
+    const schemaDuplicateFilterViewRequest: GoogleAppsScript.Sheets.Schema.DuplicateFilterViewRequest = { filterId: 1 };
+    const schemaDuplicateFilterViewResponse: GoogleAppsScript.Sheets.Schema.DuplicateFilterViewResponse = {
+        filter: {},
+    };
+    const schemaDuplicateSheetRequest: GoogleAppsScript.Sheets.Schema.DuplicateSheetRequest = {
+        insertSheetIndex: 1,
+        newSheetId: 1,
+        newSheetName: "value",
+        sourceSheetId: 1,
+    };
+    const schemaDuplicateSheetResponse: GoogleAppsScript.Sheets.Schema.DuplicateSheetResponse = { properties: {} };
+    const schemaEditors: GoogleAppsScript.Sheets.Schema.Editors = {
+        domainUsersCanEdit: true,
+        groups: ["value"],
+        users: ["value"],
+    };
+    const schemaEmbeddedChart: GoogleAppsScript.Sheets.Schema.EmbeddedChart = {
+        border: {},
+        chartId: 1,
+        position: {},
+        spec: {},
+    };
+    const schemaEmbeddedObjectBorder: GoogleAppsScript.Sheets.Schema.EmbeddedObjectBorder = {
+        color: {},
+        colorStyle: {},
+    };
+    const schemaEmbeddedObjectPosition: GoogleAppsScript.Sheets.Schema.EmbeddedObjectPosition = {
+        newSheet: true,
+        overlayPosition: {},
+        sheetId: 1,
+    };
+    const schemaErrorValue: GoogleAppsScript.Sheets.Schema.ErrorValue = {
+        message: "value",
+        type: "ERROR_TYPE_UNSPECIFIED",
+    };
+    const schemaExtendedValue: GoogleAppsScript.Sheets.Schema.ExtendedValue = {
+        boolValue: true,
+        errorValue: {},
+        formulaValue: "value",
+        numberValue: 1,
+        stringValue: "value",
+    };
+    const schemaFilterCriteria: GoogleAppsScript.Sheets.Schema.FilterCriteria = {
+        condition: {},
+        hiddenValues: ["value"],
+        visibleBackgroundColor: {},
+        visibleBackgroundColorStyle: {},
+        visibleForegroundColor: {},
+        visibleForegroundColorStyle: {},
+    };
+    const schemaFilterSpec: GoogleAppsScript.Sheets.Schema.FilterSpec = {
+        columnIndex: 1,
+        dataSourceColumnReference: {},
+        filterCriteria: {},
+    };
+    const schemaFilterView: GoogleAppsScript.Sheets.Schema.FilterView = {
+        criteria: {},
+        filterSpecs: [{}],
+        filterViewId: 1,
+        namedRangeId: "value",
+        range: {},
+        sortSpecs: [{}],
+        tableId: "value",
+        title: "value",
+    };
+    const schemaFindReplaceRequest: GoogleAppsScript.Sheets.Schema.FindReplaceRequest = {
+        allSheets: true,
+        find: "value",
+        includeFormulas: true,
+        matchCase: true,
+        matchEntireCell: true,
+        range: {},
+        replacement: "value",
+        searchByRegex: true,
+        sheetId: 1,
+    };
+    const schemaFindReplaceResponse: GoogleAppsScript.Sheets.Schema.FindReplaceResponse = {
+        formulasChanged: 1,
+        occurrencesChanged: 1,
+        rowsChanged: 1,
+        sheetsChanged: 1,
+        valuesChanged: 1,
+    };
+    const schemaGetSpreadsheetByDataFilterRequest: GoogleAppsScript.Sheets.Schema.GetSpreadsheetByDataFilterRequest = {
+        commentsViewMode: "COMMENTS_VIEW_MODE_UNSPECIFIED",
+        dataFilters: [{}],
+        excludeTablesInBandedRanges: true,
+        includeGridData: true,
+    };
+    const schemaGradientRule: GoogleAppsScript.Sheets.Schema.GradientRule = {
+        maxpoint: {},
+        midpoint: {},
+        minpoint: {},
+    };
+    const schemaGridCoordinate: GoogleAppsScript.Sheets.Schema.GridCoordinate = {
+        columnIndex: 1,
+        rowIndex: 1,
+        sheetId: 1,
+    };
+    const schemaGridData: GoogleAppsScript.Sheets.Schema.GridData = {
+        columnMetadata: [{}],
+        rowData: [{}],
+        rowMetadata: [{}],
+        startColumn: 1,
+        startRow: 1,
+    };
+    const schemaGridProperties: GoogleAppsScript.Sheets.Schema.GridProperties = {
+        columnCount: 1,
+        columnGroupControlAfter: true,
+        frozenColumnCount: 1,
+        frozenRowCount: 1,
+        hideGridlines: true,
+        rowCount: 1,
+        rowGroupControlAfter: true,
+    };
+    const schemaGridRange: GoogleAppsScript.Sheets.Schema.GridRange = {
+        endColumnIndex: 1,
+        endRowIndex: 1,
+        sheetId: 1,
         startColumnIndex: 1,
         startRowIndex: 1,
     };
-    table.rowsProperties = tableRowsProperties;
-    table.tableId = "1729";
+    const schemaHistogramChartSpec: GoogleAppsScript.Sheets.Schema.HistogramChartSpec = {
+        bucketSize: 1,
+        legendPosition: "HISTOGRAM_CHART_LEGEND_POSITION_UNSPECIFIED",
+        outlierPercentile: 1,
+        series: [{}],
+        showItemDividers: true,
+    };
+    const schemaHistogramRule: GoogleAppsScript.Sheets.Schema.HistogramRule = { end: 1, interval: 1, start: 1 };
+    const schemaHistogramSeries: GoogleAppsScript.Sheets.Schema.HistogramSeries = {
+        barColor: {},
+        barColorStyle: {},
+        data: {},
+    };
+    const schemaInsertCommentRequest: GoogleAppsScript.Sheets.Schema.InsertCommentRequest = {
+        assigneeEmailAddress: "value",
+        content: "value",
+        coordinate: {},
+    };
+    const schemaInsertCommentResponse: GoogleAppsScript.Sheets.Schema.InsertCommentResponse = { commentThread: {} };
+    const schemaInsertDimensionRequest: GoogleAppsScript.Sheets.Schema.InsertDimensionRequest = {
+        inheritFromBefore: true,
+        range: {},
+    };
+    const schemaInsertRangeRequest: GoogleAppsScript.Sheets.Schema.InsertRangeRequest = {
+        range: {},
+        shiftDimension: "DIMENSION_UNSPECIFIED",
+    };
+    const schemaInterpolationPoint: GoogleAppsScript.Sheets.Schema.InterpolationPoint = {
+        color: {},
+        colorStyle: {},
+        type: "INTERPOLATION_POINT_TYPE_UNSPECIFIED",
+        value: "value",
+    };
+    const schemaInterval: GoogleAppsScript.Sheets.Schema.Interval = { endTime: "value", startTime: "value" };
+    const schemaIterativeCalculationSettings: GoogleAppsScript.Sheets.Schema.IterativeCalculationSettings = {
+        convergenceThreshold: 1,
+        maxIterations: 1,
+    };
+    const schemaKeyValueFormat: GoogleAppsScript.Sheets.Schema.KeyValueFormat = { position: {}, textFormat: {} };
+    const schemaLineStyle: GoogleAppsScript.Sheets.Schema.LineStyle = { type: "LINE_DASH_TYPE_UNSPECIFIED", width: 1 };
+    const schemaLink: GoogleAppsScript.Sheets.Schema.Link = { uri: "value" };
+    const schemaLookerDataSourceSpec: GoogleAppsScript.Sheets.Schema.LookerDataSourceSpec = {
+        explore: "value",
+        instanceUri: "value",
+        model: "value",
+    };
+    const schemaManualRule: GoogleAppsScript.Sheets.Schema.ManualRule = { groups: [{}] };
+    const schemaManualRuleGroup: GoogleAppsScript.Sheets.Schema.ManualRuleGroup = { groupName: {}, items: [{}] };
+    const schemaMatchedDeveloperMetadata: GoogleAppsScript.Sheets.Schema.MatchedDeveloperMetadata = {
+        dataFilters: [{}],
+        developerMetadata: {},
+    };
+    const schemaMatchedValueRange: GoogleAppsScript.Sheets.Schema.MatchedValueRange = {
+        dataFilters: [{}],
+        valueRange: {},
+    };
+    const schemaMergeCellsRequest: GoogleAppsScript.Sheets.Schema.MergeCellsRequest = {
+        mergeType: "MERGE_ALL",
+        range: {},
+    };
+    const schemaMoveDimensionRequest: GoogleAppsScript.Sheets.Schema.MoveDimensionRequest = {
+        destinationIndex: 1,
+        source: {},
+    };
+    const schemaNamedRange: GoogleAppsScript.Sheets.Schema.NamedRange = {
+        name: "value",
+        namedRangeId: "value",
+        range: {},
+    };
+    const schemaNumberFormat: GoogleAppsScript.Sheets.Schema.NumberFormat = {
+        pattern: "value",
+        type: "NUMBER_FORMAT_TYPE_UNSPECIFIED",
+    };
+    const schemaOrgChartSpec: GoogleAppsScript.Sheets.Schema.OrgChartSpec = {
+        labels: {},
+        nodeColor: {},
+        nodeColorStyle: {},
+        nodeSize: "ORG_CHART_LABEL_SIZE_UNSPECIFIED",
+        parentLabels: {},
+        selectedNodeColor: {},
+        selectedNodeColorStyle: {},
+        tooltips: {},
+    };
+    const schemaOverlayPosition: GoogleAppsScript.Sheets.Schema.OverlayPosition = {
+        anchorCell: {},
+        heightPixels: 1,
+        offsetXPixels: 1,
+        offsetYPixels: 1,
+        widthPixels: 1,
+    };
+    const schemaPadding: GoogleAppsScript.Sheets.Schema.Padding = { bottom: 1, left: 1, right: 1, top: 1 };
+    const schemaPasteDataRequest: GoogleAppsScript.Sheets.Schema.PasteDataRequest = {
+        coordinate: {},
+        data: "value",
+        delimiter: "value",
+        html: true,
+        type: "PASTE_NORMAL",
+    };
+    const schemaPersonProperties: GoogleAppsScript.Sheets.Schema.PersonProperties = {
+        displayFormat: "DISPLAY_FORMAT_UNSPECIFIED",
+        email: "value",
+    };
+    const schemaPieChartSpec: GoogleAppsScript.Sheets.Schema.PieChartSpec = {
+        domain: {},
+        legendPosition: "PIE_CHART_LEGEND_POSITION_UNSPECIFIED",
+        pieHole: 1,
+        series: {},
+        threeDimensional: true,
+    };
+    const schemaPivotFilterCriteria: GoogleAppsScript.Sheets.Schema.PivotFilterCriteria = {
+        condition: {},
+        visibleByDefault: true,
+        visibleValues: ["value"],
+    };
+    const schemaPivotFilterSpec: GoogleAppsScript.Sheets.Schema.PivotFilterSpec = {
+        columnOffsetIndex: 1,
+        dataSourceColumnReference: {},
+        filterCriteria: {},
+    };
+    const schemaPivotGroup: GoogleAppsScript.Sheets.Schema.PivotGroup = {
+        dataSourceColumnReference: {},
+        groupLimit: {},
+        groupRule: {},
+        label: "value",
+        repeatHeadings: true,
+        showTotals: true,
+        sortOrder: "SORT_ORDER_UNSPECIFIED",
+        sourceColumnOffset: 1,
+        valueBucket: {},
+        valueMetadata: [{}],
+    };
+    const schemaPivotGroupLimit: GoogleAppsScript.Sheets.Schema.PivotGroupLimit = { applyOrder: 1, countLimit: 1 };
+    const schemaPivotGroupRule: GoogleAppsScript.Sheets.Schema.PivotGroupRule = {
+        dateTimeRule: {},
+        histogramRule: {},
+        manualRule: {},
+    };
+    const schemaPivotGroupSortValueBucket: GoogleAppsScript.Sheets.Schema.PivotGroupSortValueBucket = {
+        buckets: [{}],
+        valuesIndex: 1,
+    };
+    const schemaPivotGroupValueMetadata: GoogleAppsScript.Sheets.Schema.PivotGroupValueMetadata = {
+        collapsed: true,
+        value: {},
+    };
+    const schemaPivotTable: GoogleAppsScript.Sheets.Schema.PivotTable = {
+        columns: [{}],
+        criteria: {},
+        dataExecutionStatus: {},
+        dataSourceId: "value",
+        filterSpecs: [{}],
+        rows: [{}],
+        source: {},
+        valueLayout: "HORIZONTAL",
+        values: [{}],
+    };
+    const schemaPivotValue: GoogleAppsScript.Sheets.Schema.PivotValue = {
+        calculatedDisplayType: "PIVOT_VALUE_CALCULATED_DISPLAY_TYPE_UNSPECIFIED",
+        dataSourceColumnReference: {},
+        formula: "value",
+        name: "value",
+        sourceColumnOffset: 1,
+        summarizeFunction: "PIVOT_STANDARD_VALUE_FUNCTION_UNSPECIFIED",
+    };
+    const schemaPointStyle: GoogleAppsScript.Sheets.Schema.PointStyle = { shape: "POINT_SHAPE_UNSPECIFIED", size: 1 };
+    const schemaPost: GoogleAppsScript.Sheets.Schema.Post = {
+        assigneeEmail: "value",
+        author: {},
+        commentAction: "COMMENT_ACTION_TYPE_UNSPECIFIED",
+        content: "value",
+        contentHtml: "value",
+        createTime: "value",
+        deleted: true,
+        fromCopiedSpreadsheet: true,
+        fromImportedSpreadsheet: true,
+        postId: "value",
+        updateTime: "value",
+    };
+    const schemaPostAuthor: GoogleAppsScript.Sheets.Schema.PostAuthor = {
+        anonymous: true,
+        displayName: "value",
+        me: true,
+        user: "value",
+    };
+    const schemaProtectedRange: GoogleAppsScript.Sheets.Schema.ProtectedRange = {
+        description: "value",
+        editors: {},
+        namedRangeId: "value",
+        protectedRangeId: 1,
+        range: {},
+        requestingUserCanEdit: true,
+        tableId: "value",
+        unprotectedRanges: [{}],
+        warningOnly: true,
+    };
+    const schemaRandomizeRangeRequest: GoogleAppsScript.Sheets.Schema.RandomizeRangeRequest = { range: {} };
+    const schemaRefreshCancellationStatus: GoogleAppsScript.Sheets.Schema.RefreshCancellationStatus = {
+        errorCode: "REFRESH_CANCELLATION_ERROR_CODE_UNSPECIFIED",
+        state: "REFRESH_CANCELLATION_STATE_UNSPECIFIED",
+    };
+    const schemaRefreshDataSourceObjectExecutionStatus:
+        GoogleAppsScript.Sheets.Schema.RefreshDataSourceObjectExecutionStatus = {
+            dataExecutionStatus: {},
+            reference: {},
+        };
+    const schemaRefreshDataSourceRequest: GoogleAppsScript.Sheets.Schema.RefreshDataSourceRequest = {
+        dataSourceId: "value",
+        force: true,
+        isAll: true,
+        references: {},
+    };
+    const schemaRefreshDataSourceResponse: GoogleAppsScript.Sheets.Schema.RefreshDataSourceResponse = {
+        statuses: [{}],
+    };
+    const schemaRepeatCellRequest: GoogleAppsScript.Sheets.Schema.RepeatCellRequest = {
+        cell: {},
+        fields: "value",
+        range: {},
+    };
+    const schemaRequest: GoogleAppsScript.Sheets.Schema.Request = {
+        addBanding: {},
+        addChart: {},
+        addCommentReply: {},
+        addConditionalFormatRule: {},
+        addDataSource: {},
+        addDimensionGroup: {},
+        addFilterView: {},
+        addNamedRange: {},
+        addProtectedRange: {},
+        addSheet: {},
+        addSlicer: {},
+        addTable: {},
+        appendCells: {},
+        appendDimension: {},
+        autoFill: {},
+        autoResizeDimensions: {},
+        cancelDataSourceRefresh: {},
+        clearBasicFilter: {},
+        copyPaste: {},
+        createDeveloperMetadata: {},
+        cutPaste: {},
+        deleteBanding: {},
+        deleteComment: {},
+        deleteCommentReply: {},
+        deleteConditionalFormatRule: {},
+        deleteDataSource: {},
+        deleteDeveloperMetadata: {},
+        deleteDimension: {},
+        deleteDimensionGroup: {},
+        deleteDuplicates: {},
+        deleteEmbeddedObject: {},
+        deleteFilterView: {},
+        deleteNamedRange: {},
+        deleteProtectedRange: {},
+        deleteRange: {},
+        deleteSheet: {},
+        deleteTable: {},
+        duplicateFilterView: {},
+        duplicateSheet: {},
+        findReplace: {},
+        insertComment: {},
+        insertDimension: {},
+        insertRange: {},
+        mergeCells: {},
+        moveDimension: {},
+        pasteData: {},
+        randomizeRange: {},
+        refreshDataSource: {},
+        repeatCell: {},
+        setBasicFilter: {},
+        setDataValidation: {},
+        sortRange: {},
+        textToColumns: {},
+        trimWhitespace: {},
+        unmergeCells: {},
+        updateBanding: {},
+        updateBorders: {},
+        updateCells: {},
+        updateChartSpec: {},
+        updateCommentPost: {},
+        updateConditionalFormatRule: {},
+        updateDataSource: {},
+        updateDeveloperMetadata: {},
+        updateDimensionGroup: {},
+        updateDimensionProperties: {},
+        updateEmbeddedObjectBorder: {},
+        updateEmbeddedObjectPosition: {},
+        updateFilterView: {},
+        updateNamedRange: {},
+        updateProtectedRange: {},
+        updateSheetProperties: {},
+        updateSlicerSpec: {},
+        updateSpreadsheetProperties: {},
+        updateTable: {},
+    };
+    const schemaResponse: GoogleAppsScript.Sheets.Schema.Response = {
+        addBanding: {},
+        addChart: {},
+        addCommentReply: {},
+        addDataSource: {},
+        addDimensionGroup: {},
+        addFilterView: {},
+        addNamedRange: {},
+        addProtectedRange: {},
+        addSheet: {},
+        addSlicer: {},
+        addTable: {},
+        cancelDataSourceRefresh: {},
+        createDeveloperMetadata: {},
+        deleteConditionalFormatRule: {},
+        deleteDeveloperMetadata: {},
+        deleteDimensionGroup: {},
+        deleteDuplicates: {},
+        duplicateFilterView: {},
+        duplicateSheet: {},
+        findReplace: {},
+        insertComment: {},
+        refreshDataSource: {},
+        trimWhitespace: {},
+        updateConditionalFormatRule: {},
+        updateDataSource: {},
+        updateDeveloperMetadata: {},
+        updateEmbeddedObjectPosition: {},
+    };
+    const schemaRichLinkProperties: GoogleAppsScript.Sheets.Schema.RichLinkProperties = {
+        mimeType: "value",
+        uri: "value",
+    };
+    const schemaRowData: GoogleAppsScript.Sheets.Schema.RowData = { values: [{}] };
+    const schemaScorecardChartSpec: GoogleAppsScript.Sheets.Schema.ScorecardChartSpec = {
+        aggregateType: "CHART_AGGREGATE_TYPE_UNSPECIFIED",
+        baselineValueData: {},
+        baselineValueFormat: {},
+        customFormatOptions: {},
+        keyValueData: {},
+        keyValueFormat: {},
+        numberFormatSource: "CHART_NUMBER_FORMAT_SOURCE_UNDEFINED",
+        scaleFactor: 1,
+    };
+    const schemaSearchDeveloperMetadataRequest: GoogleAppsScript.Sheets.Schema.SearchDeveloperMetadataRequest = {
+        dataFilters: [{}],
+    };
+    const schemaSearchDeveloperMetadataResponse: GoogleAppsScript.Sheets.Schema.SearchDeveloperMetadataResponse = {
+        matchedDeveloperMetadata: [{}],
+    };
+    const schemaSetBasicFilterRequest: GoogleAppsScript.Sheets.Schema.SetBasicFilterRequest = { filter: {} };
+    const schemaSetDataValidationRequest: GoogleAppsScript.Sheets.Schema.SetDataValidationRequest = {
+        filteredRowsIncluded: true,
+        range: {},
+        rule: {},
+    };
+    const schemaSheet: GoogleAppsScript.Sheets.Schema.Sheet = {
+        bandedRanges: [{}],
+        basicFilter: {},
+        charts: [{}],
+        columnGroups: [{}],
+        commentAnchors: [{}],
+        conditionalFormats: [{}],
+        data: [{}],
+        developerMetadata: [{}],
+        filterViews: [{}],
+        merges: [{}],
+        properties: {},
+        protectedRanges: [{}],
+        rowGroups: [{}],
+        slicers: [{}],
+        tables: [{}],
+    };
+    const schemaSheetProperties: GoogleAppsScript.Sheets.Schema.SheetProperties = {
+        dataSourceSheetProperties: {},
+        gridProperties: {},
+        hidden: true,
+        index: 1,
+        rightToLeft: true,
+        sheetId: 1,
+        sheetType: "SHEET_TYPE_UNSPECIFIED",
+        tabColor: {},
+        tabColorStyle: {},
+        title: "value",
+    };
+    const schemaSlicer: GoogleAppsScript.Sheets.Schema.Slicer = { position: {}, slicerId: 1, spec: {} };
+    const schemaSlicerSpec: GoogleAppsScript.Sheets.Schema.SlicerSpec = {
+        applyToPivotTables: true,
+        backgroundColor: {},
+        backgroundColorStyle: {},
+        columnIndex: 1,
+        dataRange: {},
+        filterCriteria: {},
+        horizontalAlignment: "HORIZONTAL_ALIGN_UNSPECIFIED",
+        textFormat: {},
+        title: "value",
+    };
+    const schemaSortRangeRequest: GoogleAppsScript.Sheets.Schema.SortRangeRequest = { range: {}, sortSpecs: [{}] };
+    const schemaSortSpec: GoogleAppsScript.Sheets.Schema.SortSpec = {
+        backgroundColor: {},
+        backgroundColorStyle: {},
+        dataSourceColumnReference: {},
+        dimensionIndex: 1,
+        foregroundColor: {},
+        foregroundColorStyle: {},
+        sortOrder: "SORT_ORDER_UNSPECIFIED",
+    };
+    const schemaSourceAndDestination: GoogleAppsScript.Sheets.Schema.SourceAndDestination = {
+        dimension: "DIMENSION_UNSPECIFIED",
+        fillLength: 1,
+        source: {},
+    };
+    const schemaSpreadsheet: GoogleAppsScript.Sheets.Schema.Spreadsheet = {
+        comments: [{}],
+        commentsViewMode: "COMMENTS_VIEW_MODE_UNSPECIFIED",
+        dataSources: [{}],
+        dataSourceSchedules: [{}],
+        developerMetadata: [{}],
+        namedRanges: [{}],
+        properties: {},
+        sheets: [{}],
+        spreadsheetId: "value",
+        spreadsheetUrl: "value",
+    };
+    const schemaSpreadsheetProperties: GoogleAppsScript.Sheets.Schema.SpreadsheetProperties = {
+        autoRecalc: "RECALCULATION_INTERVAL_UNSPECIFIED",
+        defaultFormat: {},
+        importFunctionsExternalUrlAccessAllowed: true,
+        iterativeCalculationSettings: {},
+        locale: "value",
+        spreadsheetTheme: {},
+        timeZone: "value",
+        title: "value",
+    };
+    const schemaSpreadsheetTheme: GoogleAppsScript.Sheets.Schema.SpreadsheetTheme = {
+        primaryFontFamily: "value",
+        themeColors: [{}],
+    };
+    const schemaTable: GoogleAppsScript.Sheets.Schema.Table = {
+        columnProperties: [{}],
+        name: "value",
+        range: {},
+        rowsProperties: {},
+        tableId: "value",
+    };
+    const schemaTableColumnDataValidationRule: GoogleAppsScript.Sheets.Schema.TableColumnDataValidationRule = {
+        condition: {},
+    };
+    const schemaTableColumnProperties: GoogleAppsScript.Sheets.Schema.TableColumnProperties = {
+        columnIndex: 1,
+        columnName: "value",
+        columnType: "COLUMN_TYPE_UNSPECIFIED",
+        dataValidationRule: {},
+    };
+    const schemaTableRowsProperties: GoogleAppsScript.Sheets.Schema.TableRowsProperties = {
+        firstBandColorStyle: {},
+        footerColorStyle: {},
+        headerColorStyle: {},
+        secondBandColorStyle: {},
+    };
+    const schemaTextFormat: GoogleAppsScript.Sheets.Schema.TextFormat = {
+        bold: true,
+        fontFamily: "value",
+        fontSize: 1,
+        foregroundColor: {},
+        foregroundColorStyle: {},
+        italic: true,
+        link: {},
+        strikethrough: true,
+        underline: true,
+    };
+    const schemaTextFormatRun: GoogleAppsScript.Sheets.Schema.TextFormatRun = { format: {}, startIndex: 1 };
+    const schemaTextPosition: GoogleAppsScript.Sheets.Schema.TextPosition = {
+        horizontalAlignment: "HORIZONTAL_ALIGN_UNSPECIFIED",
+    };
+    const schemaTextRotation: GoogleAppsScript.Sheets.Schema.TextRotation = { angle: 1, vertical: true };
+    const schemaTextToColumnsRequest: GoogleAppsScript.Sheets.Schema.TextToColumnsRequest = {
+        delimiter: "value",
+        delimiterType: "DELIMITER_TYPE_UNSPECIFIED",
+        source: {},
+    };
+    const schemaThemeColorPair: GoogleAppsScript.Sheets.Schema.ThemeColorPair = {
+        color: {},
+        colorType: "THEME_COLOR_TYPE_UNSPECIFIED",
+    };
+    const schemaTimeOfDay: GoogleAppsScript.Sheets.Schema.TimeOfDay = { hours: 1, minutes: 1, nanos: 1, seconds: 1 };
+    const schemaTreemapChartColorScale: GoogleAppsScript.Sheets.Schema.TreemapChartColorScale = {
+        maxValueColor: {},
+        maxValueColorStyle: {},
+        midValueColor: {},
+        midValueColorStyle: {},
+        minValueColor: {},
+        minValueColorStyle: {},
+        noDataColor: {},
+        noDataColorStyle: {},
+    };
+    const schemaTreemapChartSpec: GoogleAppsScript.Sheets.Schema.TreemapChartSpec = {
+        colorData: {},
+        colorScale: {},
+        headerColor: {},
+        headerColorStyle: {},
+        hideTooltips: true,
+        hintedLevels: 1,
+        labels: {},
+        levels: 1,
+        maxValue: 1,
+        minValue: 1,
+        parentLabels: {},
+        sizeData: {},
+        textFormat: {},
+    };
+    const schemaTrimWhitespaceRequest: GoogleAppsScript.Sheets.Schema.TrimWhitespaceRequest = { range: {} };
+    const schemaTrimWhitespaceResponse: GoogleAppsScript.Sheets.Schema.TrimWhitespaceResponse = {
+        cellsChangedCount: 1,
+    };
+    const schemaUnmergeCellsRequest: GoogleAppsScript.Sheets.Schema.UnmergeCellsRequest = { range: {} };
+    const schemaUpdateBandingRequest: GoogleAppsScript.Sheets.Schema.UpdateBandingRequest = {
+        bandedRange: {},
+        fields: "value",
+    };
+    const schemaUpdateBordersRequest: GoogleAppsScript.Sheets.Schema.UpdateBordersRequest = {
+        bottom: {},
+        innerHorizontal: {},
+        innerVertical: {},
+        left: {},
+        range: {},
+        right: {},
+        top: {},
+    };
+    const schemaUpdateCellsRequest: GoogleAppsScript.Sheets.Schema.UpdateCellsRequest = {
+        fields: "value",
+        range: {},
+        rows: [{}],
+        start: {},
+    };
+    const schemaUpdateChartSpecRequest: GoogleAppsScript.Sheets.Schema.UpdateChartSpecRequest = {
+        chartId: 1,
+        spec: {},
+    };
+    const schemaUpdateCommentPostRequest: GoogleAppsScript.Sheets.Schema.UpdateCommentPostRequest = {
+        commentId: "value",
+        content: "value",
+        postId: "value",
+    };
+    const schemaUpdateConditionalFormatRuleRequest: GoogleAppsScript.Sheets.Schema.UpdateConditionalFormatRuleRequest =
+        { index: 1, newIndex: 1, rule: {}, sheetId: 1 };
+    const schemaUpdateConditionalFormatRuleResponse:
+        GoogleAppsScript.Sheets.Schema.UpdateConditionalFormatRuleResponse = {
+            newIndex: 1,
+            newRule: {},
+            oldIndex: 1,
+            oldRule: {},
+        };
+    const schemaUpdateDataSourceRequest: GoogleAppsScript.Sheets.Schema.UpdateDataSourceRequest = {
+        dataSource: {},
+        fields: "value",
+    };
+    const schemaUpdateDataSourceResponse: GoogleAppsScript.Sheets.Schema.UpdateDataSourceResponse = {
+        dataExecutionStatus: {},
+        dataSource: {},
+    };
+    const schemaUpdateDeveloperMetadataRequest: GoogleAppsScript.Sheets.Schema.UpdateDeveloperMetadataRequest = {
+        dataFilters: [{}],
+        developerMetadata: {},
+        fields: "value",
+    };
+    const schemaUpdateDeveloperMetadataResponse: GoogleAppsScript.Sheets.Schema.UpdateDeveloperMetadataResponse = {
+        developerMetadata: [{}],
+    };
+    const schemaUpdateDimensionGroupRequest: GoogleAppsScript.Sheets.Schema.UpdateDimensionGroupRequest = {
+        dimensionGroup: {},
+        fields: "value",
+    };
+    const schemaUpdateDimensionPropertiesRequest: GoogleAppsScript.Sheets.Schema.UpdateDimensionPropertiesRequest = {
+        dataSourceSheetRange: {},
+        fields: "value",
+        properties: {},
+        range: {},
+    };
+    const schemaUpdateEmbeddedObjectBorderRequest: GoogleAppsScript.Sheets.Schema.UpdateEmbeddedObjectBorderRequest = {
+        border: {},
+        fields: "value",
+        objectId: 1,
+    };
+    const schemaUpdateEmbeddedObjectPositionRequest:
+        GoogleAppsScript.Sheets.Schema.UpdateEmbeddedObjectPositionRequest = {
+            fields: "value",
+            newPosition: {},
+            objectId: 1,
+        };
+    const schemaUpdateEmbeddedObjectPositionResponse:
+        GoogleAppsScript.Sheets.Schema.UpdateEmbeddedObjectPositionResponse = { position: {} };
+    const schemaUpdateFilterViewRequest: GoogleAppsScript.Sheets.Schema.UpdateFilterViewRequest = {
+        fields: "value",
+        filter: {},
+    };
+    const schemaUpdateNamedRangeRequest: GoogleAppsScript.Sheets.Schema.UpdateNamedRangeRequest = {
+        fields: "value",
+        namedRange: {},
+    };
+    const schemaUpdateProtectedRangeRequest: GoogleAppsScript.Sheets.Schema.UpdateProtectedRangeRequest = {
+        fields: "value",
+        protectedRange: {},
+    };
+    const schemaUpdateSheetPropertiesRequest: GoogleAppsScript.Sheets.Schema.UpdateSheetPropertiesRequest = {
+        fields: "value",
+        properties: {},
+    };
+    const schemaUpdateSlicerSpecRequest: GoogleAppsScript.Sheets.Schema.UpdateSlicerSpecRequest = {
+        fields: "value",
+        slicerId: 1,
+        spec: {},
+    };
+    const schemaUpdateSpreadsheetPropertiesRequest: GoogleAppsScript.Sheets.Schema.UpdateSpreadsheetPropertiesRequest =
+        { fields: "value", properties: {} };
+    const schemaUpdateTableRequest: GoogleAppsScript.Sheets.Schema.UpdateTableRequest = { fields: "value", table: {} };
+    const schemaUpdateValuesByDataFilterResponse: GoogleAppsScript.Sheets.Schema.UpdateValuesByDataFilterResponse = {
+        dataFilter: {},
+        updatedCells: 1,
+        updatedColumns: 1,
+        updatedData: {},
+        updatedRange: "value",
+        updatedRows: 1,
+    };
+    const schemaUpdateValuesResponse: GoogleAppsScript.Sheets.Schema.UpdateValuesResponse = {
+        spreadsheetId: "value",
+        updatedCells: 1,
+        updatedColumns: 1,
+        updatedData: {},
+        updatedRange: "value",
+        updatedRows: 1,
+    };
+    const schemaValueRange: GoogleAppsScript.Sheets.Schema.ValueRange = {
+        majorDimension: "DIMENSION_UNSPECIFIED",
+        range: "value",
+        values: [[null]],
+    };
+    const schemaWaterfallChartColumnStyle: GoogleAppsScript.Sheets.Schema.WaterfallChartColumnStyle = {
+        color: {},
+        colorStyle: {},
+        label: "value",
+    };
+    const schemaWaterfallChartCustomSubtotal: GoogleAppsScript.Sheets.Schema.WaterfallChartCustomSubtotal = {
+        dataIsSubtotal: true,
+        label: "value",
+        subtotalIndex: 1,
+    };
+    const schemaWaterfallChartDomain: GoogleAppsScript.Sheets.Schema.WaterfallChartDomain = {
+        data: {},
+        reversed: true,
+    };
+    const schemaWaterfallChartSeries: GoogleAppsScript.Sheets.Schema.WaterfallChartSeries = {
+        customSubtotals: [{}],
+        data: {},
+        dataLabel: {},
+        hideTrailingSubtotal: true,
+        negativeColumnsStyle: {},
+        positiveColumnsStyle: {},
+        subtotalColumnsStyle: {},
+    };
+    const schemaWaterfallChartSpec: GoogleAppsScript.Sheets.Schema.WaterfallChartSpec = {
+        connectorLineStyle: {},
+        domain: {},
+        firstValueIsTotal: true,
+        hideConnectorLines: true,
+        series: [{}],
+        stackedType: "WATERFALL_STACKED_TYPE_UNSPECIFIED",
+        totalDataLabel: {},
+    };
 
-    // Test table batch requests and response
-    const batchResp = Sheets.Spreadsheets.batchUpdate(
-        {
-            requests: [
-                {
-                    addTable: addTableReq,
-                },
-                {
-                    deleteTable: deleteTableReq,
-                },
-                {
-                    updateTable: updateTableReq,
-                },
-            ],
-        },
+    // $ExpectType Spreadsheet
+    const createdSpreadsheet = spreadsheets.create(schemaSpreadsheet);
+    // $ExpectType Spreadsheet
+    const spreadsheet1 = spreadsheets.get("spreadsheet_id");
+    // $ExpectType Spreadsheet
+    const spreadsheet2 = spreadsheets.get("spreadsheet_id", {
+        commentsViewMode: "COMMENTS_VIEW_MODE_INCLUDED",
+        excludeTablesInBandedRanges: true,
+        includeGridData: true,
+        ranges: ["Sheet1!A1"],
+    });
+    // $ExpectType Spreadsheet
+    const spreadsheetByDataFilter = spreadsheets.getByDataFilter(
+        schemaGetSpreadsheetByDataFilterRequest,
         "spreadsheet_id",
     );
-    // $ExpectType AddTableResponse
-    const addTableResp = batchResp.replies![0].addTable!;
+    // $ExpectType BatchUpdateSpreadsheetResponse
+    const batchUpdateSpreadsheet = spreadsheets.batchUpdate(schemaBatchUpdateSpreadsheetRequest, "spreadsheet_id");
 
-    // Test tableId in various types
-    // $ExpectType string
-    const tableId1 = Sheets.newAppendCellsRequest().tableId!;
-    // $ExpectType string
-    const tableId2 = Sheets.newBasicFilter().tableId!;
-    // $ExpectType string
-    const tableId3 = Sheets.newFilterView().tableId!;
-    // $ExpectType string
-    const tableId4 = Sheets.newProtectedRange().tableId!;
-    // $ExpectType string
-    const tableId5 = Sheets.newFilterView().tableId!;
+    // $ExpectType DeveloperMetadataCollection
+    const developerMetadata = spreadsheets.DeveloperMetadata;
+    // $ExpectType DeveloperMetadata
+    const developerMetadataEntry = developerMetadata.get("spreadsheet_id", 1);
+    // $ExpectType SearchDeveloperMetadataResponse
+    const developerMetadataSearch = developerMetadata.search(schemaSearchDeveloperMetadataRequest, "spreadsheet_id");
 
-    // Test excludeTablesInBandedRanges field in one type
-    // $ExpectType boolean
-    const excludeTablesInBandedRanges = Sheets.newGetSpreadsheetByDataFilterRequest().excludeTablesInBandedRanges!;
+    // $ExpectType SheetsCollection
+    const sheetsCollection = spreadsheets.Sheets;
+    // $ExpectType SheetProperties
+    const copiedSheet = sheetsCollection.copyTo(schemaCopySheetToAnotherSpreadsheetRequest, "spreadsheet_id", 1);
+
+    // $ExpectType ValuesCollection
+    const values = spreadsheets.Values;
+    // $ExpectType AppendValuesResponse
+    const appendValues = values.append(schemaValueRange, "spreadsheet_id", "Sheet1!A1");
+    // $ExpectType AppendValuesResponse
+    const appendValuesWithOptions = values.append(schemaValueRange, "spreadsheet_id", "Sheet1!A1", {
+        includeValuesInResponse: true,
+        insertDataOption: "INSERT_ROWS",
+        responseDateTimeRenderOption: "SERIAL_NUMBER",
+        responseValueRenderOption: "FORMULA",
+        valueInputOption: "RAW",
+    });
+    // $ExpectType BatchClearValuesResponse
+    const batchClearValues = values.batchClear(schemaBatchClearValuesRequest, "spreadsheet_id");
+    // $ExpectType BatchClearValuesByDataFilterResponse
+    const batchClearValuesByDataFilter = values.batchClearByDataFilter(
+        schemaBatchClearValuesByDataFilterRequest,
+        "spreadsheet_id",
+    );
+    // $ExpectType BatchGetValuesResponse
+    const batchGetValues = values.batchGet("spreadsheet_id");
+    // $ExpectType BatchGetValuesResponse
+    const batchGetValuesWithOptions = values.batchGet("spreadsheet_id", {
+        dateTimeRenderOption: "SERIAL_NUMBER",
+        majorDimension: "ROWS",
+        ranges: ["Sheet1!A1"],
+        valueRenderOption: "UNFORMATTED_VALUE",
+    });
+    // $ExpectType BatchGetValuesByDataFilterResponse
+    const batchGetValuesByDataFilter = values.batchGetByDataFilter(
+        schemaBatchGetValuesByDataFilterRequest,
+        "spreadsheet_id",
+    );
+    // $ExpectType BatchUpdateValuesResponse
+    const batchUpdateValues = values.batchUpdate(schemaBatchUpdateValuesRequest, "spreadsheet_id");
+    // $ExpectType BatchUpdateValuesByDataFilterResponse
+    const batchUpdateValuesByDataFilter = values.batchUpdateByDataFilter(
+        schemaBatchUpdateValuesByDataFilterRequest,
+        "spreadsheet_id",
+    );
+    // $ExpectType ClearValuesResponse
+    const clearValues = values.clear(schemaClearValuesRequest, "spreadsheet_id", "Sheet1!A1");
+    // $ExpectType ValueRange
+    const values1 = values.get("spreadsheet_id", "Sheet1!A1");
+    // $ExpectType ValueRange
+    const values2 = values.get("spreadsheet_id", "Sheet1!A1", {
+        dateTimeRenderOption: "SERIAL_NUMBER",
+        majorDimension: "COLUMNS",
+        valueRenderOption: "FORMULA",
+    });
+    // $ExpectType UpdateValuesResponse
+    const updateValues = values.update(schemaValueRange, "spreadsheet_id", "Sheet1!A1");
+    // $ExpectType UpdateValuesResponse
+    const updateValuesWithOptions = values.update(schemaValueRange, "spreadsheet_id", "Sheet1!A1", {
+        includeValuesInResponse: true,
+        responseDateTimeRenderOption: "FORMATTED_STRING",
+        responseValueRenderOption: "FORMATTED_VALUE",
+        valueInputOption: "USER_ENTERED",
+    });
+
+    // $ExpectType AddBandingRequest
+    const newAddBandingRequest = Sheets.newAddBandingRequest();
+    // $ExpectType AddChartRequest
+    const newAddChartRequest = Sheets.newAddChartRequest();
+    // $ExpectType AddCommentReplyRequest
+    const newAddCommentReplyRequest = Sheets.newAddCommentReplyRequest();
+    // $ExpectType AddConditionalFormatRuleRequest
+    const newAddConditionalFormatRuleRequest = Sheets.newAddConditionalFormatRuleRequest();
+    // $ExpectType AddDataSourceRequest
+    const newAddDataSourceRequest = Sheets.newAddDataSourceRequest();
+    // $ExpectType AddDimensionGroupRequest
+    const newAddDimensionGroupRequest = Sheets.newAddDimensionGroupRequest();
+    // $ExpectType AddFilterViewRequest
+    const newAddFilterViewRequest = Sheets.newAddFilterViewRequest();
+    // $ExpectType AddNamedRangeRequest
+    const newAddNamedRangeRequest = Sheets.newAddNamedRangeRequest();
+    // $ExpectType AddProtectedRangeRequest
+    const newAddProtectedRangeRequest = Sheets.newAddProtectedRangeRequest();
+    // $ExpectType AddSheetRequest
+    const newAddSheetRequest = Sheets.newAddSheetRequest();
+    // $ExpectType AddSlicerRequest
+    const newAddSlicerRequest = Sheets.newAddSlicerRequest();
+    // $ExpectType AddTableRequest
+    const newAddTableRequest = Sheets.newAddTableRequest();
+    // $ExpectType AppendCellsRequest
+    const newAppendCellsRequest = Sheets.newAppendCellsRequest();
+    // $ExpectType AppendDimensionRequest
+    const newAppendDimensionRequest = Sheets.newAppendDimensionRequest();
+    // $ExpectType AutoFillRequest
+    const newAutoFillRequest = Sheets.newAutoFillRequest();
+    // $ExpectType AutoResizeDimensionsRequest
+    const newAutoResizeDimensionsRequest = Sheets.newAutoResizeDimensionsRequest();
+    // $ExpectType BandedRange
+    const newBandedRange = Sheets.newBandedRange();
+    // $ExpectType BandingProperties
+    const newBandingProperties = Sheets.newBandingProperties();
+    // $ExpectType BaselineValueFormat
+    const newBaselineValueFormat = Sheets.newBaselineValueFormat();
+    // $ExpectType BasicChartAxis
+    const newBasicChartAxis = Sheets.newBasicChartAxis();
+    // $ExpectType BasicChartDomain
+    const newBasicChartDomain = Sheets.newBasicChartDomain();
+    // $ExpectType BasicChartSeries
+    const newBasicChartSeries = Sheets.newBasicChartSeries();
+    // $ExpectType BasicChartSpec
+    const newBasicChartSpec = Sheets.newBasicChartSpec();
+    // $ExpectType BasicFilter
+    const newBasicFilter = Sheets.newBasicFilter();
+    // $ExpectType BasicSeriesDataPointStyleOverride
+    const newBasicSeriesDataPointStyleOverride = Sheets.newBasicSeriesDataPointStyleOverride();
+    // $ExpectType BatchClearValuesByDataFilterRequest
+    const newBatchClearValuesByDataFilterRequest = Sheets.newBatchClearValuesByDataFilterRequest();
+    // $ExpectType BatchClearValuesRequest
+    const newBatchClearValuesRequest = Sheets.newBatchClearValuesRequest();
+    // $ExpectType BatchGetValuesByDataFilterRequest
+    const newBatchGetValuesByDataFilterRequest = Sheets.newBatchGetValuesByDataFilterRequest();
+    // $ExpectType BatchUpdateSpreadsheetRequest
+    const newBatchUpdateSpreadsheetRequest = Sheets.newBatchUpdateSpreadsheetRequest();
+    // $ExpectType BatchUpdateValuesByDataFilterRequest
+    const newBatchUpdateValuesByDataFilterRequest = Sheets.newBatchUpdateValuesByDataFilterRequest();
+    // $ExpectType BatchUpdateValuesRequest
+    const newBatchUpdateValuesRequest = Sheets.newBatchUpdateValuesRequest();
+    // $ExpectType BigQueryDataSourceSpec
+    const newBigQueryDataSourceSpec = Sheets.newBigQueryDataSourceSpec();
+    // $ExpectType BigQueryQuerySpec
+    const newBigQueryQuerySpec = Sheets.newBigQueryQuerySpec();
+    // $ExpectType BigQueryTableSpec
+    const newBigQueryTableSpec = Sheets.newBigQueryTableSpec();
+    // $ExpectType BooleanCondition
+    const newBooleanCondition = Sheets.newBooleanCondition();
+    // $ExpectType BooleanRule
+    const newBooleanRule = Sheets.newBooleanRule();
+    // $ExpectType Border
+    const newBorder = Sheets.newBorder();
+    // $ExpectType Borders
+    const newBorders = Sheets.newBorders();
+    // $ExpectType BubbleChartSpec
+    const newBubbleChartSpec = Sheets.newBubbleChartSpec();
+    // $ExpectType CancelDataSourceRefreshRequest
+    const newCancelDataSourceRefreshRequest = Sheets.newCancelDataSourceRefreshRequest();
+    // $ExpectType CandlestickChartSpec
+    const newCandlestickChartSpec = Sheets.newCandlestickChartSpec();
+    // $ExpectType CandlestickData
+    const newCandlestickData = Sheets.newCandlestickData();
+    // $ExpectType CandlestickDomain
+    const newCandlestickDomain = Sheets.newCandlestickDomain();
+    // $ExpectType CandlestickSeries
+    const newCandlestickSeries = Sheets.newCandlestickSeries();
+    // $ExpectType CellData
+    const newCellData = Sheets.newCellData();
+    // $ExpectType CellFormat
+    const newCellFormat = Sheets.newCellFormat();
+    // $ExpectType ChartAxisViewWindowOptions
+    const newChartAxisViewWindowOptions = Sheets.newChartAxisViewWindowOptions();
+    // $ExpectType ChartCustomNumberFormatOptions
+    const newChartCustomNumberFormatOptions = Sheets.newChartCustomNumberFormatOptions();
+    // $ExpectType ChartData
+    const newChartData = Sheets.newChartData();
+    // $ExpectType ChartDateTimeRule
+    const newChartDateTimeRule = Sheets.newChartDateTimeRule();
+    // $ExpectType ChartGroupRule
+    const newChartGroupRule = Sheets.newChartGroupRule();
+    // $ExpectType ChartHistogramRule
+    const newChartHistogramRule = Sheets.newChartHistogramRule();
+    // $ExpectType ChartSourceRange
+    const newChartSourceRange = Sheets.newChartSourceRange();
+    // $ExpectType ChartSpec
+    const newChartSpec = Sheets.newChartSpec();
+    // $ExpectType Chip
+    const newChip = Sheets.newChip();
+    // $ExpectType ChipRun
+    const newChipRun = Sheets.newChipRun();
+    // $ExpectType ClearBasicFilterRequest
+    const newClearBasicFilterRequest = Sheets.newClearBasicFilterRequest();
+    // $ExpectType ClearValuesRequest
+    const newClearValuesRequest = Sheets.newClearValuesRequest();
+    // $ExpectType Color
+    const newColor = Sheets.newColor();
+    // $ExpectType ColorStyle
+    const newColorStyle = Sheets.newColorStyle();
+    // $ExpectType CommentAnchor
+    const newCommentAnchor = Sheets.newCommentAnchor();
+    // $ExpectType CommentThread
+    const newCommentThread = Sheets.newCommentThread();
+    // $ExpectType ConditionValue
+    const newConditionValue = Sheets.newConditionValue();
+    // $ExpectType ConditionalFormatRule
+    const newConditionalFormatRule = Sheets.newConditionalFormatRule();
+    // $ExpectType CopyPasteRequest
+    const newCopyPasteRequest = Sheets.newCopyPasteRequest();
+    // $ExpectType CopySheetToAnotherSpreadsheetRequest
+    const newCopySheetToAnotherSpreadsheetRequest = Sheets.newCopySheetToAnotherSpreadsheetRequest();
+    // $ExpectType CreateDeveloperMetadataRequest
+    const newCreateDeveloperMetadataRequest = Sheets.newCreateDeveloperMetadataRequest();
+    // $ExpectType CutPasteRequest
+    const newCutPasteRequest = Sheets.newCutPasteRequest();
+    // $ExpectType DataExecutionStatus
+    const newDataExecutionStatus = Sheets.newDataExecutionStatus();
+    // $ExpectType DataFilter
+    const newDataFilter = Sheets.newDataFilter();
+    // $ExpectType DataFilterValueRange
+    const newDataFilterValueRange = Sheets.newDataFilterValueRange();
+    // $ExpectType DataLabel
+    const newDataLabel = Sheets.newDataLabel();
+    // $ExpectType DataSource
+    const newDataSource = Sheets.newDataSource();
+    // $ExpectType DataSourceChartProperties
+    const newDataSourceChartProperties = Sheets.newDataSourceChartProperties();
+    // $ExpectType DataSourceColumn
+    const newDataSourceColumn = Sheets.newDataSourceColumn();
+    // $ExpectType DataSourceColumnReference
+    const newDataSourceColumnReference = Sheets.newDataSourceColumnReference();
+    // $ExpectType DataSourceFormula
+    const newDataSourceFormula = Sheets.newDataSourceFormula();
+    // $ExpectType DataSourceObjectReference
+    const newDataSourceObjectReference = Sheets.newDataSourceObjectReference();
+    // $ExpectType DataSourceObjectReferences
+    const newDataSourceObjectReferences = Sheets.newDataSourceObjectReferences();
+    // $ExpectType DataSourceParameter
+    const newDataSourceParameter = Sheets.newDataSourceParameter();
+    // $ExpectType DataSourceRefreshDailySchedule
+    const newDataSourceRefreshDailySchedule = Sheets.newDataSourceRefreshDailySchedule();
+    // $ExpectType DataSourceRefreshMonthlySchedule
+    const newDataSourceRefreshMonthlySchedule = Sheets.newDataSourceRefreshMonthlySchedule();
+    // $ExpectType DataSourceRefreshSchedule
+    const newDataSourceRefreshSchedule = Sheets.newDataSourceRefreshSchedule();
+    // $ExpectType DataSourceRefreshWeeklySchedule
+    const newDataSourceRefreshWeeklySchedule = Sheets.newDataSourceRefreshWeeklySchedule();
+    // $ExpectType DataSourceSheetDimensionRange
+    const newDataSourceSheetDimensionRange = Sheets.newDataSourceSheetDimensionRange();
+    // $ExpectType DataSourceSheetProperties
+    const newDataSourceSheetProperties = Sheets.newDataSourceSheetProperties();
+    // $ExpectType DataSourceSpec
+    const newDataSourceSpec = Sheets.newDataSourceSpec();
+    // $ExpectType DataSourceTable
+    const newDataSourceTable = Sheets.newDataSourceTable();
+    // $ExpectType DataValidationRule
+    const newDataValidationRule = Sheets.newDataValidationRule();
+    // $ExpectType DateTimeRule
+    const newDateTimeRule = Sheets.newDateTimeRule();
+    // $ExpectType DeleteBandingRequest
+    const newDeleteBandingRequest = Sheets.newDeleteBandingRequest();
+    // $ExpectType DeleteCommentReplyRequest
+    const newDeleteCommentReplyRequest = Sheets.newDeleteCommentReplyRequest();
+    // $ExpectType DeleteCommentRequest
+    const newDeleteCommentRequest = Sheets.newDeleteCommentRequest();
+    // $ExpectType DeleteConditionalFormatRuleRequest
+    const newDeleteConditionalFormatRuleRequest = Sheets.newDeleteConditionalFormatRuleRequest();
+    // $ExpectType DeleteDataSourceRequest
+    const newDeleteDataSourceRequest = Sheets.newDeleteDataSourceRequest();
+    // $ExpectType DeleteDeveloperMetadataRequest
+    const newDeleteDeveloperMetadataRequest = Sheets.newDeleteDeveloperMetadataRequest();
+    // $ExpectType DeleteDimensionGroupRequest
+    const newDeleteDimensionGroupRequest = Sheets.newDeleteDimensionGroupRequest();
+    // $ExpectType DeleteDimensionRequest
+    const newDeleteDimensionRequest = Sheets.newDeleteDimensionRequest();
+    // $ExpectType DeleteDuplicatesRequest
+    const newDeleteDuplicatesRequest = Sheets.newDeleteDuplicatesRequest();
+    // $ExpectType DeleteEmbeddedObjectRequest
+    const newDeleteEmbeddedObjectRequest = Sheets.newDeleteEmbeddedObjectRequest();
+    // $ExpectType DeleteFilterViewRequest
+    const newDeleteFilterViewRequest = Sheets.newDeleteFilterViewRequest();
+    // $ExpectType DeleteNamedRangeRequest
+    const newDeleteNamedRangeRequest = Sheets.newDeleteNamedRangeRequest();
+    // $ExpectType DeleteProtectedRangeRequest
+    const newDeleteProtectedRangeRequest = Sheets.newDeleteProtectedRangeRequest();
+    // $ExpectType DeleteRangeRequest
+    const newDeleteRangeRequest = Sheets.newDeleteRangeRequest();
+    // $ExpectType DeleteSheetRequest
+    const newDeleteSheetRequest = Sheets.newDeleteSheetRequest();
+    // $ExpectType DeleteTableRequest
+    const newDeleteTableRequest = Sheets.newDeleteTableRequest();
+    // $ExpectType DeveloperMetadata
+    const newDeveloperMetadata = Sheets.newDeveloperMetadata();
+    // $ExpectType DeveloperMetadataLocation
+    const newDeveloperMetadataLocation = Sheets.newDeveloperMetadataLocation();
+    // $ExpectType DeveloperMetadataLookup
+    const newDeveloperMetadataLookup = Sheets.newDeveloperMetadataLookup();
+    // $ExpectType DimensionGroup
+    const newDimensionGroup = Sheets.newDimensionGroup();
+    // $ExpectType DimensionProperties
+    const newDimensionProperties = Sheets.newDimensionProperties();
+    // $ExpectType DimensionRange
+    const newDimensionRange = Sheets.newDimensionRange();
+    // $ExpectType DuplicateFilterViewRequest
+    const newDuplicateFilterViewRequest = Sheets.newDuplicateFilterViewRequest();
+    // $ExpectType DuplicateSheetRequest
+    const newDuplicateSheetRequest = Sheets.newDuplicateSheetRequest();
+    // $ExpectType Editors
+    const newEditors = Sheets.newEditors();
+    // $ExpectType EmbeddedChart
+    const newEmbeddedChart = Sheets.newEmbeddedChart();
+    // $ExpectType EmbeddedObjectBorder
+    const newEmbeddedObjectBorder = Sheets.newEmbeddedObjectBorder();
+    // $ExpectType EmbeddedObjectPosition
+    const newEmbeddedObjectPosition = Sheets.newEmbeddedObjectPosition();
+    // $ExpectType ErrorValue
+    const newErrorValue = Sheets.newErrorValue();
+    // $ExpectType ExtendedValue
+    const newExtendedValue = Sheets.newExtendedValue();
+    // $ExpectType FilterCriteria
+    const newFilterCriteria = Sheets.newFilterCriteria();
+    // $ExpectType FilterSpec
+    const newFilterSpec = Sheets.newFilterSpec();
+    // $ExpectType FilterView
+    const newFilterView = Sheets.newFilterView();
+    // $ExpectType FindReplaceRequest
+    const newFindReplaceRequest = Sheets.newFindReplaceRequest();
+    // $ExpectType GetSpreadsheetByDataFilterRequest
+    const newGetSpreadsheetByDataFilterRequest = Sheets.newGetSpreadsheetByDataFilterRequest();
+    // $ExpectType GradientRule
+    const newGradientRule = Sheets.newGradientRule();
+    // $ExpectType GridCoordinate
+    const newGridCoordinate = Sheets.newGridCoordinate();
+    // $ExpectType GridData
+    const newGridData = Sheets.newGridData();
+    // $ExpectType GridProperties
+    const newGridProperties = Sheets.newGridProperties();
+    // $ExpectType GridRange
+    const newGridRange = Sheets.newGridRange();
+    // $ExpectType HistogramChartSpec
+    const newHistogramChartSpec = Sheets.newHistogramChartSpec();
+    // $ExpectType HistogramRule
+    const newHistogramRule = Sheets.newHistogramRule();
+    // $ExpectType HistogramSeries
+    const newHistogramSeries = Sheets.newHistogramSeries();
+    // $ExpectType InsertCommentRequest
+    const newInsertCommentRequest = Sheets.newInsertCommentRequest();
+    // $ExpectType InsertDimensionRequest
+    const newInsertDimensionRequest = Sheets.newInsertDimensionRequest();
+    // $ExpectType InsertRangeRequest
+    const newInsertRangeRequest = Sheets.newInsertRangeRequest();
+    // $ExpectType InterpolationPoint
+    const newInterpolationPoint = Sheets.newInterpolationPoint();
+    // $ExpectType Interval
+    const newInterval = Sheets.newInterval();
+    // $ExpectType IterativeCalculationSettings
+    const newIterativeCalculationSettings = Sheets.newIterativeCalculationSettings();
+    // $ExpectType KeyValueFormat
+    const newKeyValueFormat = Sheets.newKeyValueFormat();
+    // $ExpectType LineStyle
+    const newLineStyle = Sheets.newLineStyle();
+    // $ExpectType Link
+    const newLink = Sheets.newLink();
+    // $ExpectType LookerDataSourceSpec
+    const newLookerDataSourceSpec = Sheets.newLookerDataSourceSpec();
+    // $ExpectType ManualRule
+    const newManualRule = Sheets.newManualRule();
+    // $ExpectType ManualRuleGroup
+    const newManualRuleGroup = Sheets.newManualRuleGroup();
+    // $ExpectType MergeCellsRequest
+    const newMergeCellsRequest = Sheets.newMergeCellsRequest();
+    // $ExpectType MoveDimensionRequest
+    const newMoveDimensionRequest = Sheets.newMoveDimensionRequest();
+    // $ExpectType NamedRange
+    const newNamedRange = Sheets.newNamedRange();
+    // $ExpectType NumberFormat
+    const newNumberFormat = Sheets.newNumberFormat();
+    // $ExpectType OrgChartSpec
+    const newOrgChartSpec = Sheets.newOrgChartSpec();
+    // $ExpectType OverlayPosition
+    const newOverlayPosition = Sheets.newOverlayPosition();
+    // $ExpectType Padding
+    const newPadding = Sheets.newPadding();
+    // $ExpectType PasteDataRequest
+    const newPasteDataRequest = Sheets.newPasteDataRequest();
+    // $ExpectType PersonProperties
+    const newPersonProperties = Sheets.newPersonProperties();
+    // $ExpectType PieChartSpec
+    const newPieChartSpec = Sheets.newPieChartSpec();
+    // $ExpectType PivotFilterCriteria
+    const newPivotFilterCriteria = Sheets.newPivotFilterCriteria();
+    // $ExpectType PivotFilterSpec
+    const newPivotFilterSpec = Sheets.newPivotFilterSpec();
+    // $ExpectType PivotGroup
+    const newPivotGroup = Sheets.newPivotGroup();
+    // $ExpectType PivotGroupLimit
+    const newPivotGroupLimit = Sheets.newPivotGroupLimit();
+    // $ExpectType PivotGroupRule
+    const newPivotGroupRule = Sheets.newPivotGroupRule();
+    // $ExpectType PivotGroupSortValueBucket
+    const newPivotGroupSortValueBucket = Sheets.newPivotGroupSortValueBucket();
+    // $ExpectType PivotGroupValueMetadata
+    const newPivotGroupValueMetadata = Sheets.newPivotGroupValueMetadata();
+    // $ExpectType PivotTable
+    const newPivotTable = Sheets.newPivotTable();
+    // $ExpectType PivotValue
+    const newPivotValue = Sheets.newPivotValue();
+    // $ExpectType PointStyle
+    const newPointStyle = Sheets.newPointStyle();
+    // $ExpectType Post
+    const newPost = Sheets.newPost();
+    // $ExpectType PostAuthor
+    const newPostAuthor = Sheets.newPostAuthor();
+    // $ExpectType ProtectedRange
+    const newProtectedRange = Sheets.newProtectedRange();
+    // $ExpectType RandomizeRangeRequest
+    const newRandomizeRangeRequest = Sheets.newRandomizeRangeRequest();
+    // $ExpectType RefreshDataSourceRequest
+    const newRefreshDataSourceRequest = Sheets.newRefreshDataSourceRequest();
+    // $ExpectType RepeatCellRequest
+    const newRepeatCellRequest = Sheets.newRepeatCellRequest();
+    // $ExpectType Request
+    const newRequest = Sheets.newRequest();
+    // $ExpectType RichLinkProperties
+    const newRichLinkProperties = Sheets.newRichLinkProperties();
+    // $ExpectType RowData
+    const newRowData = Sheets.newRowData();
+    // $ExpectType ScorecardChartSpec
+    const newScorecardChartSpec = Sheets.newScorecardChartSpec();
+    // $ExpectType SearchDeveloperMetadataRequest
+    const newSearchDeveloperMetadataRequest = Sheets.newSearchDeveloperMetadataRequest();
+    // $ExpectType SetBasicFilterRequest
+    const newSetBasicFilterRequest = Sheets.newSetBasicFilterRequest();
+    // $ExpectType SetDataValidationRequest
+    const newSetDataValidationRequest = Sheets.newSetDataValidationRequest();
+    // $ExpectType Sheet
+    const newSheet = Sheets.newSheet();
+    // $ExpectType SheetProperties
+    const newSheetProperties = Sheets.newSheetProperties();
+    // $ExpectType Slicer
+    const newSlicer = Sheets.newSlicer();
+    // $ExpectType SlicerSpec
+    const newSlicerSpec = Sheets.newSlicerSpec();
+    // $ExpectType SortRangeRequest
+    const newSortRangeRequest = Sheets.newSortRangeRequest();
+    // $ExpectType SortSpec
+    const newSortSpec = Sheets.newSortSpec();
+    // $ExpectType SourceAndDestination
+    const newSourceAndDestination = Sheets.newSourceAndDestination();
+    // $ExpectType Spreadsheet
+    const newSpreadsheet = Sheets.newSpreadsheet();
+    // $ExpectType SpreadsheetProperties
+    const newSpreadsheetProperties = Sheets.newSpreadsheetProperties();
+    // $ExpectType SpreadsheetTheme
+    const newSpreadsheetTheme = Sheets.newSpreadsheetTheme();
+    // $ExpectType Table
+    const newTable = Sheets.newTable();
+    // $ExpectType TableColumnDataValidationRule
+    const newTableColumnDataValidationRule = Sheets.newTableColumnDataValidationRule();
+    // $ExpectType TableColumnProperties
+    const newTableColumnProperties = Sheets.newTableColumnProperties();
+    // $ExpectType TableRowsProperties
+    const newTableRowsProperties = Sheets.newTableRowsProperties();
+    // $ExpectType TextFormat
+    const newTextFormat = Sheets.newTextFormat();
+    // $ExpectType TextFormatRun
+    const newTextFormatRun = Sheets.newTextFormatRun();
+    // $ExpectType TextPosition
+    const newTextPosition = Sheets.newTextPosition();
+    // $ExpectType TextRotation
+    const newTextRotation = Sheets.newTextRotation();
+    // $ExpectType TextToColumnsRequest
+    const newTextToColumnsRequest = Sheets.newTextToColumnsRequest();
+    // $ExpectType ThemeColorPair
+    const newThemeColorPair = Sheets.newThemeColorPair();
+    // $ExpectType TimeOfDay
+    const newTimeOfDay = Sheets.newTimeOfDay();
+    // $ExpectType TreemapChartColorScale
+    const newTreemapChartColorScale = Sheets.newTreemapChartColorScale();
+    // $ExpectType TreemapChartSpec
+    const newTreemapChartSpec = Sheets.newTreemapChartSpec();
+    // $ExpectType TrimWhitespaceRequest
+    const newTrimWhitespaceRequest = Sheets.newTrimWhitespaceRequest();
+    // $ExpectType UnmergeCellsRequest
+    const newUnmergeCellsRequest = Sheets.newUnmergeCellsRequest();
+    // $ExpectType UpdateBandingRequest
+    const newUpdateBandingRequest = Sheets.newUpdateBandingRequest();
+    // $ExpectType UpdateBordersRequest
+    const newUpdateBordersRequest = Sheets.newUpdateBordersRequest();
+    // $ExpectType UpdateCellsRequest
+    const newUpdateCellsRequest = Sheets.newUpdateCellsRequest();
+    // $ExpectType UpdateChartSpecRequest
+    const newUpdateChartSpecRequest = Sheets.newUpdateChartSpecRequest();
+    // $ExpectType UpdateCommentPostRequest
+    const newUpdateCommentPostRequest = Sheets.newUpdateCommentPostRequest();
+    // $ExpectType UpdateConditionalFormatRuleRequest
+    const newUpdateConditionalFormatRuleRequest = Sheets.newUpdateConditionalFormatRuleRequest();
+    // $ExpectType UpdateDataSourceRequest
+    const newUpdateDataSourceRequest = Sheets.newUpdateDataSourceRequest();
+    // $ExpectType UpdateDeveloperMetadataRequest
+    const newUpdateDeveloperMetadataRequest = Sheets.newUpdateDeveloperMetadataRequest();
+    // $ExpectType UpdateDimensionGroupRequest
+    const newUpdateDimensionGroupRequest = Sheets.newUpdateDimensionGroupRequest();
+    // $ExpectType UpdateDimensionPropertiesRequest
+    const newUpdateDimensionPropertiesRequest = Sheets.newUpdateDimensionPropertiesRequest();
+    // $ExpectType UpdateEmbeddedObjectBorderRequest
+    const newUpdateEmbeddedObjectBorderRequest = Sheets.newUpdateEmbeddedObjectBorderRequest();
+    // $ExpectType UpdateEmbeddedObjectPositionRequest
+    const newUpdateEmbeddedObjectPositionRequest = Sheets.newUpdateEmbeddedObjectPositionRequest();
+    // $ExpectType UpdateFilterViewRequest
+    const newUpdateFilterViewRequest = Sheets.newUpdateFilterViewRequest();
+    // $ExpectType UpdateNamedRangeRequest
+    const newUpdateNamedRangeRequest = Sheets.newUpdateNamedRangeRequest();
+    // $ExpectType UpdateProtectedRangeRequest
+    const newUpdateProtectedRangeRequest = Sheets.newUpdateProtectedRangeRequest();
+    // $ExpectType UpdateSheetPropertiesRequest
+    const newUpdateSheetPropertiesRequest = Sheets.newUpdateSheetPropertiesRequest();
+    // $ExpectType UpdateSlicerSpecRequest
+    const newUpdateSlicerSpecRequest = Sheets.newUpdateSlicerSpecRequest();
+    // $ExpectType UpdateSpreadsheetPropertiesRequest
+    const newUpdateSpreadsheetPropertiesRequest = Sheets.newUpdateSpreadsheetPropertiesRequest();
+    // $ExpectType UpdateTableRequest
+    const newUpdateTableRequest = Sheets.newUpdateTableRequest();
+    // $ExpectType ValueRange
+    const newValueRange = Sheets.newValueRange();
+    // $ExpectType WaterfallChartColumnStyle
+    const newWaterfallChartColumnStyle = Sheets.newWaterfallChartColumnStyle();
+    // $ExpectType WaterfallChartCustomSubtotal
+    const newWaterfallChartCustomSubtotal = Sheets.newWaterfallChartCustomSubtotal();
+    // $ExpectType WaterfallChartDomain
+    const newWaterfallChartDomain = Sheets.newWaterfallChartDomain();
+    // $ExpectType WaterfallChartSeries
+    const newWaterfallChartSeries = Sheets.newWaterfallChartSeries();
+    // $ExpectType WaterfallChartSpec
+    const newWaterfallChartSpec = Sheets.newWaterfallChartSpec();
 }
 
 function testSlides() {
