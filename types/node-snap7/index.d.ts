@@ -2,24 +2,31 @@
 
 /// <reference types="node" />
 
-export declare enum ConnectionType {
+declare enum ConnectionType {
     CONNTYPE_PG = 0x01,
     CONNTYPE_OP = 0x02,
     CONNTYPE_BASIC = 0x03,
 }
 
-export declare enum ParamNumber {
+declare enum ParamNumber {
+    LocalPort = 1,
     RemotePort = 2,
     PingTimeout = 3,
     SendTimeout = 4,
     RecvTimeout = 5,
+    WorkInterval = 6,
     SrcRef = 7,
     DstRef = 8,
     SrcTSap = 9,
     PDURequest = 10,
+    MaxClients = 11,
+    BSendTimeout = 12,
+    BRecvTimeout = 13,
+    RecoveryTime = 14,
+    KeepAliveTime = 15,
 }
 
-export declare enum Area {
+declare enum Area {
     S7AreaPE = 0x81,
     S7AreaPA = 0x82,
     S7AreaMK = 0x83,
@@ -28,7 +35,7 @@ export declare enum Area {
     S7AreaTM = 0x1D,
 }
 
-export declare enum WordLen {
+declare enum WordLen {
     S7WLBit = 0x01,
     S7WLByte = 0x02,
     S7WLWord = 0x04,
@@ -38,7 +45,7 @@ export declare enum WordLen {
     S7WLTimer = 0x1D,
 }
 
-export declare enum BlockType {
+declare enum BlockType {
     Block_OB = 0x38,
     Block_DB = 0x41,
     Block_SDB = 0x42,
@@ -48,7 +55,7 @@ export declare enum BlockType {
     Block_SFB = 0x46,
 }
 
-export declare enum SubBlockType {
+declare enum SubBlockType {
     SubBlk_OB = 0x08,
     SubBlk_DB = 0x0A,
     SubBlk_SDB = 0x0B,
@@ -58,7 +65,7 @@ export declare enum SubBlockType {
     SubBlk_SFB = 0x0F,
 }
 
-export declare enum LangType {
+declare enum LangType {
     BlockLangAWL = 0x01,
     BlockLangKOP = 0x02,
     BlockLangFUP = 0x03,
@@ -67,13 +74,13 @@ export declare enum LangType {
     BlockLangGRAPH = 0x06,
 }
 
-export declare enum Status {
+declare enum Status {
     S7CpuStatusUnknown = 0x00,
     S7CpuStatusRun = 0x08,
     S7CpuStatusStop = 0x04,
 }
 
-interface MultiVarRead {
+export interface MultiVarRead {
     Area: Area;
     WordLen: WordLen;
     DBNumber?: number | undefined;
@@ -81,7 +88,7 @@ interface MultiVarRead {
     Amount: number;
 }
 
-interface MultiVarWrite {
+export interface MultiVarWrite {
     Area: Area;
     WordLen: WordLen;
     DBNumber?: number | undefined;
@@ -90,23 +97,84 @@ interface MultiVarWrite {
     Data: Buffer;
 }
 
-interface MultiVarsReadResult {
+export interface MultiVarsReadResult {
     Result: number; // Error Code
     Data: Buffer;
 }
 
-interface MultiVarsWriteResult {
+export interface MultiVarsWriteResult {
     Result: number; // Error Code
 }
 
-interface S7Client_Static {
+export interface S7Client_Static {
     new(): S7Client;
 
     // Static members here ...
 }
 
-interface S7Client {
+export interface S7Client {
     // Instance members here
+
+    readonly CONNTYPE_PG: ConnectionType;
+    readonly CONNTYPE_OP: ConnectionType;
+    readonly CONNTYPE_BASIC: ConnectionType;
+
+    readonly S7CpuStatusUnknown: Status;
+    readonly S7CpuStatusRun: Status;
+    readonly S7CpuStatusStop: Status;
+
+    readonly S7AreaPE: Area;
+    readonly S7AreaPA: Area;
+    readonly S7AreaMK: Area;
+    readonly S7AreaDB: Area;
+    readonly S7AreaCT: Area;
+    readonly S7AreaTM: Area;
+
+    readonly S7WLBit: WordLen;
+    readonly S7WLByte: WordLen;
+    readonly S7WLWord: WordLen;
+    readonly S7WLDWord: WordLen;
+    readonly S7WLReal: WordLen;
+    readonly S7WLCounter: WordLen;
+    readonly S7WLTimer: WordLen;
+
+    readonly Block_OB: BlockType;
+    readonly Block_DB: BlockType;
+    readonly Block_SDB: BlockType;
+    readonly Block_FC: BlockType;
+    readonly Block_SFC: BlockType;
+    readonly Block_FB: BlockType;
+    readonly Block_SFB: BlockType;
+
+    readonly SubBlk_OB: SubBlockType;
+    readonly SubBlk_SDB: SubBlockType;
+    readonly SubBlk_FC: SubBlockType;
+    readonly SubBlk_SFC: SubBlockType;
+    readonly SubBlk_FB: SubBlockType;
+    readonly SubBlk_SFB: SubBlockType;
+
+    readonly BlockLangAWL: LangType;
+    readonly BlockLangKOP: LangType;
+    readonly BlockLangFUP: LangType;
+    readonly BlockLangSCL: LangType;
+    readonly BlockLangDB: LangType;
+    readonly BlockLangGRAPH: LangType;
+
+    readonly LocalPort: ParamNumber;
+    readonly RemotePort: ParamNumber;
+    readonly PingTimeout: ParamNumber;
+    readonly SendTimeout: ParamNumber;
+    readonly RecvTimeout: ParamNumber;
+    readonly WorkInterval: ParamNumber;
+    readonly SrcRef: ParamNumber;
+    readonly DstRef: ParamNumber;
+    readonly SrcTSap: ParamNumber;
+    readonly PDURequest: ParamNumber;
+    readonly MaxClients: ParamNumber;
+    readonly BSendTimeout: ParamNumber;
+    readonly BRecvTimeout: ParamNumber;
+    readonly RecoveryTime: ParamNumber;
+    readonly KeepAliveTime: ParamNumber;
 
     // API - Control functions
 
@@ -673,3 +741,7 @@ interface S7Client {
 }
 
 export declare var S7Client: S7Client_Static;
+
+export type { Area, BlockType, ConnectionType, LangType, ParamNumber, Status, SubBlockType, WordLen };
+
+export {};
