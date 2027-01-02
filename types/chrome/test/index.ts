@@ -2922,10 +2922,8 @@ async function testAlarms() {
     // @ts-expect-error
     chrome.alarms.getAll(() => {}).then(() => {});
 
-    chrome.alarms.clearAll(); // $ExpectType Promise<boolean | undefined>
-    chrome.alarms.clearAll((wasCleared) => { // $ExpectType void
-        wasCleared; // $ExpectType boolean | undefined
-    });
+    chrome.alarms.clearAll(); // $ExpectType Promise<void>
+    chrome.alarms.clearAll(() => {}); // $ExpectType void
     // @ts-expect-error
     chrome.alarms.clearAll(() => {}).then(() => {});
 
