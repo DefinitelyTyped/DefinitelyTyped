@@ -1,5 +1,30 @@
 declare namespace AsyncLock {
+    type AsyncLockKey = string | number;
     type AsyncLockDoneCallback<T> = (err?: Error | null, ret?: T) => void;
+
+    class AsyncLockError extends Error {
+        constructor(message?: string, name?: string);
+    }
+
+    class AsyncLockTimeoutError extends AsyncLockError {
+        key: AsyncLockKey;
+        constructor(key: AsyncLockKey);
+    }
+
+    class AsyncLockMaxOccupationTimeError extends AsyncLockError {
+        key: AsyncLockKey;
+        constructor(key: AsyncLockKey);
+    }
+
+    class AsyncLockMaxExecutionTimeError extends AsyncLockError {
+        key: AsyncLockKey;
+        constructor(key: AsyncLockKey);
+    }
+
+    class AsyncLockMaxPendingError extends AsyncLockError {
+        key: AsyncLockKey;
+        constructor(key: AsyncLockKey);
+    }
 
     interface AsyncLockOptions {
         /**
@@ -107,7 +132,7 @@ declare class AsyncLock {
      * });
      */
     acquire<T>(
-        key: string | string[],
+        key: AsyncLock.AsyncLockKey | readonly AsyncLock.AsyncLockKey[],
         fn: (() => T | PromiseLike<T>) | ((done: AsyncLock.AsyncLockDoneCallback<T>) => any),
         opts?: AsyncLock.AsyncLockOptions,
     ): Promise<T>;
@@ -136,8 +161,8 @@ declare class AsyncLock {
      * );
      */
     acquire<T>(
-        key: string | string[],
-        fn: (done: AsyncLock.AsyncLockDoneCallback<T>) => any,
+        key: AsyncLock.AsyncLockKey | readonly AsyncLock.AsyncLockKey[],
+        fn: (() => T | PromiseLike<T>) | ((done: AsyncLock.AsyncLockDoneCallback<T>) => any),
         cb: AsyncLock.AsyncLockDoneCallback<T>,
         opts?: AsyncLock.AsyncLockOptions,
     ): void;
@@ -145,7 +170,8 @@ declare class AsyncLock {
     /**
      * Whether there is any running or pending async function.
      */
-    isBusy(key?: string): boolean;
+    isBusy(key?: AsyncLock.AsyncLockKey): boolean;
 }
 
+export as namespace AsyncLock;
 export = AsyncLock;
