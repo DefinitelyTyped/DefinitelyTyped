@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 import mongoose = require("mongoose");
 
 /**
@@ -109,6 +111,8 @@ declare namespace MongooseDelete {
         ): Promise<this>;
         restore(fn?: Callback<this>): Promise<this>;
     }
+    type Options = Partial<PluginOptions>;
+
     interface SoftDeleteInterface {
         /** Soft deleted ? */
         deleted?: boolean | undefined;
@@ -116,7 +120,7 @@ declare namespace MongooseDelete {
         deletedBy?: mongoose.Types.ObjectId | string | mongoose.Document | undefined;
     }
 }
-interface Options {
+interface PluginOptions {
     overrideMethods: boolean | "all" | MongooseDelete.overridableMethods[];
     deletedAt: boolean;
     deletedBy: boolean;
@@ -139,5 +143,5 @@ interface Options {
     deletedByType: any;
 }
 
-declare function MongooseDelete(schema: mongoose.Schema, options?: Partial<Options>): void;
+declare function MongooseDelete(schema: mongoose.Schema, options?: MongooseDelete.Options): void;
 export = MongooseDelete;

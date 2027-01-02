@@ -25,6 +25,11 @@ PetSchema.plugin(MongooseDelete, { overrideMethods: "all" });
 // or
 PetSchema.plugin(MongooseDelete, { overrideMethods: true });
 
+const deleteOptions: MongooseDelete.Options = { deletedAt: true, use$neOperator: false };
+PetSchema.plugin(MongooseDelete, deleteOptions);
+// @ts-expect-error The operator flag must be a boolean.
+const invalidOptions: MongooseDelete.Options = { use$neOperator: "false" };
+
 // Overide only specific methods
 PetSchema.plugin(MongooseDelete, {
     overrideMethods: ["find", "findOne", "findOneAndUpdate", "update"],
