@@ -10,6 +10,9 @@ const bracesOpts: braces.Options = {
 braces.expand("a/{x,y,z}/b");
 
 // $ExpectType string[]
+braces.expand("{a,a,b}", { nodupes: true });
+
+// $ExpectType string[]
 braces("x{a..e}y", bracesOpts);
 
 // $ExpectType string[]
