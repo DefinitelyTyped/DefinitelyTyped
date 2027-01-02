@@ -2,7 +2,7 @@
     "private": true,
     "name": "@types/exaroton",
     "type": "module",
-    "version": "2.0.9999",
+    "version": "2.2.9999",
     "projects": [
         "https://github.com/exaroton/node-exaroton-api"
     ],
