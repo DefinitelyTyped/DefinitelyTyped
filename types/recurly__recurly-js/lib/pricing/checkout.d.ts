@@ -1,7 +1,7 @@
 import { PricingInstance, Tax } from '.';
 import { Address } from '../address';
 import { PricingPromise } from './promise';
-import { SubscriptionPricingState } from './subscription';
+import { SubscriptionPricingInstance, SubscriptionPricingState } from './subscription';
 
 export type ItemAdjustment = {
   /**
@@ -166,9 +166,7 @@ export type CheckoutPrice = {
   taxes: CheckoutPricingStateTax[];
 };
 
-export type CheckoutPricingState = {
-  price: CheckoutPrice;
-};
+export type CheckoutPricingState = CheckoutPrice;
 
 export interface CheckoutPricingMethods {
   address: (address: Address) => CheckoutPricingPromise;
@@ -178,7 +176,7 @@ export interface CheckoutPricingMethods {
   giftCard: (giftcard: string) => CheckoutPricingPromise;
   shippingAddress: (address: Address) => CheckoutPricingPromise;
   tax: (tax: Tax) => CheckoutPricingPromise;
-  subscription: (subscriptionPricing: SubscriptionPricingState) => CheckoutPricingPromise;
+  subscription: (subscriptionPricing: SubscriptionPricingInstance | SubscriptionPricingState) => CheckoutPricingPromise;
 }
 
 export interface CheckoutPricingInstance extends CheckoutPricingMethods, PricingInstance<CheckoutPricingPromise> {
@@ -190,6 +188,6 @@ export interface CheckoutPricingInstance extends CheckoutPricingMethods, Pricing
 
 export interface CheckoutPricingPromise
   extends CheckoutPricingInstance,
-    PricingPromise<CheckoutPricingState, CheckoutPricingMethods> {}
+    PricingPromise<CheckoutPricingState, CheckoutPricingMethods, CheckoutPricingInstance, CheckoutPricingState> {}
 
 export type CheckoutPricing = () => CheckoutPricingInstance;
