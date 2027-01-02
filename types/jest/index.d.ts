@@ -421,6 +421,21 @@ declare namespace jest {
         : Value extends Constructor ? SpyInstance<InstanceType<Value>, ConstructorArgsType<Value>>
         : Value extends Func ? SpyInstance<ReturnType<Value>, ArgsType<Value>>
         : never;
+    // Check a known string method directly before enumerating every key on large targets.
+    // Leave unresolved keys, string index signatures and constructors to the other overloads.
+    function spyOn<T extends object, M extends string>(
+        object: T & ([M] extends [never] ? never : unknown),
+        method:
+            & M
+            & (
+                string extends keyof T ? never
+                    : [M] extends [keyof T] ? [T[M]] extends [Constructor] ? never
+                        : T[M] extends Func ? unknown
+                        : never
+                    : never
+            ),
+    ): [M] extends [keyof T] ? T[M] extends Func ? SpyInstance<ReturnType<T[M]>, ArgsType<T[M]>> : never
+        : never;
     function spyOn<T extends {}, M extends ConstructorPropertyNames<Required<T>>>(
         object: T,
         method: M,
@@ -508,7 +523,7 @@ declare namespace jest {
         [P in keyof T as string extends P ? never : number extends P ? never : P]: T[P];
     };
     type ConstructorProperties<T> = {
-        [K in keyof RemoveIndex<T> as RemoveIndex<T>[K] extends Constructor ? K : never]: RemoveIndex<T>[K];
+        [K in keyof RemoveIndex<T> as T[K] extends Constructor ? K : never]: T[K];
     };
     type ConstructorPropertyNames<T> = RemoveIndex<keyof ConstructorProperties<T>>;
 
