@@ -5,7 +5,7 @@
     "projects": [
         "https://github.com/akiran/react-slick"
     ],
-    "dependencies": {
+    "peerDependencies": {
         "@types/react": "*"
     },
     "devDependencies": {
