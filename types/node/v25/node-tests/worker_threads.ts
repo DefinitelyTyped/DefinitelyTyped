@@ -261,6 +261,9 @@ import { createContext } from "node:vm";
 
     const arrayBuffer = new ArrayBuffer(0);
     structuredClone({ test: arrayBuffer }, { transfer: [arrayBuffer] }); // $ExpectType { test: ArrayBuffer; }
+
+    // @ts-expect-error structuredClone is not exported by worker_threads.
+    workerThreads.structuredClone(123);
 }
 
 // LockManager
