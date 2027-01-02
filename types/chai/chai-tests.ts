@@ -891,6 +891,25 @@ function testUse() {
     use(chaiSubset);
 }
 
+function testAddMethodArgs(chai: Chai.ChaiStatic) {
+    chai.Assertion.addMethod("typedArgs", function(expected: number, message?: string) {
+        expected; // $ExpectType number
+        message; // $ExpectType string | undefined
+    });
+
+    chai.Assertion.addMethod("restArgs", function(...values: string[]) {
+        values; // $ExpectType string[]
+    });
+
+    chai.Assertion.addMethod("untypedArgs", function(value) {
+        value; // $ExpectType any
+    });
+
+    chai.Assertion.addMethod("noArgs", function() {
+        this; // $ExpectType AssertionStatic
+    });
+}
+
 class Klass {
     val: number;
 
