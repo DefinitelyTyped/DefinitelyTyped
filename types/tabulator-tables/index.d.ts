@@ -1858,7 +1858,7 @@ export interface SharedEditorParams {
     /**
      * Built-in editors based on input elements such as the input, number, textarea and autocomplete editors have the ability to mask the users input to restrict it to match a given pattern.
      *
-     * This can be set by passing a string to the the mask option in the columns editorParams
+     * This can be set by passing a string to the mask option in the columns editorParams
      * Each character in the string passed to the mask option defines what type of character can be entered in that position in the editor.
      *
      * - A - Only a letter is valid in this position
