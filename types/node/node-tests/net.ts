@@ -101,6 +101,15 @@ import { Worker } from "node:worker_threads";
     });
 
     _socket = _socket.end();
+    _socket = _socket.end((err) => {
+        err; // $ExpectType Error | null
+    });
+    _socket = _socket.end(uint8array, (err) => {
+        err; // $ExpectType Error | null
+    });
+    _socket = _socket.end(str, bufferEncoding, (err) => {
+        err; // $ExpectType Error | null
+    });
     _socket = _socket.destroy();
     _socket.destroySoon();
 }

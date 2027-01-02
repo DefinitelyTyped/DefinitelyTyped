@@ -207,6 +207,32 @@ function simplified_stream_ctor_test() {
     });
 }
 
+function writableEnd(writable: Writable, stream: NodeJS.WritableStream) {
+    writable.end((err) => {
+        err; // $ExpectType Error | null | undefined
+        if (err) console.error(err.message);
+    });
+    writable.end("chunk", (err) => {
+        err; // $ExpectType Error | null | undefined
+    });
+    writable.end("chunk", "utf8", (err) => {
+        err; // $ExpectType Error | null | undefined
+    });
+    writable.end(() => {});
+    writable.end("chunk", () => {});
+    writable.end("chunk", "utf8", () => {});
+
+    stream.end((err) => {
+        err; // $ExpectType Error | null | undefined
+    });
+    stream.end("chunk", (err) => {
+        err; // $ExpectType Error | null | undefined
+    });
+    stream.end("chunk", "utf8", (err) => {
+        err; // $ExpectType Error | null | undefined
+    });
+}
+
 function streamPipelineFinished() {
     let cancel = finished(process.stdin, (err?: Error | null) => {});
     cancel();

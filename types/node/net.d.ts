@@ -400,7 +400,7 @@ declare module "node:net" {
          * @param callback Optional callback for when the socket is finished.
          * @return The socket itself.
          */
-        end(callback?: () => void): this;
+        end(callback?: (err: Error | null) => void): this;
         /**
          * Half-closes the socket, with one final chunk of data.
          * @see {@link Socket.end} for full details.
@@ -408,7 +408,7 @@ declare module "node:net" {
          * @param callback Optional callback for when the socket is finished.
          * @return The socket itself.
          */
-        end(buffer: Uint8Array | string, callback?: () => void): this;
+        end(buffer: Uint8Array | string, callback?: (err: Error | null) => void): this;
         /**
          * Half-closes the socket, with one final chunk of data.
          * @see {@link Socket.end} for full details.
@@ -417,7 +417,7 @@ declare module "node:net" {
          * @param callback Optional callback for when the socket is finished.
          * @return The socket itself.
          */
-        end(str: Uint8Array | string, encoding?: BufferEncoding, callback?: () => void): this;
+        end(str: Uint8Array | string, encoding?: BufferEncoding, callback?: (err: Error | null) => void): this;
         // #region InternalEventEmitter
         addListener<E extends keyof SocketEventMap>(eventName: E, listener: (...args: SocketEventMap[E]) => void): this;
         addListener(eventName: string | symbol, listener: (...args: any[]) => void): this;
