@@ -3,6 +3,7 @@ export type Listener = (...args: any[]) => void;
 export class EventEmitter {
     static listenerCount(emitter: EventEmitter, type: string | number): number;
     static defaultMaxListeners: number;
+    static once: typeof once;
 
     eventNames(): Array<string | number>;
     setMaxListeners(n: number): this;
@@ -20,3 +21,14 @@ export class EventEmitter {
     listenerCount(type: string | number): number;
     rawListeners(type: string | number): Listener[];
 }
+
+// Keep EventTarget support available without requiring the DOM library.
+interface DOMEventTarget {
+    addEventListener(type: string, listener: (...args: any[]) => void): void;
+    removeEventListener(type: string, listener: (...args: any[]) => void): void;
+}
+
+export function once(emitter: EventEmitter, name: string | number): Promise<any[]>;
+export function once(emitter: DOMEventTarget, name: string): Promise<any[]>;
+
+export {};

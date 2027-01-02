@@ -1,4 +1,4 @@
-import { EventEmitter } from "events";
+import { EventEmitter, once } from "events";
 
 const emitter = new EventEmitter();
 const listener = () => {
@@ -84,3 +84,21 @@ setTimeout(() => {
     emitter.emit(1);
     emitter.emit("send");
 }, 3000);
+
+// The module-level helper returns a Promise, unlike the instance method.
+once(emitter, "ready"); // $ExpectType Promise<any[]>
+once(emitter, 1); // $ExpectType Promise<any[]>
+EventEmitter.once(emitter, "ready"); // $ExpectType Promise<any[]>
+EventEmitter.once(emitter, 1); // $ExpectType Promise<any[]>
+emitter.once("ready", listener); // $ExpectType EventEmitter
+
+const target = new EventTarget();
+once(target, "ready"); // $ExpectType Promise<any[]>
+EventEmitter.once(target, "ready"); // $ExpectType Promise<any[]>
+
+// @ts-expect-error EventTarget event names must be strings.
+once(target, 1);
+// @ts-expect-error An event source is required.
+once({}, "ready");
+// @ts-expect-error This helper accepts an event source and name, not a listener.
+once(emitter, "ready", listener);
