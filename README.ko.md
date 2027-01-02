@@ -113,7 +113,7 @@ declare module "libname" {
 
 #### 기존 패키지 테스트 수정하기
 
-변경 사항을 테스트하기 위해 ``node_modules/@types/foo/index.d.t``s` 파일을 직접 수정한 뒤, 아래 단계에 따라 변경 내용을 이 리포지토리에 반영할 수 있습니다.
+변경 사항을 테스트하기 위해 `node_modules/@types/foo/index.d.ts` 파일을 직접 수정한 뒤, 아래 단계에 따라 변경 내용을 이 리포지토리에 반영할 수 있습니다.
 
 다른 방법으로는, [모듈 보강(Module augmentation)](https://www.typescriptlang.org/ko/docs/handbook/declaration-merging.html#%EB%AA%A8%EB%93%88-%EB%B3%B4%EA%B0%95-module-augmentation)을 사용해 기존 DT 모듈의 타입을 확장하거나 위에 언급된 `declare module` 구문으로 `node_modules`에 있는 버전을 덮어쓸 수 있습니다.
 
@@ -225,7 +225,7 @@ Definitely Typed의 메인테이너들이 주기적으로 새 풀 리퀘스트(P
 
 dtslint는 [@arethetypeswrong/cli](https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/packages/cli)의 모듈 포맷 및 `package.json` 설정 검사를 포함합니다.이 검사는 npm에서 SemVer 메이저 버전과 호환되는 구현 패키지(SemVer-major-compatible implementation package)를 찾아 DefinitelyTyped 패키지와 비교할 수 있을 때만 실행됩니다. (`package.json`에 `nonNpm`으로 표시된 DefinitelyTyped 패키지는 이 검사를 건너뜁니다.)
 
-현재 많은 패키지가 ``attw`` 검사를 통과하지 못하며 수정이 필요합니다. 점진적인 개선을 위해, [``attw.json](./attw.json) 파일의``failingPackages``목록에 있는 패키지는``attw``검사에 실패하더라도``dtslint``실행이 실패하지는 않습니다. 하지만``pnpm test my-package``출력에는 실패 내용이 계속 보고됩니다. 패키지를 수정했다면``failingPackages``에서 제거하여, 이후``attw``검사 실패 시``dtslint` 실행도 실패하도록 만들어야 합니다.
+현재 많은 패키지가 `attw` 검사를 통과하지 못하며 수정이 필요합니다. 점진적인 개선을 위해, [`attw.json`](./attw.json) 파일의 `failingPackages` 목록에 있는 패키지는 `attw` 검사에 실패하더라도 `dtslint` 실행이 실패하지는 않습니다. 하지만 `pnpm test my-package` 출력에는 실패 내용이 계속 보고됩니다. 패키지를 수정했다면 `failingPackages`에서 제거하여, 이후 `attw` 검사 실패 시 `dtslint` 실행도 실패하도록 만들어야 합니다.
 
 `attw`가 보고하는 모든 문제에는 출력 결과에 관련 문서가 링크되어 있습니다. 문제를 피하는 데 도움이 되는 몇 가지 경험적인 규칙은 다음과 같습니다:
 
