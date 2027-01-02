@@ -1979,3 +1979,16 @@ test("import.meta.jest replaces the global jest in ESM", () => {
 
     importMetaJest.fn();
 });
+
+/* Disposable mocks and spies */
+
+{
+    using disposableSpy = jest.spyOn({ method: (): number => 1 }, "method").mockReturnValue(2);
+    // $ExpectType SpyInstance<number, [], any>
+    disposableSpy;
+    using disposableMock = jest.fn((): number => 1);
+    // $ExpectType Mock<number, [], any>
+    disposableMock;
+    // $ExpectType void
+    disposableSpy[Symbol.dispose]();
+}

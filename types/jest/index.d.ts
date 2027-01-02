@@ -1,3 +1,5 @@
+/// <reference lib="esnext.disposable" />
+
 declare var beforeAll: jest.Lifecycle;
 declare var beforeEach: jest.Lifecycle;
 declare var afterAll: jest.Lifecycle;
@@ -1256,7 +1258,7 @@ declare namespace jest {
         }
         & T;
 
-    interface MockInstance<T, Y extends any[], C = any> {
+    interface MockInstance<T, Y extends any[], C = any> extends Disposable {
         /** Returns the mock name string set by calling `mockFn.mockName(value)`. */
         getMockName(): string;
         /** Provides access to the mock's metadata */
