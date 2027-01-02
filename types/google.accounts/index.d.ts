@@ -115,6 +115,8 @@ declare namespace google.accounts {
         }
 
         interface TokenClient {
+            callback?: TokenClientConfig["callback"] | undefined;
+
             /**
              * starts the OAuth 2.0 Token UX flow
              */
