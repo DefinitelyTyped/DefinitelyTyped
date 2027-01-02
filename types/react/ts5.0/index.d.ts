@@ -1615,6 +1615,11 @@ declare namespace React {
      * ```
      */
     function lazy<T extends ComponentType<any>>(
+        load: () => {
+            then(onfulfilled: (value: { default: T }) => unknown, onrejected: (reason: unknown) => unknown): unknown;
+        },
+    ): LazyExoticComponent<T>;
+    function lazy<T extends ComponentType<any>>(
         load: () => Promise<{ default: T }>,
     ): LazyExoticComponent<T>;
 
