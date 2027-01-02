@@ -1008,9 +1008,10 @@ const any: any = null;
     result = validator.isInt("sample");
     result = validator.isInt("sample", isIntOptions);
 
+    const IsJSONOptions: validator.IsJSONOptions = {};
     result = validator.isJSON("sample");
     result = validator.isJSON("sample", {});
-    result = validator.isJSON("sample", { allow_primitives: true });
+    result = validator.isJSON("sample", { allow_primitives: true, allow_any_value: true });
 
     result = validator.isLatLong("sample");
     result = validator.isLatLong("sample", {});
