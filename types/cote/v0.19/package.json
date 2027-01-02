@@ -1,0 +1,26 @@
+{
+    "private": true,
+    "name": "@types/cote",
+    "version": "0.19.9999",
+    "projects": [
+        "https://github.com/dashersw/cote#readme"
+    ],
+    "dependencies": {
+        "@types/node": "*",
+        "eventemitter2": "^4.1.0"
+    },
+    "devDependencies": {
+        "@types/cote": "workspace:.",
+        "socket.io": "^4.0.0"
+    },
+    "owners": [
+        {
+            "name": "makepost",
+            "githubUsername": "makepost"
+        },
+        {
+            "name": "Labat Robin",
+            "githubUsername": "roblabat"
+        }
+    ]
+}
