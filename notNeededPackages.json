@@ -5445,6 +5445,10 @@
             "libraryName": "node-microphone",
             "asOfVersion": "0.2.0"
         },
+        "node-os-utils": {
+            "libraryName": "node-os-utils",
+            "asOfVersion": "2.0.1"
+        },
         "node-osc": {
             "libraryName": "node-osc",
             "asOfVersion": "11.2.0"
