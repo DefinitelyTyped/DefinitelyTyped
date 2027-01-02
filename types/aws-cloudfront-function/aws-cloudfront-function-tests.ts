@@ -178,6 +178,7 @@ function testUpdateRequestOrigin() {
         },
         timeouts: {
             readTimeout: 30,
+            responseCompletionTimeout: 60,
             keepAliveTimeout: 15,
             connectionTimeout: 10,
         },
@@ -185,7 +186,11 @@ function testUpdateRequestOrigin() {
             port: 443,
             protocol: "https",
             sslProtocols: ["TLSv1.2", "TLSv1.1"],
+            ipAddressType: "dualstack",
         },
+        hostHeader: "test.example.com",
+        sni: "test.example.net",
+        allowedCertificateNames: ["*.example.com", "*.example.net"],
     };
     cf.updateRequestOrigin(params);
 }
@@ -211,4 +216,31 @@ function testEdgeLocation() {
         serverIp: "1.2.3.4",
         region: "us-west-2",
     };
+}
+
+function testContext() {
+    const multiTenantContext: AWSCloudFrontFunction.Context = {
+        endpoint: "d111111abcdef8.cloudfront.net",
+        distributionId: "EDFDVBD6EXAMPLE",
+        eventType: "viewer-request",
+        requestId: "EXAMPLEntjQpEXAMPLE_SG5Z-EXAMPLEPmPfEXAMPLEu3EqEXAMPLE==",
+    };
+    // $ExpectType string | undefined
+    multiTenantContext.endpoint;
+    // $ExpectType string | undefined
+    multiTenantContext.distributionDomainName;
+}
+
+function testLogCustomData() {
+    cf.logCustomData("debug header found: " + cloudFrontFunctionEvent.request.headers["x-debug-header"].value);
+    cf.logCustomData(JSON.stringify({ foo: "bar" }));
+    // @ts-expect-error
+    cf.logCustomData({ foo: "bar" });
+}
+
+function testDistributionTenant() {
+    // $ExpectType string
+    cf.distributionTenant.id;
+    // $ExpectType string
+    cf.distributionTenant.parameters.get("key");
 }
