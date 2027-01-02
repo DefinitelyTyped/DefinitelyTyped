@@ -130,6 +130,7 @@ gtag("set", {
 });
 gtag("set", "developer_id", true);
 gtag("set", "page_path", "/new_page.html");
+gtag("set", "cookie_expires", 28 * 24 * 60 * 60);
 
 gtag(
     "get",
