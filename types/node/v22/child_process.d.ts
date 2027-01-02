@@ -98,7 +98,7 @@ declare module "child_process" {
          * The `subprocess.stdin` property can be `null` or `undefined` if the child process could not be successfully spawned.
          * @since v0.1.90
          */
-        stdin: Writable | null;
+        stdin: Writable | null | undefined;
         /**
          * A `Readable Stream` that represents the child process's `stdout`.
          *
@@ -121,7 +121,7 @@ declare module "child_process" {
          * The `subprocess.stdout` property can be `null` or `undefined` if the child process could not be successfully spawned.
          * @since v0.1.90
          */
-        stdout: Readable | null;
+        stdout: Readable | null | undefined;
         /**
          * A `Readable Stream` that represents the child process's `stderr`.
          *
@@ -134,7 +134,7 @@ declare module "child_process" {
          * The `subprocess.stderr` property can be `null` or `undefined` if the child process could not be successfully spawned.
          * @since v0.1.90
          */
-        stderr: Readable | null;
+        stderr: Readable | null | undefined;
         /**
          * The `subprocess.channel` property is a reference to the child's IPC channel. If
          * no IPC channel exists, this property is `undefined`.
@@ -188,7 +188,7 @@ declare module "child_process" {
             Readable | Writable | null | undefined,
             // extra
             Readable | Writable | null | undefined, // extra
-        ];
+        ] | undefined;
         /**
          * The `subprocess.killed` property indicates whether the child process
          * successfully received a signal from `subprocess.kill()`. The `killed` property
@@ -582,37 +582,6 @@ declare module "child_process" {
         prependOnceListener(event: "message", listener: (message: Serializable, sendHandle: SendHandle) => void): this;
         prependOnceListener(event: "spawn", listener: () => void): this;
     }
-    // return this object when stdio option is undefined or not specified
-    interface ChildProcessWithoutNullStreams extends ChildProcess {
-        stdin: Writable;
-        stdout: Readable;
-        stderr: Readable;
-        readonly stdio: [
-            Writable,
-            Readable,
-            Readable,
-            // stderr
-            Readable | Writable | null | undefined,
-            // extra, no modification
-            Readable | Writable | null | undefined, // extra, no modification
-        ];
-    }
-    // return this object when stdio option is a tuple of 3
-    interface ChildProcessByStdio<I extends null | Writable, O extends null | Readable, E extends null | Readable>
-        extends ChildProcess
-    {
-        stdin: I;
-        stdout: O;
-        stderr: E;
-        readonly stdio: [
-            I,
-            O,
-            E,
-            Readable | Writable | null | undefined,
-            // extra, no modification
-            Readable | Writable | null | undefined, // extra, no modification
-        ];
-    }
     interface Control extends EventEmitter {
         ref(): void;
         unref(): void;
@@ -672,19 +641,6 @@ declare module "child_process" {
     }
     interface SpawnOptions extends CommonSpawnOptions {
         detached?: boolean | undefined;
-    }
-    interface SpawnOptionsWithoutStdio extends SpawnOptions {
-        stdio?: StdioPipeNamed | StdioPipe[] | undefined;
-    }
-    type StdioNull = "inherit" | "ignore" | Stream;
-    type StdioPipeNamed = "pipe" | "overlapped";
-    type StdioPipe = undefined | null | StdioPipeNamed;
-    interface SpawnOptionsWithStdioTuple<
-        Stdin extends StdioNull | StdioPipe,
-        Stdout extends StdioNull | StdioPipe,
-        Stderr extends StdioNull | StdioPipe,
-    > extends SpawnOptions {
-        stdio: [Stdin, Stdout, Stderr];
     }
     /**
      * The `child_process.spawn()` method spawns a new process using the given `command`, with command-line arguments in `args`. If omitted, `args` defaults
@@ -805,86 +761,13 @@ declare module "child_process" {
      * @param command The command to run.
      * @param args List of string arguments.
      */
-    function spawn(command: string, options?: SpawnOptionsWithoutStdio): ChildProcessWithoutNullStreams;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioPipe, StdioPipe>,
-    ): ChildProcessByStdio<Writable, Readable, Readable>;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioPipe, StdioNull>,
-    ): ChildProcessByStdio<Writable, Readable, null>;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioNull, StdioPipe>,
-    ): ChildProcessByStdio<Writable, null, Readable>;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioPipe, StdioPipe>,
-    ): ChildProcessByStdio<null, Readable, Readable>;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioNull, StdioNull>,
-    ): ChildProcessByStdio<Writable, null, null>;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioPipe, StdioNull>,
-    ): ChildProcessByStdio<null, Readable, null>;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioPipe>,
-    ): ChildProcessByStdio<null, null, Readable>;
-    function spawn(
-        command: string,
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioNull>,
-    ): ChildProcessByStdio<null, null, null>;
     function spawn(command: string, options: SpawnOptions): ChildProcess;
     // overloads of spawn with 'args'
     function spawn(
         command: string,
         args?: readonly string[],
-        options?: SpawnOptionsWithoutStdio,
-    ): ChildProcessWithoutNullStreams;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioPipe, StdioPipe>,
-    ): ChildProcessByStdio<Writable, Readable, Readable>;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioPipe, StdioNull>,
-    ): ChildProcessByStdio<Writable, Readable, null>;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioNull, StdioPipe>,
-    ): ChildProcessByStdio<Writable, null, Readable>;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioPipe, StdioPipe>,
-    ): ChildProcessByStdio<null, Readable, Readable>;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioPipe, StdioNull, StdioNull>,
-    ): ChildProcessByStdio<Writable, null, null>;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioPipe, StdioNull>,
-    ): ChildProcessByStdio<null, Readable, null>;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioPipe>,
-    ): ChildProcessByStdio<null, null, Readable>;
-    function spawn(
-        command: string,
-        args: readonly string[],
-        options: SpawnOptionsWithStdioTuple<StdioNull, StdioNull, StdioNull>,
-    ): ChildProcessByStdio<null, null, null>;
+        options?: SpawnOptions,
+    ): ChildProcess;
     function spawn(command: string, args: readonly string[], options: SpawnOptions): ChildProcess;
     interface ExecOptions extends CommonOptions {
         shell?: string | undefined;

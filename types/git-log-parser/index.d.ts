@@ -1,12 +1,10 @@
 /// <reference types="node"/>
 
-import { SpawnOptions, SpawnOptionsWithoutStdio } from "child_process";
+import { SpawnOptions } from "child_process";
 
 export function parse(
     config: object,
-    options?:
-        | SpawnOptionsWithoutStdio
-        | SpawnOptions,
+    options?: SpawnOptions,
 ): NodeJS.ReadableStream;
 
 export const fields: {

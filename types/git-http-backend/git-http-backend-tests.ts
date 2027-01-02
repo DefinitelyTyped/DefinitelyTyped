@@ -17,6 +17,8 @@ const server = http.createServer((req, res) => {
         res.setHeader("content-type", service.type);
         console.log(service.action, repo, service.fields);
         const ps = spawn(service.cmd, service.args.concat(dir));
+        assert(ps.stdout);
+        assert(ps.stdin);
         ps.stdout.pipe(service.createStream()).pipe(ps.stdin);
     });
     req.pipe(s).pipe(res);
