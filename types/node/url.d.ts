@@ -102,7 +102,9 @@ declare module "node:url" {
         parseQueryString?: false,
         slashesDenoteHost?: boolean,
     ): UrlWithStringQuery;
+    /** @deprecated Use the WHATWG URL API instead. */
     function parse(urlString: string, parseQueryString: true, slashesDenoteHost?: boolean): UrlWithParsedQuery;
+    /** @deprecated Use the WHATWG URL API instead. */
     function parse(urlString: string, parseQueryString: boolean, slashesDenoteHost?: boolean): Url;
     /**
      * The `url.format()` method returns a formatted URL string derived from `urlObject`.

@@ -8,6 +8,7 @@ declare module "node:punycode" {
      * punycode.decode('--dqo34k'); // '☃-⌘'
      * ```
      * @since v0.5.1
+     * @deprecated Since v7.0.0 - Use the userland-provided [Punycode.js](https://github.com/bestiejs/punycode.js) module instead.
      */
     function decode(string: string): string;
     /**
@@ -18,6 +19,7 @@ declare module "node:punycode" {
      * punycode.encode('☃-⌘'); // '--dqo34k'
      * ```
      * @since v0.5.1
+     * @deprecated Since v7.0.0 - Use the userland-provided [Punycode.js](https://github.com/bestiejs/punycode.js) module instead.
      */
     function encode(string: string): string;
     /**
@@ -32,6 +34,7 @@ declare module "node:punycode" {
      * punycode.toUnicode('example.com');       // 'example.com'
      * ```
      * @since v0.6.1
+     * @deprecated Since v7.0.0 - Use the userland-provided [Punycode.js](https://github.com/bestiejs/punycode.js) module instead.
      */
     function toUnicode(domain: string): string;
     /**
@@ -47,6 +50,7 @@ declare module "node:punycode" {
      * punycode.toASCII('example.com'); // 'example.com'
      * ```
      * @since v0.6.1
+     * @deprecated Since v7.0.0 - Use the userland-provided [Punycode.js](https://github.com/bestiejs/punycode.js) module instead.
      */
     function toASCII(domain: string): string;
     /**

@@ -1774,7 +1774,9 @@ declare module "node:crypto" {
      */
     function randomBytes(size: number): NonSharedBuffer;
     function randomBytes(size: number, callback: (err: Error | null, buf: NonSharedBuffer) => void): void;
+    /** @deprecated Use `crypto.randomBytes()` instead. */
     function pseudoRandomBytes(size: number): NonSharedBuffer;
+    /** @deprecated Use `crypto.randomBytes()` instead. */
     function pseudoRandomBytes(size: number, callback: (err: Error | null, buf: NonSharedBuffer) => void): void;
     /**
      * Return a random integer `n` such that `min <= n < max`.  This
