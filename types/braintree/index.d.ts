@@ -277,7 +277,7 @@ declare namespace braintree {
             evidence: { content: string; category?: string | undefined },
         ): Promise<ValidatedResponse<Evidence>>;
         finalize(disputeId: string): Promise<ValidatedResponse<Dispute>>;
-        find(disputeId: string): Promise<Dispute>;
+        find(disputeId: string): Promise<ValidatedResponse<Dispute>>;
         removeEvidence(disputeId: string, evidenceId: string): Promise<ValidatedResponse<Dispute>>;
         search(searchFn: DisputeSearchFn): stream.Readable;
     }
@@ -367,6 +367,7 @@ declare namespace braintree {
         find(transactionId: string): Promise<Transaction>;
         holdInEscrow(transactionId: string): Promise<Transaction>;
         refund(transactionId: string, amount?: string): Promise<ValidatedResponse<Transaction>>;
+        refund(transactionId: string, request: TransactionRefundRequest): Promise<ValidatedResponse<Transaction>>;
         releaseFromEscrow(transactionId: string): Promise<Transaction>;
         sale(request: TransactionRequest): Promise<ValidatedResponse<Transaction>>;
         search(searchFn: TransactionSearchFn): stream.Readable;
@@ -376,7 +377,7 @@ declare namespace braintree {
         ): Promise<ValidatedResponse<Transaction>>;
         submitForSettlement(transactionId: string, amount?: string): Promise<ValidatedResponse<Transaction>>;
         adjustAuthorization(transactionID: string, amount?: string): Promise<ValidatedResponse<Transaction>>;
-        void(transactionId: string): Promise<ValidatedResponse<Transaction>>;
+        void(transactionId: string, request?: TransactionVoidRequest): Promise<ValidatedResponse<Transaction>>;
     }
 
     interface TransactionLineItemGateway {
@@ -1792,8 +1793,23 @@ declare namespace braintree {
         clientToken: string;
     }
 
+    export interface TransactionRefundRequest {
+        /** Refunds the full settled amount when omitted. */
+        amount?: string | undefined;
+        /** Idempotency key: Braintree answers a repeated key with the first request's result. */
+        apiRequestKey?: string | undefined;
+        orderId?: string | undefined;
+    }
+
+    export interface TransactionVoidRequest {
+        /** Idempotency key: Braintree answers a repeated key with the first request's result. */
+        apiRequestKey?: string | undefined;
+    }
+
     export interface TransactionRequest {
         amount: string;
+        /** Idempotency key: Braintree answers a repeated key with the first request's result. */
+        apiRequestKey?: string | undefined;
         billing?:
             | {
                 company?: string | undefined;

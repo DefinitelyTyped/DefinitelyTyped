@@ -451,3 +451,32 @@ braintree.MerchantAccount.FundingDestination.MobilePhone;
         result.clientToken; // $ExpectType string
     }
 })();
+
+(async () => {
+    const result = await gateway.dispute.find("dispute-id");
+    if (result.success) {
+        result.dispute; // $ExpectType Dispute
+    }
+})();
+
+(async () => {
+    await gateway.transaction.sale({
+        amount: "10.00",
+        apiRequestKey: "order-123-charge",
+        paymentMethodNonce: "fake-valid-nonce",
+    });
+    // $ExpectType ValidatedResponse<Transaction>
+    await gateway.transaction.refund("transaction-id");
+    // $ExpectType ValidatedResponse<Transaction>
+    await gateway.transaction.refund("transaction-id", "5.00");
+    // $ExpectType ValidatedResponse<Transaction>
+    await gateway.transaction.refund("transaction-id", {
+        amount: "5.00",
+        apiRequestKey: "order-123-refund",
+        orderId: "order-123",
+    });
+    // $ExpectType ValidatedResponse<Transaction>
+    await gateway.transaction.void("transaction-id");
+    // $ExpectType ValidatedResponse<Transaction>
+    await gateway.transaction.void("transaction-id", { apiRequestKey: "order-123-void" });
+})();
