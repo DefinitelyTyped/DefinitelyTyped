@@ -150,6 +150,10 @@ declare namespace Sortable {
          */
         pullMode: "clone" | boolean | undefined;
         /**
+         * Browser event that caused this event, such as the `dragend` of a drag canceled with Escape
+         */
+        originalEvent: Event | undefined;
+        /**
          * When MultiDrag is used to sort, this holds a HTMLElement and oldIndex for each item selected.
          *
          * `oldIndicies[number]` is directly related to `newIndicies[number]`
@@ -173,6 +177,10 @@ declare namespace Sortable {
         dragged: HTMLElement;
         draggedRect: DOMRect;
         from: HTMLElement;
+        /**
+         * Browser event that caused the move, the same as the second argument of `onMove`
+         */
+        originalEvent: Event;
         /**
          * element on which have guided
          */

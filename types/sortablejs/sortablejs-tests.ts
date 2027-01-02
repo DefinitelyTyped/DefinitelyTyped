@@ -419,6 +419,15 @@ Sortable.create(simpleList, {
     },
 });
 
+Sortable.create(simpleList, {
+    onEnd: function(evt) {
+        evt.originalEvent; // $ExpectType Event | undefined
+    },
+    onMove: function(evt, originalEvent) {
+        evt.originalEvent; // $ExpectType Event
+    },
+});
+
 // plugins
 const { AutoScroll, MultiDrag, OnSpill, Swap } = Sortable;
 Sortable.mount(new AutoScroll(), new MultiDrag(), new OnSpill(), new Swap());
