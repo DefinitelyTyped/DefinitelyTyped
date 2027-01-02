@@ -769,3 +769,11 @@ doc.boundsOfString("Bounds of string", {
 });
 
 var docStandalone: PDFKit.PDFDocument = new PDFDocumentStandalone();
+
+// PDF/UA: the accessibility docs pass subset: "PDF/UA" (foliojs/pdfkit#1804)
+const pdfuaDoc: PDFKit.PDFDocument = new PDFDocument({
+    tagged: true,
+    lang: "en-US",
+    displayTitle: true,
+    subset: "PDF/UA",
+});
