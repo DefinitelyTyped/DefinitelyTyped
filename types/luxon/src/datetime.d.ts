@@ -10,7 +10,7 @@ import {
 import { CanBeInvalid, DefaultValidity, IfValid, Invalid, Valid } from "./_util";
 import { Duration, DurationLike, DurationUnits } from "./duration";
 import { Interval } from "./interval";
-import { Zone } from "./zone";
+import { Zone, ZoneMaybeValid } from "./zone";
 
 export {}; // Turn off default exports
 
@@ -989,7 +989,7 @@ export class DateTime<IsValid extends boolean = DefaultValidity> {
     /**
      * Get the time zone associated with this DateTime.
      */
-    get zone(): Zone<IsValid>;
+    get zone(): IfValid<Zone<true>, ZoneMaybeValid, IsValid>;
 
     /**
      * Get the name of the time zone.

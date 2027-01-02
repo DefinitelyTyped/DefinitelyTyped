@@ -71,7 +71,7 @@ export abstract class Zone<IsValid extends boolean = DefaultValidity> {
     /**
      * Return whether this Zone is valid.
      */
-    get isValid(): IfValid<true, false, IsValid>;
+    get isValid(): IsValid;
 }
 
 /**
