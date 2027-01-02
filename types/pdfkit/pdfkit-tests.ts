@@ -769,3 +769,11 @@ doc.boundsOfString("Bounds of string", {
 });
 
 var docStandalone: PDFKit.PDFDocument = new PDFDocumentStandalone();
+
+// The default font can be font data, or null for none
+new PDFDocument({ font: Buffer.from([0x62, 0x75, 0x66, 0x66, 0x65, 0x72]) });
+new PDFDocument({ font: new Uint8Array(4) });
+new PDFDocument({ font: new ArrayBuffer(4) });
+new PDFDocument({ font: null });
+// @ts-expect-error
+new PDFDocument({ font: 12 });
